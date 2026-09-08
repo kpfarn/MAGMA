@@ -1,18 +1,18 @@
 import yfinance as yf
 
+import pandas as pd
+from config import TICKERS, PERIOD, INTERVAL 
 
-def get_stock_quote(symbol: str) -> dict:
-    ticker = yf.Ticker(symbol)
-    info = ticker.fast_info
 
-    return {
-        "symbol": symbol.upper(),
-        "last_price": info.get("lastPrice"),
-        "previous_close": info.get("previousClose"),
-        "day_high": info.get("dayHigh"),
-        "day_low": info.get("dayLow"),
-        "volume": info.get("lastVolume"),
-    }
+def download_ticker(symbol: str) -> pd.DataFrame:
+    data = yf.download(
+        symbol,
+        period=PERIOD,
+        interval=INTERVAL,
+        auto_adjust=True,
+        progress=False,
+        threads=False,
+    )
 
 if __name__ == "__main__":
     result = get_stock_quote("AAPL")
