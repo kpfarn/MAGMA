@@ -13,3 +13,8 @@ def get_stock_quote(symbol: str) -> dict:
         "day_low": info.get("dayLow"),
         "volume": info.get("lastVolume"),
     }
+
+if __name__ == "__main__":
+    result = get_stock_quote("AAPL")
+    print("Result:")
+    print(result)
