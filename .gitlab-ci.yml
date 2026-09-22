@@ -1,0 +1,16 @@
+image: node:20
+
+before_script:
+  - corepack enable
+  - corepack prepare pnpm@10.32.1 --activate
+  - pnpm install --frozen-lockfile
+
+lint:
+  stage: test
+  script:
+    - pnpm check
+
+build:
+  stage: build
+  script:
+    - pnpm build
