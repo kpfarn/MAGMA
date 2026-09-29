@@ -14,6 +14,7 @@ def load(ticker: str) -> pd.DataFrame:
     path = os.path.join(DATA, f"{ticker}.csv")
     return pd.read_csv(path, index_col=0, skiprows=[1, 2])
 
+@app.get("/analyze")
 def analyze(tickers: str = ",".join(TICKERS)) -> dict:
     out = {}
     for ticker in tickers.split(","):
