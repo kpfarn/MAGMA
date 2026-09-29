@@ -28,5 +28,8 @@ def rsi(data, window=14):
 def returns(data):
     return data.pct_change()
 
+def momentum(data, window=20):
+    return data.pct_change(periods=window)
+
 def log_returns(data):
     return np.log(data / data.shift(1))
