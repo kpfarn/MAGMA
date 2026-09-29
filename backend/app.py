@@ -12,7 +12,12 @@ DATA = os.path.join(os.path.dirname(__file__), "..", "data", "raw")
 
 def load(ticker: str) -> pd.DataFrame:
     path = os.path.join(DATA, f"{ticker}.csv")
-    return pd.read_csv(path, index_col=0, skiprows=[1, 2])
+    if os.path.exists(path):
+        return pd.read_csv(path, index_col=0, skiprows=[1, 2])
+    data = download_ticker(ticker)
+    os.makedirs(DATA, exist_ok=True)
+    data.to_csv(path)
+    return data
 
 @app.get("/analyze")
 def analyze(tickers: str = ",".join(TICKERS)) -> dict:
