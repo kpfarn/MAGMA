@@ -5,15 +5,18 @@ from config import TICKERS, PERIOD, INTERVAL
 
 DATA_FOLDER = "data/raw"
 
-def download_ticker(symbol: str) -> pd.DataFrame:
+def download_ticker(symbol: str, period: str = PERIOD, interval: str = INTERVAL) -> pd.DataFrame:
     data = yf.download(
         symbol,
-        period=PERIOD,
-        interval=INTERVAL,
+        period=period,
+        interval=interval,
         auto_adjust=True,
         progress=False,
         threads=False,
     )
+
+    if isinstance(data.columns, pd.MultiIndex):
+        data.columns = data.columns.get_level_values(0)
 
     required_columns = [
         "Open",
@@ -24,6 +27,7 @@ def download_ticker(symbol: str) -> pd.DataFrame:
     ]
 
     data = data[required_columns].copy()
+    data = data.dropna(subset=["Close"])
     return data
 
 def download_all():
