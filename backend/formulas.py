@@ -36,7 +36,6 @@ def log_returns(data):
 
 
 def pagerank(adjacency, damping=0.85, tol=1e-10, max_iter=100):
-    """Power iteration PageRank on a non-negative N x N matrix."""
     A = np.asarray(adjacency, dtype=float)
     n = A.shape[0]
     row = A.sum(axis=1)
