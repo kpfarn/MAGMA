@@ -33,3 +33,20 @@ def momentum(data, window=20):
 
 def log_returns(data):
     return np.log(data / data.shift(1))
+
+
+def pagerank(adjacency, damping=0.85, tol=1e-10, max_iter=100):
+    """Power iteration PageRank on a non-negative N x N matrix."""
+    A = np.asarray(adjacency, dtype=float)
+    n = A.shape[0]
+    row = A.sum(axis=1)
+    P = np.zeros_like(A)
+    np.divide(A, row[:, None], out=P, where=row[:, None] != 0)
+    P[row == 0] = 1.0 / n
+    r = np.ones(n) / n
+    for _ in range(max_iter):
+        r_new = (1 - damping) / n + damping * (P.T @ r)
+        if np.abs(r_new - r).sum() < tol:
+            return r_new
+        r = r_new
+    return r
