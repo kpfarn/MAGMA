@@ -5,7 +5,10 @@ import os
 import numpy as np
 import pandas as pd
 
-from panel import PANEL
+try:  # flat imports when run from inside backend/
+    from panel import PANEL
+except ImportError:  # package import: python -m backend.features
+    from .panel import PANEL
 
 
 def load() -> tuple:
@@ -55,9 +58,9 @@ def build(horizon=21) -> pd.DataFrame:
     closes, members = load()
     members = members.astype(bool)
     frames = {
-        "mom_21": skip_month_momentum(closes, 63, 21),
-        "mom_63": skip_month_momentum(closes, 126, 21),
-        "mom_252": skip_month_momentum(closes, 504, 21),
+        "mom_63": skip_month_momentum(closes, 63, 21),
+        "mom_126": skip_month_momentum(closes, 126, 21),
+        "mom_504": skip_month_momentum(closes, 504, 21),
         "rev_5": reversal(closes),
         "vol_63": volatility(closes),
         "rsi_14": rsi(closes),

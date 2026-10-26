@@ -1,6 +1,8 @@
 fastapi
-uvicorn
+uvicorn[standard]
 pandas
+numpy
 yfinance
 matplotlib
 lightgbm
+lxml

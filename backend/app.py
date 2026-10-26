@@ -1,23 +1,255 @@
+"""FastAPI demo: PageRank leaderboard + walk-forward baseline metrics.
+
+Run from backend/:
+
+    ../venv/bin/uvicorn app:app --reload
+
+Then open http://127.0.0.1:8000/.
+"""
+
+import json
 import os
+from functools import lru_cache
 
 import pandas as pd
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import (
+    FileResponse,
+    HTMLResponse,
+    JSONResponse,
+    RedirectResponse,
+)
 
-from yfin import download_ticker
-from config import TICKERS
+try:  # flat imports when run from inside backend/
+    from config import TICKERS
+    from formulas import pagerank as pagerank_scores
+    from pagerank import build_graph, load_returns
+    from yfin import download_ticker
+except ImportError:  # package import: python -m backend.app
+    from .config import TICKERS
+    from .formulas import pagerank as pagerank_scores
+    from .pagerank import build_graph, load_returns
+    from .yfin import download_ticker
 
-app = FastAPI()
-DATA = os.path.join(os.path.dirname(__file__), "..", "data", "raw")
+ROOT = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(ROOT, "..", "data")
+RAW = os.path.join(DATA, "raw")
+DEMO = os.path.join(DATA, "demo")
+DASHBOARD = os.path.join(ROOT, "dashboard.html")
+
+app = FastAPI(title="Capstone Quant Demo", version="0.1.0")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # local demo only; tighten before deploying
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 def load(ticker: str) -> pd.DataFrame:
-    path = os.path.join(DATA, f"{ticker}.csv")
+    path = os.path.join(RAW, f"{ticker}.csv")
     if os.path.exists(path):
-        return pd.read_csv(path, index_col=0, skiprows=[1, 2])
+        return pd.read_csv(path, index_col=0, skiprows=[1, 2], parse_dates=True)
     data = download_ticker(ticker)
-    os.makedirs(DATA, exist_ok=True)
+    os.makedirs(RAW, exist_ok=True)
     data.to_csv(path)
     return data
+
+
+def parse_tickers(tickers: str | None) -> tuple:
+    names = [t.strip().upper() for t in (tickers or ",".join(TICKERS)).split(",") if t.strip()]
+    if len(names) < 3:
+        raise HTTPException(status_code=400, detail="need at least 3 tickers")
+    missing = [t for t in names if not os.path.exists(os.path.join(RAW, f"{t}.csv"))]
+    if missing:
+        raise HTTPException(
+            status_code=400,
+            detail=f"no cached prices for {', '.join(missing)}; run backend/prices.py first",
+        )
+    return tuple(names)
+
+
+def returns_for(names: tuple) -> pd.DataFrame:
+    """Log returns from the cached raw price history."""
+    return load_returns(list(names))
+
+
+@lru_cache(maxsize=32)
+def leaderboard(tickers: tuple, window: int, max_lag: int, top_k: int,
+                margin: float, min_t: float) -> dict:
+    """Rank a ticker list with the directed lead-lag PageRank graph.
+
+    Cached because the graph only changes when prices are refreshed. The graph
+    convention is A[follower, leader] = lead strength (docs/pagerank.md §6).
+    """
+    returns = returns_for(tickers)
+    if returns.empty:
+        raise HTTPException(status_code=400, detail="no overlapping return history")
+
+    A, names = build_graph(
+        returns,
+        window=window,
+        max_lag=max_lag,
+        top_k=top_k,
+        margin=margin,
+        min_t=min_t,
+    )
+    raw = pagerank_scores(A)
+    span = float(raw.max() - raw.min())
+    normalized = (raw - raw.min()) / span if span > 0 else raw * 0
+
+    lead = A.sum(axis=0)   # incoming weight: how much this name leads others
+    follow = A.sum(axis=1)  # outgoing weight: how much this name follows others
+
+    rows = []
+    for i, ticker in enumerate(names):
+        rows.append({
+            "ticker": ticker,
+            "score": round(float(normalized[i]), 4),
+            "raw": round(float(raw[i]), 6),
+            "lead_strength": round(float(lead[i]), 4),
+            "follow_strength": round(float(follow[i]), 4),
+            "leaders": [names[j] for j in range(len(names)) if A[i, j] > 0],
+            "followers": [names[j] for j in range(len(names)) if A[j, i] > 0],
+        })
+    rows.sort(key=lambda row: row["raw"], reverse=True)
+
+    edges = [
+        {
+            "follower": names[i],
+            "leader": names[j],
+            "weight": round(float(A[i, j]), 4),
+        }
+        for i in range(len(names))
+        for j in range(len(names))
+        if A[i, j] > 0
+    ]
+    edges.sort(key=lambda edge: edge["weight"], reverse=True)
+
+    return {
+        "as_of": returns.index[-1].date().isoformat(),
+        "start": returns.index[0].date().isoformat(),
+        "window": window,
+        "max_lag": max_lag,
+        "min_t": min_t,
+        "margin": margin,
+        "top_k": top_k,
+        "universe": list(names),
+        "scores": rows,
+        "edges": edges,
+    }
+
+
+@app.get("/", include_in_schema=False)
+def dashboard():
+    if not os.path.exists(DASHBOARD):
+        raise HTTPException(status_code=500, detail="dashboard.html is missing")
+    return FileResponse(DASHBOARD)
+
+
+@app.get("/dashboard", include_in_schema=False)
+@app.get("/leaderboard", include_in_schema=False)
+def dashboard_alias():
+    return RedirectResponse(url="/")
+
+
+@app.get("/api", include_in_schema=False)
+def api_index() -> dict:
+    return {
+        "dashboard": "/",
+        "docs": "/docs",
+        "health": "/api/health",
+        "leaderboard": "/api/leaderboard",
+        "backtest": "/api/backtest",
+    }
+
+
+@app.exception_handler(404)
+async def not_found(request: Request, _exc):
+    """Point wrong URLs at the demo instead of a bare FastAPI 404."""
+    path = request.url.path
+    if path.startswith(("/api/", "/pagerank")):
+        return JSONResponse(
+            status_code=404,
+            content={
+                "detail": "Not Found",
+                "endpoints": [
+                    "/", "/api/health", "/api/leaderboard", "/api/backtest", "/docs",
+                ],
+            },
+        )
+    return HTMLResponse(
+        status_code=404,
+        content="""<!doctype html>
+<title>404 - demo</title>
+<body style="font-family:system-ui;background:#0b0f14;color:#e6edf3;padding:40px">
+<h1>404</h1>
+<p>That path is not part of the demo.</p>
+<p>Try <a style="color:#5eead4" href="/">the dashboard</a>,
+<a style="color:#5eead4" href="/docs">API docs</a>, or
+<a style="color:#5eead4" href="/api/health">health</a>.</p>
+</body>""",
+    )
+
+
+@app.get("/api/health")
+def health() -> dict:
+    return {
+        "status": "ok",
+        "cached_tickers": len([f for f in os.listdir(RAW) if f.endswith(".csv")])
+        if os.path.isdir(RAW) else 0,
+        "panel": os.path.exists(os.path.join(DATA, "panel", "closes.csv")),
+        "backtest": os.path.exists(os.path.join(DEMO, "backtest.json")),
+    }
+
+
+@app.get("/health", include_in_schema=False)
+def health_alias() -> dict:
+    return health()
+
+
+@app.get("/api/leaderboard")
+def api_leaderboard(
+    tickers: str | None = None,
+    window: int = 126,
+    max_lag: int = 3,
+    top_k: int = 3,
+    margin: float = 0.05,
+    min_t: float = 2.5,
+) -> dict:
+    names = parse_tickers(tickers)
+    if window < 20:
+        raise HTTPException(status_code=400, detail="window must be at least 20 days")
+    if max_lag < 1:
+        raise HTTPException(status_code=400, detail="max_lag must be at least 1")
+    return leaderboard(names, window, max_lag, top_k, margin, min_t)
+
+
+# alias used by docs/pagerank.md
+@app.get("/pagerank")
+def api_pagerank(
+    tickers: str | None = None,
+    window: int = 126,
+    max_lag: int = 3,
+    top_k: int = 3,
+    margin: float = 0.05,
+    min_t: float = 2.5,
+) -> dict:
+    return api_leaderboard(tickers, window, max_lag, top_k, margin, min_t)
+
+
+@app.get("/api/backtest")
+def api_backtest() -> dict:
+    path = os.path.join(DEMO, "backtest.json")
+    if not os.path.exists(path):
+        raise HTTPException(
+            status_code=503,
+            detail="backtest.json missing; run `python build_demo.py` from backend/",
+        )
+    with open(path) as handle:
+        return json.load(handle)
+
 
 @app.get("/analyze")
 def analyze(tickers: str = ",".join(TICKERS)) -> dict:
@@ -27,7 +259,7 @@ def analyze(tickers: str = ",".join(TICKERS)) -> dict:
         data = load(ticker)
         out[ticker] = {
             "rows": len(data),
-            "last_date": str(data.index[-1]),
+            "last_date": str(data.index[-1].date()),
             "last_close": round(float(data["Close"].iloc[-1]), 2),
         }
     return out

@@ -10,7 +10,10 @@ import time
 import pandas as pd
 import yfinance as yf
 
-from universe import membership
+try:  # flat imports when run from inside backend/
+    from universe import membership
+except ImportError:  # package import: python -m backend.prices
+    from .universe import membership
 
 RAW = os.path.join(os.path.dirname(__file__), "..", "data", "raw")
 

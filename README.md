@@ -1,3 +1,20 @@
+# Capstone demo: PageRank lead-lag
+
+Research backend plus a one-command FastAPI dashboard.
+
+```bash
+python3 -m venv venv
+venv/bin/pip install -r backend/requirements.txt
+make demo          # build if needed, then serve on :8000
+```
+
+Open <http://127.0.0.1:8000>. See [`backend/README.md`](backend/README.md)
+for endpoints, data regeneration, and caveats.
+
+![dashboard](docs/dashboard.png)
+
+---
+
 <a href="https://chatbot.ai-sdk.dev/demo">
   <img alt="Chatbot" src="app/(chat)/opengraph-image.png">
   <h1 align="center">Chatbot</h1>

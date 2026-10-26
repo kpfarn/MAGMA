@@ -5,7 +5,10 @@ import os
 import numpy as np
 import pandas as pd
 
-from universe import membership
+try:  # flat imports when run from inside backend/
+    from universe import membership
+except ImportError:  # package import: python -m backend.panel
+    from .universe import membership
 
 RAW = os.path.join(os.path.dirname(__file__), "..", "data", "raw")
 PANEL = os.path.join(os.path.dirname(__file__), "..", "data", "panel")

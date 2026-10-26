@@ -5,7 +5,11 @@ DONE  Walk-forward harness: point-in-time universe, rebalance, costs, benchmarks
       verified with an oracle signal (sharpe +39.8) and an inverted oracle (negative)
       baselines: equal-weight index sharpe 0.77 | random long-short sharpe -1.29 (the bar to beat)
 TODO  Total-loss-on-death rule for the 191 unpriceable delistings (or a quantified bias bound)
-TODO  LambdaRank on classic factors -> the floor. Must beat random long-short (-1.29), not zero
+DONE  LambdaRank on classic factors -> the floor: Sharpe 0.07
+      beats random long-short (-1.29), loses to equal-weight (0.77)
 - PageRank lead-lag feature -> ablation: does OOS IC/Sharpe improve? (experiment #1)
+  snapshot leaderboard shipped; walk-forward score series still TODO
 - GNN sector embeddings -> ablation (experiment #2)
-TODO  Ship: FastAPI endpoint -> chatbot tool -> leaderboard UI
+DONE  FastAPI dashboard: /api/leaderboard + /api/backtest + served UI
+      run `make demo` from repo root, open http://127.0.0.1:8000
+TODO  Chatbot tool -> leaderboard UI (optional; standalone dashboard already works)

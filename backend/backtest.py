@@ -5,7 +5,10 @@ import os
 import numpy as np
 import pandas as pd
 
-from panel import PANEL
+try:  # flat imports when run from inside backend/
+    from panel import PANEL
+except ImportError:  # package import: python -m backend.backtest
+    from .panel import PANEL
 
 
 def metrics(series: pd.Series) -> dict:
