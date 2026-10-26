@@ -15,6 +15,12 @@ architecture/roadmap panel, and walk-forward baselines. See
 [`backend/README.md`](backend/README.md) for endpoints, data regeneration, and
 caveats.
 
+For the long-only recommendation gate:
+
+```bash
+make recommend   # top-20 monthly vs equal-weight; writes data/demo/recommendations.*
+```
+
 ![dashboard](docs/dashboard.png)
 
 ---

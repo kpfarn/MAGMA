@@ -14,4 +14,8 @@ DONE  FastAPI dashboard: /api/leaderboard + /api/backtest + /api/architecture + 
       100-name liquid snapshot (top 100 current S&P 500 by 126d dollar volume)
       includes SVG lead-lag network (top 30) with click-to-focus + roadmap panel
       run `make demo` from repo root, open http://127.0.0.1:8000
+DONE  Long-only recommendation evaluator (top-N monthly vs PIT equal-weight)
+      result: top 20 Sharpe 0.42 vs 0.71; top 30 excess +0.57% but Sharpe 0.48
+      mean IC ~0.00; current ranker does not clear the buy-list bar
+      run `make recommend`; writes data/demo/recommendations.json + .md
 TODO  Chatbot tool -> leaderboard UI (optional; standalone dashboard already works)
