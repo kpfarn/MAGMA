@@ -5,11 +5,15 @@ Research backend plus a one-command FastAPI dashboard.
 ```bash
 python3 -m venv venv
 venv/bin/pip install -r backend/requirements.txt
+make universe100   # optional: rebuild the packaged 100-name demo snapshot
 make demo          # build if needed, then serve on :8000
 ```
 
-Open <http://127.0.0.1:8000>. See [`backend/README.md`](backend/README.md)
-for endpoints, data regeneration, and caveats.
+Open <http://127.0.0.1:8000>. The page includes a 100-name PageRank
+leaderboard, an SVG lead-lag network (top 30 by PageRank), the
+architecture/roadmap panel, and walk-forward baselines. See
+[`backend/README.md`](backend/README.md) for endpoints, data regeneration, and
+caveats.
 
 ![dashboard](docs/dashboard.png)
 

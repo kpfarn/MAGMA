@@ -23,12 +23,12 @@ from fastapi.responses import (
 
 try:  # flat imports when run from inside backend/
     from config import TICKERS
-    from formulas import pagerank as pagerank_scores
+    from formulas import log_returns, pagerank as pagerank_scores
     from pagerank import build_graph, load_returns
     from yfin import download_ticker
 except ImportError:  # package import: python -m backend.app
     from .config import TICKERS
-    from .formulas import pagerank as pagerank_scores
+    from .formulas import log_returns, pagerank as pagerank_scores
     from .pagerank import build_graph, load_returns
     from .yfin import download_ticker
 
@@ -36,7 +36,23 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ROOT, "..", "data")
 RAW = os.path.join(DATA, "raw")
 DEMO = os.path.join(DATA, "demo")
+DEMO_CLOSES = os.path.join(DEMO, "closes100.csv")
 DASHBOARD = os.path.join(ROOT, "dashboard.html")
+
+
+def _demo_universe() -> tuple:
+    """100-name packaged demo universe, falling back to the 10-name smoke set."""
+    if os.path.exists(DEMO_CLOSES):
+        try:
+            columns = pd.read_csv(DEMO_CLOSES, nrows=0, index_col=0).columns.tolist()
+            if len(columns) >= 3:
+                return tuple(columns)
+        except Exception:
+            pass
+    return tuple(TICKERS)
+
+
+DEMO_UNIVERSE = _demo_universe()
 
 app = FastAPI(title="Capstone Quant Demo", version="0.1.0")
 app.add_middleware(
@@ -57,11 +73,30 @@ def load(ticker: str) -> pd.DataFrame:
     return data
 
 
+@lru_cache(maxsize=1)
+def known_tickers() -> frozenset:
+    """Tickers available from the packaged demo file or the raw cache."""
+    names = set()
+    if os.path.exists(DEMO_CLOSES):
+        try:
+            names.update(pd.read_csv(DEMO_CLOSES, nrows=0, index_col=0).columns)
+        except Exception:
+            pass
+    if os.path.isdir(RAW):
+        names.update(f[:-4] for f in os.listdir(RAW) if f.endswith(".csv"))
+    return frozenset(names)
+
+
 def parse_tickers(tickers: str | None) -> tuple:
-    names = [t.strip().upper() for t in (tickers or ",".join(TICKERS)).split(",") if t.strip()]
+    names = [
+        t.strip().upper()
+        for t in (tickers or ",".join(DEMO_UNIVERSE)).split(",")
+        if t.strip()
+    ]
     if len(names) < 3:
         raise HTTPException(status_code=400, detail="need at least 3 tickers")
-    missing = [t for t in names if not os.path.exists(os.path.join(RAW, f"{t}.csv"))]
+    known = known_tickers()
+    missing = [t for t in names if t not in known]
     if missing:
         raise HTTPException(
             status_code=400,
@@ -70,8 +105,19 @@ def parse_tickers(tickers: str | None) -> tuple:
     return tuple(names)
 
 
+@lru_cache(maxsize=1)
+def demo_closes() -> pd.DataFrame:
+    return pd.read_csv(DEMO_CLOSES, index_col=0, parse_dates=True)
+
+
 def returns_for(names: tuple) -> pd.DataFrame:
-    """Log returns from the cached raw price history."""
+    """Log returns, preferring the packaged 100-name demo close file."""
+    if os.path.exists(DEMO_CLOSES):
+        closes = demo_closes()
+        if all(name in closes.columns for name in names):
+            return pd.DataFrame(
+                {name: log_returns(closes[name]) for name in names}
+            ).dropna()
     return load_returns(list(names))
 
 
@@ -176,7 +222,7 @@ ARCHITECTURE = {
         {
             "name": "Graph",
             "status": "done",
-            "detail": "Directed lead-lag PageRank snapshot",
+            "detail": f"Directed lead-lag PageRank snapshot ({len(DEMO_UNIVERSE)} names)",
         },
         {
             "name": "Features",
@@ -265,6 +311,8 @@ def health() -> dict:
         "status": "ok",
         "cached_tickers": len([f for f in os.listdir(RAW) if f.endswith(".csv")])
         if os.path.isdir(RAW) else 0,
+        "demo_universe": len(DEMO_UNIVERSE),
+        "demo_closes": os.path.exists(DEMO_CLOSES),
         "panel": os.path.exists(os.path.join(DATA, "panel", "closes.csv")),
         "backtest": os.path.exists(os.path.join(DEMO, "backtest.json")),
     }

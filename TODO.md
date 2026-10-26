@@ -10,6 +10,8 @@ DONE  LambdaRank on classic factors -> the floor: Sharpe 0.07
 - PageRank lead-lag feature -> ablation: does OOS IC/Sharpe improve? (experiment #1)
   snapshot leaderboard shipped; walk-forward score series still TODO
 - GNN sector embeddings -> ablation (experiment #2)
-DONE  FastAPI dashboard: /api/leaderboard + /api/backtest + served UI
+DONE  FastAPI dashboard: /api/leaderboard + /api/backtest + /api/architecture + served UI
+      100-name liquid snapshot (top 100 current S&P 500 by 126d dollar volume)
+      includes SVG lead-lag network (top 30) with click-to-focus + roadmap panel
       run `make demo` from repo root, open http://127.0.0.1:8000
 TODO  Chatbot tool -> leaderboard UI (optional; standalone dashboard already works)
