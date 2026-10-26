@@ -162,7 +162,72 @@ def api_index() -> dict:
         "health": "/api/health",
         "leaderboard": "/api/leaderboard",
         "backtest": "/api/backtest",
+        "architecture": "/api/architecture",
     }
+
+
+ARCHITECTURE = {
+    "pipeline": [
+        {
+            "name": "Data",
+            "status": "done",
+            "detail": "Point-in-time universe + yfinance cache",
+        },
+        {
+            "name": "Graph",
+            "status": "done",
+            "detail": "Directed lead-lag PageRank snapshot",
+        },
+        {
+            "name": "Features",
+            "status": "done",
+            "detail": "Momentum, reversal, vol, RSI, beta",
+        },
+        {
+            "name": "Ranker",
+            "status": "done",
+            "detail": "LambdaRank walk-forward floor",
+        },
+        {
+            "name": "Backtest",
+            "status": "done",
+            "detail": "Costs, benchmarks, max drawdown",
+        },
+    ],
+    "heads": [
+        {
+            "name": "Causal resilience",
+            "status": "next",
+            "detail": "Personalized PageRank with a market-shock seed",
+        },
+        {
+            "name": "Future link",
+            "status": "planned",
+            "detail": "Centrality delta / historical link prediction",
+        },
+        {
+            "name": "Diffusion",
+            "status": "planned",
+            "detail": "Directed cascade on the graph",
+        },
+    ],
+    "sources": [
+        {"name": "yfinance OHLCV", "status": "done"},
+        {"name": "point-in-time S&P 500", "status": "done"},
+        {"name": "10-K / transcripts", "status": "planned"},
+    ],
+    "next": [
+        "Rolling PageRank score series on the 592-name panel",
+        "Add graph features to LambdaRank and compare IC/Sharpe",
+        "KG edges for a 50-name subset (optional)",
+    ],
+}
+
+
+@app.get("/api/architecture")
+def api_architecture() -> dict:
+    """What is built, what is next, and where the three heads fit."""
+    return ARCHITECTURE
 
 
 @app.exception_handler(404)
@@ -175,7 +240,8 @@ async def not_found(request: Request, _exc):
             content={
                 "detail": "Not Found",
                 "endpoints": [
-                    "/", "/api/health", "/api/leaderboard", "/api/backtest", "/docs",
+                    "/", "/api/health", "/api/leaderboard", "/api/backtest",
+                    "/api/architecture", "/docs",
                 ],
             },
         )
