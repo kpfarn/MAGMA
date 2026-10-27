@@ -19,7 +19,12 @@ For the long-only recommendation gate:
 
 ```bash
 make recommend   # top-20 monthly vs equal-weight; writes data/demo/recommendations.*
+make ablation    # baseline vs classic+graph vs graph-only on the 100-name demo
 ```
+
+Current read: graph features improve the classic ranker, but the long-only book
+still has a lower Sharpe than equal-weight. The first screen is in
+`data/demo/ablation.md`; it is not yet a validated buy list.
 
 ![dashboard](docs/dashboard.png)
 

@@ -263,9 +263,9 @@ ARCHITECTURE = {
         {"name": "10-K / transcripts", "status": "planned"},
     ],
     "next": [
-        "Rolling PageRank score series on the 592-name panel",
-        "Add graph features to LambdaRank and compare IC/Sharpe",
-        "KG edges for a 50-name subset (optional)",
+        "First 100-name graph ablation done (see data/demo/ablation.md)",
+        "Scale to a point-in-time 592-name panel or PIT top-100 per rebalance",
+        "Paper-trade a candidate list before calling it a recommendation",
     ],
 }
 

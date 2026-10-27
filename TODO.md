@@ -7,8 +7,8 @@ DONE  Walk-forward harness: point-in-time universe, rebalance, costs, benchmarks
 TODO  Total-loss-on-death rule for the 191 unpriceable delistings (or a quantified bias bound)
 DONE  LambdaRank on classic factors -> the floor: Sharpe 0.07
       beats random long-short (-1.29), loses to equal-weight (0.77)
-- PageRank lead-lag feature -> ablation: does OOS IC/Sharpe improve? (experiment #1)
-  snapshot leaderboard shipped; walk-forward score series still TODO
+- PageRank lead-lag feature -> ablation: first 100-name screen done (see below)
+  full point-in-time panel / PIT top-100 at each rebalance still TODO
 - GNN sector embeddings -> ablation (experiment #2)
 DONE  FastAPI dashboard: /api/leaderboard + /api/backtest + /api/architecture + served UI
       100-name liquid snapshot (top 100 current S&P 500 by 126d dollar volume)
@@ -18,4 +18,9 @@ DONE  Long-only recommendation evaluator (top-N monthly vs PIT equal-weight)
       result: top 20 Sharpe 0.42 vs 0.71; top 30 excess +0.57% but Sharpe 0.48
       mean IC ~0.00; current ranker does not clear the buy-list bar
       run `make recommend`; writes data/demo/recommendations.json + .md
+DONE  First graph-feature ablation (100-name demo, 2023-04 -> 2026-10)
+      baseline 1.15 Sharpe / +0.08% excess; classic+graph 1.26 / +2.84%
+      graph-only 1.68 / -1.42%; equal-weight 1.85
+      graph improves the baseline but not equal-weight; short current-universe sample
+      next: PIT 592-name or PIT top-100 at each rebalance
 TODO  Chatbot tool -> leaderboard UI (optional; standalone dashboard already works)
