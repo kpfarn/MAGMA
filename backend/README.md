@@ -111,7 +111,8 @@ curl 'http://127.0.0.1:8000/api/leaderboard?min_t=1.5'
   This is a separate universe from the 100-name leaderboard snapshot.
 - **Architecture:** `/api/architecture` drives the built/next/planned panel.
   The shared backbone is done; the three heads are roadmap items, not
-  implemented strategies.
+  implemented strategies. The panel includes a design-only method map that
+  shows the intended flow for causal resilience, future link, and diffusion.
 - **Not shown:** a production PageRank strategy. The PageRank module is a
   snapshot/primitive; the first 100-name graph-feature ablation is below, but
   the full point-in-time 592-name ablation is still the next research step.

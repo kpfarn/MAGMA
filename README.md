@@ -14,9 +14,11 @@ Open <http://127.0.0.1:8000>. The page starts with a validation warning, then
 shows the 100-name PageRank leaderboard, an SVG lead-lag network (top 30),
 monthly rank movers, graph+classic research candidates, the graph-feature
 ablation, walk-forward baselines, and the architecture/roadmap panel. The
-table has search, role/sector filters, sorting, one-month rank change, row
-click/keyboard focus, and CSV export. See [`backend/README.md`](backend/README.md)
-for endpoints, data regeneration, and caveats.
+panel includes a design-only method map for the three planned heads (causal
+resilience, future link, diffusion). The table has search, role/sector filters,
+sorting, one-month rank change, row click/keyboard focus, and CSV export. See
+[`backend/README.md`](backend/README.md) for endpoints, data regeneration, and
+caveats.
 
 For the long-only recommendation gate:
 

@@ -162,17 +162,72 @@
     color: var(--muted); font-size: 11px; text-transform: uppercase;
     letter-spacing: 0.08em; margin-right: 4px;
   }
-  .heads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
-  @media (max-width: 860px) { .heads { grid-template-columns: 1fr; } }
-  .head { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
-  .head h3 { font-size: 13px; margin: 0; }
-  .head p { color: var(--muted); font-size: 11px; margin: 5px 0 0; line-height: 1.4; }
   .next-up { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
   .next-up .label {
     color: var(--muted); font-size: 11px; text-transform: uppercase;
     letter-spacing: 0.08em; margin-bottom: 6px;
   }
   .next-up ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+  .method-map { margin-top: 16px; }
+  .method-map-head {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+    margin-bottom: 8px;
+  }
+  .method-map-kicker {
+    color: var(--muted); font-size: 10px; text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .method-map-title { font-size: 13px; font-weight: 600; }
+  .method-map-warning {
+    color: var(--warn); border: 1px solid #5b4a1f; background: #211a08;
+    border-radius: 999px; padding: 2px 8px; font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  .method-map-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .method-map svg { width: 100%; min-width: 780px; height: auto; display: block; }
+  .method-map-note {
+    color: var(--muted); font-size: 11px; line-height: 1.5; margin: 8px 0 0;
+  }
+  .method-map .mm-built { fill: #0d1a14; stroke: #1f5b3a; }
+  .method-map .mm-next { fill: #1a1710; stroke: #5b4a1f; }
+  .method-map .mm-planned {
+    fill: #0f151d; stroke: var(--border); stroke-dasharray: 6 4;
+  }
+  .method-map .mm-pill { fill: #0f151d; stroke: var(--border); }
+  .method-map .mm-chip { fill: #121821; stroke: var(--border); }
+  .method-map .mm-chip-dot { fill: var(--good); }
+  .method-map .mm-arrow {
+    stroke: #3b4d63; stroke-width: 1.5; fill: none;
+  }
+  .method-map .mm-arrow-dashed {
+    stroke: #3b4d63; stroke-width: 1.5; fill: none; stroke-dasharray: 4 3;
+  }
+  .method-map .mm-arrow-head { fill: #3b4d63; }
+  .method-map .mm-kicker {
+    fill: var(--muted); font-size: 9px; letter-spacing: 0.12em;
+  }
+  .method-map .mm-detail { fill: var(--muted); font-size: 11px; }
+  .method-map .mm-title {
+    fill: var(--text); font-size: 14px; font-weight: 650;
+  }
+  .method-map .mm-pill-text { fill: var(--text); font-size: 10.5px; }
+  .method-map .mm-badge-text {
+    font-size: 8.5px; font-weight: 700; letter-spacing: 0.08em;
+  }
+  .method-map .mm-badge-next { fill: #2a220d; stroke: #5b4a1f; }
+  .method-map .mm-badge-planned { fill: var(--panel-2); stroke: var(--border); }
+  .method-map .mm-chip-text { fill: var(--text); font-size: 10.5px; }
+  .method-map .mm-gap { fill: #4b5d73; font-size: 14px; }
+  .method-map .mm-ensemble {
+    fill: #0f151d; stroke: var(--border); stroke-dasharray: 6 4;
+  }
+  .method-map .mm-ensemble-kicker {
+    fill: var(--warn); font-size: 9px; font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+  .method-map .mm-ensemble-text { fill: var(--text); font-size: 12px; }
+  .method-map .mm-out { fill: var(--panel-2); stroke: var(--border); }
+  .method-map .mm-out-text { fill: var(--text); font-size: 10.5px; }
   .badge.done { color: var(--good); border-color: #1f5b3a; background: #0d2a1a; }
   .badge.next { color: var(--warn); border-color: #5b4a1f; background: #2a220d; }
   .badge.planned { color: var(--muted); }
@@ -433,7 +488,139 @@
     </div>
     <div class="pipeline" id="pipeline"></div>
     <div class="sources" id="sources"></div>
-    <div class="heads" id="heads"></div>
+    <div class="method-map">
+      <div class="method-map-head">
+        <span class="method-map-kicker">Research road map</span>
+        <span class="method-map-title">Shared backbone → three method heads</span>
+        <span class="method-map-warning">Design only · not implemented</span>
+      </div>
+      <div class="method-map-scroll">
+        <svg aria-labelledby="method-map-title method-map-desc" role="img" viewBox="0 0 1120 460">
+          <title id="method-map-title">Planned causal resilience, future link, and diffusion heads</title>
+          <desc id="method-map-desc">The implemented shared backbone feeds three planned research heads: causal resilience, future link, and diffusion. None of the three heads is implemented; they feed a target ensemble.</desc>
+
+          <rect class="mm-built" height="92" rx="12" width="1096" x="12" y="8"></rect>
+          <text class="mm-kicker" x="30" y="27">SHARED BACKBONE · IMPLEMENTED</text>
+          <text class="mm-detail" x="30" y="45">Point-in-time universe → lead-lag graph → classic + graph features → walk-forward ranker</text>
+
+          <rect class="mm-chip" height="30" rx="8" width="190" x="30" y="56"></rect>
+          <circle class="mm-chip-dot" cx="43" cy="71" r="3"></circle>
+          <text class="mm-chip-text" x="54" y="75">Data + PIT universe</text>
+          <text class="mm-gap" x="220" y="76">›</text>
+
+          <rect class="mm-chip" height="30" rx="8" width="190" x="242" y="56"></rect>
+          <circle class="mm-chip-dot" cx="255" cy="71" r="3"></circle>
+          <text class="mm-chip-text" x="266" y="75">Lead-lag graph</text>
+          <text class="mm-gap" x="432" y="76">›</text>
+
+          <rect class="mm-chip" height="30" rx="8" width="190" x="454" y="56"></rect>
+          <circle class="mm-chip-dot" cx="467" cy="71" r="3"></circle>
+          <text class="mm-chip-text" x="478" y="75">Classic + graph features</text>
+          <text class="mm-gap" x="644" y="76">›</text>
+
+          <rect class="mm-chip" height="30" rx="8" width="190" x="666" y="56"></rect>
+          <circle class="mm-chip-dot" cx="679" cy="71" r="3"></circle>
+          <text class="mm-chip-text" x="690" y="75">LambdaRank</text>
+          <text class="mm-gap" x="856" y="76">›</text>
+
+          <rect class="mm-chip" height="30" rx="8" width="190" x="878" y="56"></rect>
+          <circle class="mm-chip-dot" cx="891" cy="71" r="3"></circle>
+          <text class="mm-chip-text" x="902" y="75">Walk-forward backtest</text>
+
+          <path class="mm-arrow" d="M188 100 V124"></path>
+          <path class="mm-arrow-head" d="M184 122 L188 130 L192 122 Z"></path>
+          <path class="mm-arrow" d="M560 100 V124"></path>
+          <path class="mm-arrow-head" d="M556 122 L560 130 L564 122 Z"></path>
+          <path class="mm-arrow" d="M932 100 V124"></path>
+          <path class="mm-arrow-head" d="M928 122 L932 130 L936 122 Z"></path>
+
+          <rect class="mm-next" height="220" rx="12" width="352" x="12" y="130"></rect>
+          <rect fill="#fbbf24" height="220" rx="2" width="4" x="12" y="130"></rect>
+          <text class="mm-title" x="32" y="158">Causal resilience</text>
+          <rect class="mm-badge-next" height="20" rx="10" width="44" x="300" y="142"></rect>
+          <text class="mm-badge-text" fill="#fbbf24" text-anchor="middle" x="322" y="156">NEXT</text>
+          <text class="mm-detail" x="32" y="178">Personalized PageRank with a market-shock seed</text>
+
+          <rect class="mm-pill" height="28" rx="7" width="312" x="32" y="195"></rect>
+          <text class="mm-pill-text" text-anchor="middle" x="188" y="213">Market-shock seed</text>
+          <path class="mm-arrow" d="M188 223 V228"></path>
+          <path class="mm-arrow-head" d="M185 227 L188 232 L191 227 Z"></path>
+          <rect class="mm-pill" height="28" rx="7" width="312" x="32" y="233"></rect>
+          <text class="mm-pill-text" text-anchor="middle" x="188" y="251">Personalized PageRank</text>
+          <path class="mm-arrow" d="M188 261 V266"></path>
+          <path class="mm-arrow-head" d="M185 265 L188 270 L191 265 Z"></path>
+          <rect class="mm-pill" height="28" rx="7" width="312" x="32" y="271"></rect>
+          <text class="mm-pill-text" text-anchor="middle" x="188" y="289">Shock exposure</text>
+          <path class="mm-arrow" d="M188 299 V304"></path>
+          <path class="mm-arrow-head" d="M185 303 L188 308 L191 303 Z"></path>
+          <rect class="mm-pill" height="28" rx="7" width="312" x="32" y="309"></rect>
+          <text class="mm-pill-text" text-anchor="middle" x="188" y="327">Resilience score</text>
+
+          <rect class="mm-planned" height="220" rx="12" width="352" x="384" y="130"></rect>
+          <rect fill="#93c5fd" height="220" rx="2" width="4" x="384" y="130"></rect>
+          <text class="mm-title" x="404" y="158">Future link</text>
+          <rect class="mm-badge-planned" height="20" rx="10" width="62" x="654" y="142"></rect>
+          <text class="mm-badge-text" fill="#8b9bb0" text-anchor="middle" x="685" y="156">PLANNED</text>
+          <text class="mm-detail" x="404" y="178">Centrality delta / historical link prediction</text>
+
+          <rect class="mm-pill" height="28" rx="7" width="312" x="404" y="195"></rect>
+          <text class="mm-pill-text" text-anchor="middle" x="560" y="213">Current graph</text>
+          <path class="mm-arrow" d="M560 223 V228"></path>
+          <path class="mm-arrow-head" d="M557 227 L560 232 L563 227 Z"></path>
+          <rect class="mm-pill" height="28" rx="7" width="312" x="404" y="233"></rect>
+          <text class="mm-pill-text" text-anchor="middle" x="560" y="251">Link prediction</text>
+          <path class="mm-arrow" d="M560 261 V266"></path>
+          <path class="mm-arrow-head" d="M557 265 L560 270 L563 265 Z"></path>
+          <rect class="mm-pill" height="28" rx="7" width="312" x="404" y="271"></rect>
+          <text class="mm-pill-text" text-anchor="middle" x="560" y="289">Future graph</text>
+          <path class="mm-arrow" d="M560 299 V304"></path>
+          <path class="mm-arrow-head" d="M557 303 L560 308 L563 303 Z"></path>
+          <rect class="mm-pill" height="28" rx="7" width="312" x="404" y="309"></rect>
+          <text class="mm-pill-text" text-anchor="middle" x="560" y="327">Δ PageRank</text>
+
+          <rect class="mm-planned" height="220" rx="12" width="352" x="756" y="130"></rect>
+          <rect fill="#5eead4" height="220" rx="2" width="4" x="756" y="130"></rect>
+          <text class="mm-title" x="776" y="158">Diffusion</text>
+          <rect class="mm-badge-planned" height="20" rx="10" width="62" x="1026" y="142"></rect>
+          <text class="mm-badge-text" fill="#8b9bb0" text-anchor="middle" x="1057" y="156">PLANNED</text>
+          <text class="mm-detail" x="776" y="178">Directed cascade on the graph</text>
+
+          <rect class="mm-pill" height="28" rx="7" width="312" x="776" y="195"></rect>
+          <text class="mm-pill-text" text-anchor="middle" x="932" y="213">20 shock scenarios</text>
+          <path class="mm-arrow" d="M932 223 V228"></path>
+          <path class="mm-arrow-head" d="M929 227 L932 232 L935 227 Z"></path>
+          <rect class="mm-pill" height="28" rx="7" width="312" x="776" y="233"></rect>
+          <text class="mm-pill-text" text-anchor="middle" x="932" y="251">Graph diffusion</text>
+          <path class="mm-arrow" d="M932 261 V266"></path>
+          <path class="mm-arrow-head" d="M929 265 L932 270 L935 265 Z"></path>
+          <rect class="mm-pill" height="28" rx="7" width="312" x="776" y="271"></rect>
+          <text class="mm-pill-text" text-anchor="middle" x="932" y="289">Return distribution</text>
+          <path class="mm-arrow" d="M932 299 V304"></path>
+          <path class="mm-arrow-head" d="M929 303 L932 308 L935 303 Z"></path>
+          <rect class="mm-pill" height="28" rx="7" width="312" x="776" y="309"></rect>
+          <text class="mm-pill-text" text-anchor="middle" x="932" y="327">Confidence score</text>
+
+          <path class="mm-arrow-dashed" d="M188 350 V382"></path>
+          <path class="mm-arrow-head" d="M184 380 L188 388 L192 380 Z"></path>
+          <path class="mm-arrow-dashed" d="M560 350 V382"></path>
+          <path class="mm-arrow-head" d="M556 380 L560 388 L564 380 Z"></path>
+          <path class="mm-arrow-dashed" d="M932 350 V382"></path>
+          <path class="mm-arrow-head" d="M928 380 L932 388 L936 380 Z"></path>
+
+          <rect class="mm-ensemble" height="58" rx="12" width="1096" x="12" y="390"></rect>
+          <text class="mm-ensemble-kicker" x="30" y="413">TARGET ENSEMBLE · NOT IMPLEMENTED</text>
+          <text class="mm-ensemble-text" x="30" y="433">0.5 × resilience + 0.3 × future + 0.2 × diffusion confidence</text>
+          <text class="mm-gap" x="875" y="426">→</text>
+          <rect class="mm-out" height="28" rx="8" width="180" x="900" y="405"></rect>
+          <text class="mm-out-text" text-anchor="middle" x="990" y="423">ranked candidates</text>
+        </svg>
+      </div>
+      <p class="method-map-note">
+        Causal resilience is the next planned head; future link and diffusion are
+        further out. None of the three is implemented — the demo ranks with the
+        built backbone only.
+      </p>
+    </div>
     <div class="next-up">
       <div class="label">Next up</div>
       <ul id="next-list"></ul>
@@ -1476,18 +1663,6 @@ function renderArchitecture(data) {
     el("span", { class: "source-label" }, "Graph sources"),
     ...data.sources.map((source) =>
       el("span", { class: `badge ${source.status}` }, source.name)
-    )
-  );
-
-  document.getElementById("heads").replaceChildren(
-    ...data.heads.map((head) =>
-      el("div", { class: "head" }, [
-        el("div", { class: "step-top" }, [
-          el("h3", {}, head.name),
-          el("span", { class: `badge ${head.status}` }, head.status),
-        ]),
-        el("p", {}, head.detail),
-      ])
     )
   );
 
