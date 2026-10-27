@@ -230,6 +230,7 @@ def api_index() -> dict:
         "backtest": "/api/backtest",
         "recommendations": "/api/recommendations",
         "ablation": "/api/ablation",
+        "resilience": "/api/resilience",
         "architecture": "/api/architecture",
     }
 
@@ -265,8 +266,8 @@ ARCHITECTURE = {
     "heads": [
         {
             "name": "Causal resilience",
-            "status": "next",
-            "detail": "Personalized PageRank with a market-shock seed",
+            "status": "beta",
+            "detail": "Market-shock seed → reverse lead-lag PageRank (graph proxy)",
         },
         {
             "name": "Future link",
@@ -285,6 +286,7 @@ ARCHITECTURE = {
         {"name": "10-K / transcripts", "status": "planned"},
     ],
     "next": [
+        "Causal-resilience beta is live (see data/demo/resilience.md); validate it on a PIT panel",
         "First 100-name graph ablation done (see data/demo/ablation.md)",
         "Scale to a point-in-time 592-name panel or PIT top-100 per rebalance",
         "Paper-trade a candidate list before calling it a recommendation",
@@ -337,6 +339,8 @@ def health() -> dict:
         "demo_closes": os.path.exists(DEMO_CLOSES),
         "panel": os.path.exists(os.path.join(DATA, "panel", "closes.csv")),
         "backtest": os.path.exists(os.path.join(DEMO, "backtest.json")),
+        "ablation": os.path.exists(os.path.join(DEMO, "ablation.json")),
+        "resilience": os.path.exists(os.path.join(DEMO, "resilience.json")),
     }
 
 
@@ -415,6 +419,14 @@ def api_ablation() -> dict:
     return _demo_json(
         "ablation.json",
         "ablation.json missing; run `make ablation`",
+    )
+
+
+@app.get("/api/resilience")
+def api_resilience() -> dict:
+    return _demo_json(
+        "resilience.json",
+        "resilience.json missing; run `make resilience`",
     )
 
 

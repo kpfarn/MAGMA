@@ -188,8 +188,45 @@
   .method-map-note {
     color: var(--muted); font-size: 11px; line-height: 1.5; margin: 8px 0 0;
   }
+  .resilience-grid {
+    display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+    gap: 16px; align-items: start;
+  }
+  @media (max-width: 860px) { .resilience-grid { grid-template-columns: 1fr; } }
+  .resilience-method p {
+    color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0 0 10px;
+  }
+  .resilience-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .resilience-steps span {
+    border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+    border-radius: 999px; padding: 3px 8px; font-size: 10px;
+  }
+  .resilience-lists {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px; min-width: 0;
+  }
+  @media (max-width: 620px) { .resilience-lists { grid-template-columns: 1fr; } }
+  .resilience-list h3 {
+    color: var(--muted); font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.08em; margin: 0 0 6px;
+  }
+  .resilience-row {
+    display: grid; grid-template-columns: 18px minmax(64px, 90px) minmax(40px, 1fr) 52px 48px;
+    gap: 8px; align-items: center; width: 100%; background: none; border: 0;
+    border-bottom: 1px solid #1b2431; color: inherit; padding: 6px 0;
+    font-family: inherit; font-size: 11px; text-align: left; cursor: pointer;
+  }
+  .resilience-row:hover .res-ticker { color: var(--accent); }
+  .resilience-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .resilience-row .rank { color: #4b5d73; font-size: 10px; text-align: right; }
+  .res-ticker { display: flex; align-items: center; gap: 5px; font-weight: 600; font-size: 12px; }
+  .resilience-row .bar { height: 6px; background: #1b2431; border-radius: 999px; overflow: hidden; }
+  .resilience-row .bar span { display: block; height: 100%; border-radius: 999px; }
+  .resilience-row.resilient .bar span { background: var(--good); }
+  .resilience-row.fragile .bar span { background: var(--bad); }
+  .resilience-row .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
+  .resilience-row .beta { text-align: right; color: var(--muted); font-size: 10px; }
   .method-map .mm-built { fill: #0d1a14; stroke: #1f5b3a; }
-  .method-map .mm-next { fill: #1a1710; stroke: #5b4a1f; }
+  .method-map .mm-beta { fill: #0d2a2a; stroke: #1f5b5a; }
   .method-map .mm-planned {
     fill: #0f151d; stroke: var(--border); stroke-dasharray: 6 4;
   }
@@ -214,7 +251,7 @@
   .method-map .mm-badge-text {
     font-size: 8.5px; font-weight: 700; letter-spacing: 0.08em;
   }
-  .method-map .mm-badge-next { fill: #2a220d; stroke: #5b4a1f; }
+  .method-map .mm-badge-beta { fill: #0d2a2a; stroke: #1f5b5a; }
   .method-map .mm-badge-planned { fill: var(--panel-2); stroke: var(--border); }
   .method-map .mm-chip-text { fill: var(--text); font-size: 10.5px; }
   .method-map .mm-gap { fill: #4b5d73; font-size: 14px; }
@@ -229,6 +266,7 @@
   .method-map .mm-out { fill: var(--panel-2); stroke: var(--border); }
   .method-map .mm-out-text { fill: var(--text); font-size: 10.5px; }
   .badge.done { color: var(--good); border-color: #1f5b3a; background: #0d2a1a; }
+  .badge.beta { color: var(--accent); border-color: #1f5b5a; background: #0d2a2a; }
   .badge.next { color: var(--warn); border-color: #5b4a1f; background: #2a220d; }
   .badge.planned { color: var(--muted); }
   .panel {
@@ -468,6 +506,31 @@
     </section>
   </div>
 
+  <section class="panel" id="resilience-panel">
+    <div class="panel-head">
+      <h2>Causal resilience <span class="badge beta">beta</span></h2>
+      <div class="meta" id="resilience-meta">loading…</div>
+    </div>
+    <div class="resilience-grid">
+      <div class="resilience-method">
+        <p>
+          A beta-weighted market-shock node seeds a personalized PageRank walk
+          over the reverse lead-lag graph. The mass that reaches a stock is its
+          <b>shock exposure</b>; lower exposure ranks as more resilient.
+        </p>
+        <div class="resilience-steps">
+          <span>1 · Beta-weighted market seed</span>
+          <span>2 · Reverse graph walk</span>
+          <span>3 · Exposure rank</span>
+        </div>
+        <p class="note" id="resilience-note"></p>
+      </div>
+      <div class="resilience-lists" id="resilience-lists">
+        <div class="loading">Loading resilience…</div>
+      </div>
+    </div>
+  </section>
+
   <section class="panel">
     <div class="panel-head">
       <h2>592-name walk-forward baselines</h2>
@@ -492,12 +555,12 @@
       <div class="method-map-head">
         <span class="method-map-kicker">Research road map</span>
         <span class="method-map-title">Shared backbone → three method heads</span>
-        <span class="method-map-warning">Design only · not implemented</span>
+        <span class="method-map-warning">Causal resilience beta · future heads design-only</span>
       </div>
       <div class="method-map-scroll">
         <svg aria-labelledby="method-map-title method-map-desc" role="img" viewBox="0 0 1120 460">
-          <title id="method-map-title">Planned causal resilience, future link, and diffusion heads</title>
-          <desc id="method-map-desc">The implemented shared backbone feeds three planned research heads: causal resilience, future link, and diffusion. None of the three heads is implemented; they feed a target ensemble.</desc>
+          <title id="method-map-title">Causal resilience beta, future link, and diffusion heads</title>
+          <desc id="method-map-desc">The implemented shared backbone feeds three research heads. Causal resilience is a beta graph proxy; future link and diffusion are design-only. They feed a target ensemble that is not implemented.</desc>
 
           <rect class="mm-built" height="92" rx="12" width="1096" x="12" y="8"></rect>
           <text class="mm-kicker" x="30" y="27">SHARED BACKBONE · IMPLEMENTED</text>
@@ -534,15 +597,15 @@
           <path class="mm-arrow" d="M932 100 V124"></path>
           <path class="mm-arrow-head" d="M928 122 L932 130 L936 122 Z"></path>
 
-          <rect class="mm-next" height="220" rx="12" width="352" x="12" y="130"></rect>
-          <rect fill="#fbbf24" height="220" rx="2" width="4" x="12" y="130"></rect>
+          <rect class="mm-beta" height="220" rx="12" width="352" x="12" y="130"></rect>
+          <rect fill="#5eead4" height="220" rx="2" width="4" x="12" y="130"></rect>
           <text class="mm-title" x="32" y="158">Causal resilience</text>
-          <rect class="mm-badge-next" height="20" rx="10" width="44" x="300" y="142"></rect>
-          <text class="mm-badge-text" fill="#fbbf24" text-anchor="middle" x="322" y="156">NEXT</text>
-          <text class="mm-detail" x="32" y="178">Personalized PageRank with a market-shock seed</text>
+          <rect class="mm-badge-beta" height="20" rx="10" width="44" x="300" y="142"></rect>
+          <text class="mm-badge-text" fill="#5eead4" text-anchor="middle" x="322" y="156">BETA</text>
+          <text class="mm-detail" x="32" y="178">Market-shock seed → reverse lead-lag PageRank</text>
 
           <rect class="mm-pill" height="28" rx="7" width="312" x="32" y="195"></rect>
-          <text class="mm-pill-text" text-anchor="middle" x="188" y="213">Market-shock seed</text>
+          <text class="mm-pill-text" text-anchor="middle" x="188" y="213">Beta-weighted market seed</text>
           <path class="mm-arrow" d="M188 223 V228"></path>
           <path class="mm-arrow-head" d="M185 227 L188 232 L191 227 Z"></path>
           <rect class="mm-pill" height="28" rx="7" width="312" x="32" y="233"></rect>
@@ -616,9 +679,9 @@
         </svg>
       </div>
       <p class="method-map-note">
-        Causal resilience is the next planned head; future link and diffusion are
-        further out. None of the three is implemented — the demo ranks with the
-        built backbone only.
+        Causal resilience is a beta graph proxy. Future link and diffusion are
+        still design-only, and the target ensemble is not implemented — the
+        demo ranks with the built backbone plus the resilience beta.
       </p>
     </div>
     <div class="next-up">
@@ -678,6 +741,7 @@ const state = {
   history: null,
   ablation: null,
   recommendations: null,
+  resilience: null,
   sectors: {},
   colorBy: "role",
   showAllLabels: false,
@@ -798,13 +862,19 @@ function renderBanner() {
       )} · excess ${signedPct(graph.excess_ann)}`
     );
   }
+  if (state.resilience?.most_resilient?.length) {
+    metrics.push(
+      `resilience beta: ${state.resilience.most_resilient[0].ticker} most resilient · ${state.resilience.most_fragile[0].ticker} most fragile`
+    );
+  }
   if (!metrics.length) {
-    metrics.push("Validation reports unavailable; run `make recommend` and `make ablation`.");
+    metrics.push("Validation reports unavailable; run `make recommend`, `make ablation`, and `make resilience`.");
   }
   metricsBox.replaceChildren(...metrics.map((metric) => el("span", {}, metric)));
   const bits = [];
   if (state.leaderboard) bits.push(`graph ${state.leaderboard.as_of}`);
   if (ablation?.latest) bits.push(`model ${ablation.latest.as_of}`);
+  if (state.resilience) bits.push(`resilience ${state.resilience.as_of}`);
   if (rec?.as_of) bits.push(`long-only ${rec.as_of}`);
   bits.push("191 unpriceable delistings are an unresolved bias");
   foot.textContent = bits.join(" · ");
@@ -939,6 +1009,58 @@ function renderCandidates() {
     el("tbody", {}, rows),
   ]);
   box.replaceChildren(el("div", { class: "table-scroll" }, [table]));
+}
+
+function renderResilience() {
+  const box = document.getElementById("resilience-lists");
+  const meta = document.getElementById("resilience-meta");
+  const note = document.getElementById("resilience-note");
+  const data = state.resilience;
+  if (!data || !data.scores) {
+    meta.textContent = "unavailable";
+    box.replaceChildren(
+      el("div", { class: "error" }, "Resilience unavailable; run `make resilience`.")
+    );
+    note.textContent = "";
+    return;
+  }
+  meta.textContent = `${data.universe} names · ${data.as_of} · ${data.graph_edges} edges · beta ${data.window}d · min t ${data.min_t}`;
+  const maxExposure = Math.max(...data.scores.map((row) => row.exposure), 1e-9);
+  const list = (title, rows, className, rankKey) => {
+    const items = rows.map((row) => {
+      const width = Math.max(2, (row.exposure / maxExposure) * 100);
+      const button = el(
+        "button",
+        {
+          class: `resilience-row ${className}`,
+          type: "button",
+          "aria-label": `${row.ticker}, shock exposure ${fmtPct(row.exposure)}, beta ${fmtNum(row.beta)}`,
+        },
+        [
+          el("span", { class: "rank" }, String(row[rankKey])),
+          el("span", { class: "res-ticker" }, [
+            el("span", {
+              class: "sector-dot",
+              style: `background:${sectorColor(row.ticker)}`,
+              title: sectorOf(row.ticker),
+            }),
+            row.ticker,
+          ]),
+          el("span", { class: "bar" }, el("span", { style: `width:${width.toFixed(1)}%` })),
+          el("span", { class: "num" }, fmtPct(row.exposure)),
+          el("span", { class: "beta" }, `β ${fmtNum(row.beta)}`),
+        ]
+      );
+      button.addEventListener("click", () => focusTicker(row.ticker));
+      return button;
+    });
+    return el("div", { class: "resilience-list" }, [el("h3", {}, title), ...items]);
+  };
+  box.replaceChildren(
+    list("Most resilient", data.most_resilient, "resilient", "rank"),
+    list("Most fragile", data.most_fragile, "fragile", "fragile_rank")
+  );
+  note.textContent = `${data.caveat} Beta/exposure correlation ${fmtNum(data.beta_exposure_corr)}.`;
 }
 
 function renderMovers() {
@@ -1888,20 +2010,30 @@ async function main() {
   const ticker = params.get("ticker");
   state.minT = minT;
 
-  const [backtest, architecture, ablation, recommendations, sectors] = await Promise.all([
+  const [
+    backtest,
+    architecture,
+    ablation,
+    recommendations,
+    sectors,
+    resilience,
+  ] = await Promise.all([
     getJSON("/api/backtest").catch((error) => ({ error: error.message })),
     getJSON("/api/architecture").catch((error) => ({ error: error.message })),
     getJSON("/api/ablation").catch((error) => ({ error: error.message })),
     getJSON("/api/recommendations").catch((error) => ({ error: error.message })),
     getJSON("/api/sectors").catch((error) => ({ error: error.message })),
+    getJSON("/api/resilience").catch((error) => ({ error: error.message })),
   ]);
   state.ablation = ablation.error ? null : ablation;
   state.recommendations = recommendations.error ? null : recommendations;
+  state.resilience = resilience.error ? null : resilience;
   state.sectors = sectors.error ? {} : sectors;
   buildModelMaps();
   populateSectorFilter();
   renderBanner();
   renderAblation();
+  renderResilience();
   if (architecture.error) {
     document.getElementById("pipeline").replaceChildren(
       el("div", { class: "error" }, `Architecture unavailable: ${architecture.error}`)

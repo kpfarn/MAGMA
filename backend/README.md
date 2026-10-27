@@ -59,13 +59,14 @@ in `config.py`.
 
 | Endpoint | What it returns |
 |---|---|
-| `GET /` | Self-contained dashboard (banner, network, 100-name table, movers, candidates, ablation, backtest) |
+| `GET /` | Self-contained dashboard (banner, network, 100-name table, movers, candidates, ablation, resilience, backtest) |
 | `GET /api/leaderboard` | PageRank scores, lead/follow strength, rank contributors, directed edges |
 | `GET /api/history` | Monthly PageRank rank history for the 1.5 or 2.5 graph |
 | `GET /api/sectors` | Current GICS sector labels for the demo universe |
 | `GET /api/backtest` | Precomputed walk-forward metrics and weekly equity curves |
 | `GET /api/recommendations` | 592-name top-N long-only gate and candidates |
 | `GET /api/ablation` | 100-name graph-feature ablation and latest model scores |
+| `GET /api/resilience` | Causal-resilience beta: market-shock exposure and resilient/fragile names |
 | `GET /api/architecture` | Built / next / planned status for the shared backbone and three heads |
 | `GET /api/health` | Data/artifact availability |
 | `GET /analyze` | Last close and row count for a ticker list |
@@ -106,13 +107,18 @@ curl 'http://127.0.0.1:8000/api/leaderboard?min_t=1.5'
   model rank, current PageRank rank, and a Why link into the graph focus.
 - **Graph-feature ablation:** baseline vs classic+graph vs graph-only vs
   equal-weight, with the caveat that this is a short current-universe screen.
+- **Causal resilience (beta):** a beta-weighted market-shock node seeds a
+  personalized PageRank walk over the reverse lead-lag graph. The mass that
+  reaches a stock is its shock exposure; lower exposure is more resilient.
+  Shows the most resilient and most fragile names with beta and exposure. This
+  is a graph proxy, not identified causal effect.
 - **Backtest:** walk-forward, point-in-time, net of 5 bps turnover cost, on
   the 592-name panel. Rows are equal-weight, momentum, random, and LambdaRank.
   This is a separate universe from the 100-name leaderboard snapshot.
 - **Architecture:** `/api/architecture` drives the built/next/planned panel.
-  The shared backbone is done; the three heads are roadmap items, not
-  implemented strategies. The panel includes a design-only method map that
-  shows the intended flow for causal resilience, future link, and diffusion.
+  The shared backbone is done; causal resilience is a beta graph proxy; future
+  link and diffusion are design-only. The panel includes a method map that
+  shows the intended flow for all three heads.
 - **Not shown:** a production PageRank strategy. The PageRank module is a
   snapshot/primitive; the first 100-name graph-feature ablation is below, but
   the full point-in-time 592-name ablation is still the next research step.
@@ -180,6 +186,41 @@ current liquidity snapshot, so this is a **screen, not a buy signal**. The next
 step is the same ablation on a point-in-time 592-name panel or a PIT top-100
 selected at each rebalance.
 
+## Causal-resilience beta
+
+```bash
+cd ..
+make resilience
+
+# or tune it
+cd backend
+../venv/bin/python resilience.py --min-t 2.5 --top 10
+```
+
+It writes `data/demo/resilience.json` and `data/demo/resilience.md`. The method
+is:
+
+1. Build the trailing 126-day lead-lag graph.
+2. Create a synthetic market-shock node with edges to stocks weighted by
+   positive beta (plus a small uniform baseline so low-beta names are not
+   identically zero).
+3. Run personalized PageRank from that market node over the **reverse** graph
+   (leader → follower), so shock mass flows from market-sensitive names to the
+   stocks that follow them.
+4. Treat the mass reaching each stock as its **shock exposure**. Lower exposure
+   ranks as more resilient.
+
+Current snapshot on the 100-name demo, `2026-10-23`: 196 directed edges and a
+beta/exposure correlation of `+0.30`. The most resilient names are COP, MCK,
+TMUS, and MA; the most fragile are WDC, ABT, ORCL, and NXPI. ABT is the useful
+example: its beta is low, but it sits downstream of fragile leaders, so the
+graph moves it up the fragile list. That is the network contribution beyond a
+simple beta sort.
+
+This is a **graph proxy, not causal identification**. The lead-lag graph is
+correlational, the shock seed is a beta approximation, and there is no
+DAG/do-calculus estimate here. Treat it as a research ranking, not a buy list.
+
 ## Files
 
 | File | Purpose |
@@ -191,6 +232,7 @@ selected at each rebalance.
 | `build_demo_assets.py` | Precomputes leaderboard snapshots + monthly rank history for the UI |
 | `recommend.py` | Long-only top-N backtest + candidate report |
 | `ablation.py` | Graph-feature ablation: baseline vs classic+graph vs graph-only |
+| `resilience.py` | Causal-resilience beta: market-shock exposure on the lead-lag graph |
 | `pagerank.py` | Directed lead-lag graph + PageRank score |
 | `formulas.py` | Indicators + PageRank power iteration |
 | `universe.py` | Point-in-time S&P 500 membership |
@@ -225,3 +267,7 @@ selected at each rebalance.
 - The graph-feature ablation is a first screen on the current 100-name
   liquidity snapshot. It is not a point-in-time universe and the sample starts
   in 2021, so do not treat its ranking as a buy list.
+- Causal resilience is a beta graph proxy, not an identified causal effect.
+  The lead-lag graph is correlational, the market-shock seed is a beta
+  approximation, and the exposure ranking has not been validated on a
+  point-in-time panel or against a real shock event.

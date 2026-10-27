@@ -13,10 +13,11 @@ make demo          # build if needed, then serve on :8000
 Open <http://127.0.0.1:8000>. The page starts with a validation warning, then
 shows the 100-name PageRank leaderboard, an SVG lead-lag network (top 30),
 monthly rank movers, graph+classic research candidates, the graph-feature
-ablation, walk-forward baselines, and the architecture/roadmap panel. The
-panel includes a design-only method map for the three planned heads (causal
-resilience, future link, diffusion). The table has search, role/sector filters,
-sorting, one-month rank change, row click/keyboard focus, and CSV export. See
+ablation, a causal-resilience beta panel, walk-forward baselines, and the
+architecture/roadmap panel. The panel includes a method map: causal resilience
+is a beta, while future link and diffusion are design-only heads. The table has
+search, role/sector filters, sorting, one-month rank change, row
+click/keyboard focus, and CSV export. See
 [`backend/README.md`](backend/README.md) for endpoints, data regeneration, and
 caveats.
 
@@ -25,13 +26,16 @@ For the long-only recommendation gate:
 ```bash
 make recommend   # top-20 monthly vs equal-weight; writes data/demo/recommendations.*
 make ablation    # baseline vs classic+graph vs graph-only on the 100-name demo
+make resilience  # market-shock exposure beta; writes data/demo/resilience.*
 ```
 
 Current read: the 592-name top-20 book fails the buy-list gate. On the
 100-name demo, graph features improve the classic ranker and produce a
 positive raw excess return, but the graph+classic book still trails
 equal-weight on Sharpe, volatility, drawdown, and hit rate. The first screen is
-in `data/demo/ablation.md`; it is not a validated buy list.
+in `data/demo/ablation.md`; it is not a validated buy list. The causal-resilience
+beta is in `data/demo/resilience.md`; it is a graph proxy, not identified
+causal effect.
 
 ![dashboard](docs/dashboard.png)
 

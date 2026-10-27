@@ -1,10 +1,11 @@
 PY ?= venv/bin/python
 
-.PHONY: demo backtest backtest-fast serve pagerank universe100 recommend ablation demo-assets
+.PHONY: demo backtest backtest-fast serve pagerank universe100 recommend ablation resilience demo-assets
 
-# One command: build the cached backtest if needed, then serve the dashboard.
+# One command: build the cached backtest/resilience if needed, then serve the dashboard.
 demo:
 	@test -f data/demo/backtest.json || $(MAKE) backtest
+	@test -f data/demo/resilience.json || $(MAKE) resilience
 	cd backend && ../$(PY) -m uvicorn app:app --reload
 
 # Full precompute including LambdaRank (~4 min).
@@ -32,6 +33,10 @@ recommend:
 # Graph-feature ablation: baseline vs classic+graph vs graph-only.
 ablation:
 	cd backend && ../$(PY) ablation.py
+
+# Causal-resilience beta: market-shock exposure on the lead-lag graph.
+resilience:
+	cd backend && ../$(PY) resilience.py
 
 # Precompute leaderboard snapshots + monthly rank history for the dashboard.
 demo-assets:

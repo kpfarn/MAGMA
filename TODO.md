@@ -27,4 +27,9 @@ DONE  First graph-feature ablation (100-name demo, 2023-03-21 -> 2026-10-23)
       graph improves the baseline but still trails equal-weight on Sharpe/vol/DD/hit
       latest walk-forward scores + top-20 candidates saved in data/demo/ablation.json
       next: PIT 592-name or PIT top-100 at each rebalance
+DONE  Causal-resilience beta: beta-weighted market-shock seed -> reverse lead-lag PPR
+      100-name demo 2026-10-23: 196 edges, beta/exposure corr +0.30
+      most resilient COP/MCK/TMUS/MA; most fragile WDC/ABT/ORCL/NXPI
+      panel + /api/resilience + make resilience; graph proxy, not causal ID
+      next: validate on PIT panel / real shock events before trusting it
 TODO  Chatbot tool -> leaderboard UI (optional; standalone dashboard already works)
