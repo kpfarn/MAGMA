@@ -1,0 +1,1757 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PageRank Lead-Lag — Research Demo</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b0f14'/><circle cx='16' cy='8' r='3' fill='%235eead4'/><circle cx='9' cy='22' r='3' fill='%2393c5fd'/><circle cx='23' cy='22' r='3' fill='%2393c5fd'/><path d='M16 11L9 19M16 11L23 19' stroke='%23243040' stroke-width='2'/></svg>">
+<style>
+  :root {
+    --bg: #0b0f14;
+    --panel: #121821;
+    --panel-2: #17202b;
+    --border: #243040;
+    --text: #e6edf3;
+    --muted: #8b9bb0;
+    --accent: #5eead4;
+    --accent-2: #93c5fd;
+    --good: #4ade80;
+    --bad: #f87171;
+    --warn: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(1200px 600px at 20% -10%, #12303a 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.45;
+  }
+  main { max-width: 1180px; margin: 0 auto; padding: 36px 20px 64px; }
+  header { margin-bottom: 22px; }
+  h1 { font-size: clamp(24px, 4vw, 38px); margin: 0 0 8px; letter-spacing: -0.02em; }
+  h2 { font-size: 16px; margin: 0; letter-spacing: 0.01em; }
+  h3 { font-size: 13px; margin: 0 0 8px; letter-spacing: 0.01em; }
+  .sub { color: var(--muted); max-width: 820px; margin: 0; }
+  .cards {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px; margin: 20px 0;
+  }
+  .card {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+  }
+  .card .label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .card .value { font-size: 22px; font-weight: 650; margin-top: 4px; }
+  .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .banner {
+    border: 1px solid #5b4a1f;
+    background: linear-gradient(135deg, #2a220d 0%, #1a1b14 60%, #121821 100%);
+    border-radius: 16px; padding: 15px 16px; margin: 18px 0 0;
+  }
+  .banner-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; }
+  .banner-kicker {
+    color: var(--warn); font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.12em; border: 1px solid #5b4a1f; border-radius: 999px;
+    padding: 2px 8px; background: #211a08;
+  }
+  .banner strong { color: var(--warn); }
+  .banner-text { color: #d6c9a4; font-size: 13px; }
+  .banner-metrics {
+    display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px;
+    color: var(--muted); font-size: 12px;
+  }
+  .banner-metrics span { border-left: 2px solid #3d3318; padding-left: 9px; }
+  .banner-foot { color: #8b7b54; font-size: 11px; margin-top: 8px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .segmented {
+    display: inline-flex; border: 1px solid var(--border); border-radius: 999px;
+    overflow: hidden; background: #0f151d;
+  }
+  .segmented button {
+    background: transparent; color: var(--muted); border: 0; padding: 5px 9px;
+    font-size: 11px; font-family: inherit; cursor: pointer;
+  }
+  .segmented button:hover { color: var(--text); }
+  .segmented button.active { background: #16323a; color: var(--text); }
+  .segmented button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .table-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; }
+  .table-controls input, .table-controls select {
+    background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 8px; font-size: 12px; font-family: inherit;
+  }
+  .table-controls input { min-width: 150px; }
+  .table-controls select { max-width: 190px; }
+  .btn {
+    background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 10px; font-size: 12px; font-family: inherit; cursor: pointer;
+  }
+  .btn:hover { border-color: #3b4d63; }
+  .btn:focus-visible, .link-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .link-btn {
+    background: none; border: 0; color: var(--accent); font-size: 11px;
+    font-family: inherit; cursor: pointer; padding: 2px 0;
+  }
+  .link-btn:hover { text-decoration: underline; }
+  .network-grid {
+    display: grid; grid-template-columns: minmax(0, 1fr) 230px;
+    gap: 16px; align-items: start;
+  }
+  @media (max-width: 860px) { .network-grid { grid-template-columns: 1fr; } }
+  .graph-wrap {
+    width: 100%; height: 420px; border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+    background: radial-gradient(600px 300px at 50% 40%, #10232b 0%, #0d141c 70%);
+  }
+  .graph-wrap svg { width: 100%; height: 100%; display: block; }
+  .network-side { color: var(--muted); font-size: 12px; min-width: 0; }
+  .legend-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; font-size: 11px; }
+  .legend-title {
+    color: var(--muted); font-size: 10px; text-transform: uppercase;
+    letter-spacing: 0.08em; margin-bottom: 7px;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: 0 0 auto; }
+  .dot.leader { background: var(--accent); }
+  .dot.follower { background: var(--accent-2); }
+  .dot.isolated { background: #64748b; }
+  .network-note { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 14px 0 0; }
+  #network .node { cursor: pointer; transition: opacity 0.15s; }
+  #network .node:focus-visible circle { stroke: var(--warn); stroke-width: 3; }
+  #network .node-label { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
+  #network .node-label.always { opacity: 1; }
+  #network line { transition: stroke-opacity 0.15s; }
+  #network.focused .node { opacity: 0.14; }
+  #network.focused .node.active { opacity: 1; }
+  #network.focused .node.active .node-label { opacity: 1; }
+  #network.focused line { stroke-opacity: 0.05; }
+  #network.focused line.active { stroke-opacity: 0.95; }
+  .network-focus {
+    margin-top: 14px; border-top: 1px solid var(--border);
+    padding-top: 12px; min-height: 102px;
+  }
+  .focus-hint {
+    color: #4b5d73; font-size: 10px; text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .focus-name {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+    font-size: 14px; font-weight: 650; margin-top: 6px;
+  }
+  .focus-line { color: var(--muted); font-size: 11px; line-height: 1.5; margin-top: 4px; }
+  .focus-line b { color: var(--text); font-weight: 600; }
+  .focus-model { color: var(--warn); font-size: 11px; line-height: 1.5; margin-top: 5px; }
+  .focus-model b { color: var(--text); font-weight: 600; }
+  .sparkline { margin-top: 8px; }
+  .sparkline svg { width: 100%; height: 34px; display: block; }
+  .sparkline-label {
+    display: flex; justify-content: space-between; gap: 8px;
+    color: #4b5d73; font-size: 9px; margin-top: 2px;
+  }
+  .pipeline { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+  .step {
+    flex: 1; min-width: 145px; background: var(--panel-2);
+    border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+  }
+  .step-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .step .name { font-weight: 650; font-size: 13px; }
+  .step .detail { color: var(--muted); font-size: 11px; margin-top: 4px; line-height: 1.4; }
+  .arrow { align-self: center; color: #4b5d73; font-size: 16px; }
+  .sources { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+  .source-label {
+    color: var(--muted); font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.08em; margin-right: 4px;
+  }
+  .heads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  @media (max-width: 860px) { .heads { grid-template-columns: 1fr; } }
+  .head { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+  .head h3 { font-size: 13px; margin: 0; }
+  .head p { color: var(--muted); font-size: 11px; margin: 5px 0 0; line-height: 1.4; }
+  .next-up { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
+  .next-up .label {
+    color: var(--muted); font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.08em; margin-bottom: 6px;
+  }
+  .next-up ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+  .badge.done { color: var(--good); border-color: #1f5b3a; background: #0d2a1a; }
+  .badge.next { color: var(--warn); border-color: #5b4a1f; background: #2a220d; }
+  .badge.planned { color: var(--muted); }
+  .panel {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px; margin-bottom: 16px; overflow: hidden;
+  }
+  .panel-head {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 8px 12px; margin-bottom: 12px;
+  }
+  .panel-head .meta { color: var(--muted); font-size: 12px; }
+  #leaderboard { max-height: 620px; overflow: auto; -webkit-overflow-scrolling: touch; }
+  #leaderboard table { min-width: 820px; }
+  #leaderboard table thead th {
+    position: sticky; top: 0; background: var(--panel); z-index: 1;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left; color: var(--muted); font-weight: 500; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.06em; padding: 8px 10px;
+    border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  td { padding: 9px 10px; border-bottom: 1px solid #1b2431; vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  tr.row { cursor: pointer; }
+  tr.row:hover td { background: #16202c; }
+  tr.row:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+  tr.highlight td { background: #16202c; }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .ticker { font-weight: 650; letter-spacing: 0.02em; white-space: nowrap; }
+  .sector-dot {
+    width: 8px; height: 8px; border-radius: 50%; display: inline-block;
+    margin-right: 6px; vertical-align: middle; flex: 0 0 auto;
+  }
+  .bar { display: flex; align-items: center; gap: 8px; min-width: 130px; }
+  .bar .track { flex: 1; height: 6px; background: #1e2937; border-radius: 999px; overflow: hidden; }
+  .bar .fill { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 999px; }
+  .bar b { font-variant-numeric: tabular-nums; min-width: 38px; text-align: right; }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px;
+    border: 1px solid var(--border); color: var(--muted); white-space: nowrap;
+  }
+  .badge.leader { color: var(--accent); border-color: #1f5b55; background: #0d2a28; }
+  .badge.follower { color: var(--accent-2); border-color: #27446b; background: #0e1c2e; }
+  .badge.balanced { color: var(--muted); }
+  .badge.sector-badge { color: var(--muted); font-size: 9px; }
+  .num { font-variant-numeric: tabular-nums; }
+  .good { color: var(--good); }
+  .bad { color: var(--bad); }
+  .warn { color: var(--warn); }
+  .up { color: var(--good); }
+  .down { color: var(--bad); }
+  .flat { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: 11px; color: var(--muted); background: var(--panel-2);
+    border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px;
+  }
+  .chart-wrap { position: relative; width: 100%; height: 320px; margin-top: 14px; }
+  canvas { width: 100%; height: 100%; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .note { color: var(--muted); font-size: 12px; line-height: 1.6; border-left: 2px solid var(--border); padding-left: 12px; }
+  .candidate-note { margin: 10px 0 0; }
+  .movers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 640px) { .movers-grid { grid-template-columns: 1fr; } }
+  .mover-title {
+    color: var(--muted); font-size: 10px; text-transform: uppercase;
+    letter-spacing: 0.08em; margin-bottom: 5px;
+  }
+  .mover-row {
+    display: flex; justify-content: space-between; gap: 8px; align-items: baseline;
+    padding: 6px 0; border-bottom: 1px solid #1b2431; font-size: 12px;
+    cursor: pointer;
+  }
+  .mover-row:last-child { border-bottom: 0; }
+  .mover-row:hover { color: var(--text); }
+  .mover-row:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .mover-ticker { font-weight: 650; letter-spacing: 0.02em; }
+  .mover-delta { font-variant-numeric: tabular-nums; font-size: 11px; }
+  .mover-delta.up { color: var(--good); }
+  .mover-delta.down { color: var(--bad); }
+  .mover-delta.flat { color: var(--muted); }
+  .limitations { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 860px) { .limitations { grid-template-columns: 1fr; } }
+  .method-list { margin: 0; padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+  .method-list li { margin-bottom: 5px; }
+  .method-list b { color: var(--text); }
+  .error {
+    background: #2a1414; border: 1px solid #5b2323; color: #fecaca;
+    border-radius: 12px; padding: 12px 14px; font-size: 13px; margin-bottom: 16px;
+  }
+  .loading { color: var(--muted); font-size: 13px; padding: 20px 0; }
+  @media (max-width: 640px) {
+    main { padding: 24px 14px 48px; }
+    .panel { padding: 14px; }
+    .graph-wrap { height: 360px; }
+    .table-controls input { flex: 1; min-width: 0; }
+    .table-controls select { max-width: 100%; }
+    .banner-metrics { display: block; }
+    .banner-metrics span { display: block; border-left: 0; padding-left: 0; margin-top: 5px; }
+    .banner-metrics span:first-child { margin-top: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>PageRank lead-lag</h1>
+    <p class="sub">
+      Directed cross-correlation graph of daily returns, scored with PageRank.
+      High score = the market follows this name. A research prototype for
+      explaining a ranking, not a buy list.
+    </p>
+  </header>
+
+  <div id="error"></div>
+
+  <section class="banner" id="validation-banner" aria-label="Validation status">
+    <div class="banner-head">
+      <span class="banner-kicker">Research prototype</span>
+      <strong>Not a buy list.</strong>
+      <span class="banner-text">The 592-name buy-list gate fails; the 100-name graph screen trails equal-weight on Sharpe despite positive raw excess. The graph is an explanation layer.</span>
+    </div>
+    <div class="banner-metrics" id="validation-metrics"></div>
+    <div class="banner-foot" id="validation-foot"></div>
+  </section>
+
+  <section class="cards" id="summary">
+    <div class="card"><div class="label">As of</div><div class="value">—</div></div>
+    <div class="card"><div class="label">Universe</div><div class="value">—</div></div>
+    <div class="card"><div class="label">Graph edges</div><div class="value">—</div></div>
+    <div class="card"><div class="label">Top PageRank</div><div class="value">—</div></div>
+    <div class="card"><div class="label">Model as of</div><div class="value">—</div></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Lead-lag network</h2>
+      <div class="controls" aria-label="Network display controls">
+        <div class="segmented" id="min-t-control" aria-label="Graph threshold">
+          <button type="button" data-min-t="1.5" aria-pressed="true">Dense 1.5</button>
+          <button type="button" data-min-t="2.5" aria-pressed="false">Research 2.5</button>
+        </div>
+        <div class="segmented" id="color-control" aria-label="Node color">
+          <button type="button" data-color="role" aria-pressed="true">Role</button>
+          <button type="button" data-color="sector" aria-pressed="false">Sector</button>
+        </div>
+        <div class="segmented" id="label-control" aria-label="Node labels">
+          <button type="button" data-labels="top" aria-pressed="true">Top 12</button>
+          <button type="button" data-labels="all" aria-pressed="false">All labels</button>
+        </div>
+      </div>
+    </div>
+    <div class="meta" id="network-meta">top 30 · arrow = follower → leader · node size = PageRank · click to focus</div>
+    <div class="network-grid">
+      <div class="graph-wrap">
+        <svg id="network" role="group" aria-label="Lead-lag network graph"></svg>
+      </div>
+      <div class="network-side">
+        <div id="network-legend"></div>
+        <div class="network-focus" id="network-focus" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Leaderboard</h2>
+        <div class="meta" id="leaderboard-meta">loading…</div>
+      </div>
+      <div class="table-controls">
+        <input id="ticker-search" type="search" placeholder="Search ticker…" aria-label="Search ticker">
+        <select id="role-filter" aria-label="Filter by role">
+          <option value="all">All roles</option>
+          <option value="leader">Leaders</option>
+          <option value="follower">Followers</option>
+          <option value="balanced">Balanced</option>
+        </select>
+        <select id="sector-filter" aria-label="Filter by sector">
+          <option value="all">All sectors</option>
+        </select>
+        <select id="sort-select" aria-label="Sort leaderboard">
+          <option value="rank">Sort: PageRank</option>
+          <option value="score">Sort: normalized score</option>
+          <option value="raw">Sort: raw PageRank</option>
+          <option value="lead">Sort: lead strength</option>
+          <option value="follow">Sort: follow strength</option>
+          <option value="net">Sort: net</option>
+          <option value="delta">Sort: 1-month change</option>
+        </select>
+        <button class="btn" id="download-csv" type="button">Download CSV</button>
+      </div>
+      <div id="leaderboard"><div class="loading">Loading graph…</div></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Lead-lag edges</h2>
+        <div class="meta">top 18 · follower → leader · click to focus</div>
+      </div>
+      <div id="edges"><div class="loading">Loading graph…</div></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Rank movers</h2>
+      <div class="meta" id="movers-meta">loading…</div>
+    </div>
+    <div class="movers-grid" id="movers"><div class="loading">Loading history…</div></div>
+  </section>
+
+  <div class="grid">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Research candidates</h2>
+        <div class="meta" id="candidates-meta">loading…</div>
+      </div>
+      <div id="candidates"><div class="loading">Loading candidates…</div></div>
+      <p class="note candidate-note">
+        Graph + classic walk-forward model. Model scores and the PageRank
+        snapshot are labeled; they can differ. This is a research screen, not a
+        buy list.
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Graph-feature ablation</h2>
+        <div class="meta" id="ablation-meta">loading…</div>
+      </div>
+      <div id="ablation"><div class="loading">Loading ablation…</div></div>
+      <p class="note candidate-note" id="ablation-note"></p>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>592-name walk-forward baselines</h2>
+      <div class="meta" id="backtest-meta">loading…</div>
+    </div>
+    <div id="backtest"><div class="loading">Loading backtest…</div></div>
+    <p class="note candidate-note">
+      Long-short baselines on the point-in-time 592-name panel. The buy-list
+      gate is the separate top-20 long-only test in the banner; these rows are
+      context, not a recommendation.
+    </p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Architecture</h2>
+      <div class="meta">shared backbone → three heads → one ranker</div>
+    </div>
+    <div class="pipeline" id="pipeline"></div>
+    <div class="sources" id="sources"></div>
+    <div class="heads" id="heads"></div>
+    <div class="next-up">
+      <div class="label">Next up</div>
+      <ul id="next-list"></ul>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Method &amp; limitations</h2>
+      <div class="meta">what this demo is, and is not</div>
+    </div>
+    <div class="limitations">
+      <div>
+        <h3>How to read it</h3>
+        <ul class="method-list">
+          <li><b>Graph.</b> Daily log returns are residualized, correlated at lags 1–3, and pruned to each follower's top leaders. PageRank runs on follower → leader edges.</li>
+          <li><b>Score.</b> High PageRank means many, or highly ranked, followers point at the name. Node size is PageRank; the graph shows the top 30 and the table has all 100.</li>
+          <li><b>Explain.</b> Click a node, table row, mover, or candidate to pin its one-hop explanation: rank contributors, top followers, the names it follows, model score, and monthly rank history.</li>
+          <li><b>Thresholds.</b> Dense 1.5 is the demo view; 2.5 is the research default. Search, role/sector filters, sorting, and CSV use the current view.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Limitations</h3>
+        <ul class="method-list">
+          <li><b>Selection bias.</b> The 100-name universe is the current liquidity snapshot, not point-in-time. The 592 panel has point-in-time membership but 191 unpriceable delistings are missing.</li>
+          <li><b>No gate pass.</b> The 592 top-20 book fails the buy-list gate. The 100-name graph+classic screen has positive raw excess but trails equal-weight on Sharpe, vol, drawdown, and hit rate. Do not treat candidates as advice.</li>
+          <li><b>Sample.</b> The graph ablation is a 3.5-year bull-market screen; graph features are monthly; the model is walk-forward. Do not tune on this sample and call it out of sample.</li>
+          <li><b>Data and launch.</b> yfinance is not commercial-grade; commercial licensing, legal/compliance review, and personalized-advice rules remain blockers. Sector labels are current GICS, not point-in-time.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const COLORS = ["#8b9bb0", "#5eead4", "#fbbf24", "#93c5fd", "#f472b6"];
+
+const SECTOR_COLORS = {
+  "Information Technology": "#93c5fd",
+  "Communication Services": "#c4b5fd",
+  "Consumer Discretionary": "#fca5a5",
+  "Consumer Staples": "#86efac",
+  "Financials": "#fbbf24",
+  "Health Care": "#f9a8d4",
+  "Industrials": "#fdba74",
+  "Energy": "#fde68a",
+  "Materials": "#a7f3d0",
+  "Utilities": "#bae6fd",
+  "Other": "#94a3b8",
+};
+
+const state = {
+  minT: 1.5,
+  leaderboard: null,
+  history: null,
+  ablation: null,
+  recommendations: null,
+  sectors: {},
+  colorBy: "role",
+  showAllLabels: false,
+  tableQuery: "",
+  tableRole: "all",
+  tableSector: "all",
+  tableSort: "rank",
+  pinned: null,
+  visibleRows: [],
+  modelRanks: new Map(),
+  candidateMap: new Map(),
+};
+
+const fmtPct = (value) =>
+  value == null || Number.isNaN(Number(value)) ? "—" : `${(Number(value) * 100).toFixed(2)}%`;
+const signedPct = (value) =>
+  value == null || Number.isNaN(Number(value)) ? "—" : `${Number(value) >= 0 ? "+" : ""}${fmtPct(value)}`;
+const fmtNum = (value, digits = 2) =>
+  value == null || Number.isNaN(Number(value)) ? "—" : Number(value).toFixed(digits);
+
+function el(tag, attrs = {}, children = []) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    if (key === "class") node.className = value;
+    else if (key === "html") node.innerHTML = value;
+    else node.setAttribute(key, value);
+  }
+  for (const child of [].concat(children)) {
+    if (child == null) continue;
+    node.append(child instanceof Node ? child : document.createTextNode(child));
+  }
+  return node;
+}
+
+function svgEl(tag, attrs = {}) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  return node;
+}
+
+async function getJSON(url) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({}));
+    throw new Error(body.detail || `${response.status} ${response.statusText}`);
+  }
+  return response.json();
+}
+
+function sectorOf(ticker) {
+  return state.sectors[ticker] || "Other";
+}
+
+function sectorColor(ticker) {
+  return SECTOR_COLORS[sectorOf(ticker)] || SECTOR_COLORS.Other;
+}
+
+function roleOf(row) {
+  const net = row.lead_strength - row.follow_strength;
+  if (net > 0.02) return "leader";
+  if (net < -0.02) return "follower";
+  return "balanced";
+}
+
+function roleLabel(row) {
+  return roleOf(row) === "leader" ? "net leader" : roleOf(row) === "follower" ? "net follower" : "balanced";
+}
+
+function currentRanks() {
+  return new Map((state.leaderboard?.scores || []).map((row, index) => [row.ticker, index + 1]));
+}
+
+function lastHistory(ticker) {
+  const history = state.history;
+  if (!history || !history.ranks || !history.ranks[ticker]) return null;
+  const values = history.ranks[ticker];
+  for (let index = values.length - 1; index >= 0; index -= 1) {
+    if (values[index] != null) return { rank: values[index], date: history.dates[index] };
+  }
+  return null;
+}
+
+function buildModelMaps() {
+  state.modelRanks = new Map();
+  state.candidateMap = new Map();
+  const latest = state.ablation?.latest;
+  if (!latest) return;
+  const entries = Object.entries(latest.scores || {}).sort((a, b) => b[1] - a[1]);
+  entries.forEach(([ticker, score], index) => {
+    state.modelRanks.set(ticker, { rank: index + 1, score });
+  });
+  (latest.candidates || []).forEach((candidate) => {
+    state.candidateMap.set(candidate.ticker, candidate);
+  });
+}
+
+function renderBanner() {
+  const metricsBox = document.getElementById("validation-metrics");
+  const foot = document.getElementById("validation-foot");
+  const metrics = [];
+  const rec = state.recommendations;
+  if (rec && rec.backtest && rec.backtest.strategy) {
+    const strategy = rec.backtest.strategy;
+    const benchmark = rec.backtest.benchmark;
+    metrics.push(
+      `592-name top-${rec.top_n} gate: Sharpe ${fmtNum(strategy.sharpe)} vs EW ${fmtNum(
+        benchmark.sharpe
+      )} · excess ${signedPct(rec.backtest.excess_ann)}`
+    );
+  }
+  const ablation = state.ablation;
+  if (ablation && ablation.models && ablation.models.graph_augmented) {
+    const graph = ablation.models.graph_augmented;
+    const benchmark = ablation.benchmark;
+    metrics.push(
+      `100-name graph+classic: Sharpe ${fmtNum(graph.strategy.sharpe)} vs EW ${fmtNum(
+        benchmark.sharpe
+      )} · excess ${signedPct(graph.excess_ann)}`
+    );
+  }
+  if (!metrics.length) {
+    metrics.push("Validation reports unavailable; run `make recommend` and `make ablation`.");
+  }
+  metricsBox.replaceChildren(...metrics.map((metric) => el("span", {}, metric)));
+  const bits = [];
+  if (state.leaderboard) bits.push(`graph ${state.leaderboard.as_of}`);
+  if (ablation?.latest) bits.push(`model ${ablation.latest.as_of}`);
+  if (rec?.as_of) bits.push(`long-only ${rec.as_of}`);
+  bits.push("191 unpriceable delistings are an unresolved bias");
+  foot.textContent = bits.join(" · ");
+}
+
+function renderAblation() {
+  const box = document.getElementById("ablation");
+  const meta = document.getElementById("ablation-meta");
+  const note = document.getElementById("ablation-note");
+  const data = state.ablation;
+  if (!data || !data.models) {
+    meta.textContent = "unavailable";
+    box.replaceChildren(
+      el("div", { class: "error" }, "Ablation unavailable; run `make ablation` from the repo root.")
+    );
+    note.textContent = "";
+    return;
+  }
+  meta.textContent = `${data.universe} names · ${data.start} → ${data.end} · top ${data.top_n} · ${data.rebalance_days}d · ${data.cost_bps} bps`;
+  const labels = {
+    baseline: "Baseline (classic)",
+    graph_augmented: "Classic + graph",
+    graph_only: "Graph only",
+  };
+  const rows = [];
+  for (const key of ["baseline", "graph_augmented", "graph_only"]) {
+    const model = data.models[key];
+    if (!model) continue;
+    const strategy = model.strategy;
+    rows.push(
+      el("tr", { class: key === "graph_augmented" ? "highlight" : "" }, [
+        el("td", { class: "ticker" }, labels[key]),
+        el("td", { class: "num" }, fmtPct(strategy.ann)),
+        el("td", { class: "num" }, fmtPct(strategy.vol)),
+        el("td", { class: "num" }, fmtNum(strategy.sharpe)),
+        el("td", { class: "num bad" }, fmtPct(strategy.maxdd)),
+        el("td", { class: "num" }, fmtPct(model.hit_rate)),
+        el("td", { class: `num ${model.excess_ann >= 0 ? "good" : "bad"}` }, signedPct(model.excess_ann)),
+        el("td", { class: "num" }, fmtNum(model.ic_mean, 4)),
+      ])
+    );
+  }
+  const benchmark = data.benchmark;
+  if (benchmark) {
+    rows.push(
+      el("tr", {}, [
+        el("td", { class: "ticker" }, benchmark.name),
+        el("td", { class: "num" }, fmtPct(benchmark.ann)),
+        el("td", { class: "num" }, fmtPct(benchmark.vol)),
+        el("td", { class: "num" }, fmtNum(benchmark.sharpe)),
+        el("td", { class: "num bad" }, fmtPct(benchmark.maxdd)),
+        el("td", { class: "num" }, "—"),
+        el("td", { class: "num" }, "—"),
+        el("td", { class: "num" }, "—"),
+      ])
+    );
+  }
+  const table = el("table", { style: "min-width:680px" }, [
+    el("thead", {}, [
+      el("tr", {}, ["Model", "Ann.", "Vol", "Sharpe", "Max DD", "Hit", "Excess", "IC"]
+        .map((label) => el("th", {}, label))),
+    ]),
+    el("tbody", {}, rows),
+  ]);
+  box.replaceChildren(el("div", { class: "table-scroll" }, [table]));
+  note.textContent = data.caveat || "";
+}
+
+function renderCandidates() {
+  const box = document.getElementById("candidates");
+  const meta = document.getElementById("candidates-meta");
+  const latest = state.ablation?.latest;
+  if (!latest) {
+    meta.textContent = "unavailable";
+    box.replaceChildren(
+      el("div", { class: "error" }, "Candidates unavailable; run `make ablation`.")
+    );
+    return;
+  }
+  if (!state.leaderboard) {
+    meta.textContent = "waiting for graph…";
+    box.replaceChildren(el("div", { class: "loading" }, "Waiting for graph…"));
+    return;
+  }
+  const candidates =
+    latest.candidates && latest.candidates.length
+      ? latest.candidates
+      : Object.entries(latest.scores || {})
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 20)
+          .map(([ticker, score], index) => ({ rank: index + 1, ticker, score }));
+  meta.textContent = `${latest.model} · scores ${latest.as_of} · top ${candidates.length}`;
+  const ranks = currentRanks();
+  const rows = candidates.map((candidate) => {
+    const pageRank = ranks.get(candidate.ticker) ?? "—";
+    const sector = sectorOf(candidate.ticker);
+    const row = el(
+      "tr",
+      {
+        class: "row",
+        tabindex: "0",
+        "aria-label": `${candidate.ticker}, model rank ${candidate.rank}, PageRank ${pageRank}`,
+      },
+      [
+        el("td", { class: "num" }, String(candidate.rank)),
+        el("td", { class: "ticker" }, [
+          el("span", { class: "sector-dot", style: `background:${sectorColor(candidate.ticker)}`, title: sector }),
+          candidate.ticker,
+        ]),
+        el("td", { class: "num" }, fmtNum(candidate.score, 3)),
+        el("td", { class: "num" }, String(pageRank)),
+        el("td", {}, [el("button", { class: "link-btn", type: "button" }, "Why →")]),
+      ]
+    );
+    row.addEventListener("click", () => focusTicker(candidate.ticker));
+    row.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        focusTicker(candidate.ticker);
+      }
+    });
+    row.querySelector("button").addEventListener("click", (event) => {
+      event.stopPropagation();
+      focusTicker(candidate.ticker);
+    });
+    return row;
+  });
+  const table = el("table", { style: "min-width:480px" }, [
+    el("thead", {}, [
+      el("tr", {}, ["#", "Ticker", "Model", "PageRank", ""].map((label) => el("th", {}, label))),
+    ]),
+    el("tbody", {}, rows),
+  ]);
+  box.replaceChildren(el("div", { class: "table-scroll" }, [table]));
+}
+
+function renderMovers() {
+  const box = document.getElementById("movers");
+  const meta = document.getElementById("movers-meta");
+  if (!state.history || !state.leaderboard) {
+    meta.textContent = "unavailable";
+    box.replaceChildren(
+      el("div", { class: "error" }, "Rank history unavailable; run `make demo-assets`.")
+    );
+    return;
+  }
+  const current = currentRanks();
+  const moves = [];
+  for (const ticker of Object.keys(state.history.ranks || {})) {
+    const last = lastHistory(ticker);
+    const now = current.get(ticker);
+    if (!last || !now) continue;
+    const delta = last.rank - now;
+    if (delta !== 0) moves.push({ ticker, delta, from: last.rank, to: now });
+  }
+  moves.sort((a, b) => b.delta - a.delta || a.ticker.localeCompare(b.ticker));
+  const risers = moves.filter((move) => move.delta > 0).slice(0, 5);
+  const fallers = moves.filter((move) => move.delta < 0).slice(-5).reverse();
+  const lastDate = state.history.dates[state.history.dates.length - 1];
+  meta.textContent = `current snapshot vs ${lastDate} · monthly history`;
+  const moverRow = (move) => {
+    const deltaClass = move.delta > 0 ? "up" : "down";
+    const row = el(
+      "div",
+      { class: "mover-row", tabindex: "0", "aria-label": `${move.ticker}, rank change ${move.delta}` },
+      [
+        el("span", { class: "mover-ticker" }, move.ticker),
+        el("span", { class: `mover-delta ${deltaClass}` },
+          `${move.delta > 0 ? "+" : ""}${move.delta} (${move.from}→${move.to})`),
+      ]
+    );
+    row.addEventListener("click", () => focusTicker(move.ticker));
+    row.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        focusTicker(move.ticker);
+      }
+    });
+    return row;
+  };
+  const column = (title, items) =>
+    el("div", {}, [
+      el("div", { class: "mover-title" }, title),
+      ...(items.length ? items.map(moverRow) : [el("div", { class: "loading" }, "No changes.")]),
+    ]);
+  box.replaceChildren(column("Risers", risers), column("Fallers", fallers));
+}
+
+function renderLeaderboard(data) {
+  const top = data.scores[0];
+  const cards = [
+    ["As of", data.as_of],
+    ["Universe", `${data.universe.length} names`],
+    ["Graph edges", `${data.edges.length}`],
+    ["Top PageRank", top ? top.ticker : "—"],
+    ["Model as of", state.ablation?.latest?.as_of || "—"],
+  ];
+  const summary = document.getElementById("summary");
+  summary.replaceChildren(
+    ...cards.map(([label, value]) =>
+      el("div", { class: "card" }, [
+        el("div", { class: "label" }, label),
+        el("div", { class: "value" }, value),
+      ])
+    )
+  );
+  document.getElementById("leaderboard-meta").textContent =
+    `${data.universe.length} names · window ${data.window}d · max lag ${data.max_lag}d · min t ${data.min_t} · ${data.edges.length} edges`;
+  renderTable();
+}
+
+function renderTable() {
+  const data = state.leaderboard;
+  const box = document.getElementById("leaderboard");
+  if (!data) {
+    box.replaceChildren(el("div", { class: "loading" }, "Loading graph…"));
+    return;
+  }
+  let rows = data.scores.map((row, index) => {
+    const rank = index + 1;
+    const last = lastHistory(row.ticker);
+    return {
+      ...row,
+      rank,
+      role: roleOf(row),
+      sector: sectorOf(row.ticker),
+      last,
+      delta: last ? last.rank - rank : null,
+    };
+  });
+  const query = state.tableQuery.trim().toUpperCase();
+  if (query) rows = rows.filter((row) => row.ticker.includes(query));
+  if (state.tableRole !== "all") rows = rows.filter((row) => row.role === state.tableRole);
+  if (state.tableSector !== "all") rows = rows.filter((row) => row.sector === state.tableSector);
+  const sorters = {
+    rank: (a, b) => a.rank - b.rank,
+    score: (a, b) => b.score - a.score,
+    raw: (a, b) => b.raw - a.raw,
+    lead: (a, b) => b.lead_strength - a.lead_strength,
+    follow: (a, b) => b.follow_strength - a.follow_strength,
+    net: (a, b) =>
+      b.lead_strength - b.follow_strength - (a.lead_strength - a.follow_strength),
+    delta: (a, b) => (b.delta ?? -999) - (a.delta ?? -999),
+  };
+  rows.sort(sorters[state.tableSort] || sorters.rank);
+  state.visibleRows = rows;
+  const trs = rows.map((row) => {
+    const net = row.lead_strength - row.follow_strength;
+    const score = el("div", { class: "bar" }, [
+      el("span", { class: "track" }, [
+        el("span", {
+          class: "fill",
+          style: `width:${Math.max(0, Math.min(1, row.score)) * 100}%`,
+        }),
+      ]),
+      el("b", {}, fmtNum(row.score)),
+    ]);
+    const deltaClass = row.delta == null ? "flat" : row.delta > 0 ? "up" : row.delta < 0 ? "down" : "flat";
+    const deltaText = row.delta == null ? "—" : `${row.delta > 0 ? "+" : ""}${row.delta}`;
+    const tr = el(
+      "tr",
+      {
+        class: "row",
+        tabindex: "0",
+        "aria-label": `${row.ticker}, PageRank rank ${row.rank}, ${row.role}`,
+      },
+      [
+        el("td", { class: "num" }, String(row.rank)),
+        el("td", { class: "ticker" }, [
+          el("span", { class: "sector-dot", style: `background:${sectorColor(row.ticker)}`, title: row.sector }),
+          row.ticker,
+        ]),
+        el("td", {}, [el("span", { class: `badge ${row.role}` }, row.role)]),
+        el("td", {}, [score]),
+        el("td", { class: "num" }, fmtNum(row.raw, 4)),
+        el("td", { class: "num" }, fmtNum(row.lead_strength, 3)),
+        el("td", { class: "num" }, fmtNum(row.follow_strength, 3)),
+        el("td", { class: `num ${net >= 0 ? "good" : "bad"}` },
+          `${net >= 0 ? "+" : ""}${fmtNum(net, 3)}`),
+        el("td", { class: `num ${deltaClass}`, title: row.last ? `vs ${row.last.date}` : "" }, deltaText),
+      ]
+    );
+    tr.addEventListener("click", () => focusTicker(row.ticker));
+    tr.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        focusTicker(row.ticker);
+      }
+    });
+    return tr;
+  });
+  if (!trs.length) {
+    trs.push(el("tr", {}, [el("td", { colspan: "9", class: "loading" }, "No matches.")]));
+  }
+  const table = el("table", {}, [
+    el("thead", {}, [
+      el("tr", {}, ["#", "Ticker", "Role", "Score", "PageRank", "Lead", "Follow", "Net", "Δ 1m"]
+        .map((label) => el("th", {}, label))),
+    ]),
+    el("tbody", {}, trs),
+  ]);
+  box.replaceChildren(table);
+}
+
+function populateSectorFilter() {
+  const select = document.getElementById("sector-filter");
+  const sectors = [...new Set(Object.values(state.sectors))].sort();
+  if (!sectors.length) {
+    select.replaceChildren(el("option", { value: "all" }, "All sectors"));
+    select.value = "all";
+    select.disabled = true;
+    return;
+  }
+  select.disabled = false;
+  select.replaceChildren(
+    el("option", { value: "all" }, "All sectors"),
+    ...sectors.map((sector) => el("option", { value: sector }, sector))
+  );
+  if (state.tableSector !== "all" && !sectors.includes(state.tableSector)) state.tableSector = "all";
+  select.value = state.tableSector;
+}
+
+function downloadCSV() {
+  const rows = state.visibleRows;
+  if (!rows.length) return;
+  const cell = (value) => {
+    const text = String(value ?? "");
+    return /[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
+  };
+  const header = ["rank", "ticker", "sector", "role", "score", "pagerank", "lead", "follow", "net", "rank_change_1m"];
+  const lines = [header.join(",")];
+  for (const row of rows) {
+    const net = row.lead_strength - row.follow_strength;
+    lines.push([
+      row.rank,
+      row.ticker,
+      row.sector,
+      row.role,
+      row.score,
+      row.raw,
+      row.lead_strength,
+      row.follow_strength,
+      net,
+      row.delta ?? "",
+    ].map(cell).join(","));
+  }
+  const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+  const url = URL.createObjectURL(blob);
+  const link = el("a", { href: url, download: `pagerank_leaderboard_${state.minT}.csv` });
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+function renderEdges(data) {
+  const box = document.getElementById("edges");
+  if (!data.edges.length) {
+    box.replaceChildren(
+      el("div", { class: "loading" }, "No edges survived the thresholds. Lower min_t or margin.")
+    );
+    return;
+  }
+  const rows = data.edges.slice(0, 18).map((edge) => {
+    const row = el(
+      "tr",
+      {
+        class: "row",
+        tabindex: "0",
+        "aria-label": `${edge.follower} follows ${edge.leader}`,
+      },
+      [
+        el("td", { class: "ticker" }, edge.follower),
+        el("td", { class: "num" }, "→"),
+        el("td", { class: "ticker" }, edge.leader),
+        el("td", { class: "num" }, fmtNum(edge.weight, 3)),
+      ]
+    );
+    row.addEventListener("click", () => focusTicker(edge.follower));
+    row.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        focusTicker(edge.follower);
+      }
+    });
+    return row;
+  });
+  const table = el("table", {}, [
+    el("thead", {}, [
+      el("tr", {}, ["Follower", "", "Leader", "Weight"].map((label) => el("th", {}, label))),
+    ]),
+    el("tbody", {}, rows),
+  ]);
+  box.replaceChildren(table);
+}
+function layoutNetwork(nodes, edges, width, height) {
+  const n = nodes.length;
+  const index = new Map(nodes.map((node, i) => [node.ticker, i]));
+  const positions = nodes.map((node, i) => {
+    const angle = (i / Math.max(1, n)) * Math.PI * 2 - Math.PI / 2;
+    return {
+      x: width / 2 + Math.cos(angle) * width * 0.26,
+      y: height / 2 + Math.sin(angle) * height * 0.28,
+      vx: 0,
+      vy: 0,
+    };
+  });
+  const links = edges
+    .map((edge) => ({ s: index.get(edge.follower), t: index.get(edge.leader) }))
+    .filter((link) => link.s !== undefined && link.t !== undefined);
+
+  for (let step = 0; step < 420; step += 1) {
+    for (let i = 0; i < n; i += 1) {
+      for (let j = i + 1; j < n; j += 1) {
+        let dx = positions[i].x - positions[j].x;
+        let dy = positions[i].y - positions[j].y;
+        let dist2 = dx * dx + dy * dy;
+        if (dist2 < 1) {
+          dx = 0.1 * (i - j) || 0.1;
+          dy = 0.1 * (j - i) || 0.1;
+          dist2 = dx * dx + dy * dy;
+        }
+        const dist = Math.sqrt(dist2);
+        const force = 5200 / dist2;
+        const fx = (dx / dist) * force;
+        const fy = (dy / dist) * force;
+        positions[i].vx += fx;
+        positions[i].vy += fy;
+        positions[j].vx -= fx;
+        positions[j].vy -= fy;
+      }
+    }
+    for (const link of links) {
+      const a = positions[link.s];
+      const b = positions[link.t];
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const dist = Math.hypot(dx, dy) || 1;
+      const force = (dist - 135) * 0.018;
+      const fx = (dx / dist) * force;
+      const fy = (dy / dist) * force;
+      a.vx += fx;
+      a.vy += fy;
+      b.vx -= fx;
+      b.vy -= fy;
+    }
+    for (const p of positions) {
+      p.vx += (width / 2 - p.x) * 0.002;
+      p.vy += (height / 2 - p.y) * 0.002;
+      p.vx *= 0.86;
+      p.vy *= 0.86;
+      p.x = Math.max(54, Math.min(width - 54, p.x + p.vx));
+      p.y = Math.max(44, Math.min(height - 54, p.y + p.vy));
+    }
+  }
+  return positions;
+}
+
+function rankSparkline(ticker, currentRank) {
+  const history = state.history;
+  const values = history?.ranks?.[ticker];
+  if (!values) return el("div", { class: "focus-line" }, "No monthly rank history.");
+  const clean = values.filter((value) => value != null);
+  if (!clean.length) return el("div", { class: "focus-line" }, "No monthly rank history.");
+  const all = clean.concat([currentRank]);
+  const lo = Math.min(...all);
+  const hi = Math.max(...all);
+  const span = hi - lo || 1;
+  const width = 180;
+  const height = 30;
+  const n = values.length + 1;
+  const yFor = (value) => 2 + ((value - lo) / span) * (height - 4);
+  const points = [];
+  values.forEach((value, index) => {
+    if (value == null) return;
+    points.push(`${((index / (n - 1)) * width).toFixed(1)},${yFor(value).toFixed(1)}`);
+  });
+  const currentY = yFor(currentRank);
+  points.push(`${width},${currentY.toFixed(1)}`);
+  const svg = svgEl("svg", {
+    viewBox: `0 0 ${width} ${height}`,
+    preserveAspectRatio: "none",
+    role: "img",
+    "aria-label": `${ticker} monthly PageRank rank history`,
+  });
+  svg.append(
+    svgEl("polyline", {
+      points: points.join(" "),
+      fill: "none",
+      stroke: "#5eead4",
+      "stroke-width": "1.5",
+      "stroke-linejoin": "round",
+    })
+  );
+  svg.append(svgEl("circle", { cx: width, cy: currentY.toFixed(1), r: "2.5", fill: "#fbbf24" }));
+  const start = history.dates[0] || "";
+  const end = history.dates[history.dates.length - 1] || "";
+  return el("div", { class: "sparkline" }, [
+    svg,
+    el("div", { class: "sparkline-label" }, [start, `${end} → now`]),
+  ]);
+}
+
+function renderNetwork(data) {
+  const svg = document.getElementById("network");
+  const focusBox = document.getElementById("network-focus");
+  const legendBox = document.getElementById("network-legend");
+  if (!svg || !focusBox || !data.scores || !data.scores.length) return;
+  const width = 760;
+  const height = 420;
+  const totalNodes = data.scores.length;
+  const graphLimit = Math.min(30, totalNodes);
+  const labelLimit = state.showAllLabels ? graphLimit : Math.min(12, graphLimit);
+  svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+  svg.setAttribute("aria-label", `Lead-lag network graph, top ${graphLimit} by PageRank`);
+  svg.replaceChildren();
+
+  let pinned = state.pinned && data.scores.some((row) => row.ticker === state.pinned) ? state.pinned : null;
+  let hovered = null;
+  const groups = new Map();
+  const edgeElements = [];
+
+  function showDefaultFocus() {
+    focusBox.replaceChildren(
+      el("div", { class: "focus-hint" }, "Hover or click a node"),
+      el("p", { class: "network-note" },
+        `Graph shows the top ${graphLimit} by PageRank; the table has all ${totalNodes}. ` +
+        `Hover or click any node to focus its one-hop neighborhood.`)
+    );
+  }
+
+  function showFocus(row) {
+    const rank = data.scores.indexOf(row) + 1;
+    const role = roleOf(row);
+    const net = row.lead_strength - row.follow_strength;
+    const model = state.modelRanks.get(row.ticker);
+    const isCandidate = state.candidateMap.has(row.ticker);
+    const sector = sectorOf(row.ticker);
+    let contributors = row.contributors || [];
+    if (!contributors.length && data.edges.length) {
+      const rawByTicker = new Map(data.scores.map((node) => [node.ticker, node.raw]));
+      const incoming = data.edges
+        .filter((edge) => edge.leader === row.ticker)
+        .map((edge) => ({
+          ticker: edge.follower,
+          value: (rawByTicker.get(edge.follower) || 0) * edge.weight,
+        }));
+      const total = incoming.reduce((sum, item) => sum + item.value, 0);
+      contributors = incoming
+        .sort((a, b) => b.value - a.value)
+        .slice(0, 5)
+        .map((item) => ({ ticker: item.ticker, share: total ? item.value / total : 0 }));
+    }
+    const focusKind = state.pinned === row.ticker ? "Pinned focus" : pinned === row.ticker ? "Auto focus" : "Hover focus";
+    const nodes = [
+      el("div", { class: "focus-hint" }, focusKind),
+      el("div", { class: "focus-name" }, [
+        el("span", {}, row.ticker),
+        el("span", { class: `badge ${role}` }, roleLabel(row)),
+        el("span", { class: "badge sector-badge" }, sector),
+      ]),
+      el("div", { class: "focus-line" },
+        `PageRank #${rank} · ${fmtNum(row.raw, 4)} · lead ${fmtNum(row.lead_strength, 3)} · follow ${fmtNum(row.follow_strength, 3)} · net ${net >= 0 ? "+" : ""}${fmtNum(net, 3)}`),
+    ];
+    if (contributors.length) {
+      nodes.push(
+        el("div", { class: "focus-line" }, [
+          el("b", {}, "Rank contributors: "),
+          contributors
+            .slice(0, 3)
+            .map((item) => `${item.ticker} ${Math.round((item.share || 0) * 100)}%`)
+            .join(", "),
+        ])
+      );
+    }
+    nodes.push(
+      el("div", { class: "focus-line" }, [
+        el("b", {}, "Top followers: "),
+        row.followers.length
+          ? `${row.followers.slice(0, 6).join(", ")}${row.followers.length > 6 ? ` +${row.followers.length - 6}` : ""}`
+          : "none",
+      ])
+    );
+    nodes.push(
+      el("div", { class: "focus-line" }, [
+        el("b", {}, "Follows: "),
+        row.leaders.length
+          ? `${row.leaders.slice(0, 6).join(", ")}${row.leaders.length > 6 ? ` +${row.leaders.length - 6}` : ""}`
+          : "none",
+      ])
+    );
+    if (model) {
+      const modelLine = [el("b", {}, "Model: "), `#${model.rank} (${fmtNum(model.score, 3)})`];
+      if (isCandidate) {
+        modelLine.push(el("span", { class: "badge next", style: "margin-left:6px" }, "research candidate"));
+      }
+      nodes.push(el("div", { class: "focus-model" }, modelLine));
+    }
+    if (state.history?.ranks?.[row.ticker]) {
+      nodes.push(rankSparkline(row.ticker, rank));
+    }
+    if (!visible.has(row.ticker)) {
+      nodes.push(el("div", { class: "focus-line" }, "Not in the top-30 graph; showing the full-universe row."));
+    }
+    nodes.push(
+      el("div", { class: "focus-hint" },
+        state.pinned === row.ticker ? "Click again to clear" : "Click node to pin")
+    );
+    focusBox.replaceChildren(...nodes);
+  }
+
+  function clearFocus() {
+    svg.classList.remove("focused");
+    groups.forEach((group) => group.classList.remove("active"));
+    edgeElements.forEach((edge) => edge.el.classList.remove("active"));
+    showDefaultFocus();
+  }
+
+  function applyFocus() {
+    const ticker = hovered || pinned;
+    if (!ticker) {
+      clearFocus();
+      return;
+    }
+    const row = data.scores.find((node) => node.ticker === ticker);
+    if (!row) {
+      clearFocus();
+      return;
+    }
+    const neighborhood = new Set([ticker, ...row.leaders, ...row.followers]);
+    svg.classList.add("focused");
+    groups.forEach((group, name) => group.classList.toggle("active", neighborhood.has(name)));
+    edgeElements.forEach((edge) => {
+      edge.el.classList.toggle("active", edge.follower === ticker || edge.leader === ticker);
+    });
+    showFocus(row);
+  }
+
+  const defs = svgEl("defs");
+  defs.innerHTML = `
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+      markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5eead4"></path>
+    </marker>
+    <filter id="node-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="blur"></feGaussianBlur>
+      <feMerge>
+        <feMergeNode in="blur"></feMergeNode>
+        <feMergeNode in="SourceGraphic"></feMergeNode>
+      </feMerge>
+    </filter>`;
+  svg.append(defs);
+
+  const nodes = data.scores.slice(0, graphLimit);
+  const visible = new Set(nodes.map((node) => node.ticker));
+  const graphEdges = data.edges.filter(
+    (edge) => visible.has(edge.follower) && visible.has(edge.leader)
+  );
+  const positions = layoutNetwork(nodes, graphEdges, width, height);
+  const index = new Map(nodes.map((node, i) => [node.ticker, i]));
+  const radius = nodes.map((node) => 13 + node.score * 15);
+  const colorFor = (node) => {
+    if (state.colorBy === "sector") return sectorColor(node.ticker);
+    const net = node.lead_strength - node.follow_strength;
+    return net > 0.02 ? "#5eead4" : net < -0.02 ? "#93c5fd" : "#64748b";
+  };
+
+  graphEdges.forEach((edge) => {
+    const s = index.get(edge.follower);
+    const t = index.get(edge.leader);
+    if (s === undefined || t === undefined) return;
+    const a = positions[s];
+    const b = positions[t];
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const dist = Math.hypot(dx, dy) || 1;
+    const ux = dx / dist;
+    const uy = dy / dist;
+    const line = svgEl("line", {
+      x1: a.x + ux * (radius[s] + 1),
+      y1: a.y + uy * (radius[s] + 1),
+      x2: b.x - ux * (radius[t] + 5),
+      y2: b.y - uy * (radius[t] + 5),
+      stroke: "#5eead4",
+      "stroke-opacity": 0.42,
+      "stroke-width": 1.2 + edge.weight * 4.5,
+      "marker-end": "url(#arrow)",
+    });
+    const title = svgEl("title");
+    title.textContent = `${edge.follower} → ${edge.leader} · ${edge.weight.toFixed(3)}`;
+    line.append(title);
+    svg.append(line);
+    edgeElements.push({ el: line, follower: edge.follower, leader: edge.leader });
+  });
+
+  nodes.forEach((node, i) => {
+    const p = positions[i];
+    const group = svgEl("g", {
+      class: "node",
+      tabindex: "0",
+      role: "button",
+      "aria-label": `${node.ticker}, PageRank rank ${i + 1}, ${roleLabel(node)}`,
+      transform: `translate(${p.x.toFixed(2)},${p.y.toFixed(2)})`,
+    });
+    group.dataset.ticker = node.ticker;
+    group.addEventListener("mouseenter", () => {
+      hovered = node.ticker;
+      applyFocus();
+    });
+    group.addEventListener("mouseleave", () => {
+      hovered = null;
+      applyFocus();
+    });
+    group.addEventListener("focus", () => {
+      hovered = node.ticker;
+      applyFocus();
+    });
+    group.addEventListener("blur", () => {
+      hovered = null;
+      applyFocus();
+    });
+    group.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const next = pinned === node.ticker ? null : node.ticker;
+      pinned = next;
+      state.pinned = next;
+      hovered = null;
+      applyFocus();
+      updateURL();
+    });
+    group.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        const next = pinned === node.ticker ? null : node.ticker;
+        pinned = next;
+        state.pinned = next;
+        hovered = null;
+        applyFocus();
+        updateURL();
+      }
+    });
+    groups.set(node.ticker, group);
+
+    if (i === 0) {
+      group.append(
+        svgEl("circle", {
+          r: radius[i] + 5,
+          fill: "none",
+          stroke: "#5eead4",
+          "stroke-opacity": 0.5,
+          "stroke-width": 1.2,
+          "stroke-dasharray": "3 4",
+        })
+      );
+    }
+    const attrs = {
+      r: radius[i],
+      fill: colorFor(node),
+      stroke: "#0b0f14",
+      "stroke-width": 2,
+    };
+    if (i === 0) attrs.filter = "url(#node-glow)";
+    const circle = svgEl("circle", attrs);
+    const title = svgEl("title");
+    title.textContent = `${node.ticker}\nPageRank ${node.raw.toFixed(4)}\n${sectorOf(node.ticker)}\nLead ${node.lead_strength.toFixed(3)} · Follow ${node.follow_strength.toFixed(3)}`;
+    circle.append(title);
+    group.append(circle);
+
+    const label = svgEl("text", {
+      class: i < labelLimit ? "node-label always" : "node-label",
+      y: 0,
+      dy: "0.35em",
+      "text-anchor": "middle",
+      fill: "#071016",
+      "font-size": Math.max(8, Math.min(11, radius[i] * 0.42)).toFixed(1),
+      "font-weight": 700,
+      "font-family": "ui-sans-serif, system-ui, sans-serif",
+    });
+    label.textContent = node.ticker;
+    group.append(label);
+    svg.append(group);
+  });
+
+  function renderLegend(nodesForLegend) {
+    if (state.colorBy === "sector") {
+      const counts = new Map();
+      nodesForLegend.forEach((node) => {
+        const sector = sectorOf(node.ticker);
+        counts.set(sector, (counts.get(sector) || 0) + 1);
+      });
+      const rows = [...counts.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .map(([sector, count]) =>
+          el("div", { class: "legend-row" }, [
+            el("span", { class: "dot", style: `background:${SECTOR_COLORS[sector] || SECTOR_COLORS.Other}` }),
+            `${sector} (${count})`,
+          ])
+        );
+      legendBox.replaceChildren(el("div", { class: "legend-title" }, "Sector color"), ...rows);
+      return;
+    }
+    legendBox.replaceChildren(
+      el("div", { class: "legend-title" }, "Role"),
+      el("div", { class: "legend-row" }, [el("span", { class: "dot leader" }), "net leader"]),
+      el("div", { class: "legend-row" }, [el("span", { class: "dot follower" }), "net follower"]),
+      el("div", { class: "legend-row" }, [el("span", { class: "dot isolated" }), "balanced"])
+    );
+  }
+
+  svg.addEventListener("mouseleave", () => {
+    hovered = null;
+    applyFocus();
+  });
+  svg.addEventListener("click", () => {
+    pinned = null;
+    state.pinned = null;
+    hovered = null;
+    applyFocus();
+    updateURL();
+  });
+
+  document.getElementById("network-meta").textContent =
+    `top ${graphLimit} · arrow = follower → leader · node size = PageRank · min t ${data.min_t} · click to focus`;
+  renderLegend(nodes);
+  if (!pinned && nodes.length) pinned = nodes[0].ticker;
+  applyFocus();
+
+  window.__focusTicker = (ticker) => {
+    if (!data.scores.some((row) => row.ticker === ticker)) return;
+    pinned = ticker;
+    state.pinned = ticker;
+    hovered = null;
+    applyFocus();
+    updateURL();
+  };
+}
+
+function renderArchitecture(data) {
+  const nodes = [];
+  data.pipeline.forEach((step, index) => {
+    if (index) nodes.push(el("div", { class: "arrow" }, "→"));
+    nodes.push(
+      el("div", { class: "step" }, [
+        el("div", { class: "step-top" }, [
+          el("span", { class: "name" }, step.name),
+          el("span", { class: `badge ${step.status}` }, step.status),
+        ]),
+        el("div", { class: "detail" }, step.detail),
+      ])
+    );
+  });
+  document.getElementById("pipeline").replaceChildren(...nodes);
+
+  document.getElementById("sources").replaceChildren(
+    el("span", { class: "source-label" }, "Graph sources"),
+    ...data.sources.map((source) =>
+      el("span", { class: `badge ${source.status}` }, source.name)
+    )
+  );
+
+  document.getElementById("heads").replaceChildren(
+    ...data.heads.map((head) =>
+      el("div", { class: "head" }, [
+        el("div", { class: "step-top" }, [
+          el("h3", {}, head.name),
+          el("span", { class: `badge ${head.status}` }, head.status),
+        ]),
+        el("p", {}, head.detail),
+      ])
+    )
+  );
+
+  document.getElementById("next-list").replaceChildren(
+    ...(data.next || []).map((item) => el("li", {}, item))
+  );
+}
+
+function renderBacktest(data) {
+  window.__backtest = data;
+  document.getElementById("backtest-meta").textContent =
+    `${data.universe} names · ${data.start} → ${data.end} · log scale · generated ${data.generated_at.slice(0, 10)}`;
+
+  const rows = data.strategies.map((strategy) => {
+    const metrics = strategy.metrics;
+    const sharpeClass = metrics.sharpe >= 0 ? "good" : "bad";
+    return el("tr", {}, [
+      el("td", {}, [
+        el("div", { class: "ticker" }, strategy.name),
+        el("div", { class: "meta", style: "color:var(--muted);font-size:11px" }, strategy.note || ""),
+      ]),
+      el("td", { class: "num" }, fmtPct(metrics.ann)),
+      el("td", { class: "num" }, fmtPct(metrics.vol)),
+      el("td", { class: `num ${sharpeClass}` }, fmtNum(metrics.sharpe)),
+      el("td", { class: "num bad" }, fmtPct(metrics.maxdd)),
+    ]);
+  });
+
+  const table = el("table", {}, [
+    el("thead", {}, [
+      el("tr", {}, ["Strategy", "Ann.", "Vol", "Sharpe", "Max DD"]
+        .map((label) => el("th", {}, label))),
+    ]),
+    el("tbody", {}, rows),
+  ]);
+
+  const chart = el("div", { class: "chart-wrap" }, [el("canvas", { id: "chart" })]);
+  const legend = el("div", { class: "legend" }, data.strategies.map((strategy, index) =>
+    el("span", {}, [
+      el("span", { class: "swatch", style: `background:${COLORS[index % COLORS.length]}` }),
+      strategy.name,
+    ])
+  ));
+
+  const container = document.getElementById("backtest");
+  container.replaceChildren(table, chart, legend);
+  requestAnimationFrame(() => drawChart(data.strategies));
+}
+
+function drawChart(strategies) {
+  const canvas = document.getElementById("chart");
+  if (!canvas) return;
+  const ratio = window.devicePixelRatio || 1;
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(ratio, ratio);
+  ctx.clearRect(0, 0, width, height);
+
+  const pad = { left: 48, right: 12, top: 12, bottom: 26 };
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+
+  const all = strategies.flatMap((strategy) => strategy.equity);
+  if (!all.length) return;
+  const values = all.map((point) => point.value);
+  const minValue = Math.min(...values);
+  const maxValue = Math.max(...values);
+  const logMin = Math.log(minValue);
+  const logMax = Math.log(maxValue);
+  const logSpan = logMax - logMin || 1;
+  const times = all.map((point) => Date.parse(point.date));
+  const minTime = Math.min(...times);
+  const maxTime = Math.max(...times);
+  const timeSpan = maxTime - minTime || 1;
+
+  ctx.strokeStyle = "#243040";
+  ctx.fillStyle = "#8b9bb0";
+  ctx.font = "11px ui-sans-serif, system-ui, sans-serif";
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i += 1) {
+    const y = pad.top + (plotH * i) / 4;
+    ctx.beginPath();
+    ctx.moveTo(pad.left, y);
+    ctx.lineTo(width - pad.right, y);
+    ctx.stroke();
+    const value = Math.exp(logMax - (logSpan * i) / 4);
+    ctx.fillText(`${value.toFixed(2)}x`, 6, y + 4);
+  }
+
+  const dates = [minTime, minTime + timeSpan / 2, maxTime];
+  dates.forEach((time, index) => {
+    const x = pad.left + ((time - minTime) / timeSpan) * plotW;
+    const label = new Date(time).toISOString().slice(0, 7);
+    ctx.fillStyle = "#8b9bb0";
+    ctx.textAlign = index === 0 ? "left" : index === 2 ? "right" : "center";
+    ctx.fillText(label, x, height - 6);
+  });
+  ctx.textAlign = "left";
+
+  strategies.forEach((strategy, index) => {
+    ctx.beginPath();
+    ctx.strokeStyle = COLORS[index % COLORS.length];
+    ctx.lineWidth = index === 0 ? 1.5 : 2;
+    strategy.equity.forEach((point, pointIndex) => {
+      const x = pad.left + ((Date.parse(point.date) - minTime) / timeSpan) * plotW;
+      const y = pad.top + (1 - (Math.log(point.value) - logMin) / logSpan) * plotH;
+      if (pointIndex === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+  });
+}
+
+function focusTicker(ticker) {
+  if (window.__focusTicker) window.__focusTicker(ticker);
+  const network = document.getElementById("network");
+  if (network) network.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function updateURL() {
+  const params = new URLSearchParams(location.search);
+  params.set("min_t", String(state.minT));
+  if (state.pinned) params.set("ticker", state.pinned);
+  else params.delete("ticker");
+  const query = params.toString();
+  window.history.replaceState(null, "", query ? `${location.pathname}?${query}` : location.pathname);
+}
+
+function syncControls() {
+  document.querySelectorAll("#min-t-control button").forEach((button) => {
+    const active = Number(button.dataset.minT) === state.minT;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  document.querySelectorAll("#color-control button").forEach((button) => {
+    const active = button.dataset.color === state.colorBy;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  document.querySelectorAll("#label-control button").forEach((button) => {
+    const active = (button.dataset.labels === "all") === state.showAllLabels;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+}
+
+function showError(message) {
+  document.getElementById("error").replaceChildren(el("div", { class: "error" }, message));
+}
+
+function attachControls() {
+  document.querySelectorAll("#min-t-control button").forEach((button) => {
+    button.addEventListener("click", () => {
+      const value = Number(button.dataset.minT);
+      if (value === state.minT) return;
+      loadLeaderboard(value, state.pinned);
+    });
+  });
+  document.querySelectorAll("#color-control button").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.colorBy = button.dataset.color;
+      syncControls();
+      if (state.leaderboard) renderNetwork(state.leaderboard);
+    });
+  });
+  document.querySelectorAll("#label-control button").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.showAllLabels = button.dataset.labels === "all";
+      syncControls();
+      if (state.leaderboard) renderNetwork(state.leaderboard);
+    });
+  });
+  document.getElementById("ticker-search").addEventListener("input", (event) => {
+    state.tableQuery = event.target.value;
+    renderTable();
+  });
+  document.getElementById("role-filter").addEventListener("change", (event) => {
+    state.tableRole = event.target.value;
+    renderTable();
+  });
+  document.getElementById("sector-filter").addEventListener("change", (event) => {
+    state.tableSector = event.target.value;
+    renderTable();
+  });
+  document.getElementById("sort-select").addEventListener("change", (event) => {
+    state.tableSort = event.target.value;
+    renderTable();
+  });
+  document.getElementById("download-csv").addEventListener("click", downloadCSV);
+}
+
+async function loadLeaderboard(minT, ticker = null) {
+  try {
+    state.minT = minT;
+    const [board, history] = await Promise.all([
+      getJSON(`/api/leaderboard?min_t=${minT}`),
+      getJSON(`/api/history?min_t=${minT}`).catch((error) => ({ error: error.message })),
+    ]);
+    state.leaderboard = board;
+    state.history = history.error ? null : history;
+    state.pinned = ticker && board.scores.some((row) => row.ticker === ticker) ? ticker : null;
+    buildModelMaps();
+    syncControls();
+    renderLeaderboard(board);
+    renderEdges(board);
+    renderMovers();
+    renderCandidates();
+    renderNetwork(board);
+    if (ticker && window.__focusTicker) window.__focusTicker(ticker);
+    renderBanner();
+    updateURL();
+  } catch (error) {
+    showError(`Could not load the graph: ${error.message}`);
+  }
+}
+
+async function main() {
+  const params = new URLSearchParams(location.search);
+  const minT = Number(params.get("min_t")) === 2.5 ? 2.5 : 1.5;
+  const ticker = params.get("ticker");
+  state.minT = minT;
+
+  const [backtest, architecture, ablation, recommendations, sectors] = await Promise.all([
+    getJSON("/api/backtest").catch((error) => ({ error: error.message })),
+    getJSON("/api/architecture").catch((error) => ({ error: error.message })),
+    getJSON("/api/ablation").catch((error) => ({ error: error.message })),
+    getJSON("/api/recommendations").catch((error) => ({ error: error.message })),
+    getJSON("/api/sectors").catch((error) => ({ error: error.message })),
+  ]);
+  state.ablation = ablation.error ? null : ablation;
+  state.recommendations = recommendations.error ? null : recommendations;
+  state.sectors = sectors.error ? {} : sectors;
+  buildModelMaps();
+  populateSectorFilter();
+  renderBanner();
+  renderAblation();
+  if (architecture.error) {
+    document.getElementById("pipeline").replaceChildren(
+      el("div", { class: "error" }, `Architecture unavailable: ${architecture.error}`)
+    );
+  } else {
+    renderArchitecture(architecture);
+  }
+  if (backtest.error) {
+    document.getElementById("backtest").replaceChildren(
+      el("div", { class: "error" }, `Backtest unavailable: ${backtest.error}`)
+    );
+    document.getElementById("backtest-meta").textContent = "missing";
+  } else {
+    renderBacktest(backtest);
+  }
+  attachControls();
+  await loadLeaderboard(minT, ticker);
+}
+
+window.addEventListener("resize", () => {
+  if (window.__backtest) drawChart(window.__backtest.strategies);
+});
+
+main();
+
+</script>
+</body>
+</html>

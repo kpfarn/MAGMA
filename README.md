@@ -6,14 +6,17 @@ Research backend plus a one-command FastAPI dashboard.
 python3 -m venv venv
 venv/bin/pip install -r backend/requirements.txt
 make universe100   # optional: rebuild the packaged 100-name demo snapshot
+make demo-assets   # optional: precompute leaderboard snapshots + rank history
 make demo          # build if needed, then serve on :8000
 ```
 
-Open <http://127.0.0.1:8000>. The page includes a 100-name PageRank
-leaderboard, an SVG lead-lag network (top 30 by PageRank), the
-architecture/roadmap panel, and walk-forward baselines. See
-[`backend/README.md`](backend/README.md) for endpoints, data regeneration, and
-caveats.
+Open <http://127.0.0.1:8000>. The page starts with a validation warning, then
+shows the 100-name PageRank leaderboard, an SVG lead-lag network (top 30),
+monthly rank movers, graph+classic research candidates, the graph-feature
+ablation, walk-forward baselines, and the architecture/roadmap panel. The
+table has search, role/sector filters, sorting, one-month rank change, row
+click/keyboard focus, and CSV export. See [`backend/README.md`](backend/README.md)
+for endpoints, data regeneration, and caveats.
 
 For the long-only recommendation gate:
 
@@ -22,9 +25,11 @@ make recommend   # top-20 monthly vs equal-weight; writes data/demo/recommendati
 make ablation    # baseline vs classic+graph vs graph-only on the 100-name demo
 ```
 
-Current read: graph features improve the classic ranker, but the long-only book
-still has a lower Sharpe than equal-weight. The first screen is in
-`data/demo/ablation.md`; it is not yet a validated buy list.
+Current read: the 592-name top-20 book fails the buy-list gate. On the
+100-name demo, graph features improve the classic ranker and produce a
+positive raw excess return, but the graph+classic book still trails
+equal-weight on Sharpe, volatility, drawdown, and hit rate. The first screen is
+in `data/demo/ablation.md`; it is not a validated buy list.
 
 ![dashboard](docs/dashboard.png)
 

@@ -150,6 +150,23 @@ def leaderboard(tickers: tuple, window: int, max_lag: int, top_k: int,
 
     rows = []
     for i, ticker in enumerate(names):
+        # PageRank flows from a follower row to a leader column, so the
+        # rank contributors are the followers j with A[j, i] > 0.
+        incoming = [
+            (names[j], float(raw[j] * A[j, i]), float(A[j, i]))
+            for j in range(len(names))
+            if A[j, i] > 0
+        ]
+        incoming_total = sum(value for _, value, _ in incoming)
+        incoming.sort(key=lambda item: item[1], reverse=True)
+        contributors = [
+            {
+                "ticker": leader,
+                "weight": round(weight, 4),
+                "share": round(value / incoming_total, 4) if incoming_total else 0.0,
+            }
+            for leader, value, weight in incoming[:5]
+        ]
         rows.append({
             "ticker": ticker,
             "score": round(float(normalized[i]), 4),
@@ -158,6 +175,7 @@ def leaderboard(tickers: tuple, window: int, max_lag: int, top_k: int,
             "follow_strength": round(float(follow[i]), 4),
             "leaders": [names[j] for j in range(len(names)) if A[i, j] > 0],
             "followers": [names[j] for j in range(len(names)) if A[j, i] > 0],
+            "contributors": contributors,
         })
     rows.sort(key=lambda row: row["raw"], reverse=True)
 
@@ -207,7 +225,11 @@ def api_index() -> dict:
         "docs": "/docs",
         "health": "/api/health",
         "leaderboard": "/api/leaderboard",
+        "history": "/api/history",
+        "sectors": "/api/sectors",
         "backtest": "/api/backtest",
+        "recommendations": "/api/recommendations",
+        "ablation": "/api/ablation",
         "architecture": "/api/architecture",
     }
 
@@ -332,6 +354,13 @@ def api_leaderboard(
     margin: float = 0.05,
     min_t: float = 2.5,
 ) -> dict:
+    # Default demo requests can be served from the precomputed assets, so a
+    # fresh server does not spend 7-9 seconds building the graph on first load.
+    if tickers is None and (window, max_lag, top_k, margin) == (126, 3, 3, 0.05):
+        path = os.path.join(DEMO, f"leaderboard_{min_t:g}.json")
+        if os.path.exists(path):
+            with open(path) as handle:
+                return json.load(handle)
     names = parse_tickers(tickers)
     if window < 20:
         raise HTTPException(status_code=400, detail="window must be at least 20 days")
@@ -363,6 +392,46 @@ def api_backtest() -> dict:
         )
     with open(path) as handle:
         return json.load(handle)
+
+
+def _demo_json(name: str, detail: str) -> dict:
+    path = os.path.join(DEMO, name)
+    if not os.path.exists(path):
+        raise HTTPException(status_code=503, detail=detail)
+    with open(path) as handle:
+        return json.load(handle)
+
+
+@app.get("/api/recommendations")
+def api_recommendations() -> dict:
+    return _demo_json(
+        "recommendations.json",
+        "recommendations.json missing; run `make recommend`",
+    )
+
+
+@app.get("/api/ablation")
+def api_ablation() -> dict:
+    return _demo_json(
+        "ablation.json",
+        "ablation.json missing; run `make ablation`",
+    )
+
+
+@app.get("/api/history")
+def api_history(min_t: float = 1.5) -> dict:
+    return _demo_json(
+        f"pagerank_history_{min_t:g}.json",
+        "history missing; run `make demo-assets`",
+    )
+
+
+@app.get("/api/sectors")
+def api_sectors() -> dict:
+    return _demo_json(
+        "sectors100.json",
+        "sectors100.json missing; run `make demo-assets`",
+    )
 
 
 @app.get("/analyze")

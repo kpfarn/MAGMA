@@ -1,0 +1,226 @@
+# Backend demo
+
+FastAPI service for the PageRank lead-lag research demo.
+
+## Quick start
+
+From the repo root:
+
+```bash
+python3 -m venv venv
+venv/bin/pip install -r backend/requirements.txt
+
+cd backend
+../venv/bin/python build_demo.py        # ~4 min; writes data/demo/backtest.json
+../venv/bin/uvicorn app:app --reload    # http://127.0.0.1:8000
+```
+
+`build_demo.py` needs `data/panel/closes.csv` and `data/panel/members.csv`.
+If they are missing, rebuild the panel first (network required):
+
+```bash
+cd backend
+../venv/bin/python universe.py   # quarterly S&P 500 membership snapshots
+../venv/bin/python prices.py     # cached daily prices
+../venv/bin/python panel.py      # closes + membership mask
+../venv/bin/python features.py   # feature panel + labels
+```
+
+Skip LambdaRank to make the demo build ~1 minute:
+
+```bash
+../venv/bin/python build_demo.py --skip-ranker
+```
+
+The 100-name leaderboard uses `data/demo/closes100.csv`. To regenerate it
+from `data/raw` and `data/panel`:
+
+```bash
+cd ..
+make universe100
+```
+
+The dashboard loads precomputed `data/demo/leaderboard_1.5.json`,
+`leaderboard_2.5.json`, and monthly rank histories. Rebuild them after changing
+the universe or graph parameters:
+
+```bash
+make demo-assets
+```
+
+If the leaderboard assets are missing, `/api/leaderboard` computes on demand
+(the first cold graph is ~7s); `/api/history` returns 503 until the history
+assets are built.
+
+If `closes100.csv` is missing, the app falls back to the original 10-name set
+in `config.py`.
+
+## Endpoints
+
+| Endpoint | What it returns |
+|---|---|
+| `GET /` | Self-contained dashboard (banner, network, 100-name table, movers, candidates, ablation, backtest) |
+| `GET /api/leaderboard` | PageRank scores, lead/follow strength, rank contributors, directed edges |
+| `GET /api/history` | Monthly PageRank rank history for the 1.5 or 2.5 graph |
+| `GET /api/sectors` | Current GICS sector labels for the demo universe |
+| `GET /api/backtest` | Precomputed walk-forward metrics and weekly equity curves |
+| `GET /api/recommendations` | 592-name top-N long-only gate and candidates |
+| `GET /api/ablation` | 100-name graph-feature ablation and latest model scores |
+| `GET /api/architecture` | Built / next / planned status for the shared backbone and three heads |
+| `GET /api/health` | Data/artifact availability |
+| `GET /analyze` | Last close and row count for a ticker list |
+
+Leaderboard query parameters: `tickers` (defaults to the packaged 100-name
+demo universe), `window` (default 126), `max_lag` (default 3), `top_k`
+(default 3), `margin` (default 0.05), `min_t` (default 2.5). The dashboard
+uses `min_t=1.5` for a denser demo graph.
+
+```bash
+curl 'http://127.0.0.1:8000/api/leaderboard?tickers=AAPL,MSFT,NVDA&window=252'
+curl 'http://127.0.0.1:8000/api/leaderboard?min_t=1.5'
+```
+
+## What is actually being shown
+
+- **Leaderboard:** one point-in-time snapshot of the directed lead-lag graph
+  over the last `window` trading days. The demo universe is 100 liquid current
+  S&P 500 members, packaged in `data/demo/closes100.csv`. Edge convention is
+  `A[follower, leader] = lead strength` (see `docs/pagerank.md` §6).
+- **Network graph:** the same leaderboard payload rendered as an SVG node-link
+  diagram. It shows the top 30 names by PageRank; the table below has all 100.
+  Node size is PageRank; node color can be role or current GICS sector; edges
+  point from follower to leader. Labels show the top 12 or all 30. Hover or
+  click any node to pin its one-hop explanation: top rank contributors, top
+  followers, names it follows, model score, and monthly rank history. It is
+  drawn in plain SVG/JS with no external charting dependency.
+- **Validation banner:** the 592-name top-20 gate and the 100-name graph
+  screen are shown together. The banner is deliberately a warning: the
+  592-name book fails the buy-list gate, and the graph screen trails
+  equal-weight on risk-adjusted terms.
+- **Table:** all 100 names with search, role/sector filters, sorting,
+  one-month rank change, row click/keyboard focus, and CSV export. The
+  `1.5` / `2.5` toggle switches the graph, table, movers, candidates, and
+  history together.
+- **Rank movers:** current PageRank rank versus the last monthly graph point.
+- **Research candidates:** latest graph+classic walk-forward top 20, with
+  model rank, current PageRank rank, and a Why link into the graph focus.
+- **Graph-feature ablation:** baseline vs classic+graph vs graph-only vs
+  equal-weight, with the caveat that this is a short current-universe screen.
+- **Backtest:** walk-forward, point-in-time, net of 5 bps turnover cost, on
+  the 592-name panel. Rows are equal-weight, momentum, random, and LambdaRank.
+  This is a separate universe from the 100-name leaderboard snapshot.
+- **Architecture:** `/api/architecture` drives the built/next/planned panel.
+  The shared backbone is done; the three heads are roadmap items, not
+  implemented strategies.
+- **Not shown:** a production PageRank strategy. The PageRank module is a
+  snapshot/primitive; the first 100-name graph-feature ablation is below, but
+  the full point-in-time 592-name ablation is still the next research step.
+
+## Long-only recommendation check
+
+This is the first product-oriented gate: use the existing walk-forward
+LambdaRank scores to hold the top N names equal-weight, monthly, and compare
+with the point-in-time equal-weight index.
+
+```bash
+cd ..
+make recommend
+
+# or tune it
+cd backend
+../venv/bin/python recommend.py --top 20 --every 21
+../venv/bin/python recommend.py --refresh   # recompute cached ranker scores
+```
+
+It writes `data/demo/recommendations.json` and `data/demo/recommendations.md`.
+The first run trains the ranker (~4 min) and caches daily scores in
+`data/demo/ranker_scores.csv` (gitignored, ~38 MB). Later runs reuse the cache.
+
+Current result: the top-20 long-only book has Sharpe `0.42` versus `0.71` for
+the equal-weight index, with a worse max drawdown (`-53.6%` vs `-39.9%`). The
+top-30 book has a small positive annual excess return (`+0.57%`) but still a
+lower Sharpe (`0.48`) and worse drawdown. Mean IC is essentially zero. **The
+current ranker does not clear the bar for a buy list.** This is the baseline
+the graph features must beat.
+
+## Graph-feature ablation
+
+```bash
+cd ..
+make ablation
+
+# or tune it
+cd backend
+../venv/bin/python ablation.py --top 20 --every 21 --min-t 2.5
+../venv/bin/python ablation.py --refresh-graph   # rebuild graph features
+```
+
+It writes `data/demo/ablation.json` and `data/demo/ablation.md`. The graph
+features are monthly PageRank/lead/follow/degree values built from the trailing
+126 days and forward-filled. The cache is
+`data/demo/graph_features_*.csv` (gitignored, ~12 MB).
+
+Current first-pass result on the 100-name demo, `2023-03-21 → 2026-10-23`:
+
+| Model | Ann | Vol | Sharpe | Max DD | Excess vs EW | Hit | IC |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Baseline (classic) | 25.92% | 25.46% | 1.02 | -28.38% | -3.25% | 54.5% | +0.0051 |
+| Classic + graph | 30.56% | 26.20% | 1.17 | -27.73% | +1.39% | 45.5% | +0.0114 |
+| Graph only | 26.70% | 17.84% | 1.50 | -21.52% | -2.47% | 47.7% | +0.0060 |
+| Equal-weight index | 29.16% | 15.29% | 1.91 | -19.47% | — | — | — |
+
+The graph features improve the classic baseline, but the graph-augmented book
+still has higher volatility, a lower Sharpe, a worse drawdown, and a lower hit
+rate than equal-weight. Its raw annual excess is positive, which is why the
+banner calls out risk-adjusted failure rather than a raw-return failure. The
+graph-only book has the best model Sharpe and drawdown, but lower return and a
+negative excess return. The sample is short and the 100-name universe is a
+current liquidity snapshot, so this is a **screen, not a buy signal**. The next
+step is the same ablation on a point-in-time 592-name panel or a PIT top-100
+selected at each rebalance.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `app.py` | FastAPI app and endpoints |
+| `dashboard.html` | Single-file dashboard (no CDN, no build step) |
+| `build_demo.py` | Precomputes `data/demo/backtest.json` |
+| `build_demo_universe.py` | Selects the 100-name demo set and writes `data/demo/closes100.csv` |
+| `build_demo_assets.py` | Precomputes leaderboard snapshots + monthly rank history for the UI |
+| `recommend.py` | Long-only top-N backtest + candidate report |
+| `ablation.py` | Graph-feature ablation: baseline vs classic+graph vs graph-only |
+| `pagerank.py` | Directed lead-lag graph + PageRank score |
+| `formulas.py` | Indicators + PageRank power iteration |
+| `universe.py` | Point-in-time S&P 500 membership |
+| `prices.py` | Price cache with symbol-identity checks |
+| `panel.py` | Closes panel + membership mask + delistings |
+| `features.py` | Leak-free features + forward-return labels |
+| `backtest.py` | Walk-forward portfolio simulation + metrics |
+| `ranker.py` | LambdaRank baseline |
+
+## Caveats
+
+- `data/raw` and `data/panel` are gitignored (bulk data). The 10 fallback
+  tickers in `config.py` are committed.
+- The 100-name leaderboard is a **current liquidity snapshot**, not a
+  point-in-time membership screen: the 100 most liquid current S&P 500 members
+  by 126-day average dollar volume. The backtest remains point-in-time on the
+  592-name panel, but 191 unpriceable delistings are missing from that panel;
+  the resulting upward bias is not yet quantified.
+- The network graph shows only the top 30 names by PageRank; the leaderboard
+  table has all 100. `build_graph` is O(N² · lags) and not yet vectorized for
+  hundreds of names. Default leaderboard/history requests use precomputed
+  assets; a custom 100-name request is ~7s cold, then cached.
+- Sector colors and filters use current GICS labels from
+  `data/demo/sectors100.json`, not point-in-time sector membership.
+- `app.py` allows all CORS origins for local use; tighten before deploying.
+- The leaderboard is cached per parameter set. Restart the server after
+  refreshing prices, and rebuild `make demo-assets` so the default 1.5/2.5
+  views do not serve a stale snapshot.
+- The long-only report is a research gate, not a recommendation feed. It uses
+  the 592-name point-in-time panel and a 21-day rebalance; it does not yet
+  include graph features or a live paper-trading record.
+- The graph-feature ablation is a first screen on the current 100-name
+  liquidity snapshot. It is not a point-in-time universe and the sample starts
+  in 2021, so do not treat its ranking as a buy list.
