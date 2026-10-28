@@ -13,11 +13,11 @@ make demo          # build if needed, then serve on :8000
 Open <http://127.0.0.1:8000>. The page starts with a validation warning, then
 shows the 100-name PageRank leaderboard, an SVG lead-lag network (top 30),
 monthly rank movers, graph+classic research candidates, the graph-feature
-ablation, a causal-resilience beta panel, walk-forward baselines, and the
-architecture/roadmap panel. The panel includes a method map: causal resilience
-is a beta, while future link and diffusion are design-only heads. The table has
-search, role/sector filters, sorting, one-month rank change, row
-click/keyboard focus, and CSV export. See
+ablation, a causal-resilience beta panel, a future-link beta panel,
+walk-forward baselines, and the architecture/roadmap panel. The panel includes
+a method map: causal resilience and future link are betas, while diffusion is
+design-only. The table has search, role/sector filters, sorting, one-month rank
+change, row click/keyboard focus, and CSV export. See
 [`backend/README.md`](backend/README.md) for endpoints, data regeneration, and
 caveats.
 
@@ -27,6 +27,7 @@ For the long-only recommendation gate:
 make recommend   # top-20 monthly vs equal-weight; writes data/demo/recommendations.*
 make ablation    # baseline vs classic+graph vs graph-only on the 100-name demo
 make resilience  # market-shock exposure beta; writes data/demo/resilience.*
+make future-link # retention + formation link models; writes data/demo/future_link.*
 ```
 
 Current read: the 592-name top-20 book fails the buy-list gate. On the
@@ -36,6 +37,12 @@ equal-weight on Sharpe, volatility, drawdown, and hit rate. The first screen is
 in `data/demo/ablation.md`; it is not a validated buy list. The causal-resilience
 beta is in `data/demo/resilience.md`; it is a graph proxy, not identified
 causal effect.
+
+The future-link beta is in `data/demo/future_link.md`. Its formation model
+beats an Adamic-Adar baseline (AUC 0.59 vs 0.51, precision@E 7.6% vs 1.8%),
+while the retention model does **not** beat simply ranking current edge
+strength (AUC 0.68 vs 0.70). The forecast graph goes from 196 to 200 edges
+(91 kept, 109 new, 105 dropped) and is a topology forecast, not a buy list.
 
 ![dashboard](docs/dashboard.png)
 

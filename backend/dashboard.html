@@ -223,10 +223,41 @@
   .resilience-row .bar span { display: block; height: 100%; border-radius: 999px; }
   .resilience-row.resilient .bar span { background: var(--good); }
   .resilience-row.fragile .bar span { background: var(--bad); }
+  .resilience-row.rising .bar span { background: var(--good); }
+  .resilience-row.falling .bar span { background: var(--bad); }
   .resilience-row .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
   .resilience-row .beta { text-align: right; color: var(--muted); font-size: 10px; }
+  .future-validation {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0;
+  }
+  @media (max-width: 520px) { .future-validation { grid-template-columns: 1fr; } }
+  .future-metric {
+    border: 1px solid var(--border); background: var(--panel-2);
+    border-radius: 9px; padding: 7px 9px;
+  }
+  .future-metric .label {
+    color: var(--muted); font-size: 9px; text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .future-metric .value {
+    font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+  }
+  .future-metric .base { color: var(--muted); font-size: 10px; }
+  .future-tables {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 16px;
+  }
+  @media (max-width: 760px) { .future-tables { grid-template-columns: 1fr; } }
+  .future-table h3 {
+    color: var(--muted); font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.08em; margin: 0 0 6px;
+  }
+  .future-table table { font-size: 12px; }
+  .future-table td, .future-table th { padding: 6px 8px; }
+  .future-table .ticker { font-size: 12px; }
   .method-map .mm-built { fill: #0d1a14; stroke: #1f5b3a; }
   .method-map .mm-beta { fill: #0d2a2a; stroke: #1f5b5a; }
+  .method-map .mm-future { fill: #0d1a2a; stroke: #1f3b5b; }
   .method-map .mm-planned {
     fill: #0f151d; stroke: var(--border); stroke-dasharray: 6 4;
   }
@@ -252,6 +283,7 @@
     font-size: 8.5px; font-weight: 700; letter-spacing: 0.08em;
   }
   .method-map .mm-badge-beta { fill: #0d2a2a; stroke: #1f5b5a; }
+  .method-map .mm-badge-future { fill: #0d1a2a; stroke: #1f3b5b; }
   .method-map .mm-badge-planned { fill: var(--panel-2); stroke: var(--border); }
   .method-map .mm-chip-text { fill: var(--text); font-size: 10.5px; }
   .method-map .mm-gap { fill: #4b5d73; font-size: 14px; }
@@ -531,6 +563,35 @@
     </div>
   </section>
 
+  <section class="panel" id="future-link-panel">
+    <div class="panel-head">
+      <h2>Future link <span class="badge beta">beta</span></h2>
+      <div class="meta" id="future-link-meta">loading…</div>
+    </div>
+    <div class="resilience-grid">
+      <div class="resilience-method">
+        <p>
+          Walk-forward <b>retention</b> and <b>formation</b> models forecast the
+          next monthly lead-lag graph. Names whose centrality rises as links
+          form, and names that lose centrality as links break, are scored by
+          <b>Δ PageRank</b> between the current and predicted topologies.
+        </p>
+        <div class="resilience-steps">
+          <span>1 · Retention model</span>
+          <span>2 · Formation model</span>
+          <span>3 · Predicted graph</span>
+          <span>4 · Δ PageRank</span>
+        </div>
+        <div class="future-validation" id="future-link-validation"></div>
+        <p class="note" id="future-link-note"></p>
+      </div>
+      <div class="resilience-lists" id="future-link-lists">
+        <div class="loading">Loading future link…</div>
+      </div>
+    </div>
+    <div class="future-tables" id="future-link-tables"></div>
+  </section>
+
   <section class="panel">
     <div class="panel-head">
       <h2>592-name walk-forward baselines</h2>
@@ -555,12 +616,12 @@
       <div class="method-map-head">
         <span class="method-map-kicker">Research road map</span>
         <span class="method-map-title">Shared backbone → three method heads</span>
-        <span class="method-map-warning">Causal resilience beta · future heads design-only</span>
+        <span class="method-map-warning">Causal resilience beta · future link beta · diffusion design-only</span>
       </div>
       <div class="method-map-scroll">
         <svg aria-labelledby="method-map-title method-map-desc" role="img" viewBox="0 0 1120 460">
-          <title id="method-map-title">Causal resilience beta, future link, and diffusion heads</title>
-          <desc id="method-map-desc">The implemented shared backbone feeds three research heads. Causal resilience is a beta graph proxy; future link and diffusion are design-only. They feed a target ensemble that is not implemented.</desc>
+          <title id="method-map-title">Causal resilience beta, future link beta, and diffusion head</title>
+          <desc id="method-map-desc">The implemented shared backbone feeds three research heads. Causal resilience and future link are beta graph proxies; diffusion is design-only. They feed a target ensemble that is not implemented.</desc>
 
           <rect class="mm-built" height="92" rx="12" width="1096" x="12" y="8"></rect>
           <text class="mm-kicker" x="30" y="27">SHARED BACKBONE · IMPLEMENTED</text>
@@ -619,19 +680,19 @@
           <rect class="mm-pill" height="28" rx="7" width="312" x="32" y="309"></rect>
           <text class="mm-pill-text" text-anchor="middle" x="188" y="327">Resilience score</text>
 
-          <rect class="mm-planned" height="220" rx="12" width="352" x="384" y="130"></rect>
+          <rect class="mm-future" height="220" rx="12" width="352" x="384" y="130"></rect>
           <rect fill="#93c5fd" height="220" rx="2" width="4" x="384" y="130"></rect>
           <text class="mm-title" x="404" y="158">Future link</text>
-          <rect class="mm-badge-planned" height="20" rx="10" width="62" x="654" y="142"></rect>
-          <text class="mm-badge-text" fill="#8b9bb0" text-anchor="middle" x="685" y="156">PLANNED</text>
-          <text class="mm-detail" x="404" y="178">Centrality delta / historical link prediction</text>
+          <rect class="mm-badge-future" height="20" rx="10" width="44" x="672" y="142"></rect>
+          <text class="mm-badge-text" fill="#93c5fd" text-anchor="middle" x="694" y="156">BETA</text>
+          <text class="mm-detail" x="404" y="178">Retention + formation link models</text>
 
           <rect class="mm-pill" height="28" rx="7" width="312" x="404" y="195"></rect>
           <text class="mm-pill-text" text-anchor="middle" x="560" y="213">Current graph</text>
           <path class="mm-arrow" d="M560 223 V228"></path>
           <path class="mm-arrow-head" d="M557 227 L560 232 L563 227 Z"></path>
           <rect class="mm-pill" height="28" rx="7" width="312" x="404" y="233"></rect>
-          <text class="mm-pill-text" text-anchor="middle" x="560" y="251">Link prediction</text>
+          <text class="mm-pill-text" text-anchor="middle" x="560" y="251">Retention + formation</text>
           <path class="mm-arrow" d="M560 261 V266"></path>
           <path class="mm-arrow-head" d="M557 265 L560 270 L563 265 Z"></path>
           <rect class="mm-pill" height="28" rx="7" width="312" x="404" y="271"></rect>
@@ -679,9 +740,10 @@
         </svg>
       </div>
       <p class="method-map-note">
-        Causal resilience is a beta graph proxy. Future link and diffusion are
-        still design-only, and the target ensemble is not implemented — the
-        demo ranks with the built backbone plus the resilience beta.
+        Causal resilience and future link are beta graph proxies with their own
+        validation panels. Diffusion is still design-only, and the target
+        ensemble is not implemented — the demo ranks with the built backbone
+        plus the two beta heads.
       </p>
     </div>
     <div class="next-up">
@@ -742,6 +804,7 @@ const state = {
   ablation: null,
   recommendations: null,
   resilience: null,
+  futureLink: null,
   sectors: {},
   colorBy: "role",
   showAllLabels: false,
@@ -815,7 +878,7 @@ function currentRanks() {
 }
 
 function lastHistory(ticker) {
-  const history = state.history;
+  const { history } = state;
   if (!history || !history.ranks || !history.ranks[ticker]) return null;
   const values = history.ranks[ticker];
   for (let index = values.length - 1; index >= 0; index -= 1) {
@@ -842,20 +905,19 @@ function renderBanner() {
   const metricsBox = document.getElementById("validation-metrics");
   const foot = document.getElementById("validation-foot");
   const metrics = [];
-  const rec = state.recommendations;
+  const { recommendations: rec } = state;
   if (rec && rec.backtest && rec.backtest.strategy) {
-    const strategy = rec.backtest.strategy;
-    const benchmark = rec.backtest.benchmark;
+    const { strategy, benchmark } = rec.backtest;
     metrics.push(
       `592-name top-${rec.top_n} gate: Sharpe ${fmtNum(strategy.sharpe)} vs EW ${fmtNum(
         benchmark.sharpe
       )} · excess ${signedPct(rec.backtest.excess_ann)}`
     );
   }
-  const ablation = state.ablation;
+  const { ablation } = state;
   if (ablation && ablation.models && ablation.models.graph_augmented) {
-    const graph = ablation.models.graph_augmented;
-    const benchmark = ablation.benchmark;
+    const { graph_augmented: graph } = ablation.models;
+    const { benchmark } = ablation;
     metrics.push(
       `100-name graph+classic: Sharpe ${fmtNum(graph.strategy.sharpe)} vs EW ${fmtNum(
         benchmark.sharpe
@@ -867,14 +929,20 @@ function renderBanner() {
       `resilience beta: ${state.resilience.most_resilient[0].ticker} most resilient · ${state.resilience.most_fragile[0].ticker} most fragile`
     );
   }
+  if (state.futureLink?.most_rising?.length) {
+    metrics.push(
+      `future link beta: ${state.futureLink.most_rising[0].ticker} rising · ${state.futureLink.most_falling[0].ticker} falling`
+    );
+  }
   if (!metrics.length) {
-    metrics.push("Validation reports unavailable; run `make recommend`, `make ablation`, and `make resilience`.");
+    metrics.push("Validation reports unavailable; run `make recommend`, `make ablation`, `make resilience`, and `make future-link`.");
   }
   metricsBox.replaceChildren(...metrics.map((metric) => el("span", {}, metric)));
   const bits = [];
   if (state.leaderboard) bits.push(`graph ${state.leaderboard.as_of}`);
   if (ablation?.latest) bits.push(`model ${ablation.latest.as_of}`);
   if (state.resilience) bits.push(`resilience ${state.resilience.as_of}`);
+  if (state.futureLink) bits.push(`future link ${state.futureLink.as_of}`);
   if (rec?.as_of) bits.push(`long-only ${rec.as_of}`);
   bits.push("191 unpriceable delistings are an unresolved bias");
   foot.textContent = bits.join(" · ");
@@ -903,7 +971,7 @@ function renderAblation() {
   for (const key of ["baseline", "graph_augmented", "graph_only"]) {
     const model = data.models[key];
     if (!model) continue;
-    const strategy = model.strategy;
+    const { strategy } = model;
     rows.push(
       el("tr", { class: key === "graph_augmented" ? "highlight" : "" }, [
         el("td", { class: "ticker" }, labels[key]),
@@ -917,7 +985,7 @@ function renderAblation() {
       ])
     );
   }
-  const benchmark = data.benchmark;
+  const { benchmark } = data;
   if (benchmark) {
     rows.push(
       el("tr", {}, [
@@ -1063,6 +1131,147 @@ function renderResilience() {
   note.textContent = `${data.caveat} Beta/exposure correlation ${fmtNum(data.beta_exposure_corr)}.`;
 }
 
+function renderFutureLink() {
+  const box = document.getElementById("future-link-lists");
+  const meta = document.getElementById("future-link-meta");
+  const note = document.getElementById("future-link-note");
+  const validationBox = document.getElementById("future-link-validation");
+  const tables = document.getElementById("future-link-tables");
+  const data = state.futureLink;
+  if (!data || !data.scores) {
+    meta.textContent = "unavailable";
+    box.replaceChildren(
+      el("div", { class: "error" }, "Future link unavailable; run `make future-link`.")
+    );
+    note.textContent = "";
+    validationBox.replaceChildren();
+    tables.replaceChildren();
+    return;
+  }
+
+  const { validation } = data;
+  meta.textContent =
+    `${data.universe} names · ${data.as_of} · ${data.current_edges} → ${data.predicted_edges} edges · ` +
+    `retention AUC ${fmtNum(validation.retention_auc_mean)} / formation ${fmtNum(validation.formation_auc_mean)}`;
+
+  const metric = (label, value, baseline) =>
+    el("div", { class: "future-metric" }, [
+      el("div", { class: "label" }, label),
+      el("div", { class: "value" }, value),
+      el("div", { class: "base" }, baseline),
+    ]);
+  validationBox.replaceChildren(
+    metric(
+      "Retention AUC",
+      fmtNum(validation.retention_auc_mean),
+      `persistence ${fmtNum(validation.retention_baseline_auc_mean)}`
+    ),
+    metric(
+      "Formation AUC",
+      fmtNum(validation.formation_auc_mean),
+      `Adamic-Adar ${fmtNum(validation.formation_baseline_auc_mean)}`
+    ),
+    metric(
+      "Formation precision@E",
+      fmtPct(validation.formation_precision_at_e_mean),
+      `Adamic-Adar ${fmtPct(validation.formation_baseline_precision_at_e_mean)}`
+    ),
+    metric(
+      "Graph edges",
+      `${data.current_edges} → ${data.predicted_edges}`,
+      `${data.kept_edges} kept · ${data.predicted_new_edges} new · ${data.predicted_lost_edges} dropped`
+    )
+  );
+
+  const maxDelta = Math.max(...data.scores.map((row) => Math.abs(row.delta)), 1e-9);
+  const list = (title, rows, className, rankKey) => {
+    const items = rows.map((row) => {
+      const width = Math.max(2, (Math.abs(row.delta) / maxDelta) * 100);
+      const button = el(
+        "button",
+        {
+          class: `resilience-row ${className}`,
+          type: "button",
+          title: `Rank ${row.rank_now} → ${row.rank_future}; Δ ${fmtNum(row.delta_pp, 3)} pp`,
+          "aria-label": `${row.ticker}, delta PageRank ${fmtNum(row.delta_pp, 3)} points`,
+        },
+        [
+          el("span", { class: "rank" }, String(row[rankKey])),
+          el("span", { class: "res-ticker" }, [
+            el("span", {
+              class: "sector-dot",
+              style: `background:${sectorColor(row.ticker)}`,
+              title: sectorOf(row.ticker),
+            }),
+            row.ticker,
+          ]),
+          el("span", { class: "bar" }, el("span", { style: `width:${width.toFixed(1)}%` })),
+          el("span", { class: "num" }, `${row.delta_pp >= 0 ? "+" : ""}${fmtNum(row.delta_pp, 2)} pp`),
+          el("span", { class: "beta" }, `${row.rank_change >= 0 ? "+" : ""}${row.rank_change}`),
+        ]
+      );
+      button.addEventListener("click", () => focusTicker(row.ticker));
+      return button;
+    });
+    return el("div", { class: "resilience-list" }, [el("h3", {}, title), ...items]);
+  };
+  box.replaceChildren(
+    list("Rising Δ PageRank", data.most_rising, "rising", "rise_rank"),
+    list("Falling Δ PageRank", data.most_falling, "falling", "fall_rank")
+  );
+
+  note.textContent =
+    `${data.caveat} Retention AUC ${fmtNum(validation.retention_auc_mean)} vs ` +
+    `persistence ${fmtNum(validation.retention_baseline_auc_mean)}; formation AUC ` +
+    `${fmtNum(validation.formation_auc_mean)} vs Adamic-Adar ` +
+    `${fmtNum(validation.formation_baseline_auc_mean)}.`;
+
+  const scoreMap = new Map(data.scores.map((row) => [row.ticker, row]));
+  const emptyRow = (width, text) =>
+    el("tr", {}, [el("td", { colspan: String(width), class: "meta" }, text)]);
+  const table = (title, headers, rows, emptyText) =>
+    el("div", { class: "future-table" }, [
+      el("h3", {}, title),
+      el("div", { class: "table-scroll" }, [
+        el("table", {}, [
+          el("thead", {}, [el("tr", {}, headers.map((header) => el("th", {}, header)))]),
+          el("tbody", {}, rows.length ? rows : [emptyRow(headers.length, emptyText)]),
+        ]),
+      ]),
+    ]);
+
+  const newLinkRows = (data.top_new_links || []).map((row) =>
+    el("tr", {}, [
+      el("td", {}, el("span", { class: "ticker" }, row.follower)),
+      el("td", {}, el("span", { class: "ticker" }, row.leader)),
+      el("td", { class: "num" }, fmtPct(row.probability)),
+      el("td", { class: "num" }, String(row.leader_rank ?? scoreMap.get(row.leader)?.rank_now ?? "—")),
+    ])
+  );
+  const riskRows = (data.links_at_risk || []).map((row) =>
+    el("tr", {}, [
+      el("td", {}, el("span", { class: "ticker" }, row.follower)),
+      el("td", {}, el("span", { class: "ticker" }, row.leader)),
+      el("td", { class: "num" }, fmtPct(row.probability)),
+      el("td", { class: "num" }, fmtNum(row.weight, 3)),
+    ])
+  );
+  tables.replaceChildren(
+    table(
+      "Top predicted new links",
+      ["Follower", "Leader", "Formation p", "Leader rank"],
+      newLinkRows,
+      "No new links in the forecast."
+    ),
+    table(
+      "Current links most at risk",
+      ["Follower", "Leader", "Retention p", "Weight"],
+      riskRows,
+      "No current links were dropped."
+    )
+  );
+}
+
 function renderMovers() {
   const box = document.getElementById("movers");
   const meta = document.getElementById("movers-meta");
@@ -1116,7 +1325,7 @@ function renderMovers() {
 }
 
 function renderLeaderboard(data) {
-  const top = data.scores[0];
+  const [top] = data.scores;
   const cards = [
     ["As of", data.as_of],
     ["Universe", `${data.universe.length} names`],
@@ -1386,7 +1595,7 @@ function layoutNetwork(nodes, edges, width, height) {
 }
 
 function rankSparkline(ticker, currentRank) {
-  const history = state.history;
+  const { history } = state;
   const values = history?.ranks?.[ticker];
   if (!values) return el("div", { class: "focus-line" }, "No monthly rank history.");
   const clean = values.filter((value) => value != null);
@@ -2017,6 +2226,7 @@ async function main() {
     recommendations,
     sectors,
     resilience,
+    futureLink,
   ] = await Promise.all([
     getJSON("/api/backtest").catch((error) => ({ error: error.message })),
     getJSON("/api/architecture").catch((error) => ({ error: error.message })),
@@ -2024,16 +2234,19 @@ async function main() {
     getJSON("/api/recommendations").catch((error) => ({ error: error.message })),
     getJSON("/api/sectors").catch((error) => ({ error: error.message })),
     getJSON("/api/resilience").catch((error) => ({ error: error.message })),
+    getJSON("/api/future-link").catch((error) => ({ error: error.message })),
   ]);
   state.ablation = ablation.error ? null : ablation;
   state.recommendations = recommendations.error ? null : recommendations;
   state.resilience = resilience.error ? null : resilience;
+  state.futureLink = futureLink.error ? null : futureLink;
   state.sectors = sectors.error ? {} : sectors;
   buildModelMaps();
   populateSectorFilter();
   renderBanner();
   renderAblation();
   renderResilience();
+  renderFutureLink();
   if (architecture.error) {
     document.getElementById("pipeline").replaceChildren(
       el("div", { class: "error" }, `Architecture unavailable: ${architecture.error}`)

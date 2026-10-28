@@ -49,8 +49,8 @@ make demo-assets
 ```
 
 If the leaderboard assets are missing, `/api/leaderboard` computes on demand
-(the first cold graph is ~7s); `/api/history` returns 503 until the history
-assets are built.
+(the first cold graph is under a second for 100 names); `/api/history` returns
+503 until the history assets are built.
 
 If `closes100.csv` is missing, the app falls back to the original 10-name set
 in `config.py`.
@@ -59,7 +59,7 @@ in `config.py`.
 
 | Endpoint | What it returns |
 |---|---|
-| `GET /` | Self-contained dashboard (banner, network, 100-name table, movers, candidates, ablation, resilience, backtest) |
+| `GET /` | Self-contained dashboard (banner, network, 100-name table, movers, candidates, ablation, resilience, future link, backtest) |
 | `GET /api/leaderboard` | PageRank scores, lead/follow strength, rank contributors, directed edges |
 | `GET /api/history` | Monthly PageRank rank history for the 1.5 or 2.5 graph |
 | `GET /api/sectors` | Current GICS sector labels for the demo universe |
@@ -67,6 +67,7 @@ in `config.py`.
 | `GET /api/recommendations` | 592-name top-N long-only gate and candidates |
 | `GET /api/ablation` | 100-name graph-feature ablation and latest model scores |
 | `GET /api/resilience` | Causal-resilience beta: market-shock exposure and resilient/fragile names |
+| `GET /api/future-link` | Future-link beta: retention/formation validation, predicted graph, Δ PageRank |
 | `GET /api/architecture` | Built / next / planned status for the shared backbone and three heads |
 | `GET /api/health` | Data/artifact availability |
 | `GET /analyze` | Last close and row count for a ticker list |
@@ -112,6 +113,12 @@ curl 'http://127.0.0.1:8000/api/leaderboard?min_t=1.5'
   reaches a stock is its shock exposure; lower exposure is more resilient.
   Shows the most resilient and most fragile names with beta and exposure. This
   is a graph proxy, not identified causal effect.
+- **Future link (beta):** walk-forward retention and formation models forecast
+  the next monthly lead-lag graph. The dashboard shows the predicted graph's
+  edge counts, the names with the largest rising/falling Δ PageRank, the top
+  predicted new links, and the current links most at risk. Retention is still
+  a persistence problem; the formation model is where structural features add
+  value. This is a topology forecast, not a buy list.
 - **Backtest:** walk-forward, point-in-time, net of 5 bps turnover cost, on
   the 592-name panel. Rows are equal-weight, momentum, random, and LambdaRank.
   This is a separate universe from the 100-name leaderboard snapshot.
@@ -221,6 +228,54 @@ This is a **graph proxy, not causal identification**. The lead-lag graph is
 correlational, the shock seed is a beta approximation, and there is no
 DAG/do-calculus estimate here. Treat it as a research ranking, not a buy list.
 
+## Future-link beta
+
+```bash
+cd ..
+make future-link
+
+# or tune it
+cd backend
+../venv/bin/python future_link.py --min-t 2.5 --top 10 --every 21
+```
+
+It writes `data/demo/future_link.json` and `data/demo/future_link.md`. The
+method is:
+
+1. Build the trailing 126-day lead-lag graph at monthly anchors.
+2. Label two walk-forward tasks between consecutive snapshots:
+   **retention** (which current edges survive) and **formation** (which
+   currently absent pairs become edges).
+3. Fit L2 logistic models on structural features: current lead strength,
+   persistence over recent snapshots, degrees, common-leader/follower
+   overlap, Adamic-Adar, two-hop paths, and PageRank.
+4. Train on all observed transitions and select the next graph with the
+   historical median retention/formation counts, keeping `top_k` leaders per
+   follower.
+5. Δ PageRank = PageRank(predicted graph) − PageRank(current graph), with both
+   graphs treated as unweighted topologies.
+
+Current result on the 100-name demo, `2026-10-23`, 55 monthly snapshots and 54
+transitions:
+
+| Task | Metric | Model | Baseline |
+|---|---|---:|---:|
+| Retention | ROC AUC | 0.680 | 0.698 (current strength) |
+| Retention | Precision @ E | 0.597 | 0.613 (current strength) |
+| Formation | ROC AUC | 0.589 | 0.513 (Adamic-Adar) |
+| Formation | Precision @ E | 0.076 | 0.018 (Adamic-Adar) |
+
+Formation is where the structural model adds value (4.2× the Adamic-Adar
+precision). Retention does **not** beat a simple ranking by current edge
+strength, so the persistence baseline remains the one to beat. The forecast
+graph has 200 edges: 91 kept, 109 new, and 105 dropped. The strongest rising
+Δ PageRank names are NOW, ADBE, and KO; the weakest are SCHW, LLY, and SNPS.
+
+This is a **topology forecast, not a validated signal**. Validation windows
+overlap by 105 days, so next-month links are highly persistent and the task is
+easier than an independent out-of-sample test. The universe is a current
+liquidity snapshot and the lead-lag graph is correlational.
+
 ## Files
 
 | File | Purpose |
@@ -233,7 +288,8 @@ DAG/do-calculus estimate here. Treat it as a research ranking, not a buy list.
 | `recommend.py` | Long-only top-N backtest + candidate report |
 | `ablation.py` | Graph-feature ablation: baseline vs classic+graph vs graph-only |
 | `resilience.py` | Causal-resilience beta: market-shock exposure on the lead-lag graph |
-| `pagerank.py` | Directed lead-lag graph + PageRank score |
+| `future_link.py` | Future-link beta: retention + formation link models and Δ PageRank |
+| `pagerank.py` | Directed lead-lag graph + PageRank score (vectorized lag correlations) |
 | `formulas.py` | Indicators + PageRank power iteration |
 | `universe.py` | Point-in-time S&P 500 membership |
 | `prices.py` | Price cache with symbol-identity checks |
@@ -252,9 +308,9 @@ DAG/do-calculus estimate here. Treat it as a research ranking, not a buy list.
   592-name panel, but 191 unpriceable delistings are missing from that panel;
   the resulting upward bias is not yet quantified.
 - The network graph shows only the top 30 names by PageRank; the leaderboard
-  table has all 100. `build_graph` is O(N² · lags) and not yet vectorized for
-  hundreds of names. Default leaderboard/history requests use precomputed
-  assets; a custom 100-name request is ~7s cold, then cached.
+  table has all 100. `build_graph` now computes the lag correlations with one
+  matrix product per lag, which is ~0.3s for 100 names; default
+  leaderboard/history requests still use precomputed assets.
 - Sector colors and filters use current GICS labels from
   `data/demo/sectors100.json`, not point-in-time sector membership.
 - `app.py` allows all CORS origins for local use; tighten before deploying.
@@ -271,3 +327,7 @@ DAG/do-calculus estimate here. Treat it as a research ranking, not a buy list.
   The lead-lag graph is correlational, the market-shock seed is a beta
   approximation, and the exposure ranking has not been validated on a
   point-in-time panel or against a real shock event.
+- Future link is a beta topology forecast. The retention model does not beat
+  persistence, the formation model has modest ranking power (AUC 0.59), and
+  the 105-day overlap between training and target windows makes validation
+  optimistic. It has not been tested on a point-in-time panel or paper-traded.

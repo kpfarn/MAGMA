@@ -1,11 +1,12 @@
 PY ?= venv/bin/python
 
-.PHONY: demo backtest backtest-fast serve pagerank universe100 recommend ablation resilience demo-assets
+.PHONY: demo backtest backtest-fast serve pagerank universe100 recommend ablation resilience future-link demo-assets
 
-# One command: build the cached backtest/resilience if needed, then serve the dashboard.
+# One command: build the cached reports if needed, then serve the dashboard.
 demo:
 	@test -f data/demo/backtest.json || $(MAKE) backtest
 	@test -f data/demo/resilience.json || $(MAKE) resilience
+	@test -f data/demo/future_link.json || $(MAKE) future-link
 	cd backend && ../$(PY) -m uvicorn app:app --reload
 
 # Full precompute including LambdaRank (~4 min).
@@ -37,6 +38,10 @@ ablation:
 # Causal-resilience beta: market-shock exposure on the lead-lag graph.
 resilience:
 	cd backend && ../$(PY) resilience.py
+
+# Future-link beta: retention + formation models and Δ PageRank.
+future-link:
+	cd backend && ../$(PY) future_link.py
 
 # Precompute leaderboard snapshots + monthly rank history for the dashboard.
 demo-assets:

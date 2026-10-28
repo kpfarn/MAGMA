@@ -32,4 +32,13 @@ DONE  Causal-resilience beta: beta-weighted market-shock seed -> reverse lead-la
       most resilient COP/MCK/TMUS/MA; most fragile WDC/ABT/ORCL/NXPI
       panel + /api/resilience + make resilience; graph proxy, not causal ID
       next: validate on PIT panel / real shock events before trusting it
+DONE  Future-link beta: walk-forward retention + formation models -> next graph -> dPageRank
+      55 monthly snapshots / 54 transitions, 2026-10-23, 100 names
+      retention AUC 0.680 vs persistence 0.698 (model loses; persistence is the bar)
+      formation AUC 0.589 vs Adamic-Adar 0.513; precision@E 7.6% vs 1.8%
+      forecast graph 196 -> 200 edges (91 kept, 109 new, 105 dropped)
+      rising NOW/ADBE/KO; falling SCHW/LLY/SNPS
+      panel + /api/future-link + make future-link; topology forecast, not a buy list
+      next: scale to PIT panel, add link-weight prediction, test a formation-aware ranker
+TODO  Diffusion head: directed cascade / return-distribution confidence
 TODO  Chatbot tool -> leaderboard UI (optional; standalone dashboard already works)

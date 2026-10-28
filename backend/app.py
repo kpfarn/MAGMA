@@ -231,6 +231,7 @@ def api_index() -> dict:
         "recommendations": "/api/recommendations",
         "ablation": "/api/ablation",
         "resilience": "/api/resilience",
+        "future_link": "/api/future-link",
         "architecture": "/api/architecture",
     }
 
@@ -271,8 +272,8 @@ ARCHITECTURE = {
         },
         {
             "name": "Future link",
-            "status": "planned",
-            "detail": "Centrality delta / historical link prediction",
+            "status": "beta",
+            "detail": "Retention + formation link models → predicted graph → Δ PageRank",
         },
         {
             "name": "Diffusion",
@@ -286,6 +287,8 @@ ARCHITECTURE = {
         {"name": "10-K / transcripts", "status": "planned"},
     ],
     "next": [
+        "Future-link beta is live (see data/demo/future_link.md); "
+        "formation beats Adamic-Adar, retention does not beat current edge weight yet",
         "Causal-resilience beta is live (see data/demo/resilience.md); validate it on a PIT panel",
         "First 100-name graph ablation done (see data/demo/ablation.md)",
         "Scale to a point-in-time 592-name panel or PIT top-100 per rebalance",
@@ -311,7 +314,8 @@ async def not_found(request: Request, _exc):
                 "detail": "Not Found",
                 "endpoints": [
                     "/", "/api/health", "/api/leaderboard", "/api/backtest",
-                    "/api/architecture", "/docs",
+                    "/api/resilience", "/api/future-link", "/api/architecture",
+                    "/docs",
                 ],
             },
         )
@@ -341,6 +345,7 @@ def health() -> dict:
         "backtest": os.path.exists(os.path.join(DEMO, "backtest.json")),
         "ablation": os.path.exists(os.path.join(DEMO, "ablation.json")),
         "resilience": os.path.exists(os.path.join(DEMO, "resilience.json")),
+        "future_link": os.path.exists(os.path.join(DEMO, "future_link.json")),
     }
 
 
@@ -359,7 +364,7 @@ def api_leaderboard(
     min_t: float = 2.5,
 ) -> dict:
     # Default demo requests can be served from the precomputed assets, so a
-    # fresh server does not spend 7-9 seconds building the graph on first load.
+    # fresh server does not rebuild the graph on first load.
     if tickers is None and (window, max_lag, top_k, margin) == (126, 3, 3, 0.05):
         path = os.path.join(DEMO, f"leaderboard_{min_t:g}.json")
         if os.path.exists(path):
@@ -427,6 +432,14 @@ def api_resilience() -> dict:
     return _demo_json(
         "resilience.json",
         "resilience.json missing; run `make resilience`",
+    )
+
+
+@app.get("/api/future-link")
+def api_future_link() -> dict:
+    return _demo_json(
+        "future_link.json",
+        "future_link.json missing; run `make future-link`",
     )
 
 

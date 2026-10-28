@@ -12,6 +12,9 @@
   "files": {
     "includes": [
       "**/*",
+      // Standalone Python-demo dashboard with inline HTML/CSS/JS; the
+      // Next.js/React lint rules do not apply to it.
+      "!backend/dashboard.html",
       "!components/ai-elements",
       "!components/elements",
       "!components/ui",
