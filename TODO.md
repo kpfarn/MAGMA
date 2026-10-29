@@ -40,5 +40,9 @@ DONE  Future-link beta: walk-forward retention + formation models -> next graph 
       rising NOW/ADBE/KO; falling SCHW/LLY/SNPS
       panel + /api/future-link + make future-link; topology forecast, not a buy list
       next: scale to PIT panel, add link-weight prediction, test a formation-aware ranker
-TODO  Diffusion head: directed cascade / return-distribution confidence
+DONE  Diffusion beta: 20 shock scenarios -> directed cascade -> return distribution -> confidence
+      100-name demo 2026-10-23: 196 edges, 20 shock days, 3-hop cascade, direct/diffused SNR corr +0.66
+      highest confidence MPC/VLO/TMO/AMGN; lowest SNPS/META/COP/APH
+      panel + /api/diffusion + make diffusion; scenario proxy, not a calibrated forecast
+      next: test the three-head ensemble on the PIT panel
 TODO  Chatbot tool -> leaderboard UI (optional; standalone dashboard already works)

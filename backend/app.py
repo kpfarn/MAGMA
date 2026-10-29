@@ -232,6 +232,7 @@ def api_index() -> dict:
         "ablation": "/api/ablation",
         "resilience": "/api/resilience",
         "future_link": "/api/future-link",
+        "diffusion": "/api/diffusion",
         "architecture": "/api/architecture",
     }
 
@@ -277,8 +278,8 @@ ARCHITECTURE = {
         },
         {
             "name": "Diffusion",
-            "status": "planned",
-            "detail": "Directed cascade on the graph",
+            "status": "beta",
+            "detail": "20 shock scenarios → directed cascade → return distribution → confidence",
         },
     ],
     "sources": [
@@ -287,6 +288,7 @@ ARCHITECTURE = {
         {"name": "10-K / transcripts", "status": "planned"},
     ],
     "next": [
+        "Diffusion beta is live (see data/demo/diffusion.md); 20 shock scenarios → directed cascade → confidence score",
         "Future-link beta is live (see data/demo/future_link.md); "
         "formation beats Adamic-Adar, retention does not beat current edge weight yet",
         "Causal-resilience beta is live (see data/demo/resilience.md); validate it on a PIT panel",
@@ -314,8 +316,8 @@ async def not_found(request: Request, _exc):
                 "detail": "Not Found",
                 "endpoints": [
                     "/", "/api/health", "/api/leaderboard", "/api/backtest",
-                    "/api/resilience", "/api/future-link", "/api/architecture",
-                    "/docs",
+                    "/api/resilience", "/api/future-link", "/api/diffusion",
+                    "/api/architecture", "/docs",
                 ],
             },
         )
@@ -346,6 +348,7 @@ def health() -> dict:
         "ablation": os.path.exists(os.path.join(DEMO, "ablation.json")),
         "resilience": os.path.exists(os.path.join(DEMO, "resilience.json")),
         "future_link": os.path.exists(os.path.join(DEMO, "future_link.json")),
+        "diffusion": os.path.exists(os.path.join(DEMO, "diffusion.json")),
     }
 
 
@@ -440,6 +443,14 @@ def api_future_link() -> dict:
     return _demo_json(
         "future_link.json",
         "future_link.json missing; run `make future-link`",
+    )
+
+
+@app.get("/api/diffusion")
+def api_diffusion() -> dict:
+    return _demo_json(
+        "diffusion.json",
+        "diffusion.json missing; run `make diffusion`",
     )
 
 

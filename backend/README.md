@@ -59,7 +59,7 @@ in `config.py`.
 
 | Endpoint | What it returns |
 |---|---|
-| `GET /` | Self-contained dashboard (banner, network, 100-name table, movers, candidates, ablation, resilience, future link, backtest) |
+| `GET /` | Self-contained dashboard (banner, network, 100-name table, movers, candidates, ablation, resilience, future link, diffusion, backtest) |
 | `GET /api/leaderboard` | PageRank scores, lead/follow strength, rank contributors, directed edges |
 | `GET /api/history` | Monthly PageRank rank history for the 1.5 or 2.5 graph |
 | `GET /api/sectors` | Current GICS sector labels for the demo universe |
@@ -68,6 +68,7 @@ in `config.py`.
 | `GET /api/ablation` | 100-name graph-feature ablation and latest model scores |
 | `GET /api/resilience` | Causal-resilience beta: market-shock exposure and resilient/fragile names |
 | `GET /api/future-link` | Future-link beta: retention/formation validation, predicted graph, Δ PageRank |
+| `GET /api/diffusion` | Diffusion beta: 20 shock scenarios, directed cascade, confidence scores |
 | `GET /api/architecture` | Built / next / planned status for the shared backbone and three heads |
 | `GET /api/health` | Data/artifact availability |
 | `GET /analyze` | Last close and row count for a ticker list |
@@ -119,13 +120,18 @@ curl 'http://127.0.0.1:8000/api/leaderboard?min_t=1.5'
   predicted new links, and the current links most at risk. Retention is still
   a persistence problem; the formation model is where structural features add
   value. This is a topology forecast, not a buy list.
+- **Diffusion (beta):** the 20 largest cross-sectional shock days in the
+  trailing window are propagated over the reverse lead-lag graph (`leader →
+  follower`) across `max_lag` hops. Each stock's 20-scenario return
+  distribution is summarized into a diffusion confidence score. Shows the
+  highest- and lowest-confidence names with mean diffused return.
 - **Backtest:** walk-forward, point-in-time, net of 5 bps turnover cost, on
   the 592-name panel. Rows are equal-weight, momentum, random, and LambdaRank.
   This is a separate universe from the 100-name leaderboard snapshot.
 - **Architecture:** `/api/architecture` drives the built/next/planned panel.
-  The shared backbone is done; causal resilience is a beta graph proxy; future
-  link and diffusion are design-only. The panel includes a method map that
-  shows the intended flow for all three heads.
+  The shared backbone is done and all three research heads (causal resilience,
+  future link, diffusion) are in beta. The panel includes a method map that
+  shows the flow for all three heads and the target ensemble.
 - **Not shown:** a production PageRank strategy. The PageRank module is a
   snapshot/primitive; the first 100-name graph-feature ablation is below, but
   the full point-in-time 592-name ablation is still the next research step.
@@ -276,6 +282,35 @@ overlap by 105 days, so next-month links are highly persistent and the task is
 easier than an independent out-of-sample test. The universe is a current
 liquidity snapshot and the lead-lag graph is correlational.
 
+## Diffusion beta
+
+```bash
+cd ..
+make diffusion
+
+# or tune it
+cd backend
+../venv/bin/python diffusion.py --min-t 2.5 --scenarios 20 --top 10
+```
+
+It writes `data/demo/diffusion.json` and `data/demo/diffusion.md`. The method
+is:
+
+1. Build the trailing 126-day lead-lag graph.
+2. Select the 20 largest cross-sectional return shock days (by L2 norm) in
+   that window.
+3. Propagate each shock vector across the reverse lead-lag graph (`leader →
+   follower`) for `max_lag` hops with geometric decay (`decay=0.5`), blending
+   the direct shock and the multi-hop network cascade (`alpha=0.65`).
+4. Summarize each stock's 20-scenario return distribution into a `[0, 1]`
+   diffusion confidence score combining signal-to-noise and positive-scenario
+   hit rate.
+
+Current snapshot on the 100-name demo, `2026-10-23`: 196 directed edges, 20
+shock scenarios, and a direct/diffused SNR correlation of `+0.66`. Highest
+confidence names are MPC, VLO, TMO, and AMGN; lowest are SNPS, META, COP, and
+APH.
+
 ## Files
 
 | File | Purpose |
@@ -289,6 +324,7 @@ liquidity snapshot and the lead-lag graph is correlational.
 | `ablation.py` | Graph-feature ablation: baseline vs classic+graph vs graph-only |
 | `resilience.py` | Causal-resilience beta: market-shock exposure on the lead-lag graph |
 | `future_link.py` | Future-link beta: retention + formation link models and Δ PageRank |
+| `diffusion.py` | Diffusion beta: 20 shock scenarios, directed cascade, confidence score |
 | `pagerank.py` | Directed lead-lag graph + PageRank score (vectorized lag correlations) |
 | `formulas.py` | Indicators + PageRank power iteration |
 | `universe.py` | Point-in-time S&P 500 membership |
@@ -331,3 +367,7 @@ liquidity snapshot and the lead-lag graph is correlational.
   persistence, the formation model has modest ranking power (AUC 0.59), and
   the 105-day overlap between training and target windows makes validation
   optimistic. It has not been tested on a point-in-time panel or paper-traded.
+- Diffusion is a beta scenario-cascade proxy, not a calibrated return
+  distribution. The 20 shock scenarios come from the same trailing window as
+  the graph, and the confidence score has not been validated out of sample on
+  the point-in-time panel.

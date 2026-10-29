@@ -592,6 +592,33 @@
     <div class="future-tables" id="future-link-tables"></div>
   </section>
 
+  <section class="panel" id="diffusion-panel">
+    <div class="panel-head">
+      <h2>Diffusion <span class="badge beta">beta</span></h2>
+      <div class="meta" id="diffusion-meta">loading…</div>
+    </div>
+    <div class="resilience-grid">
+      <div class="resilience-method">
+        <p>
+          The 20 largest cross-sectional shock days in the trailing window
+          propagate across the reverse lead-lag graph (leader → follower) over
+          multi-hop lags. Each stock's 20-scenario return distribution is
+          summarized into a <b>diffusion confidence</b> score.
+        </p>
+        <div class="resilience-steps">
+          <span>1 · 20 shock scenarios</span>
+          <span>2 · Graph diffusion</span>
+          <span>3 · Return distribution</span>
+          <span>4 · Confidence score</span>
+        </div>
+        <p class="note" id="diffusion-note"></p>
+      </div>
+      <div class="resilience-lists" id="diffusion-lists">
+        <div class="loading">Loading diffusion…</div>
+      </div>
+    </div>
+  </section>
+
   <section class="panel">
     <div class="panel-head">
       <h2>592-name walk-forward baselines</h2>
@@ -616,12 +643,12 @@
       <div class="method-map-head">
         <span class="method-map-kicker">Research road map</span>
         <span class="method-map-title">Shared backbone → three method heads</span>
-        <span class="method-map-warning">Causal resilience beta · future link beta · diffusion design-only</span>
+        <span class="method-map-warning">All three research heads in beta · ensemble next</span>
       </div>
       <div class="method-map-scroll">
         <svg aria-labelledby="method-map-title method-map-desc" role="img" viewBox="0 0 1120 460">
-          <title id="method-map-title">Causal resilience beta, future link beta, and diffusion head</title>
-          <desc id="method-map-desc">The implemented shared backbone feeds three research heads. Causal resilience and future link are beta graph proxies; diffusion is design-only. They feed a target ensemble that is not implemented.</desc>
+          <title id="method-map-title">Causal resilience, future link, and diffusion beta heads</title>
+          <desc id="method-map-desc">The implemented shared backbone feeds three beta research heads: causal resilience, future link, and diffusion. They feed a target ensemble that is not implemented.</desc>
 
           <rect class="mm-built" height="92" rx="12" width="1096" x="12" y="8"></rect>
           <text class="mm-kicker" x="30" y="27">SHARED BACKBONE · IMPLEMENTED</text>
@@ -702,11 +729,11 @@
           <rect class="mm-pill" height="28" rx="7" width="312" x="404" y="309"></rect>
           <text class="mm-pill-text" text-anchor="middle" x="560" y="327">Δ PageRank</text>
 
-          <rect class="mm-planned" height="220" rx="12" width="352" x="756" y="130"></rect>
+          <rect class="mm-beta" height="220" rx="12" width="352" x="756" y="130"></rect>
           <rect fill="#5eead4" height="220" rx="2" width="4" x="756" y="130"></rect>
           <text class="mm-title" x="776" y="158">Diffusion</text>
-          <rect class="mm-badge-planned" height="20" rx="10" width="62" x="1026" y="142"></rect>
-          <text class="mm-badge-text" fill="#8b9bb0" text-anchor="middle" x="1057" y="156">PLANNED</text>
+          <rect class="mm-badge-beta" height="20" rx="10" width="44" x="1044" y="142"></rect>
+          <text class="mm-badge-text" fill="#5eead4" text-anchor="middle" x="1066" y="156">BETA</text>
           <text class="mm-detail" x="776" y="178">Directed cascade on the graph</text>
 
           <rect class="mm-pill" height="28" rx="7" width="312" x="776" y="195"></rect>
@@ -740,10 +767,9 @@
         </svg>
       </div>
       <p class="method-map-note">
-        Causal resilience and future link are beta graph proxies with their own
-        validation panels. Diffusion is still design-only, and the target
-        ensemble is not implemented — the demo ranks with the built backbone
-        plus the two beta heads.
+        Causal resilience, future link, and diffusion are beta graph proxies
+        with their own panels. The target ensemble is not implemented yet — the
+        demo ranks with the built backbone plus the three beta heads.
       </p>
     </div>
     <div class="next-up">
@@ -805,6 +831,7 @@ const state = {
   recommendations: null,
   resilience: null,
   futureLink: null,
+  diffusion: null,
   sectors: {},
   colorBy: "role",
   showAllLabels: false,
@@ -934,8 +961,13 @@ function renderBanner() {
       `future link beta: ${state.futureLink.most_rising[0].ticker} rising · ${state.futureLink.most_falling[0].ticker} falling`
     );
   }
+  if (state.diffusion?.highest_confidence?.length) {
+    metrics.push(
+      `diffusion beta: ${state.diffusion.highest_confidence[0].ticker} highest confidence · ${state.diffusion.lowest_confidence[0].ticker} lowest`
+    );
+  }
   if (!metrics.length) {
-    metrics.push("Validation reports unavailable; run `make recommend`, `make ablation`, `make resilience`, and `make future-link`.");
+    metrics.push("Validation reports unavailable; run `make recommend`, `make ablation`, `make resilience`, `make future-link`, and `make diffusion`.");
   }
   metricsBox.replaceChildren(...metrics.map((metric) => el("span", {}, metric)));
   const bits = [];
@@ -943,6 +975,7 @@ function renderBanner() {
   if (ablation?.latest) bits.push(`model ${ablation.latest.as_of}`);
   if (state.resilience) bits.push(`resilience ${state.resilience.as_of}`);
   if (state.futureLink) bits.push(`future link ${state.futureLink.as_of}`);
+  if (state.diffusion) bits.push(`diffusion ${state.diffusion.as_of}`);
   if (rec?.as_of) bits.push(`long-only ${rec.as_of}`);
   bits.push("191 unpriceable delistings are an unresolved bias");
   foot.textContent = bits.join(" · ");
@@ -1270,6 +1303,65 @@ function renderFutureLink() {
       "No current links were dropped."
     )
   );
+}
+
+function renderDiffusion() {
+  const box = document.getElementById("diffusion-lists");
+  const meta = document.getElementById("diffusion-meta");
+  const note = document.getElementById("diffusion-note");
+  const { diffusion: data } = state;
+  if (!data || !data.scores) {
+    meta.textContent = "unavailable";
+    box.replaceChildren(
+      el("div", { class: "error" }, "Diffusion unavailable; run `make diffusion`.")
+    );
+    note.textContent = "";
+    return;
+  }
+
+  meta.textContent =
+    `${data.universe} names · ${data.as_of} · ${data.graph_edges} edges · ` +
+    `${data.scenarios} shock scenarios · ${data.max_lag} hops · min t ${data.min_t}`;
+
+  const list = (title, rows, className, rankKey) => {
+    const items = rows.map((row) => {
+      const width = Math.max(2, row.confidence * 100);
+      const button = el(
+        "button",
+        {
+          class: `resilience-row ${className}`,
+          type: "button",
+          title: `Mean diffused ${signedPct(row.mean_return)} · cascade ${signedPct(row.cascade_return)} · positive ${fmtPct(row.positive_rate)}`,
+          "aria-label": `${row.ticker}, diffusion confidence ${fmtNum(row.confidence)}, mean diffused return ${signedPct(row.mean_return)}`,
+        },
+        [
+          el("span", { class: "rank" }, String(row[rankKey])),
+          el("span", { class: "res-ticker" }, [
+            el("span", {
+              class: "sector-dot",
+              style: `background:${sectorColor(row.ticker)}`,
+              title: sectorOf(row.ticker),
+            }),
+            row.ticker,
+          ]),
+          el("span", { class: "bar" }, el("span", { style: `width:${width.toFixed(1)}%` })),
+          el("span", { class: "num" }, fmtNum(row.confidence)),
+          el("span", { class: "beta" }, signedPct(row.mean_return)),
+        ]
+      );
+      button.addEventListener("click", () => focusTicker(row.ticker));
+      return button;
+    });
+    return el("div", { class: "resilience-list" }, [el("h3", {}, title), ...items]);
+  };
+
+  box.replaceChildren(
+    list("Highest confidence", data.highest_confidence, "resilient", "rank"),
+    list("Lowest confidence", data.lowest_confidence, "fragile", "low_rank")
+  );
+  note.textContent =
+    `${data.caveat} Direct/diffused SNR correlation ${fmtNum(data.direct_confidence_corr)}; ` +
+    `mean positive scenario rate ${fmtPct(data.mean_positive_rate)}.`;
 }
 
 function renderMovers() {
@@ -2227,6 +2319,7 @@ async function main() {
     sectors,
     resilience,
     futureLink,
+    diffusion,
   ] = await Promise.all([
     getJSON("/api/backtest").catch((error) => ({ error: error.message })),
     getJSON("/api/architecture").catch((error) => ({ error: error.message })),
@@ -2235,11 +2328,13 @@ async function main() {
     getJSON("/api/sectors").catch((error) => ({ error: error.message })),
     getJSON("/api/resilience").catch((error) => ({ error: error.message })),
     getJSON("/api/future-link").catch((error) => ({ error: error.message })),
+    getJSON("/api/diffusion").catch((error) => ({ error: error.message })),
   ]);
   state.ablation = ablation.error ? null : ablation;
   state.recommendations = recommendations.error ? null : recommendations;
   state.resilience = resilience.error ? null : resilience;
   state.futureLink = futureLink.error ? null : futureLink;
+  state.diffusion = diffusion.error ? null : diffusion;
   state.sectors = sectors.error ? {} : sectors;
   buildModelMaps();
   populateSectorFilter();
@@ -2247,6 +2342,7 @@ async function main() {
   renderAblation();
   renderResilience();
   renderFutureLink();
+  renderDiffusion();
   if (architecture.error) {
     document.getElementById("pipeline").replaceChildren(
       el("div", { class: "error" }, `Architecture unavailable: ${architecture.error}`)

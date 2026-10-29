@@ -13,11 +13,11 @@ make demo          # build if needed, then serve on :8000
 Open <http://127.0.0.1:8000>. The page starts with a validation warning, then
 shows the 100-name PageRank leaderboard, an SVG lead-lag network (top 30),
 monthly rank movers, graph+classic research candidates, the graph-feature
-ablation, a causal-resilience beta panel, a future-link beta panel,
-walk-forward baselines, and the architecture/roadmap panel. The panel includes
-a method map: causal resilience and future link are betas, while diffusion is
-design-only. The table has search, role/sector filters, sorting, one-month rank
-change, row click/keyboard focus, and CSV export. See
+ablation, a causal-resilience beta panel, a future-link beta panel, a
+diffusion beta panel, walk-forward baselines, and the architecture/roadmap
+panel. The panel includes a method map: causal resilience, future link, and
+diffusion are all in beta. The table has search, role/sector filters, sorting,
+one-month rank change, row click/keyboard focus, and CSV export. See
 [`backend/README.md`](backend/README.md) for endpoints, data regeneration, and
 caveats.
 
@@ -28,6 +28,7 @@ make recommend   # top-20 monthly vs equal-weight; writes data/demo/recommendati
 make ablation    # baseline vs classic+graph vs graph-only on the 100-name demo
 make resilience  # market-shock exposure beta; writes data/demo/resilience.*
 make future-link # retention + formation link models; writes data/demo/future_link.*
+make diffusion   # 20 shock scenarios → directed cascade; writes data/demo/diffusion.*
 ```
 
 Current read: the 592-name top-20 book fails the buy-list gate. On the
@@ -43,6 +44,11 @@ beats an Adamic-Adar baseline (AUC 0.59 vs 0.51, precision@E 7.6% vs 1.8%),
 while the retention model does **not** beat simply ranking current edge
 strength (AUC 0.68 vs 0.70). The forecast graph goes from 196 to 200 edges
 (91 kept, 109 new, 105 dropped) and is a topology forecast, not a buy list.
+
+The diffusion beta is in `data/demo/diffusion.md`. It propagates the 20 largest
+cross-sectional shock days in the trailing window across the reverse lead-lag
+graph and summarizes each stock's 20-scenario return distribution into a
+confidence score (direct/diffused SNR correlation `+0.66`).
 
 ![dashboard](docs/dashboard.png)
 
