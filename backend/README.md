@@ -311,6 +311,60 @@ shock scenarios, and a direct/diffused SNR correlation of `+0.66`. Highest
 confidence names are MPC, VLO, TMO, and AMGN; lowest are SNPS, META, COP, and
 APH.
 
+## Joint head ablation
+
+```bash
+cd ..
+make heads-eval
+```
+
+It writes `data/demo/head_ablation.json`, `data/demo/head_ablation.md`, and the
+chart `.local/heads_ablation.png` (plus `.local/heads_ablation.csv`). The test
+builds point-in-time monthly graph snapshots and scores each head using only
+trailing data:
+
+- **Resilience:** beta-weighted market-shock exposure on the reverse graph.
+- **Future link:** walk-forward retention/formation models → predicted graph →
+  Δ PageRank.
+- **Diffusion:** 20 shock scenarios → directed cascade → confidence score.
+
+Each score is converted to a cross-sectional percentile. The evaluation target
+is the next 21 trading days of simple returns. Models are each head alone,
+leave-one-head-out ensembles, the method-map weighted ensemble
+(`0.5/0.3/0.2`), an equal-weight ensemble, and a random baseline. Metrics are
+mean Spearman IC, IC t-stat, top-minus-bottom spread, long-short Sharpe,
+volatility IC, drawdown IC, and downside spread.
+
+Current result on the 100-name demo, `2026-10-23`, 41 monthly folds
+(`2023-04-20 → 2026-08-26`):
+
+| Model | IC | IC t | LS spread | LS Sharpe | Vol IC | Drawdown IC |
+|---|---:|---:|---:|---:|---:|---:|
+| Resilience | +0.002 | +0.07 | -0.04% | -0.03 | -0.137 | -0.095 |
+| Future link | +0.014 | +0.93 | +0.64% | +0.71 | +0.024 | +0.005 |
+| Diffusion | +0.013 | +0.54 | +0.41% | +0.29 | -0.069 | -0.041 |
+| Drop resilience (F+D) | +0.018 | +1.10 | +0.79% | +0.94 | -0.016 | -0.018 |
+| Drop future link (R+D) | +0.008 | +0.33 | -0.16% | -0.14 | -0.148 | -0.103 |
+| Drop diffusion (R+F) | +0.009 | +0.41 | +0.72% | +0.61 | -0.099 | -0.076 |
+| All three (0.5/0.3/0.2) | +0.012 | +0.57 | +0.20% | +0.18 | -0.115 | -0.083 |
+| All three (equal) | +0.017 | +0.93 | +0.10% | +0.09 | -0.097 | -0.072 |
+| Random | -0.016 | -0.99 | -0.39% | -0.42 | +0.008 | +0.014 |
+
+Read: **future link is the best single return head**, but its IC t-stat is
+only `+0.93` on 41 folds. **Resilience is a risk head**, not a return head:
+its volatility IC is `-0.137` (`t = -7.38`) and drawdown IC is `-0.095`
+(`t = -4.94`), meaning higher resilience is associated with lower forward
+volatility and smaller forward drawdowns. **Diffusion is a downside head**
+(downside spread `+5.12%`; volatility IC `t = -2.04`). The method-map
+`0.5 × resilience` weight is not supported for return prediction: dropping
+resilience raises the ensemble long-short Sharpe from `0.18` to `0.94`. The
+three head scores are nearly uncorrelated (max pairwise rank correlation
+`0.03`), so there is ensemble diversity to exploit.
+
+This is an initial result, not a validated strategy. The universe is a current
+liquidity snapshot, the sample is 3.5 years of monthly folds, and there is no
+multiple-testing correction or transaction-cost model on the spread.
+
 ## Files
 
 | File | Purpose |
@@ -325,6 +379,7 @@ APH.
 | `resilience.py` | Causal-resilience beta: market-shock exposure on the lead-lag graph |
 | `future_link.py` | Future-link beta: retention + formation link models and Δ PageRank |
 | `diffusion.py` | Diffusion beta: 20 shock scenarios, directed cascade, confidence score |
+| `head_ablation.py` | Joint 3-head return/risk ablation + `.local/heads_ablation.png` chart |
 | `pagerank.py` | Directed lead-lag graph + PageRank score (vectorized lag correlations) |
 | `formulas.py` | Indicators + PageRank power iteration |
 | `universe.py` | Point-in-time S&P 500 membership |
@@ -371,3 +426,6 @@ APH.
   distribution. The 20 shock scenarios come from the same trailing window as
   the graph, and the confidence score has not been validated out of sample on
   the point-in-time panel.
+- The joint head ablation is an initial 100-name, 41-month screen. It has no
+  multiple-testing correction and no transaction costs on the long-short
+  spread; the return t-stats are all below 2.

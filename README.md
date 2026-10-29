@@ -29,6 +29,7 @@ make ablation    # baseline vs classic+graph vs graph-only on the 100-name demo
 make resilience  # market-shock exposure beta; writes data/demo/resilience.*
 make future-link # retention + formation link models; writes data/demo/future_link.*
 make diffusion   # 20 shock scenarios → directed cascade; writes data/demo/diffusion.*
+make heads-eval  # 3-head return/risk ablation + chart in .local/heads_ablation.png
 ```
 
 Current read: the 592-name top-20 book fails the buy-list gate. On the
@@ -49,6 +50,14 @@ The diffusion beta is in `data/demo/diffusion.md`. It propagates the 20 largest
 cross-sectional shock days in the trailing window across the reverse lead-lag
 graph and summarizes each stock's 20-scenario return distribution into a
 confidence score (direct/diffused SNR correlation `+0.66`).
+
+The first joint head ablation is in `data/demo/head_ablation.md`; the chart is
+`.local/heads_ablation.png`. Over 41 monthly out-of-sample folds, future link
+is the best single return head (IC `+0.014`, long-short Sharpe `0.71`) but does
+not clear significance. Resilience is a risk head (volatility IC `-0.137`,
+drawdown IC `-0.095`), diffusion is a downside head (downside spread `+5.12%`),
+and the method-map `0.5 × resilience` return weight is not supported — dropping
+resilience improves the ensemble's long-short Sharpe from `0.18` to `0.94`.
 
 ![dashboard](docs/dashboard.png)
 

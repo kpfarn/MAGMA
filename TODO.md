@@ -45,4 +45,10 @@ DONE  Diffusion beta: 20 shock scenarios -> directed cascade -> return distribut
       highest confidence MPC/VLO/TMO/AMGN; lowest SNPS/META/COP/APH
       panel + /api/diffusion + make diffusion; scenario proxy, not a calibrated forecast
       next: test the three-head ensemble on the PIT panel
+DONE  Joint 3-head ablation: 41 monthly out-of-sample folds, next-21d returns
+      future link best single return head: IC +0.014 (t 0.93), LS Sharpe 0.71
+      resilience is a risk head: vol IC -0.137, drawdown IC -0.095 (t -4.94)
+      diffusion is a downside head: downside spread +5.12%
+      method-map 0.5x resilience weight hurts return: drop resilience Sharpe 0.94 vs 0.18
+      chart .local/heads_ablation.png; report data/demo/head_ablation.*
 TODO  Chatbot tool -> leaderboard UI (optional; standalone dashboard already works)

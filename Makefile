@@ -1,6 +1,6 @@
 PY ?= venv/bin/python
 
-.PHONY: demo backtest backtest-fast serve pagerank universe100 recommend ablation resilience future-link diffusion demo-assets
+.PHONY: demo backtest backtest-fast serve pagerank universe100 recommend ablation resilience future-link diffusion heads-eval demo-assets
 
 # One command: build the cached reports if needed, then serve the dashboard.
 demo:
@@ -47,6 +47,10 @@ future-link:
 # Diffusion beta: 20 shock scenarios → directed cascade → confidence score.
 diffusion:
 	cd backend && ../$(PY) diffusion.py
+
+# Joint head ablation: return/risk prediction + chart in .local/.
+heads-eval:
+	cd backend && ../$(PY) head_ablation.py
 
 # Precompute leaderboard snapshots + monthly rank history for the dashboard.
 demo-assets:
