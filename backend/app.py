@@ -233,6 +233,7 @@ def api_index() -> dict:
         "resilience": "/api/resilience",
         "future_link": "/api/future-link",
         "diffusion": "/api/diffusion",
+        "delisting": "/api/delisting",
         "architecture": "/api/architecture",
     }
 
@@ -288,6 +289,7 @@ ARCHITECTURE = {
         {"name": "10-K / transcripts", "status": "planned"},
     ],
     "next": [
+        "Total-loss-on-death overlay is live (see data/demo/delisting.md); 223 unpriceable exits charged, strategy drag is an upper bound",
         "Diffusion beta is live (see data/demo/diffusion.md); 20 shock scenarios → directed cascade → confidence score",
         "Future-link beta is live (see data/demo/future_link.md); "
         "formation beats Adamic-Adar, retention does not beat current edge weight yet",
@@ -317,7 +319,7 @@ async def not_found(request: Request, _exc):
                 "endpoints": [
                     "/", "/api/health", "/api/leaderboard", "/api/backtest",
                     "/api/resilience", "/api/future-link", "/api/diffusion",
-                    "/api/architecture", "/docs",
+                    "/api/delisting", "/api/architecture", "/docs",
                 ],
             },
         )
@@ -349,6 +351,7 @@ def health() -> dict:
         "resilience": os.path.exists(os.path.join(DEMO, "resilience.json")),
         "future_link": os.path.exists(os.path.join(DEMO, "future_link.json")),
         "diffusion": os.path.exists(os.path.join(DEMO, "diffusion.json")),
+        "delisting": os.path.exists(os.path.join(DEMO, "delisting.json")),
     }
 
 
@@ -451,6 +454,14 @@ def api_diffusion() -> dict:
     return _demo_json(
         "diffusion.json",
         "diffusion.json missing; run `make diffusion`",
+    )
+
+
+@app.get("/api/delisting")
+def api_delisting() -> dict:
+    return _demo_json(
+        "delisting.json",
+        "delisting.json missing; run `make delisting`",
     )
 
 

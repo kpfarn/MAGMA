@@ -69,6 +69,7 @@ in `config.py`.
 | `GET /api/resilience` | Causal-resilience beta: market-shock exposure and resilient/fragile names |
 | `GET /api/future-link` | Future-link beta: retention/formation validation, predicted graph, Δ PageRank |
 | `GET /api/diffusion` | Diffusion beta: 20 shock scenarios, directed cascade, confidence scores |
+| `GET /api/delisting` | Total-loss-on-death overlay and unpriceable-member drag |
 | `GET /api/architecture` | Built / next / planned status for the shared backbone and three heads |
 | `GET /api/health` | Data/artifact availability |
 | `GET /analyze` | Last close and row count for a ticker list |
@@ -127,7 +128,9 @@ curl 'http://127.0.0.1:8000/api/leaderboard?min_t=1.5'
   highest- and lowest-confidence names with mean diffused return.
 - **Backtest:** walk-forward, point-in-time, net of 5 bps turnover cost, on
   the 592-name panel. Rows are equal-weight, momentum, random, and LambdaRank.
-  This is a separate universe from the 100-name leaderboard snapshot.
+  The benchmark and strategies include a total-loss-on-death drag for
+  unpriceable index exits. This is a separate universe from the 100-name
+  leaderboard snapshot.
 - **Architecture:** `/api/architecture` drives the built/next/planned panel.
   The shared backbone is done and all three research heads (causal resilience,
   future link, diffusion) are in beta. The panel includes a method map that
@@ -156,10 +159,10 @@ It writes `data/demo/recommendations.json` and `data/demo/recommendations.md`.
 The first run trains the ranker (~4 min) and caches daily scores in
 `data/demo/ranker_scores.csv` (gitignored, ~38 MB). Later runs reuse the cache.
 
-Current result: the top-20 long-only book has Sharpe `0.42` versus `0.71` for
-the equal-weight index, with a worse max drawdown (`-53.6%` vs `-39.9%`). The
-top-30 book has a small positive annual excess return (`+0.57%`) but still a
-lower Sharpe (`0.48`) and worse drawdown. Mean IC is essentially zero. **The
+Current result: the top-20 long-only book has Sharpe `0.39` versus `0.71` for
+the adjusted equal-weight index, with a worse max drawdown (`-49.7%` vs
+`-34.5%`). Before the delisting drag it was `0.42` Sharpe and `-53.6%` drawdown;
+the benchmark drag is `-2.52%` annualized. Mean IC is essentially zero. **The
 current ranker does not clear the bar for a buy list.** This is the baseline
 the graph features must beat.
 
@@ -365,6 +368,41 @@ This is an initial result, not a validated strategy. The universe is a current
 liquidity snapshot, the sample is 3.5 years of monthly folds, and there is no
 multiple-testing correction or transaction-cost model on the spread.
 
+## Delisting bias adjustment
+
+```bash
+cd ..
+make delisting
+```
+
+The price panel has **592 priceable names**. It excludes **235 unpriceable
+index members** (191 delisted companies plus 44 rejected/recycled identities).
+Simply dropping them biases the equal-weight index and every long-only
+strategy upward.
+
+`delisting.py` applies a **total-loss-on-death overlay**:
+
+- unpriceable names are held from their first index snapshot to their last;
+- while unpriceable they earn 0% (cash-like, not observed);
+- on the first trading day after their last snapshot, names that have left the
+  index lose **100%**;
+- names still in the index at the panel end are held at 0% with no death event.
+
+Current panel: **223 exits** are charged as total losses and **12 still-current
+unpriceable names** are held at 0%. The total-loss drag is **-34.8% cumulative**
+on the equal-weight index, or **-2.52% annualized**. The benchmark includes the
+missing names in both numerator and denominator. Strategies are adjusted by the
+same daily drag as the benchmark, which is a transparent upper bound: they still
+cannot select unpriceable names.
+
+The pre-drag top-20 long-only book was `12.07%` annual / `0.42` Sharpe. After the
+benchmark-equivalent delisting drag it is `10.36%` / `0.39`; the adjusted
+equal-weight index is `10.66%` / `0.71`. The buy-list gate still fails, and the
+strategy's excess remains an upper bound.
+
+It writes `data/demo/delisting.json` and `data/demo/delisting.md`. `recommend.py`
+and `build_demo.py` apply the adjustment automatically.
+
 ## Files
 
 | File | Purpose |
@@ -379,6 +417,7 @@ multiple-testing correction or transaction-cost model on the spread.
 | `resilience.py` | Causal-resilience beta: market-shock exposure on the lead-lag graph |
 | `future_link.py` | Future-link beta: retention + formation link models and Δ PageRank |
 | `diffusion.py` | Diffusion beta: 20 shock scenarios, directed cascade, confidence score |
+| `delisting.py` | Total-loss-on-death adjustment for unpriceable index members |
 | `head_ablation.py` | Joint 3-head return/risk ablation + `.local/heads_ablation.png` chart |
 | `pagerank.py` | Directed lead-lag graph + PageRank score (vectorized lag correlations) |
 | `formulas.py` | Indicators + PageRank power iteration |
@@ -396,8 +435,9 @@ multiple-testing correction or transaction-cost model on the spread.
 - The 100-name leaderboard is a **current liquidity snapshot**, not a
   point-in-time membership screen: the 100 most liquid current S&P 500 members
   by 126-day average dollar volume. The backtest remains point-in-time on the
-  592-name panel, but 191 unpriceable delistings are missing from that panel;
-  the resulting upward bias is not yet quantified.
+  592-name priceable panel, with a total-loss-on-death overlay for 223
+  unpriceable index exits and 12 still-current unpriceable names. The strategy
+  cannot hold unpriceable names, so its excess return is still an upper bound.
 - The network graph shows only the top 30 names by PageRank; the leaderboard
   table has all 100. `build_graph` now computes the lag correlations with one
   matrix product per lag, which is ~0.3s for 100 names; default

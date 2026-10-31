@@ -9,12 +9,17 @@ Backtest window: 2013-10-02 → 2026-10-20.
 
 | Strategy | Ann | Vol | Sharpe | Max DD |
 |---|---:|---:|---:|---:|
-| Top 20 long-only | 12.07% | 28.45% | 0.42 | -53.62% |
-| Equal-weight index | 12.57% | 17.74% | 0.71 | -39.90% |
+| Top 20 long-only | 10.36% | 26.24% | 0.39 | -49.66% |
+| Equal-weight index | 10.66% | 15.10% | 0.71 | -34.53% |
 
-Excess annual return: **-0.50%**  
-Monthly hit rate vs benchmark: **50.3%**  
-Mean IC: **-0.0006** (median -0.0014)  
+Delisting adjustment: **223 unpriceable index exits** are charged as total losses (benchmark drag -2.52% annualized). Pre-drag strategy Sharpe: **0.42**.
+
+Excess annual return: **-0.30%**
+
+Monthly hit rate vs benchmark: **50.3%**
+
+Mean IC: **-0.0006** (median -0.0014)
+
 Avg positions: **20.0** · annual turnover: **15.5x**
 
 ## Candidates

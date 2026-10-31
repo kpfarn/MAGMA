@@ -796,7 +796,7 @@
       <div>
         <h3>Limitations</h3>
         <ul class="method-list">
-          <li><b>Selection bias.</b> The 100-name universe is the current liquidity snapshot, not point-in-time. The 592 panel has point-in-time membership but 191 unpriceable delistings are missing.</li>
+          <li><b>Selection bias.</b> The 100-name universe is the current liquidity snapshot, not point-in-time. The 592 panel has point-in-time membership; 235 unpriceable member names are included as a total-loss-on-death overlay in the benchmark, and the strategy carries a benchmark-equivalent drag. The strategy still cannot hold unpriceable names, so its excess is an upper bound.</li>
           <li><b>No gate pass.</b> The 592 top-20 book fails the buy-list gate. The 100-name graph+classic screen has positive raw excess but trails equal-weight on Sharpe, vol, drawdown, and hit rate. Do not treat candidates as advice.</li>
           <li><b>Sample.</b> The graph ablation is a 3.5-year bull-market screen; graph features are monthly; the model is walk-forward. Do not tune on this sample and call it out of sample.</li>
           <li><b>Data and launch.</b> yfinance is not commercial-grade; commercial licensing, legal/compliance review, and personalized-advice rules remain blockers. Sector labels are current GICS, not point-in-time.</li>
@@ -827,6 +827,7 @@ const state = {
   minT: 1.5,
   leaderboard: null,
   history: null,
+  backtest: null,
   ablation: null,
   recommendations: null,
   resilience: null,
@@ -966,8 +967,14 @@ function renderBanner() {
       `diffusion beta: ${state.diffusion.highest_confidence[0].ticker} highest confidence · ${state.diffusion.lowest_confidence[0].ticker} lowest`
     );
   }
+  if (state.backtest?.delisting) {
+    const delisting = state.backtest.delisting;
+    metrics.push(
+      `delisting: ${delisting.death_events} total-loss exits · drag ${signedPct(delisting.drag_ann)} ann`
+    );
+  }
   if (!metrics.length) {
-    metrics.push("Validation reports unavailable; run `make recommend`, `make ablation`, `make resilience`, `make future-link`, and `make diffusion`.");
+    metrics.push("Validation reports unavailable; run `make recommend`, `make ablation`, `make resilience`, `make future-link`, `make diffusion`, and `make delisting`.");
   }
   metricsBox.replaceChildren(...metrics.map((metric) => el("span", {}, metric)));
   const bits = [];
@@ -977,7 +984,11 @@ function renderBanner() {
   if (state.futureLink) bits.push(`future link ${state.futureLink.as_of}`);
   if (state.diffusion) bits.push(`diffusion ${state.diffusion.as_of}`);
   if (rec?.as_of) bits.push(`long-only ${rec.as_of}`);
-  bits.push("191 unpriceable delistings are an unresolved bias");
+  if (state.backtest?.delisting) {
+    bits.push(`${state.backtest.delisting.death_events} unpriceable exits charged as total losses`);
+  } else {
+    bits.push("delisting adjustment unavailable");
+  }
   foot.textContent = bits.join(" · ");
 }
 
@@ -2335,6 +2346,7 @@ async function main() {
   state.resilience = resilience.error ? null : resilience;
   state.futureLink = futureLink.error ? null : futureLink;
   state.diffusion = diffusion.error ? null : diffusion;
+  state.backtest = backtest.error ? null : backtest;
   state.sectors = sectors.error ? {} : sectors;
   buildModelMaps();
   populateSectorFilter();

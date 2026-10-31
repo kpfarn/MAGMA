@@ -3,10 +3,18 @@ DONE  Point-in-time universe (Wikipedia snapshots quarterly) + yfinance cache + 
 DONE  Leak-free feature panel at 592 names (all features at date t use only data <= t, truncation test passes)
 DONE  Walk-forward harness: point-in-time universe, rebalance, costs, benchmarks, metrics
       verified with an oracle signal (sharpe +39.8) and an inverted oracle (negative)
-      baselines: equal-weight index sharpe 0.77 | random long-short sharpe -1.29 (the bar to beat)
-TODO  Total-loss-on-death rule for the 191 unpriceable delistings (or a quantified bias bound)
-DONE  LambdaRank on classic factors -> the floor: Sharpe 0.07
-      beats random long-short (-1.29), loses to equal-weight (0.77)
+      baselines (pre-delisting adjustment): equal-weight sharpe 0.77 | random long-short -1.29
+      adjusted for total-loss-on-death: EW 0.75 | random -1.47 (the bar to beat)
+DONE  Total-loss-on-death rule for unpriceable index members
+      235 unpriceable members (191 delisted + 44 recycled/rejected); 223 exits charged -100%
+      12 still-current names held at 0%; no death
+      equal-weight drag -34.8% cumulative / -2.52% annualized
+      recommend + build_demo apply benchmark-equivalent drag to strategies
+      strategy still cannot hold unpriceable names -> excess remains an upper bound
+      run `make delisting`; writes data/demo/delisting.json + .md
+DONE  LambdaRank on classic factors -> the floor: pre-drag Sharpe 0.07
+      after delisting drag: LambdaRank -0.07, random -1.47, equal-weight 0.75
+      (pre-drag comparison: 0.07 vs random -1.29 vs equal-weight 0.77)
 - PageRank lead-lag feature -> ablation: first 100-name screen done (see below)
   full point-in-time panel / PIT top-100 at each rebalance still TODO
 - GNN sector embeddings -> ablation (experiment #2)

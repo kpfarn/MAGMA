@@ -25,9 +25,11 @@ import pandas as pd
 
 try:  # flat imports when run from inside backend/
     from backtest import information_coefficient, load, metrics
+    from delisting import apply_drag, equal_weight as delisting_equal_weight
     from ranker import build, walk_forward
 except ImportError:  # package import: python -m backend.recommend
     from .backtest import information_coefficient, load, metrics
+    from .delisting import apply_drag, equal_weight as delisting_equal_weight
     from .ranker import build, walk_forward
 
 DEMO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "demo")
@@ -138,10 +140,19 @@ def markdown_report(payload: dict) -> str:
         f"| {benchmark['name']} | {benchmark['ann']:.2%} | {benchmark['vol']:.2%} | "
         f"{benchmark['sharpe']:.2f} | {benchmark['maxdd']:.2%} |",
         "",
-        f"Excess annual return: **{payload['backtest']['excess_ann']:+.2%}**  ",
-        f"Monthly hit rate vs benchmark: **{payload['backtest']['hit_rate']:.1%}**  ",
+        f"Delisting adjustment: **{payload['delisting']['death_events']} unpriceable "
+        f"index exits** are charged as total losses "
+        f"(benchmark drag {payload['delisting']['drag_ann']:+.2%} annualized). "
+        f"Pre-drag strategy Sharpe: "
+        f"**{payload['backtest'].get('strategy_raw', {}).get('sharpe', 0):.2f}**.",
+        "",
+        f"Excess annual return: **{payload['backtest']['excess_ann']:+.2%}**",
+        "",
+        f"Monthly hit rate vs benchmark: **{payload['backtest']['hit_rate']:.1%}**",
+        "",
         f"Mean IC: **{payload['backtest']['ic_mean']:+.4f}** "
-        f"(median {payload['backtest']['ic_median']:+.4f})  ",
+        f"(median {payload['backtest']['ic_median']:+.4f})",
+        "",
         f"Avg positions: **{strategy.get('avg_positions', 0):.1f}** · "
         f"annual turnover: **{strategy.get('annual_turnover', 0):.1f}x**",
         "",
@@ -179,17 +190,20 @@ def main() -> None:
     members = members.astype(bool)
     scores = load_scores(closes, members, refresh=args.refresh, every=args.every)
 
-    strategy, weights, turnover = simulate_long(
+    strategy_raw, weights, turnover = simulate_long(
         closes, scores, members, top=args.top, every=args.every, cost=args.cost
     )
-    benchmark = equal_weight(closes, members)
+    benchmark, drag, delisting_info = delisting_equal_weight(closes, members)
+    strategy = apply_drag(strategy_raw, drag)
     common = strategy.dropna().index.intersection(benchmark.dropna().index)
     strategy = strategy.loc[common]
+    strategy_raw = strategy_raw.loc[common]
     benchmark = benchmark.loc[common]
 
     forward = closes.shift(-21) / closes - 1
     ic = information_coefficient(scores.loc[common], forward.loc[common], members.loc[common])
     strategy_summary = summary(f"Top {args.top} long-only", strategy, weights, turnover)
+    raw_summary = summary(f"Top {args.top} long-only (pre-drag)", strategy_raw)
     benchmark_summary = summary("Equal-weight index", benchmark)
     excess_ann = strategy_summary["ann"] - benchmark_summary["ann"]
 
@@ -211,18 +225,22 @@ def main() -> None:
         "cost_bps": round(args.cost * 1e4, 2),
         "backtest": {
             "strategy": strategy_summary,
+            "strategy_raw": raw_summary,
             "benchmark": benchmark_summary,
             "excess_ann": round(float(excess_ann), 6),
             "hit_rate": round(monthly_hit_rate(strategy, benchmark), 6),
             "ic_mean": round(float(ic["mean"]), 6),
             "ic_median": round(float(ic["median"]), 6),
         },
+        "delisting": delisting_info,
         "candidates": candidates,
         "caveat": (
             "Research candidates from a point-in-time walk-forward model, not "
             "investment advice. Scores are the latest walk-forward fold and may "
-            "lag the panel end. Validate out of sample after costs before "
-            "presenting as a buy list."
+            "lag the panel end. The benchmark and strategy include a total-loss "
+            "drag for unpriceable index exits; because the strategy cannot hold "
+            "those names, its excess return remains an upper bound. Validate out "
+            "of sample after costs before presenting as a buy list."
         ),
     }
 
@@ -235,8 +253,12 @@ def main() -> None:
     print(f"\nlong-only backtest: {strategy_summary['start']} -> {strategy_summary['end']}")
     print(f"  {strategy_summary['name']:<22} ann {strategy_summary['ann']:>7.2%}  "
           f"sharpe {strategy_summary['sharpe']:>5.2f}  maxDD {strategy_summary['maxdd']:>7.2%}")
+    print(f"  {raw_summary['name']:<22} ann {raw_summary['ann']:>7.2%}  "
+          f"sharpe {raw_summary['sharpe']:>5.2f}  maxDD {raw_summary['maxdd']:>7.2%}")
     print(f"  {benchmark_summary['name']:<22} ann {benchmark_summary['ann']:>7.2%}  "
           f"sharpe {benchmark_summary['sharpe']:>5.2f}  maxDD {benchmark_summary['maxdd']:>7.2%}")
+    print(f"  delisting drag {delisting_info['drag_ann']:+.2%} annualized · "
+          f"{delisting_info['death_events']} total-loss exits")
     print(f"  excess ann {excess_ann:+.2%}  hit rate {payload['backtest']['hit_rate']:.1%}  "
           f"IC {payload['backtest']['ic_mean']:+.4f}")
     print(f"\ntop {args.top} as of {payload['as_of']}:")

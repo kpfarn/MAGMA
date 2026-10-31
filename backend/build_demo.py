@@ -18,8 +18,10 @@ import pandas as pd
 
 try:  # flat imports when run from inside backend/
     from backtest import load, metrics, simulate
+    from delisting import apply_drag, equal_weight as delisting_equal_weight
 except ImportError:  # package import: python -m backend.build_demo
     from .backtest import load, metrics, simulate
+    from .delisting import apply_drag, equal_weight as delisting_equal_weight
 
 DEMO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "demo")
 
@@ -65,15 +67,14 @@ def main() -> None:
     args = parser.parse_args()
 
     closes, members = load()
-    daily = closes.pct_change()
 
-    held = members.shift(1).astype(float)
-    equal_weight = (held * daily).sum(axis=1) / held.sum(axis=1)
+    equal_weight, drag, delisting_info = delisting_equal_weight(closes, members)
     strategies = [pack("equal_weight", "Equal-weight index", equal_weight.dropna())]
     print("equal-weight index done", flush=True)
 
     momentum = closes.shift(21) / closes.shift(504) - 1
     momentum_returns, momentum_weights = simulate(closes, momentum, members)
+    momentum_returns = apply_drag(momentum_returns, drag)
     strategies.append(pack("momentum", "Momentum long-short",
                            momentum_returns.loc[active_start(momentum_weights):]))
     print("momentum long-short done", flush=True)
@@ -84,6 +85,7 @@ def main() -> None:
         columns=closes.columns,
     )
     random_returns, random_weights = simulate(closes, noise, members)
+    random_returns = apply_drag(random_returns, drag)
     strategies.append(pack("random", "Random long-short",
                            random_returns.loc[active_start(random_weights):]))
     print("random long-short done", flush=True)
@@ -96,6 +98,7 @@ def main() -> None:
         X, y = build(closes, members)
         scores = walk_forward(X, y)
         ranker_returns, ranker_weights = simulate(closes, scores, members)
+        ranker_returns = apply_drag(ranker_returns, drag)
         strategies.append(pack("lambdarank", "LambdaRank long-short",
                                ranker_returns.loc[active_start(ranker_weights):]))
         print("lambdarank long-short done", flush=True)
@@ -103,6 +106,7 @@ def main() -> None:
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "universe": int(len(closes.columns)),
+        "delisting": delisting_info,
         "start": min(strategy["start"] for strategy in strategies),
         "end": max(strategy["end"] for strategy in strategies),
         "strategies": strategies,

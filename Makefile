@@ -1,10 +1,11 @@
 PY ?= venv/bin/python
 
-.PHONY: demo backtest backtest-fast serve pagerank universe100 recommend ablation resilience future-link diffusion heads-eval demo-assets
+.PHONY: demo backtest backtest-fast serve pagerank universe100 recommend ablation resilience future-link diffusion heads-eval delisting demo-assets
 
 # One command: build the cached reports if needed, then serve the dashboard.
 demo:
 	@test -f data/demo/backtest.json || $(MAKE) backtest
+	@test -f data/demo/delisting.json || $(MAKE) delisting
 	@test -f data/demo/resilience.json || $(MAKE) resilience
 	@test -f data/demo/future_link.json || $(MAKE) future-link
 	@test -f data/demo/diffusion.json || $(MAKE) diffusion
@@ -47,6 +48,10 @@ future-link:
 # Diffusion beta: 20 shock scenarios → directed cascade → confidence score.
 diffusion:
 	cd backend && ../$(PY) diffusion.py
+
+# Total-loss-on-death adjustment for unpriceable index members.
+delisting:
+	cd backend && ../$(PY) delisting.py
 
 # Joint head ablation: return/risk prediction + chart in .local/.
 heads-eval:

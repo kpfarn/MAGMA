@@ -30,6 +30,7 @@ make resilience  # market-shock exposure beta; writes data/demo/resilience.*
 make future-link # retention + formation link models; writes data/demo/future_link.*
 make diffusion   # 20 shock scenarios → directed cascade; writes data/demo/diffusion.*
 make heads-eval  # 3-head return/risk ablation + chart in .local/heads_ablation.png
+make delisting   # total-loss-on-death overlay for unpriceable index members
 ```
 
 Current read: the 592-name top-20 book fails the buy-list gate. On the
@@ -39,6 +40,14 @@ equal-weight on Sharpe, volatility, drawdown, and hit rate. The first screen is
 in `data/demo/ablation.md`; it is not a validated buy list. The causal-resilience
 beta is in `data/demo/resilience.md`; it is a graph proxy, not identified
 causal effect.
+
+The 592-name benchmark now carries a **total-loss-on-death overlay** for 235
+unpriceable index members: 223 exits lose 100% at death and 12 still-current
+names are held at 0%. The drag is `-2.52%` annualized on the equal-weight index;
+the top-20 long-only book is `10.36%` / `0.39` Sharpe after the
+benchmark-equivalent drag, versus `10.66%` / `0.71` for adjusted equal-weight.
+The strategy still cannot hold unpriceable names, so its excess is an upper
+bound. Details are in `data/demo/delisting.md`.
 
 The future-link beta is in `data/demo/future_link.md`. Its formation model
 beats an Adamic-Adar baseline (AUC 0.59 vs 0.51, precision@E 7.6% vs 1.8%),

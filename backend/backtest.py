@@ -81,18 +81,22 @@ def report(name: str, series: pd.Series) -> dict:
 
 if __name__ == "__main__":
     closes, members = load()
-    daily = closes.pct_change()
-    held = members.shift(1).astype(float)
-    report("equal-weight index", (held * daily).sum(axis=1) / held.sum(axis=1))
+    try:
+        from delisting import apply_drag, equal_weight as delisting_equal_weight
+    except ImportError:
+        from .delisting import apply_drag, equal_weight as delisting_equal_weight
+
+    equal_weight, drag, _ = delisting_equal_weight(closes, members)
+    report("equal-weight index", equal_weight)
 
     momentum = closes.shift(21) / closes.shift(504) - 1
     long_short, _ = simulate(closes, momentum, members)
-    report("momentum long-short", long_short)
+    report("momentum long-short", apply_drag(long_short, drag))
 
     noise = pd.DataFrame(
         np.random.default_rng(0).normal(size=closes.shape), index=closes.index, columns=closes.columns)
     random_ls, _ = simulate(closes, noise, members)
-    report("random long-short", random_ls)
+    report("random long-short", apply_drag(random_ls, drag))
 
     forward = closes.shift(-21) / closes - 1
     ic = information_coefficient(momentum, forward, members)
