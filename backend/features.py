@@ -6,9 +6,9 @@ import numpy as np
 import pandas as pd
 
 try:  # flat imports when run from inside backend/
-    from panel import load_market_data
+    from panel import PANEL, load_market_data
 except ImportError:  # package import: python -m backend.features
-    from .panel import load_market_data
+    from .panel import PANEL, load_market_data
 
 
 def load() -> tuple:

@@ -50,46 +50,32 @@ make heads-eval-expanded # broader 3-head test, ablation combinations + weight g
 make delisting   # total-loss-on-death overlay for unpriceable index members
 ```
 
-Current read: the 592-name top-20 book fails the buy-list gate. On the
-100-name demo, graph features improve the classic ranker and produce a
-positive raw excess return, but the graph+classic book still trails
-equal-weight on Sharpe, volatility, drawdown, and hit rate. The first screen is
-in `data/demo/ablation.md`; it is not a validated buy list. The causal-resilience
-beta is in `data/demo/resilience.md`; it is a graph proxy, not identified
-causal effect.
+Canonical-v2 read: the 592-priceable-name top-20 portfolio still fails the
+buy-list gate—**5.20% annual / 0.20 Sharpe** versus **7.20% / 0.47** for the
+adjusted equal-weight benchmark. The refreshed 100-name graph ablation also
+does not support adding graph features to the classic ranker (Sharpe **0.95**
+vs **1.26** for classic-only and **1.89** for equal-weight). Reports are in
+`data/demo/recommendations.md` and `data/demo/ablation.md`; these are research
+screens, not validated buy lists.
 
-The 592-name benchmark now carries a **total-loss-on-death overlay** for 235
-unpriceable index members: 223 exits lose 100% at death and 12 still-current
-names are held at 0%. The drag is `-2.52%` annualized on the equal-weight index;
-the top-20 long-only book is `10.36%` / `0.39` Sharpe after the
-benchmark-equivalent drag, versus `10.66%` / `0.71` for adjusted equal-weight.
-The strategy still cannot hold unpriceable names, so its excess is an upper
-bound. Details are in `data/demo/delisting.md`.
+The v2 total-loss sensitivity panel covers **821 canonical security IDs**, 592
+with prices. It charges 219 unpriceable exits as total losses, flags 10 current
+unpriceable names and 5 partial-history names, and estimates a **−5.59%** annual
+equal-weight drag. This is an explicit missing-data assumption, not recovered
+delisting prices; see `data/demo/delisting.md`.
 
-Those delisting and strategy figures are cached **pre-v2** snapshots. The new
-canonical panel corrects ticker aliases and extends missing-member holds through
-the next quarterly membership snapshot; regenerate `make delisting` and
-`make recommend` before treating the old figures as current.
+The future-link formation model still beats its Adamic-Adar baseline (AUC
+`0.588` vs `0.514`, precision@E `7.4%` vs `1.9%`), while retention does not
+beat current-edge strength. The 100-name graph forecasts 204 edges from 195
+(93 kept, 111 new, 102 dropped); this is topology context, not a buy list.
+Diffusion uses 20 shock scenarios; direct/diffused SNR correlation is `+0.69`.
 
-The future-link beta is in `data/demo/future_link.md`. Its formation model
-beats an Adamic-Adar baseline (AUC 0.59 vs 0.51, precision@E 7.6% vs 1.8%),
-while the retention model does **not** beat simply ranking current edge
-strength (AUC 0.68 vs 0.70). The forecast graph goes from 196 to 200 edges
-(91 kept, 109 new, 105 dropped) and is a topology forecast, not a buy list.
-
-The diffusion beta is in `data/demo/diffusion.md`. It propagates the 20 largest
-cross-sectional shock days in the trailing window across the reverse lead-lag
-graph and summarizes each stock's 20-scenario return distribution into a
-confidence score (direct/diffused SNR correlation `+0.66`).
-
-The first joint head ablation is in `data/demo/head_ablation.md`; the chart is
-`.local/heads_ablation.png`. Over 41 monthly out-of-sample folds, future link
-is the best single return head (IC `+0.014`, long-short Sharpe `0.71`) but does
-not clear significance. Resilience is a risk head (volatility IC `-0.137`,
-drawdown IC `-0.095`), diffusion is a downside head (downside spread `+5.12%`),
-and the method-map `0.5 × resilience` return weight is not supported — dropping
-resilience improves the ensemble's long-short Sharpe from `0.18` to `0.94`.
-The expanded run is separate: `make heads-eval-expanded` writes
+The refreshed three-head report (`data/demo/head_ablation.md`) has 41 folds:
+future link is the best single return head (IC `+0.012`, t `+0.73`, Sharpe
+`+0.61`), while dropping resilience gives a `+0.88%` top-bottom spread
+(Sharpe `+1.16`). The method-map blend is `−0.03%` (Sharpe `−0.03`). These
+return signals are weak; resilience remains a risk proxy, not identified causal
+effect. The expanded run is separate: `make heads-eval-expanded` writes
 `data/demo/head_ablation_expanded.md` and `.json`, plus a combination chart,
 weight-sensitivity heatmap, and CSV under `.local/`. It compares all seven
 non-empty head subsets and a 10%-step 3-head weight grid on a wider,
@@ -99,13 +85,16 @@ without a separate holdout. Point-in-time membership is applied per evaluation
 date, but the fixed cohort is selected by current liquidity, so survivorship
 and selection bias remain.
 
-The expanded run covered **150 names and 90 monthly folds** (`2019-04-04 →
-2026-09-11`). The future-link + diffusion pair had a `+0.46%` mean monthly
-top-minus-bottom spread (`0.40` Sharpe), while the method-map blend was
-`-0.31%` (`-0.34` Sharpe). The in-sample grid's best blend was `0/0.4/0.6`
-(R/F/D; `0.55` Sharpe), but return ICs remain weak and this grid maximum is
-not evidence for a final allocation. See the expanded report for risk metrics
-and the weight heatmap.
+The refreshed expanded run covered **150 names and 90 monthly folds**
+(`2019-04-04 → 2026-09-11`). Future link + diffusion had a `+0.22%` mean
+monthly top-bottom spread (`0.18` Sharpe); the method-map blend was `−0.19%`
+(`−0.19` Sharpe). The in-sample grid's best blend was `0.1/0.2/0.7` (R/F/D;
+`0.43` Sharpe), not a final allocation. See the report and weight heatmap.
+
+The complete pre-v2 → v2 comparison is in
+[`data/demo/v2_reconciliation.md`](data/demo/v2_reconciliation.md); snapshots
+of the old reports are preserved in `data/demo/pre_v2_snapshot/`. The comparison
+chart is `.local/v2_reconciliation.png`.
 
 The shared data contract is built by `make panel`: adjusted closes and observed
 returns are separate from point-in-time membership and the explicitly imputed

@@ -125,10 +125,10 @@ def markdown_report(payload: dict) -> str:
     lines = [
         f"# Long-only candidates — {payload['as_of']}",
         "",
-        f"Model: **{payload['model']}**  ",
-        f"Universe: {payload['universe']} names, {payload['members_at_as_of']} members at as-of  ",
+        f"Model: **{payload['model']}**<br>",
+        f"Universe: {payload['universe']} names, {payload['members_at_as_of']} members at as-of<br>",
         f"Rule: top {payload['top_n']} equal-weight, rebalance every "
-        f"{payload['rebalance_days']} trading days, {payload['cost_bps']} bps turnover cost.  ",
+        f"{payload['rebalance_days']} trading days, {payload['cost_bps']} bps turnover cost.<br>",
         f"Backtest window: {strategy['start']} → {strategy['end']}.",
         "",
         "## Backtest",

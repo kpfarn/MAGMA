@@ -159,9 +159,9 @@ def markdown_report(payload: dict) -> str:
         "",
         f"Universe: **{payload['universe']} names**; graph window "
         f"{payload['window']}d, `min_t={payload['min_t']}`, "
-        f"{payload['graph_edges']} directed edges.  ",
+        f"{payload['graph_edges']} directed edges.<br>",
         "Method: beta-weighted market-shock seed → personalized PageRank on the "
-        "reverse lead-lag graph → shock exposure. Lower exposure = more resilient.  ",
+        "reverse lead-lag graph → shock exposure. Lower exposure = more resilient.<br>",
         f"Beta/exposure correlation: **{payload['beta_exposure_corr']:+.2f}** "
         "(the graph adds information beyond beta).",
         "",

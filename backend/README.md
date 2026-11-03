@@ -193,12 +193,10 @@ It writes `data/demo/recommendations.json` and `data/demo/recommendations.md`.
 The first run trains the ranker (~4 min) and caches daily scores in
 `data/demo/ranker_scores.csv` (gitignored, ~38 MB). Later runs reuse the cache.
 
-Current result: the top-20 long-only book has Sharpe `0.39` versus `0.71` for
-the adjusted equal-weight index, with a worse max drawdown (`-49.7%` vs
-`-34.5%`). Before the delisting drag it was `0.42` Sharpe and `-53.6%` drawdown;
-the benchmark drag is `-2.52%` annualized. Mean IC is essentially zero. **The
-current ranker does not clear the bar for a buy list.** This is the baseline
-the graph features must beat.
+Canonical-v2 result: top-20 long-only is **5.20% annual / 0.20 Sharpe** versus
+**7.20% / 0.47** for adjusted equal-weight, with **−2.00% annual excess** and
+near-zero mean IC. **The ranker does not clear the buy-list gate.** These values
+include the v2 benchmark-equivalent delisting overlay.
 
 ## Graph-feature ablation
 
@@ -221,20 +219,16 @@ Current first-pass result on the 100-name demo, `2023-03-21 → 2026-10-23`:
 
 | Model | Ann | Vol | Sharpe | Max DD | Excess vs EW | Hit | IC |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Baseline (classic) | 25.92% | 25.46% | 1.02 | -28.38% | -3.25% | 54.5% | +0.0051 |
-| Classic + graph | 30.56% | 26.20% | 1.17 | -27.73% | +1.39% | 45.5% | +0.0114 |
-| Graph only | 26.70% | 17.84% | 1.50 | -21.52% | -2.47% | 47.7% | +0.0060 |
-| Equal-weight index | 29.16% | 15.29% | 1.91 | -19.47% | — | — | — |
+| Baseline (classic) | 32.36% | 25.75% | 1.26 | -24.72% | +3.54% | 45.5% | +0.0118 |
+| Classic + graph | 24.95% | 26.17% | 0.95 | -25.37% | -3.88% | 52.3% | +0.0039 |
+| Graph only | 26.47% | 16.60% | 1.59 | -18.48% | -2.35% | 50.0% | -0.0003 |
+| Equal-weight index | 28.83% | 15.25% | 1.89 | -19.23% | — | — | — |
 
-The graph features improve the classic baseline, but the graph-augmented book
-still has higher volatility, a lower Sharpe, a worse drawdown, and a lower hit
-rate than equal-weight. Its raw annual excess is positive, which is why the
-banner calls out risk-adjusted failure rather than a raw-return failure. The
-graph-only book has the best model Sharpe and drawdown, but lower return and a
-negative excess return. The sample is short and the 100-name universe is a
-current liquidity snapshot, so this is a **screen, not a buy signal**. The next
-step is the same ablation on a point-in-time 592-name panel or a PIT top-100
-selected at each rebalance.
+In the canonical-v2 refresh, classic+graph trails classic-only and equal-weight
+on Sharpe; graph-only has a higher Sharpe than classic-only but lower return
+than equal-weight. The 100 names are still selected by current liquidity, so
+this remains a **screen, not a buy signal**. Exact before/after numbers are in
+`data/demo/v2_reconciliation.md`.
 
 ## Causal-resilience beta
 
@@ -303,16 +297,16 @@ transitions:
 
 | Task | Metric | Model | Baseline |
 |---|---|---:|---:|
-| Retention | ROC AUC | 0.680 | 0.698 (current strength) |
-| Retention | Precision @ E | 0.597 | 0.613 (current strength) |
-| Formation | ROC AUC | 0.589 | 0.513 (Adamic-Adar) |
-| Formation | Precision @ E | 0.076 | 0.018 (Adamic-Adar) |
+| Retention | ROC AUC | 0.677 | 0.696 (current strength) |
+| Retention | Precision @ E | 0.587 | 0.610 (current strength) |
+| Formation | ROC AUC | 0.588 | 0.514 (Adamic-Adar) |
+| Formation | Precision @ E | 0.074 | 0.019 (Adamic-Adar) |
 
-Formation is where the structural model adds value (4.2× the Adamic-Adar
+Formation is where the structural model adds value (about 3.9× the Adamic-Adar
 precision). Retention does **not** beat a simple ranking by current edge
 strength, so the persistence baseline remains the one to beat. The forecast
-graph has 200 edges: 91 kept, 109 new, and 105 dropped. The strongest rising
-Δ PageRank names are NOW, ADBE, and KO; the weakest are SCHW, LLY, and SNPS.
+graph has 204 edges: 93 kept, 111 new, and 102 dropped. The strongest rising
+Δ PageRank names are UNH, AMD, and NEE; the weakest are SCHW, LLY, and SNPS.
 
 This is a **topology forecast, not a validated signal**. Validation windows
 overlap by 105 days, so next-month links are highly persistent and the task is
@@ -343,10 +337,10 @@ is:
    diffusion confidence score combining signal-to-noise and positive-scenario
    hit rate.
 
-Current snapshot on the 100-name demo, `2026-10-23`: 196 directed edges, 20
-shock scenarios, and a direct/diffused SNR correlation of `+0.66`. Highest
-confidence names are MPC, VLO, TMO, and AMGN; lowest are SNPS, META, COP, and
-APH.
+Current snapshot on the 100-name demo, `2026-10-23`: 195 directed edges, 20
+shock scenarios, and a direct/diffused SNR correlation of `+0.69`. Highest
+confidence names are VLO, DIS, AMGN, and TMO; lowest are APH, SNPS, META, and
+COP.
 
 ## Joint head ablation
 
@@ -380,30 +374,25 @@ Current result on the 100-name demo, `2026-10-23`, 41 monthly folds
 
 | Model | IC | IC t | LS spread | LS Sharpe | Vol IC | Drawdown IC |
 |---|---:|---:|---:|---:|---:|---:|
-| Resilience | +0.002 | +0.07 | -0.04% | -0.03 | -0.137 | -0.095 |
-| Future link | +0.014 | +0.93 | +0.64% | +0.71 | +0.024 | +0.005 |
-| Diffusion | +0.013 | +0.54 | +0.41% | +0.29 | -0.069 | -0.041 |
-| Drop resilience (F+D) | +0.018 | +1.10 | +0.79% | +0.94 | -0.016 | -0.018 |
-| Drop future link (R+D) | +0.008 | +0.33 | -0.16% | -0.14 | -0.148 | -0.103 |
-| Drop diffusion (R+F) | +0.009 | +0.41 | +0.72% | +0.61 | -0.099 | -0.076 |
-| All three (0.5/0.3/0.2) | +0.012 | +0.57 | +0.20% | +0.18 | -0.115 | -0.083 |
-| All three (equal) | +0.017 | +0.93 | +0.10% | +0.09 | -0.097 | -0.072 |
-| Random | -0.016 | -0.99 | -0.39% | -0.42 | +0.008 | +0.014 |
+| Resilience | -0.000 | -0.01 | -0.41% | -0.35 | -0.140 | -0.094 |
+| Future link | +0.012 | +0.73 | +0.55% | +0.61 | +0.032 | +0.016 |
+| Diffusion | +0.006 | +0.23 | -0.05% | -0.03 | -0.079 | -0.044 |
+| Drop resilience (F+D) | +0.011 | +0.70 | +0.88% | +1.16 | -0.015 | -0.007 |
+| Drop future link (R+D) | +0.005 | +0.25 | -0.31% | -0.25 | -0.154 | -0.104 |
+| Drop diffusion (R+F) | +0.008 | +0.35 | +0.06% | +0.05 | -0.097 | -0.070 |
+| All three (0.5/0.3/0.2) | +0.007 | +0.34 | -0.03% | -0.03 | -0.116 | -0.078 |
+| All three (equal) | +0.013 | +0.67 | -0.07% | -0.06 | -0.099 | -0.066 |
+| Random | +0.019 | +1.14 | +0.64% | +0.73 | -0.023 | -0.013 |
 
-Read: **future link is the best single return head**, but its IC t-stat is
-only `+0.93` on 41 folds. **Resilience is a risk head**, not a return head:
-its volatility IC is `-0.137` (`t = -7.38`) and drawdown IC is `-0.095`
-(`t = -4.94`), meaning higher resilience is associated with lower forward
-volatility and smaller forward drawdowns. **Diffusion is a downside head**
-(downside spread `+5.12%`; volatility IC `t = -2.04`). The method-map
-`0.5 × resilience` weight is not supported for return prediction: dropping
-resilience raises the ensemble long-short Sharpe from `0.18` to `0.94`. The
-three head scores are nearly uncorrelated (max pairwise rank correlation
-`0.03`), so there is ensemble diversity to exploit.
+Canonical-v2 read: future link is the strongest single return head (IC `+0.012`,
+t `+0.73`), but not significant. Resilience remains a risk proxy (volatility IC
+`-0.140`, drawdown IC `-0.094`), not a return weight. Dropping resilience gives
+the strongest pair spread (`+0.88%`, Sharpe `+1.16`); the method-map blend is
+`-0.03%` (Sharpe `-0.03`). The signals are exploratory, not validated.
 
-This is an initial result, not a validated strategy. The universe is a current
-liquidity snapshot, the sample is 3.5 years of monthly folds, and there is no
-multiple-testing correction or transaction-cost model on the spread.
+This is not a validated strategy. The universe is a current-liquidity snapshot,
+the sample is 3.5 years of monthly folds, and there is no multiple-testing
+correction or transaction-cost model on the spread.
 
 ### Expanded test
 
@@ -425,39 +414,37 @@ remains exploratory, not a validated recommendation.
 
 ## Delisting bias adjustment
 
-The report below is a cached pre-v2 snapshot. After rebuilding the canonical
-panel, rerun `make delisting` and any strategy reports; v2 uses the full member
-mask, resolves reviewed ticker aliases, and flags partial price history.
+The canonical-v2 report is refreshed from the shared market panel. The prior
+report is preserved in `data/demo/pre_v2_snapshot/`; all cached strategy
+snapshots should be regenerated after changing the panel.
 
 ```bash
 cd ..
 make delisting
 ```
 
-The price panel has **592 priceable names**. It excludes **235 unpriceable
-index members** (191 delisted companies plus 44 rejected/recycled identities).
-Simply dropping them biases the equal-weight index and every long-only
-strategy upward.
+The panel has **592 priceable assets across 821 canonical IDs**. It records
+unpriceable exits and partial/current price gaps rather than silently dropping
+those point-in-time members.
 
 `delisting.py` applies a **total-loss-on-death overlay**:
 
-- unpriceable names are held from their first index snapshot to their last;
-- while unpriceable they earn 0% (cash-like, not observed);
-- on the first trading day after their last snapshot, names that have left the
-  index lose **100%**;
-- names still in the index at the panel end are held at 0% with no death event.
+- actual adjusted returns are retained separately from imputed outcomes;
+- unpriceable names are held at 0% while a member (an explicit assumption);
+- 219 unpriceable exits receive a flagged **−100%** at the first trading date
+  after the next membership snapshot;
+- 10 current names are unpriceable and 5 have partial price histories; missing
+  observations remain marked in `returns_imputed.csv`.
 
-Current panel: **223 exits** are charged as total losses and **12 still-current
-unpriceable names** are held at 0%. The total-loss drag is **-34.8% cumulative**
-on the equal-weight index, or **-2.52% annualized**. The benchmark includes the
-missing names in both numerator and denominator. Strategies are adjusted by the
-same daily drag as the benchmark, which is a transparent upper bound: they still
-cannot select unpriceable names.
+The v2 total-loss sensitivity drag is **−77.0% cumulative** (−5.59%
+annualized). This is an assumption-driven benchmark adjustment, not recovered
+delisted prices. Strategy metrics apply the same daily benchmark-equivalent
+drag, so excess remains an upper bound when the strategy cannot hold missing
+names.
 
-The pre-drag top-20 long-only book was `12.07%` annual / `0.42` Sharpe. After the
-benchmark-equivalent delisting drag it is `10.36%` / `0.39`; the adjusted
-equal-weight index is `10.66%` / `0.71`. The buy-list gate still fails, and the
-strategy's excess remains an upper bound.
+The refreshed top-20 long-only portfolio is `5.20%` annual / `0.20` Sharpe;
+adjusted equal-weight is `7.20%` / `0.47`. The buy-list gate still fails.
+Before/after details are in `data/demo/v2_reconciliation.md`.
 
 It writes `data/demo/delisting.json` and `data/demo/delisting.md`. `recommend.py`
 and `build_demo.py` apply the adjustment automatically.

@@ -32,17 +32,18 @@ try:  # flat imports when run from inside backend/
     from backtest import information_coefficient
     from formulas import pagerank
     from pagerank import build_graph
+    from panel import load_market_data
     from ranker import build, walk_forward
     from recommend import equal_weight, monthly_hit_rate, simulate_long, summary
 except ImportError:  # package import: python -m backend.ablation
     from .backtest import information_coefficient
     from .formulas import pagerank
     from .pagerank import build_graph
+    from .panel import load_market_data
     from .ranker import build, walk_forward
     from .recommend import equal_weight, monthly_hit_rate, simulate_long, summary
 
 DEMO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "demo")
-PANEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "panel")
 REPORT_JSON = os.path.join(DEMO, "ablation.json")
 REPORT_MD = os.path.join(DEMO, "ablation.md")
 
@@ -60,9 +61,8 @@ GRAPH_FEATURES = [
 def load_demo() -> tuple:
     """100-name closes plus point-in-time membership for those names."""
     closes = pd.read_csv(os.path.join(DEMO, "closes100.csv"), index_col=0, parse_dates=True)
-    members = pd.read_csv(os.path.join(PANEL, "members.csv"), index_col=0, parse_dates=True)
-    members = members.reindex(closes.index).ffill().fillna(False).astype(bool)
-    members = members.reindex(columns=closes.columns, fill_value=False)
+    market = load_market_data()
+    members = market["members_all"].reindex(index=closes.index, columns=closes.columns).fillna(False).astype(bool)
     return closes, members
 
 

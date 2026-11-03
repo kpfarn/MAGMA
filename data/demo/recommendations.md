@@ -1,51 +1,51 @@
-# Long-only candidates — 2026-10-12
+# Long-only candidates — 2026-10-23
 
-Model: **LambdaRank walk-forward (classic factors)**  
-Universe: 592 names, 491 members at as-of  
-Rule: top 20 equal-weight, rebalance every 21 trading days, 5.0 bps turnover cost.  
-Backtest window: 2013-10-02 → 2026-10-20.
+Model: **LambdaRank walk-forward (classic factors)**<br>
+Universe: 592 names, 493 members at as-of<br>
+Rule: top 20 equal-weight, rebalance every 21 trading days, 5.0 bps turnover cost.<br>
+Backtest window: 2013-10-02 → 2026-10-23.
 
 ## Backtest
 
 | Strategy | Ann | Vol | Sharpe | Max DD |
 |---|---:|---:|---:|---:|
-| Top 20 long-only | 10.36% | 26.24% | 0.39 | -49.66% |
-| Equal-weight index | 10.66% | 15.10% | 0.71 | -34.53% |
+| Top 20 long-only | 5.20% | 26.65% | 0.20 | -47.29% |
+| Equal-weight index | 7.20% | 15.27% | 0.47 | -34.74% |
 
-Delisting adjustment: **223 unpriceable index exits** are charged as total losses (benchmark drag -2.52% annualized). Pre-drag strategy Sharpe: **0.42**.
+Delisting adjustment: **219 unpriceable index exits** are charged as total losses (benchmark drag -5.59% annualized). Pre-drag strategy Sharpe: **0.36**.
 
-Excess annual return: **-0.30%**
+Excess annual return: **-2.00%**
 
-Monthly hit rate vs benchmark: **50.3%**
+Monthly hit rate vs benchmark: **49.7%**
 
-Mean IC: **-0.0006** (median -0.0014)
+Mean IC: **-0.0004** (median -0.0028)
 
-Avg positions: **20.0** · annual turnover: **15.5x**
+Avg positions: **20.0** · annual turnover: **16.0x**
 
 ## Candidates
 
 | # | Ticker | Score |
 |---:|---|---:|
-| 1 | FIX | 1.2643 |
-| 2 | HPQ | 1.1097 |
-| 3 | LITE | 0.9728 |
-| 4 | COHR | 0.9477 |
-| 5 | AXON | 0.9420 |
-| 6 | LRCX | 0.9406 |
-| 7 | TER | 0.9348 |
-| 8 | GLW | 0.8890 |
-| 9 | CHRW | 0.8223 |
-| 10 | MRNA | 0.8082 |
-| 11 | FICO | 0.8034 |
-| 12 | CRWD | 0.7664 |
-| 13 | VLO | 0.7619 |
-| 14 | IT | 0.7435 |
-| 15 | APP | 0.7180 |
-| 16 | MPC | 0.7085 |
-| 17 | CMG | 0.6869 |
-| 18 | NRG | 0.6852 |
-| 19 | WDC | 0.6796 |
-| 20 | MRVL | 0.6747 |
+| 1 | MU | 0.8911 |
+| 2 | META | 0.4877 |
+| 3 | MPC | 0.1783 |
+| 4 | AMD | 0.0124 |
+| 5 | VLO | -0.0499 |
+| 6 | AMZN | -0.0817 |
+| 7 | IQV | -0.0939 |
+| 8 | NTAP | -0.0993 |
+| 9 | HPE | -0.1225 |
+| 10 | MRVL | -0.1275 |
+| 11 | VEEV | -0.1275 |
+| 12 | WDAY | -0.1372 |
+| 13 | AMAT | -0.1458 |
+| 14 | LITE | -0.1509 |
+| 15 | MSFT | -0.1630 |
+| 16 | NVDA | -0.1647 |
+| 17 | HOOD | -0.1711 |
+| 18 | CHTR | -0.1988 |
+| 19 | ZTS | -0.1988 |
+| 20 | PANW | -0.1992 |
 
 ## Caveat
 
