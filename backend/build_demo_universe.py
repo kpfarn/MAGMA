@@ -14,10 +14,14 @@ import os
 
 import pandas as pd
 
+try:  # flat imports when run from inside backend/
+    from panel import load_market_data
+except ImportError:  # package import: python -m backend.build_demo_universe
+    from .panel import load_market_data
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ROOT, "..", "data")
 RAW = os.path.join(DATA, "raw")
-PANEL = os.path.join(DATA, "panel")
 DEMO = os.path.join(DATA, "demo")
 
 TOP_N = 100
@@ -31,19 +35,25 @@ def read_raw(ticker: str) -> pd.DataFrame:
 
 
 def main() -> None:
-    members = pd.read_csv(os.path.join(PANEL, "members.csv"), index_col=0, parse_dates=True)
+    market = load_market_data()
+    members = market["members_all"]
+    adjusted_closes = market["prices"]
     current = members.iloc[-1]
     current = current[current].index.tolist()
 
     candidates = []
     for ticker in current:
+        if ticker not in adjusted_closes.columns:
+            continue
         path = os.path.join(RAW, f"{ticker}.csv")
         if not os.path.exists(path):
-            continue
+            # Older caches may only contain an aliased ticker file; the panel
+            # has already resolved the identity and adjusted price history.
+            path = None
         try:
-            frame = read_raw(ticker)
+            frame = read_raw(ticker) if path else pd.DataFrame()
         except Exception:
-            continue
+            frame = pd.DataFrame()
         if len(frame) < MIN_ROWS or not {"Close", "Volume"}.issubset(frame.columns):
             continue
         tail = frame.tail(LIQUIDITY_WINDOW)
@@ -64,10 +74,7 @@ def main() -> None:
     selected = candidates[:TOP_N]
     tickers = [row["ticker"] for row in selected]
 
-    closes = pd.concat(
-        {ticker: read_raw(ticker)["Close"] for ticker in tickers},
-        axis=1,
-    ).sort_index()
+    closes = adjusted_closes[tickers].sort_index()
     closes = closes.ffill(limit=3).dropna().tail(MIN_ROWS)
     if len(closes) < LIQUIDITY_WINDOW:
         raise SystemExit(f"only {len(closes)} common price rows after alignment")

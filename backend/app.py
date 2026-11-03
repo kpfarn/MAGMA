@@ -25,11 +25,13 @@ try:  # flat imports when run from inside backend/
     from config import TICKERS
     from formulas import log_returns, pagerank as pagerank_scores
     from pagerank import build_graph, load_returns
+    from security_master import normalize_symbol
     from yfin import download_ticker
 except ImportError:  # package import: python -m backend.app
     from .config import TICKERS
     from .formulas import log_returns, pagerank as pagerank_scores
     from .pagerank import build_graph, load_returns
+    from .security_master import normalize_symbol
     from .yfin import download_ticker
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -38,6 +40,7 @@ RAW = os.path.join(DATA, "raw")
 DEMO = os.path.join(DATA, "demo")
 DEMO_CLOSES = os.path.join(DEMO, "closes100.csv")
 DASHBOARD = os.path.join(ROOT, "dashboard.html")
+PORTFOLIO_PAGE = os.path.join(ROOT, "portfolio.html")
 
 
 def _demo_universe() -> tuple:
@@ -108,6 +111,19 @@ def parse_tickers(tickers: str | None) -> tuple:
 @lru_cache(maxsize=1)
 def demo_closes() -> pd.DataFrame:
     return pd.read_csv(DEMO_CLOSES, index_col=0, parse_dates=True)
+
+
+@lru_cache(maxsize=256)
+def market_series(ticker: str) -> pd.Series:
+    """Adjusted close series from the packaged panel or an existing raw cache."""
+    if os.path.exists(DEMO_CLOSES):
+        closes = demo_closes()
+        if ticker in closes.columns:
+            return closes[ticker].dropna()
+    frame = load(ticker)
+    if "Close" not in frame:
+        return pd.Series(dtype=float)
+    return pd.to_numeric(frame["Close"], errors="coerce").dropna()
 
 
 def returns_for(names: tuple) -> pd.DataFrame:
@@ -216,6 +232,15 @@ def dashboard():
 @app.get("/leaderboard", include_in_schema=False)
 def dashboard_alias():
     return RedirectResponse(url="/")
+
+
+@app.get("/portfolio", include_in_schema=False)
+@app.get("/portfolio/stock/{ticker}", include_in_schema=False)
+def portfolio_page(ticker: str | None = None):
+    """Figma-inspired portfolio UI; the original research dashboard stays at /."""
+    if not os.path.exists(PORTFOLIO_PAGE):
+        raise HTTPException(status_code=500, detail="portfolio.html is missing")
+    return FileResponse(PORTFOLIO_PAGE)
 
 
 @app.get("/api", include_in_schema=False)
@@ -382,6 +407,68 @@ def api_leaderboard(
     if max_lag < 1:
         raise HTTPException(status_code=400, detail="max_lag must be at least 1")
     return leaderboard(names, window, max_lag, top_k, margin, min_t)
+
+
+@app.get("/api/market/quotes")
+def api_market_quotes(tickers: str | None = None) -> dict:
+    """Cached adjusted-price snapshots for portfolio/watchlist views."""
+    names = tuple(
+        normalize_symbol(name)
+        for name in (tickers or ",".join(DEMO_UNIVERSE)).split(",")
+        if name.strip()
+    )
+    if not names:
+        raise HTTPException(status_code=400, detail="provide at least one ticker")
+    if len(names) > 100:
+        raise HTTPException(status_code=400, detail="request at most 100 tickers")
+    available = known_tickers()
+    missing = [name for name in names if name not in available]
+    if missing:
+        raise HTTPException(status_code=404, detail=f"unknown cached tickers: {', '.join(missing)}")
+
+    quotes = []
+    for ticker in names:
+        series = market_series(ticker)
+        if series.empty:
+            continue
+        last = float(series.iloc[-1])
+
+        def change(lookback: int) -> float | None:
+            if len(series) <= lookback:
+                return None
+            base = float(series.iloc[-lookback - 1])
+            return last / base - 1 if base else None
+
+        quotes.append({
+            "ticker": ticker,
+            "close": round(last, 4),
+            "change_1d": change(1),
+            "change_5d": change(5),
+            "change_21d": change(21),
+            "as_of": pd.Timestamp(series.index[-1]).date().isoformat(),
+        })
+    return {"as_of": quotes[0]["as_of"] if quotes else None, "quotes": quotes}
+
+
+@app.get("/api/market/history")
+def api_market_history(ticker: str, days: int = 126) -> dict:
+    """Adjusted close history for a chart in the portfolio UI."""
+    name = normalize_symbol(ticker)
+    if days < 2 or days > 1260:
+        raise HTTPException(status_code=400, detail="days must be between 2 and 1260")
+    if name not in known_tickers():
+        raise HTTPException(status_code=404, detail=f"no cached prices for {name}")
+    series = market_series(name).tail(days)
+    if series.empty:
+        raise HTTPException(status_code=404, detail=f"no usable price history for {name}")
+    return {
+        "ticker": name,
+        "as_of": pd.Timestamp(series.index[-1]).date().isoformat(),
+        "prices": [
+            {"date": pd.Timestamp(date).date().isoformat(), "close": round(float(value), 4)}
+            for date, value in series.items()
+        ],
+    }
 
 
 # alias used by docs/pagerank.md

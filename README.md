@@ -10,6 +10,19 @@ make demo-assets   # optional: precompute leaderboard snapshots + rank history
 make demo          # build if needed, then serve on :8000
 ```
 
+Rebuild the shared point-in-time market panel when source data is refreshed:
+
+```bash
+make pit-universe  # quarterly historical S&P 500 membership (network if uncached)
+make prices        # adjusted Yahoo prices, reusing valid local cache files
+make panel         # legacy files + canonical adjusted-price / membership / exit panel
+make features      # regenerate PIT features and labels from the shared panel
+```
+
+Rebuild dependent demo inputs/reports (`make universe100`, `make demo-assets`,
+`make delisting`, etc.) after refreshing the panel; existing generated reports
+are snapshots and are not rewritten automatically.
+
 Open <http://127.0.0.1:8000>. The page starts with a validation warning, then
 shows the 100-name PageRank leaderboard, an SVG lead-lag network (top 30),
 monthly rank movers, graph+classic research candidates, the graph-feature
@@ -20,6 +33,9 @@ diffusion are all in beta. The table has search, role/sector filters, sorting,
 one-month rank change, row click/keyboard focus, and CSV export. See
 [`backend/README.md`](backend/README.md) for endpoints, data regeneration, and
 caveats.
+The Figma-inspired portfolio view is available at
+<http://127.0.0.1:8000/portfolio>; it uses cached quote/history and research
+APIs, with simulated holdings stored in the browser only.
 
 For the long-only recommendation gate:
 
@@ -30,6 +46,7 @@ make resilience  # market-shock exposure beta; writes data/demo/resilience.*
 make future-link # retention + formation link models; writes data/demo/future_link.*
 make diffusion   # 20 shock scenarios → directed cascade; writes data/demo/diffusion.*
 make heads-eval  # 3-head return/risk ablation + chart in .local/heads_ablation.png
+make heads-eval-expanded # broader 3-head test, ablation combinations + weight grid/charts
 make delisting   # total-loss-on-death overlay for unpriceable index members
 ```
 
@@ -49,6 +66,11 @@ benchmark-equivalent drag, versus `10.66%` / `0.71` for adjusted equal-weight.
 The strategy still cannot hold unpriceable names, so its excess is an upper
 bound. Details are in `data/demo/delisting.md`.
 
+Those delisting and strategy figures are cached **pre-v2** snapshots. The new
+canonical panel corrects ticker aliases and extends missing-member holds through
+the next quarterly membership snapshot; regenerate `make delisting` and
+`make recommend` before treating the old figures as current.
+
 The future-link beta is in `data/demo/future_link.md`. Its formation model
 beats an Adamic-Adar baseline (AUC 0.59 vs 0.51, precision@E 7.6% vs 1.8%),
 while the retention model does **not** beat simply ranking current edge
@@ -67,6 +89,32 @@ not clear significance. Resilience is a risk head (volatility IC `-0.137`,
 drawdown IC `-0.095`), diffusion is a downside head (downside spread `+5.12%`),
 and the method-map `0.5 × resilience` return weight is not supported — dropping
 resilience improves the ensemble's long-short Sharpe from `0.18` to `0.94`.
+The expanded run is separate: `make heads-eval-expanded` writes
+`data/demo/head_ablation_expanded.md` and `.json`, plus a combination chart,
+weight-sensitivity heatmap, and CSV under `.local/`. It compares all seven
+non-empty head subsets and a 10%-step 3-head weight grid on a wider,
+longer-history cohort. Current weights are a comparator, not a presumed
+recommendation; the grid is exploratory and must not be used to select weights
+without a separate holdout. Point-in-time membership is applied per evaluation
+date, but the fixed cohort is selected by current liquidity, so survivorship
+and selection bias remain.
+
+The expanded run covered **150 names and 90 monthly folds** (`2019-04-04 →
+2026-09-11`). The future-link + diffusion pair had a `+0.46%` mean monthly
+top-minus-bottom spread (`0.40` Sharpe), while the method-map blend was
+`-0.31%` (`-0.34` Sharpe). The in-sample grid's best blend was `0/0.4/0.6`
+(R/F/D; `0.55` Sharpe), but return ICs remain weak and this grid maximum is
+not evidence for a final allocation. See the expanded report for risk metrics
+and the weight heatmap.
+
+The shared data contract is built by `make panel`: adjusted closes and observed
+returns are separate from point-in-time membership and the explicitly imputed
+total-loss-on-death sensitivity panel. Ticker aliases are normalized to stable
+asset IDs (including same-issuer changes such as FB→META); each canonical panel
+build writes a manifest that distinguishes new `auto_adjust=True` downloads
+from legacy price caches whose adjustment provenance cannot be verified. After
+refreshing the panel, run `make universe100` to refresh the common input used by
+the three standalone head screens.
 
 ![dashboard](docs/dashboard.png)
 

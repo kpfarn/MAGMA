@@ -28,7 +28,9 @@
     line-height: 1.45;
   }
   main { max-width: 1180px; margin: 0 auto; padding: 36px 20px 64px; }
-  header { margin-bottom: 22px; }
+  header { margin-bottom: 22px; display: flex; justify-content: space-between; align-items: start; gap: 18px; }
+  .portfolio-link { flex: none; text-decoration: none; color: #fda4af; border: 1px solid #5b3436; background: #151013; border-radius: 8px; padding: 8px 11px; font-size: 11px; margin-top: 2px; }
+  .portfolio-link:hover { color: #fff; border-color: #f87171; }
   h1 { font-size: clamp(24px, 4vw, 38px); margin: 0 0 8px; letter-spacing: -0.02em; }
   h2 { font-size: 16px; margin: 0; letter-spacing: 0.01em; }
   h3 { font-size: 13px; margin: 0 0 8px; letter-spacing: 0.01em; }
@@ -45,6 +47,7 @@
   .card .value { font-size: 22px; font-weight: 650; margin-top: 4px; }
   .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
   @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 620px) { header { flex-direction: column; } }
   .banner {
     border: 1px solid #5b4a1f;
     background: linear-gradient(135deg, #2a220d 0%, #1a1b14 60%, #121821 100%);
@@ -408,12 +411,15 @@
 <body>
 <main>
   <header>
-    <h1>PageRank lead-lag</h1>
-    <p class="sub">
-      Directed cross-correlation graph of daily returns, scored with PageRank.
-      High score = the market follows this name. A research prototype for
-      explaining a ranking, not a buy list.
-    </p>
+    <div>
+      <h1>PageRank lead-lag</h1>
+      <p class="sub">
+        Directed cross-correlation graph of daily returns, scored with PageRank.
+        High score = the market follows this name. A research prototype for
+        explaining a ranking, not a buy list.
+      </p>
+    </div>
+    <a class="portfolio-link" href="/portfolio">Open portfolio workspace →</a>
   </header>
 
   <div id="error"></div>

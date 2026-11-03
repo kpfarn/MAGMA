@@ -1,6 +1,6 @@
 PY ?= venv/bin/python
 
-.PHONY: demo backtest backtest-fast serve pagerank universe100 recommend ablation resilience future-link diffusion heads-eval delisting demo-assets
+.PHONY: demo backtest backtest-fast serve pagerank pit-universe prices panel features universe100 recommend ablation resilience future-link diffusion heads-eval heads-eval-expanded delisting demo-assets
 
 # One command: build the cached reports if needed, then serve the dashboard.
 demo:
@@ -24,6 +24,19 @@ serve:
 
 pagerank:
 	cd backend && ../$(PY) pagerank.py
+
+# Cached point-in-time source data -> adjusted prices -> canonical market panel.
+pit-universe:
+	cd backend && ../$(PY) universe.py
+
+prices:
+	cd backend && ../$(PY) prices.py
+
+panel:
+	cd backend && ../$(PY) panel.py
+
+features:
+	cd backend && ../$(PY) features.py
 
 # Rebuild the packaged 100-name demo universe from data/raw + data/panel.
 universe100:
@@ -56,6 +69,11 @@ delisting:
 # Joint head ablation: return/risk prediction + chart in .local/.
 heads-eval:
 	cd backend && ../$(PY) head_ablation.py
+
+# Expanded three-head test: wider liquid cohort, long history, all head subsets,
+# and a coarse blend-weight sensitivity grid. Writes a separate report/artifacts.
+heads-eval-expanded:
+	cd backend && ../$(PY) head_ablation_expanded.py
 
 # Precompute leaderboard snapshots + monthly rank history for the dashboard.
 demo-assets:

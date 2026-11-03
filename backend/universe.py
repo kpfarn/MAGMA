@@ -12,6 +12,11 @@ import urllib.request
 
 import pandas as pd
 
+try:  # flat imports when run from inside backend/
+    from security_master import normalize_symbol
+except ImportError:  # package import: python -m backend.universe
+    from .security_master import normalize_symbol
+
 UA = {"User-Agent": "Mozilla/5.0 (capstone-research)"}
 TITLE = "List%20of%20S%26P%20500%20companies"
 CACHE = os.path.join(os.path.dirname(__file__), "..", "data", "universe")
@@ -45,7 +50,7 @@ def _symbols(html: str) -> set:
     for table in pd.read_html(io.StringIO(html)):
         column = next((c for c in table.columns if "ticker" in str(c).lower() or "symbol" in str(c).lower()), None)
         if column:
-            return {str(s).replace(".", "").strip() for s in table[column].dropna()}
+            return {normalize_symbol(s) for s in table[column].dropna()}
     return set()
 
 
@@ -60,6 +65,8 @@ def constituents_on(date: str) -> set:
 def membership() -> pd.DataFrame:
     """The cached date,ticker membership timeline."""
     frame = pd.read_csv(os.path.join(CACHE, "membership.csv"), parse_dates=["date"])
+    frame["ticker"] = frame["ticker"].map(normalize_symbol)
+    frame = frame.drop_duplicates(["date", "ticker"]).sort_values(["date", "ticker"])
     return frame
 
 

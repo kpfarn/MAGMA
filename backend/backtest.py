@@ -1,14 +1,12 @@
 """Walk-forward harness: turn a cross-sectional score into portfolio returns."""
 
-import os
-
 import numpy as np
 import pandas as pd
 
 try:  # flat imports when run from inside backend/
-    from panel import PANEL
+    from panel import load_market_data
 except ImportError:  # package import: python -m backend.backtest
-    from .panel import PANEL
+    from .panel import load_market_data
 
 
 def metrics(series: pd.Series) -> dict:
@@ -65,10 +63,9 @@ def information_coefficient(scores, forward, members) -> dict:
 
 
 def load() -> tuple:
-    """Close prices and the point-in-time membership mask."""
-    closes = pd.read_csv(os.path.join(PANEL, "closes.csv"), index_col=0, parse_dates=True)
-    members = pd.read_csv(os.path.join(PANEL, "members.csv"), index_col=0, parse_dates=True)
-    return closes, members.astype(bool)
+    """Adjusted closes and point-in-time priceable membership from shared panel."""
+    data = load_market_data()
+    return data["prices"], data["members"].astype(bool)
 
 
 def report(name: str, series: pd.Series) -> dict:

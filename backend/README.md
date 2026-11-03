@@ -15,6 +15,32 @@ cd backend
 ../venv/bin/uvicorn app:app --reload    # http://127.0.0.1:8000
 ```
 
+The same steps from the repository root are `make pit-universe`, `make prices`,
+`make panel`, and `make features`. The panel builder retains the old `closes.csv`, `members.csv`,
+and `delisted.csv` files for compatibility, and also writes a canonical v2
+contract:
+
+- `adjusted_close.csv`, `returns.csv`: observed prices/returns only;
+- `membership_all.csv`: quarterly PIT membership expanded to daily rows,
+  including names with no usable price file;
+- `returns_total_loss.csv`, `returns_imputed.csv`: an explicit sensitivity
+  series that holds unpriceable members at 0% and charges -100% at the next
+  membership snapshot after exit; imputed values are flagged, not confused with
+  market observations;
+- `asset_master.csv`, `ticker_aliases.csv`, `exit_events.csv`: identity,
+  provenance, and exit status; `manifest.json` records the schema and build.
+
+New Yahoo downloads use `auto_adjust=True` and write a metadata sidecar proving
+that setting. Existing cache files remain usable but the manifest labels their
+adjustment provenance as unverified rather than claiming it was recorded.
+Ticker aliases only join same-issuer symbol changes (e.g. `FB`→`META`); share
+classes and acquired companies remain separate assets. Known history gaps at a
+rename (e.g. cached BKNG prices begin after the PCLN period) remain visibly
+partial in `asset_master.csv`/`exit_events.csv` and their synthetic values are
+flagged in `returns_imputed.csv`. Use `venv/bin/python backend/prices.py --force`
+to refresh adjusted histories. Run the lightweight transform checks with
+`venv/bin/python -m unittest backend.test_market_data`.
+
 `build_demo.py` needs `data/panel/closes.csv` and `data/panel/members.csv`.
 If they are missing, rebuild the panel first (network required):
 
@@ -57,6 +83,12 @@ in `config.py`.
 
 ## Endpoints
 
+The Figma-inspired portfolio workspace is served at `/portfolio` (and stock
+views at `/portfolio/stock/{ticker}`); the original research dashboard remains
+at `/`. Its market widgets use `/api/market/quotes` and
+`/api/market/history`. Holdings are simulated and saved in browser localStorage;
+this demo has no brokerage or server-side user-account integration.
+
 | Endpoint | What it returns |
 |---|---|
 | `GET /` | Self-contained dashboard (banner, network, 100-name table, movers, candidates, ablation, resilience, future link, diffusion, backtest) |
@@ -72,6 +104,8 @@ in `config.py`.
 | `GET /api/delisting` | Total-loss-on-death overlay and unpriceable-member drag |
 | `GET /api/architecture` | Built / next / planned status for the shared backbone and three heads |
 | `GET /api/health` | Data/artifact availability |
+| `GET /api/market/quotes?tickers=AAPL,NVDA` | Cached adjusted close + 1d/5d/21d changes |
+| `GET /api/market/history?ticker=AAPL&days=126` | Adjusted close series for the stock detail chart |
 | `GET /analyze` | Last close and row count for a ticker list |
 
 Leaderboard query parameters: `tickers` (defaults to the packaged 100-name
@@ -319,6 +353,9 @@ APH.
 ```bash
 cd ..
 make heads-eval
+
+# Expanded cohort, all single/pair/triple combinations, and blend-weight grid
+make heads-eval-expanded
 ```
 
 It writes `data/demo/head_ablation.json`, `data/demo/head_ablation.md`, and the
@@ -368,7 +405,29 @@ This is an initial result, not a validated strategy. The universe is a current
 liquidity snapshot, the sample is 3.5 years of monthly folds, and there is no
 multiple-testing correction or transaction-cost model on the spread.
 
+### Expanded test
+
+`make heads-eval-expanded` runs `head_ablation_expanded.py` on the 150 most
+liquid current S&P 500 names with at least 2,200 daily prices (defaults can be
+changed with `--universe-size` and `--min-history`). It uses the available
+longer common history, applies cached point-in-time membership when forming
+each evaluation cross-section, and compares all three single heads, all three
+pairwise combinations, the method-map and equal-weight blends, and a 66-point
+10%-step simplex of resilience/future-link/diffusion weights.
+
+It writes `data/demo/head_ablation_expanded.json` and `.md`, plus
+`.local/heads_ablation_expanded.png`, `.local/heads_ablation_weights.png`, and
+`.local/heads_ablation_expanded.csv`. The weight chart is a sensitivity scan,
+not an out-of-sample weight-selection test. Although evaluation applies
+point-in-time membership, the fixed universe is selected by current liquidity;
+delisting losses and trading costs are not included. The output therefore
+remains exploratory, not a validated recommendation.
+
 ## Delisting bias adjustment
+
+The report below is a cached pre-v2 snapshot. After rebuilding the canonical
+panel, rerun `make delisting` and any strategy reports; v2 uses the full member
+mask, resolves reviewed ticker aliases, and flags partial price history.
 
 ```bash
 cd ..
@@ -419,6 +478,7 @@ and `build_demo.py` apply the adjustment automatically.
 | `diffusion.py` | Diffusion beta: 20 shock scenarios, directed cascade, confidence score |
 | `delisting.py` | Total-loss-on-death adjustment for unpriceable index members |
 | `head_ablation.py` | Joint 3-head return/risk ablation + `.local/heads_ablation.png` chart |
+| `head_ablation_expanded.py` | Broader head combinations + exploratory weight sensitivity |
 | `pagerank.py` | Directed lead-lag graph + PageRank score (vectorized lag correlations) |
 | `formulas.py` | Indicators + PageRank power iteration |
 | `universe.py` | Point-in-time S&P 500 membership |
