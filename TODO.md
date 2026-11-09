@@ -71,4 +71,11 @@ DONE  PIT test rewritten around real long-only returns, not only LS spread
       diffusion return contribution indistinguishable from zero
       report data/demo/head_pit_eval.* + .local/heads_pit_equity.png
       `make heads-eval-pit`, `make heads-eval-pit-wide`, `--rebalance-buffer 10`
+DONE  Pre-registered sandbox gate: date split, style-neutral alpha, deflated Sharpe, trial ledger
+      89/24/33 development/validation/holdout folds; 42 logged trials
+      future link Δ: +0.38%/mo vs momentum in development, -0.02% validation, -0.61% holdout (DSR 0.075)
+      future link expected: +0.54% / -0.23% / -0.55% (DSR 0.102); both fail the gate
+      edge is concentrated in 2014-2021 and does not survive 2022-2026
+      momentum-residual variants implemented but need a rebuilt panel to score
+      `make sandbox-run`, `make sandbox-eval`; report data/demo/sandbox_eval.*
 TODO  Chatbot tool -> leaderboard UI (optional; standalone dashboard already works)

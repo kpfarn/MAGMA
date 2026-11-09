@@ -500,6 +500,34 @@ The pre-registered settings and decision rules are in
 [`HEAD_PIT_PROTOCOL.md`](HEAD_PIT_PROTOCOL.md). Do not pool its forward results
 with the historical report.
 
+#### Pre-registered development sandbox
+
+`SANDBOX_PROTOCOL.md` freezes a date-based development/validation/holdout split
+and a promotion gate for any future-link method change. The gate requires
+holdout incremental net excess versus momentum of at least +0.30%/mo, one-sided
+p < 0.05, a deflated Sharpe probability of at least 0.95, positive style-neutral
+alpha, sign consistency, and a non-negative 200-name cohort. Every inspected
+variant is appended to `data/demo/experiment_log.json` so multiple testing is
+counted rather than forgotten.
+
+`make sandbox-run` scores the pre-registered momentum-residual variants into
+`data/demo/head_pit_sandbox.json` without touching the standard report or the
+v4 ledger; `make sandbox-eval` applies the gate and writes
+`data/demo/sandbox_eval.{md,json}`.
+
+Current read on the existing variants (146 folds, 42 logged trials):
+
+| Candidate | Development vs momentum | Validation | Holdout | Deflated Sharpe | Verdict |
+|---|---:|---:|---:|---:|---|
+| Future link (Δ PageRank) | +0.38%/mo | −0.02% | −0.61%/mo | 0.075 | fail |
+| Future link (expected PR) | +0.54%/mo | −0.23% | −0.55%/mo | 0.102 | fail |
+
+The apparent full-sample edge is concentrated in 2014–2021; it does not survive
+the 2022–2026 validation/holdout windows. Both existing candidates fail the gate.
+The momentum-residual variants (H2) are implemented but require a rebuilt
+market panel to score; the formation-aware node model (H3) is registered and not
+yet implemented. No v5 protocol should start until a candidate passes this gate.
+
 ## Delisting bias adjustment
 
 The canonical-v2 report is refreshed from the shared market panel. The prior

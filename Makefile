@@ -1,6 +1,6 @@
 PY ?= venv/bin/python
 
-.PHONY: demo backtest backtest-fast serve pagerank pit-universe prices panel features universe100 recommend ablation resilience future-link diffusion heads-eval heads-eval-expanded heads-eval-pit heads-eval-pit-wide heads-eval-pit-buffer heads-forward delisting demo-assets
+.PHONY: demo backtest backtest-fast serve pagerank pit-universe prices panel features universe100 recommend ablation resilience future-link diffusion heads-eval heads-eval-expanded heads-eval-pit heads-eval-pit-wide heads-eval-pit-buffer heads-forward sandbox-run sandbox-eval delisting demo-assets
 
 # One command: build the cached reports if needed, then serve the dashboard.
 demo:
@@ -91,6 +91,14 @@ heads-eval-pit-buffer:
 # Locked prospective holdout: append latest scores, settle matured signals.
 heads-forward:
 	cd backend && ../$(PY) head_pit_eval.py --forward-only
+
+# Pre-registered historical sandbox: score momentum-residual variants.
+sandbox-run:
+	cd backend && ../$(PY) head_pit_eval.py --sandbox
+
+# Apply the pre-registered split/alpha/deflated-Sharpe gate.
+sandbox-eval:
+	cd backend && ../$(PY) sandbox_eval.py
 
 # Precompute leaderboard snapshots + monthly rank history for the dashboard.
 demo-assets:

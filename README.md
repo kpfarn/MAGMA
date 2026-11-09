@@ -50,6 +50,8 @@ make heads-eval-expanded # broader 3-head test, ablation combinations + weight g
 make heads-eval-pit # dynamic point-in-time universe + long-only return paths + tests
 make heads-eval-pit-wide # 200-name PIT robustness check + simple baselines
 make heads-forward # locked prospective scores; refresh prices/panel first
+make sandbox-run  # score pre-registered momentum-residual variants (sandbox only)
+make sandbox-eval # apply the frozen split / factor-alpha / deflated-Sharpe gate
 make delisting   # total-loss-on-death overlay for unpriceable index members
 ```
 
@@ -89,7 +91,15 @@ excess (one-sided p `0.068`). The expected-PageRank variant reached `+18.45%`
 net CAGR (`1.03` Sharpe, p `0.022`), but it does not beat momentum head-to-head
 (p `0.307`) and the edge vanishes on the 200-name cohort (`−0.13%/mo`, p `0.805`).
 The buffer-10 variant is consistent with the 100-name base. Treat future link
-as a weak, cohort-sensitive return signal, not a durable edge. The expanded run
+as a weak, cohort-sensitive return signal, not a durable edge.
+
+The pre-registered sandbox (`make sandbox-run && make sandbox-eval`) makes that
+warning concrete: on the 2024–2026 holdout, both future-link variants trail
+momentum by `−0.55%` to `−0.61%/mo` and fail every promotion check. The
+full-sample edge is concentrated in 2014–2021. The frozen protocol and results
+are in `backend/SANDBOX_PROTOCOL.md` and `data/demo/sandbox_eval.md`.
+
+The expanded run
 is separate: `make heads-eval-expanded` writes
 `data/demo/head_ablation_expanded.md` and `.json`, plus a combination chart,
 weight-sensitivity heatmap, and CSV under `.local/`. It compares all seven

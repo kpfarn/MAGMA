@@ -1,0 +1,273 @@
+{
+  "protocol": "head-sandbox-v1",
+  "generated_at": "2026-11-09T12:40:06+00:00",
+  "source": "data/demo/head_pit_eval.json",
+  "folds": 146,
+  "start": "2014-08-01",
+  "end": "2026-09-11",
+  "split_folds": {
+    "development": 89,
+    "validation": 24,
+    "holdout": 33
+  },
+  "candidates": [
+    {
+      "model": "future_link",
+      "label": "Future link (\u0394 PageRank)",
+      "segments": {
+        "development": {
+          "folds": 89,
+          "net_cagr": 0.19482602502171043,
+          "net_sharpe": 0.9938596726482042,
+          "net_max_drawdown": -0.20220764946928937,
+          "net_excess_mean": 0.0025890196464364275,
+          "net_excess_p1": 0.09326896943947513,
+          "vs_momentum_mean": 0.003831054002674227,
+          "vs_momentum_p1": 0.05878824235152969,
+          "vs_momentum_ci95": [
+            -0.0007190688276403838,
+            0.008679219915981777
+          ]
+        },
+        "validation": {
+          "folds": 24,
+          "net_cagr": 0.050133201789748894,
+          "net_sharpe": 0.34652606422486526,
+          "net_max_drawdown": -0.17386804918557974,
+          "net_excess_mean": 0.0031066380230246886,
+          "net_excess_p1": 0.1302056703497983,
+          "vs_momentum_mean": -0.0001774383002338976,
+          "vs_momentum_p1": 0.5328934213157368,
+          "vs_momentum_ci95": [
+            -0.008848771925580501,
+            0.008493895325112704
+          ]
+        },
+        "holdout": {
+          "folds": 33,
+          "net_cagr": 0.21374356072888334,
+          "net_sharpe": 1.572860444627684,
+          "net_max_drawdown": -0.07134631306172068,
+          "net_excess_mean": 0.00016834820729686324,
+          "net_excess_p1": 0.4768265144246599,
+          "vs_momentum_mean": -0.00611163450828045,
+          "vs_momentum_p1": 0.7448510297940412,
+          "vs_momentum_ci95": [
+            -0.024902054255214853,
+            0.010563873642167326
+          ]
+        }
+      },
+      "holdout_alpha": {
+        "alpha": 0.002380859210981463,
+        "alpha_t": 0.6669432376349437,
+        "r_squared": 0.09213894366380126,
+        "n": 33,
+        "rank": 5,
+        "factors": [
+          "market",
+          "momentum",
+          "low_vol",
+          "low_downside"
+        ]
+      },
+      "holdout_vs_momentum": {
+        "mean": -0.00611163450828045,
+        "ci95": [
+          -0.024504767599161852,
+          0.010609301027947878
+        ],
+        "p_positive": 0.7488502299540092,
+        "n": 33
+      },
+      "deflated_sharpe": {
+        "sharpe": 0.010197007980656087,
+        "sr0": 0.2650533285421373,
+        "dsr": 0.07509087765580044,
+        "psr": 0.5229548832580856,
+        "skew": -0.3765642562765151,
+        "kurtosis": 2.895866484236115,
+        "n": 33,
+        "trials": 42
+      },
+      "wide_cohort_vs_momentum": -0.01286702952492175,
+      "checks": {
+        "effect": false,
+        "p_value": false,
+        "deflated_sharpe": false,
+        "factor_alpha": false,
+        "sign_consistency": false,
+        "wide_cohort": false
+      },
+      "verdict": "fail",
+      "failed_checks": [
+        "effect",
+        "p_value",
+        "deflated_sharpe",
+        "factor_alpha",
+        "sign_consistency",
+        "wide_cohort"
+      ]
+    },
+    {
+      "model": "future_link_expected",
+      "label": "Future link (expected PR)",
+      "segments": {
+        "development": {
+          "folds": 89,
+          "net_cagr": 0.21938420227237176,
+          "net_sharpe": 1.1645821743926477,
+          "net_max_drawdown": -0.22303945957784144,
+          "net_excess_mean": 0.004139013351486206,
+          "net_excess_p1": 0.004503480652420849,
+          "vs_momentum_mean": 0.0053810477077240034,
+          "vs_momentum_p1": 0.004999000199960008,
+          "vs_momentum_ci95": [
+            0.0011649607551880432,
+            0.009450633957490748
+          ]
+        },
+        "validation": {
+          "folds": 24,
+          "net_cagr": 0.02277379786833178,
+          "net_sharpe": 0.20698879727968406,
+          "net_max_drawdown": -0.18960276360255124,
+          "net_excess_mean": 0.0009801905922365503,
+          "net_excess_p1": 0.4010147914528121,
+          "vs_momentum_mean": -0.0023038857310220366,
+          "vs_momentum_p1": 0.6628674265146971,
+          "vs_momentum_ci95": [
+            -0.011931124606939703,
+            0.006792682742644977
+          ]
+        },
+        "holdout": {
+          "folds": 33,
+          "net_cagr": 0.21875415583571334,
+          "net_sharpe": 1.3791362577280513,
+          "net_max_drawdown": -0.12080937032939298,
+          "net_excess_mean": 0.0007808552417935757,
+          "net_excess_p1": 0.4180021380408155,
+          "vs_momentum_mean": -0.005499127473783737,
+          "vs_momentum_p1": 0.707258548290342,
+          "vs_momentum_ci95": [
+            -0.025500946817727264,
+            0.012807504067849246
+          ]
+        }
+      },
+      "holdout_alpha": {
+        "alpha": -0.005323437637770639,
+        "alpha_t": -1.2097057123757826,
+        "r_squared": 0.18600618171852956,
+        "n": 33,
+        "rank": 5,
+        "factors": [
+          "market",
+          "momentum",
+          "low_vol",
+          "low_downside"
+        ]
+      },
+      "holdout_vs_momentum": {
+        "mean": -0.005499127473783737,
+        "ci95": [
+          -0.025231008103016934,
+          0.012638811286837142
+        ],
+        "p_positive": 0.7060587882423516,
+        "n": 33
+      },
+      "deflated_sharpe": {
+        "sharpe": 0.0363302222736313,
+        "sr0": 0.2650533285421373,
+        "dsr": 0.10233990698749262,
+        "psr": 0.5798308657611451,
+        "skew": -1.0794763143128228,
+        "kurtosis": 5.342671280967233,
+        "n": 33,
+        "trials": 42
+      },
+      "wide_cohort_vs_momentum": -0.009603134783319941,
+      "checks": {
+        "effect": false,
+        "p_value": false,
+        "deflated_sharpe": false,
+        "factor_alpha": false,
+        "sign_consistency": false,
+        "wide_cohort": false
+      },
+      "verdict": "fail",
+      "failed_checks": [
+        "effect",
+        "p_value",
+        "deflated_sharpe",
+        "factor_alpha",
+        "sign_consistency",
+        "wide_cohort"
+      ]
+    },
+    {
+      "model": "future_link_momentum_resid",
+      "label": "Future link (\u0394) \u2212 momentum",
+      "segments": {},
+      "verdict": "not_run",
+      "reason": "variant scores require a sandbox rerun with a rebuilt market panel",
+      "failed_checks": []
+    },
+    {
+      "model": "future_link_expected_momentum_resid",
+      "label": "Future link (expected) \u2212 momentum",
+      "segments": {},
+      "verdict": "not_run",
+      "reason": "variant scores require a sandbox rerun with a rebuilt market panel",
+      "failed_checks": []
+    }
+  ],
+  "trial_count": 42,
+  "trial_sharpes": [
+    0.12421665672697757,
+    0.16767661576302834,
+    0.11323285226608282,
+    -0.09476468232879645,
+    0.023914608906310822,
+    -0.05008628821785418,
+    -0.06883384320176557,
+    -0.1636927198779281,
+    -0.11048643460739255,
+    -0.14185678281615632,
+    0.0352328738437217,
+    -0.1070699179257891,
+    0.00020166523041717648,
+    0.2655164022480275,
+    -0.07150425430945634,
+    -0.009635537614704601,
+    0.07364520307371185,
+    -0.1461718943740389,
+    -0.12829896343796787,
+    -0.05427221816334346,
+    -0.07004421978076845,
+    -0.14455824384707722,
+    -0.09687121563412003,
+    -0.10340284403513914,
+    0.08146289580709591,
+    -0.11314434660628067,
+    0.01517260805320038,
+    0.25569236854809674,
+    0.12202608309011005,
+    0.14982648589764477,
+    0.1006404446585401,
+    -0.1509976441842842,
+    0.027669953570686252,
+    0.021536359154568443,
+    0.025030048345276053,
+    -0.12595888000973054,
+    -0.06686683079050368,
+    -0.1340105618655299,
+    0.051336855472559166,
+    -0.10116619376096668,
+    0.031783397602780525,
+    0.2655164022480275
+  ],
+  "caveat": "Retrospective split, not a blind holdout: earlier reports inspected overlapping dates. Use this gate to reject weak candidates, never to promote one on its own. A passing candidate still requires a fresh prospective protocol."
+}

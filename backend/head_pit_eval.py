@@ -92,6 +92,14 @@ MODEL_KEYS = (
     "low_volatility",
     "low_downside_frequency",
 )
+SANDBOX_MODEL_KEYS = (
+    "future_link_momentum_resid",
+    "future_link_expected_momentum_resid",
+)
+SANDBOX_LABELS = {
+    "future_link_momentum_resid": "Future link (Δ) − momentum",
+    "future_link_expected_momentum_resid": "Future link (expected) − momentum",
+}
 MODEL_LABELS = {
     "future_link": "Future link (Δ PageRank)",
     "future_link_expected": "Future link (expected PR)",
@@ -333,6 +341,21 @@ def percentile(values: np.ndarray) -> np.ndarray:
     return pd.Series(np.nan_to_num(values, nan=0.0, posinf=0.0, neginf=0.0)).rank(pct=True).to_numpy()
 
 
+def momentum_residual(values: np.ndarray, momentum: np.ndarray) -> np.ndarray:
+    """Residual of a signal after removing its linear momentum component.
+
+    This is the pre-registered sandbox hypothesis H2: if future link is only
+    repackaging 126-day momentum, its residual should carry no return information.
+    """
+    y = np.asarray(values, dtype=float)
+    x = np.asarray(momentum, dtype=float)
+    x = x - x.mean()
+    y = y - y.mean()
+    denominator = float(x @ x)
+    beta = float(x @ y) / denominator if denominator > 0 else 0.0
+    return y - beta * x
+
+
 def populate_snapshot_scores(
     snapshot: dict,
     snapshots: list[dict],
@@ -349,6 +372,7 @@ def populate_snapshot_scores(
     l2: float,
     every: int,
     include_future_link: bool = True,
+    sandbox: bool = False,
 ) -> dict[str, np.ndarray]:
     """Compute raw and composite scores for all evaluated methods at one snapshot."""
     adjacency = snapshot["adjacency"]
@@ -377,6 +401,13 @@ def populate_snapshot_scores(
         scores["future_link_resilience"] = 0.5 * p_fl + 0.5 * p_res
         scores["all_equal"] = (p_fl + p_res + p_dif) / 3.0
         scores["method_map"] = 0.5 * p_res + 0.3 * p_fl + 0.2 * p_dif
+    if sandbox and include_future_link:
+        p_mom = percentile(scores["momentum_126_skip21"])
+        for source, target in (
+            ("future_link", "future_link_momentum_resid"),
+            ("future_link_expected", "future_link_expected_momentum_resid"),
+        ):
+            scores[target] = momentum_residual(percentile(scores[source]), p_mom)
     return scores
 
 
@@ -475,7 +506,7 @@ def corr(x: np.ndarray, y: np.ndarray) -> float:
     return float(ra @ rb / denominator) if denominator > 0 else 0.0
 
 
-def evaluate(snapshots: list[dict], examples: list[dict], total_returns: pd.DataFrame, *, top_n: int, horizon: int, min_train: int, window: int, scenarios: int, max_lag: int, decay: float, alpha: float, top_k: int, l2: float, costs_bps: list[float], rebalance_buffer: int = 0) -> list[dict]:
+def evaluate(snapshots: list[dict], examples: list[dict], total_returns: pd.DataFrame, *, top_n: int, horizon: int, min_train: int, window: int, scenarios: int, max_lag: int, decay: float, alpha: float, top_k: int, l2: float, costs_bps: list[float], rebalance_buffer: int = 0, model_keys: tuple[str, ...] = MODEL_KEYS) -> list[dict]:
     """Score every evaluated method on identical monthly folds.
 
     Each record carries both the long-only top-N basket (the investable
@@ -484,7 +515,7 @@ def evaluate(snapshots: list[dict], examples: list[dict], total_returns: pd.Data
     cost-free long-short spread.
     """
     records = []
-    previous_holdings = {model: None for model in MODEL_KEYS}
+    previous_holdings = {model: None for model in model_keys}
     for index in range(min_train, len(snapshots)):
         snapshot = snapshots[index]
         date = snapshot["date"]
@@ -493,14 +524,14 @@ def evaluate(snapshots: list[dict], examples: list[dict], total_returns: pd.Data
         if targets is None:
             continue
         raw_scores = snapshot["scores"]
-        scores = {model: percentile(raw_scores[model]) for model in MODEL_KEYS}
+        scores = {model: percentile(raw_scores[model]) for model in model_keys}
         n = len(snapshot["names"])
         if n < 2 * top_n:
             continue
         fwd, vol, drawdown = targets["return"], targets["volatility"], targets["drawdown"]
         universe_mean = float(fwd.mean())
         records_by_head = {}
-        for model in MODEL_KEYS:
+        for model in model_keys:
             score = scores[model]
             top, bottom = select_baskets(
                 score, snapshot["names"], top_n, buffer=rebalance_buffer,
@@ -622,7 +653,7 @@ def return_summary(values: list[float], *, seed: int, periods: int = 12, block: 
     }
 
 
-def summarize_records(records: list[dict], costs_bps: list[float]) -> dict:
+def summarize_records(records: list[dict], costs_bps: list[float], model_keys: tuple[str, ...] = MODEL_KEYS) -> dict:
     """Per-model role metrics plus investable long-only return paths."""
     metrics = (
         "return_ic", "top_bottom_return", "top_excess", "top_return", "bottom_return",
@@ -630,7 +661,7 @@ def summarize_records(records: list[dict], costs_bps: list[float]) -> dict:
         "drawdown_improvement_ic", "downside_ic", "downside_spread", "gross_turnover",
     )
     summary = {}
-    for h_index, model in enumerate(MODEL_KEYS):
+    for h_index, model in enumerate(model_keys):
         summary[model] = {}
         for m_index, metric in enumerate(metrics):
             vals = [record["models"][model][metric] for record in records]
@@ -1553,6 +1584,10 @@ def main() -> None:
         help="retain existing basket names while they remain within this many ranks beyond top/bottom (historical only)",
     )
     parser.add_argument("--forward-only", action="store_true", help="record a locked prospective signal and settle matured predictions")
+    parser.add_argument(
+        "--sandbox", action="store_true",
+        help="also score pre-registered sandbox variants and write data/demo/head_pit_sandbox.json",
+    )
     args = parser.parse_args()
 
     if args.rebalance_buffer < 0:
@@ -1580,6 +1615,7 @@ def main() -> None:
                 f"Latest panel date is {latest.date()} ({age_days} days stale). Refresh prices and panel before recording a prospective signal."
             )
     dollar_volume = load_dollar_volume(prices)
+    model_keys = tuple(MODEL_KEYS) + (SANDBOX_MODEL_KEYS if args.sandbox else ())
     graph_args = {
         "max_lag": args.max_lag, "top_k": args.top_k,
         "margin": args.margin, "min_t": args.min_t,
@@ -1611,6 +1647,7 @@ def main() -> None:
             horizon=args.horizon, scenarios=args.scenarios, max_lag=args.max_lag,
             decay=args.decay, alpha=args.alpha, top_k=args.top_k, l2=args.l2,
             every=args.every, include_future_link=True,
+            sandbox=args.sandbox,
         )
 
     records = evaluate(
@@ -1618,11 +1655,29 @@ def main() -> None:
         min_train=args.min_train, window=args.window, scenarios=args.scenarios,
         max_lag=args.max_lag, decay=args.decay, alpha=args.alpha,
         top_k=args.top_k, l2=args.l2, costs_bps=args.costs_bps,
-        rebalance_buffer=args.rebalance_buffer,
+        rebalance_buffer=args.rebalance_buffer, model_keys=model_keys,
     )
     if not records:
         raise SystemExit("No eligible point-in-time evaluation folds")
-    summary = summarize_records(records, args.costs_bps)
+    summary = summarize_records(records, args.costs_bps, model_keys=model_keys)
+    if args.sandbox:
+        sandbox_path = os.path.join(ROOT, "data", "demo", "head_pit_sandbox.json")
+        payload = {
+            "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "protocol": "head-sandbox-v1",
+            "universe_size": args.universe_size,
+            "folds": len(records), "start": records[0]["date"], "end": records[-1]["date"],
+            "window": args.window, "horizon": args.horizon, "every": args.every,
+            "min_train": args.min_train, "top_n": args.top, "costs_bps": args.costs_bps,
+            "rebalance_buffer": args.rebalance_buffer,
+            "sandbox_models": list(SANDBOX_MODEL_KEYS),
+            "summary": summary, "records": records,
+            "caveat": "Sandbox variants are exploratory and must be judged on the pre-registered holdout split.",
+        }
+        with open(sandbox_path, "w") as handle:
+            json.dump(payload, handle, indent=2)
+        print(f"Sandbox records: {len(records)} folds; wrote {sandbox_path}")
+        return
     comparisons = historical_baseline_comparisons(records)
     equity_chart = os.path.join(LOCAL, "heads_pit_equity.png")
     make_equity_chart(records, args.costs_bps, equity_chart)
