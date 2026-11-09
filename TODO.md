@@ -104,4 +104,8 @@ DONE  v2 long-short/neutral diagnostics from cached per-fold scores
       direct ridge dollar long-short holdout +2.03%/mo net, but beta-neutral -0.18% (it is beta)
       sector-demeaned holdout +1.92%/mo net (gross t 1.81, p 0.040); dev/val ~0
       no consistent cross-sectional alpha; report data/demo/v2_long_short.md
+DONE  v2 breadth check at 200 names (fits RAM; 629 would OOM at ~10.6GB)
+      edge-weight and direct-ridge holdout all negative; direct LGBM +0.25%/mo (p 0.402, DSR 0.594)
+      breadth hurts, so the full 629-name refactor is not worth it for return alpha
+      report data/demo/future_link_v2_200.*
 TODO  Chatbot tool -> leaderboard UI (optional; standalone dashboard already works)

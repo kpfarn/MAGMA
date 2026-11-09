@@ -1132,6 +1132,156 @@
       "folds": 128,
       "sharpe": 0.04272419172878589,
       "mean_excess": 0.001078865975718655
+    },
+    {
+      "id": "future_link_v2:200:fl_v2_weight_ridge_pr",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "fl_v2_weight_ridge_pr",
+      "label": "Edge weight ridge \u2192 PageRank",
+      "folds": 128,
+      "sharpe": 0.009049869206852666,
+      "mean_excess": 0.00015491940342114176
+    },
+    {
+      "id": "future_link_v2:200:fl_v2_weight_ridge_top3",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "fl_v2_weight_ridge_top3",
+      "label": "Edge weight ridge \u2192 PageRank (top-3)",
+      "folds": 128,
+      "sharpe": -0.05567209918619771,
+      "mean_excess": -0.0009508763056517129
+    },
+    {
+      "id": "future_link_v2:200:fl_v2_weight_lgbm_pr",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "fl_v2_weight_lgbm_pr",
+      "label": "Edge weight LightGBM \u2192 PageRank",
+      "folds": 128,
+      "sharpe": 0.061511709635647005,
+      "mean_excess": 0.0011562255732859993
+    },
+    {
+      "id": "future_link_v2:200:fl_v2_weight_ridge_delta",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "fl_v2_weight_ridge_delta",
+      "label": "Edge weight ridge \u0394 PageRank",
+      "folds": 128,
+      "sharpe": -0.2360664377584506,
+      "mean_excess": -0.004782884287300004
+    },
+    {
+      "id": "future_link_v2:200:fl_v2_direct_ridge",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "fl_v2_direct_ridge",
+      "label": "Direct return ridge",
+      "folds": 128,
+      "sharpe": -0.017400865784293323,
+      "mean_excess": -0.0007374581600997003
+    },
+    {
+      "id": "future_link_v2:200:fl_v2_direct_ridge_roll",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "fl_v2_direct_ridge_roll",
+      "label": "Direct return ridge (rolling 48)",
+      "folds": 128,
+      "sharpe": -0.019572957071516104,
+      "mean_excess": -0.0008387739952223827
+    },
+    {
+      "id": "future_link_v2:200:fl_v2_direct_ridge_rank",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "fl_v2_direct_ridge_rank",
+      "label": "Direct return ridge (rank target)",
+      "folds": 128,
+      "sharpe": -0.044278930836446795,
+      "mean_excess": -0.0014444876469427196
+    },
+    {
+      "id": "future_link_v2:200:fl_v2_direct_ridge_roll_rank",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "fl_v2_direct_ridge_roll_rank",
+      "label": "Direct return ridge (rolling, rank)",
+      "folds": 128,
+      "sharpe": -0.13127175599127186,
+      "mean_excess": -0.004209496714657674
+    },
+    {
+      "id": "future_link_v2:200:fl_v2_direct_lgbm",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "fl_v2_direct_lgbm",
+      "label": "Direct return LightGBM",
+      "folds": 128,
+      "sharpe": 0.20212478986656862,
+      "mean_excess": 0.006652113700673945
+    },
+    {
+      "id": "future_link_v2:200:fl_v2_direct_lgbm_roll",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "fl_v2_direct_lgbm_roll",
+      "label": "Direct return LightGBM (rolling 48)",
+      "folds": 128,
+      "sharpe": 0.1749051585087228,
+      "mean_excess": 0.006732914853045386
+    },
+    {
+      "id": "future_link_v2:200:momentum_126_skip21",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "momentum_126_skip21",
+      "label": "Momentum (126d, skip 21d)",
+      "folds": 128,
+      "sharpe": 0.08307857962803708,
+      "mean_excess": 0.0038469779949543417
+    },
+    {
+      "id": "future_link_v2:200:low_volatility",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "low_volatility",
+      "label": "Low volatility",
+      "folds": 128,
+      "sharpe": -0.14418201315184295,
+      "mean_excess": -0.004992407473676506
+    },
+    {
+      "id": "future_link_v2:200:low_downside_frequency",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "low_downside_frequency",
+      "label": "Low downside frequency",
+      "folds": 128,
+      "sharpe": 0.014371233594402835,
+      "mean_excess": 0.00043340863462750846
+    },
+    {
+      "id": "future_link_v2:200:pagerank",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "pagerank",
+      "label": "Current PageRank",
+      "folds": 128,
+      "sharpe": -0.11539110755135039,
+      "mean_excess": -0.002190027624625796
+    },
+    {
+      "id": "future_link_v2:200:resilience",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "resilience",
+      "label": "Resilience",
+      "folds": 128,
+      "sharpe": -0.1410855949395394,
+      "mean_excess": -0.0034333704445168207
     }
   ]
 }

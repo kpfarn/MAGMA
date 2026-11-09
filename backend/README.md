@@ -588,7 +588,10 @@ remove the holdout edge. A dollar-neutral long-short of the direct ridge looks
 strong on the holdout (+2.03%/mo net), but beta-hedging reduces it to −0.18%/mo —
 it is a beta bet, not alpha. Sector-demeaning leaves +1.92%/mo on the holdout
 but essentially zero in development and validation. No v2 candidate clears the
-gate, and no construction shows consistent cross-sectional alpha.
+gate, and no construction shows consistent cross-sectional alpha. A 200-name
+breadth check made the return result worse (edge-weight and direct-ridge holdout
+all negative; best was direct LightGBM at +0.25%/mo, p 0.402), so expanding to
+the full 629-name panel is not a promising use of the memory refactor.
 
 ## Delisting bias adjustment
 

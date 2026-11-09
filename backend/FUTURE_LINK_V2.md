@@ -181,6 +181,23 @@ construction) or a holdout-only sector effect (sector construction). It is not a
 consistent cross-sectional alpha. Present it as a lead for a new sample, not as
 evidence of a working method.
 
+### Breadth check: 200 names
+
+The same v2 pipeline was rerun with a 200-name universe. It fits comfortably in
+the available RAM (the 629-name version does not). Breadth did not help:
+
+| Candidate | 100-name holdout vs mom | 200-name holdout vs mom | 200-name p1 |
+|---|---:|---:|---:|
+| Edge weight ridge → PageRank | −0.93% | −1.73% | 0.932 |
+| Edge weight LightGBM → PageRank | −0.85% | −1.36% | 0.860 |
+| Direct return ridge | +0.45% | −0.65% | 0.903 |
+| Direct return LightGBM | +0.23% | +0.25% | 0.402 |
+
+The only 200-name result with a positive holdout is direct LightGBM at
++0.25%/mo (p 0.402, DSR 0.594). It is not significant and not consistent.
+Expanding to the full 629-name panel is therefore not a promising use of the
+memory refactor: the 200-name check already shows the edge shrinking/reversing.
+
 ### What survives
 
 The direct return ridge is the only v2 result with a positive, nominally
