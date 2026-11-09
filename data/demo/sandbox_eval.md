@@ -1,6 +1,6 @@
 # Future-link sandbox evaluation
 
-Protocol `head-sandbox-v1`; generated 2026-11-09T16:02:45+00:00. Folds: 146 (2014-08-01 → 2026-09-11).
+Protocol `head-sandbox-v1`; generated 2026-11-09T16:22:17+00:00. Folds: 146 (2014-08-01 → 2026-09-11).
 
 The locked `three-head-forward-v4` ledger is untouched. This report is an exploratory development gate and must not be pooled with the prospective result.
 
@@ -18,32 +18,32 @@ A candidate passes only if **all** checks pass on the holdout: incremental net e
 
 | Candidate | Holdout vs momentum | p1 | Alpha | Alpha t | Deflated Sharpe | Verdict |
 |---|---:|---:|---:|---:|---:|---|
-| Future link (Δ PageRank) | -1.39% | 0.948 | -0.76% | -1.98 | 0.000 | **fail**
-| Future link (expected PR) | -0.67% | 0.747 | +0.16% | +0.44 | 0.068 | **fail**
-| Future link (Δ) − momentum | -1.45% | 0.968 | -0.88% | -2.34 | 0.000 | **fail**
-| Future link (expected) − momentum | -0.56% | 0.695 | +0.37% | +0.92 | 0.111 | **fail**
+| Future link (Δ PageRank) | -1.03% | 0.828 | +0.03% | +0.08 | 0.005 | **fail**
+| Future link (expected PR) | -0.93% | 0.801 | -0.03% | -0.06 | 0.012 | **fail**
+| Future link (Δ) − momentum | -1.08% | 0.878 | -0.10% | -0.28 | 0.003 | **fail**
+| Future link (expected) − momentum | -0.85% | 0.792 | +0.25% | +0.53 | 0.019 | **fail**
 
 - `Future link (Δ PageRank)` failed: effect, p_value, deflated_sharpe, factor_alpha, sign_consistency, wide_cohort.
 - `Future link (expected PR)` failed: effect, p_value, deflated_sharpe, factor_alpha, wide_cohort.
-- `Future link (Δ) − momentum` failed: effect, p_value, deflated_sharpe, factor_alpha, sign_consistency, wide_cohort.
-- `Future link (expected) − momentum` failed: effect, p_value, deflated_sharpe, factor_alpha, sign_consistency, wide_cohort.
+- `Future link (Δ) − momentum` failed: effect, p_value, deflated_sharpe, factor_alpha, wide_cohort.
+- `Future link (expected) − momentum` failed: effect, p_value, deflated_sharpe, factor_alpha, wide_cohort.
 
 ## Split detail
 
 | Candidate | Split | Folds | Net CAGR | Net Sharpe | Net excess/mo | p1 | vs momentum/mo | p1 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Future link (Δ PageRank) | development | 89 | +16.78% | +0.88 | +0.08% | 0.329 | +0.22% | 0.160 |
-| Future link (Δ PageRank) | validation | 24 | +4.54% | +0.32 | +0.27% | 0.242 | -0.09% | 0.546 |
-| Future link (Δ PageRank) | holdout | 33 | +15.59% | +1.05 | -0.50% | 0.942 | -1.39% | 0.940 |
-| Future link (expected PR) | development | 89 | +19.07% | +1.08 | +0.22% | 0.044 | +0.35% | 0.033 |
-| Future link (expected PR) | validation | 24 | +6.37% | +0.41 | +0.42% | 0.152 | +0.06% | 0.455 |
-| Future link (expected PR) | holdout | 33 | +26.13% | +1.76 | +0.23% | 0.236 | -0.67% | 0.747 |
-| Future link (Δ) − momentum | development | 89 | +16.26% | +0.88 | +0.04% | 0.415 | +0.17% | 0.193 |
-| Future link (Δ) − momentum | validation | 24 | +4.24% | +0.31 | +0.25% | 0.252 | -0.12% | 0.577 |
-| Future link (Δ) − momentum | holdout | 33 | +14.67% | +0.96 | -0.56% | 0.957 | -1.45% | 0.964 |
-| Future link (expected) − momentum | development | 89 | +17.90% | +1.02 | +0.14% | 0.142 | +0.27% | 0.081 |
-| Future link (expected) − momentum | validation | 24 | +3.96% | +0.30 | +0.22% | 0.288 | -0.15% | 0.621 |
-| Future link (expected) − momentum | holdout | 33 | +27.83% | +1.92 | +0.33% | 0.182 | -0.56% | 0.690 |
+| Future link (Δ PageRank) | development | 89 | +16.55% | +0.87 | +0.07% | 0.354 | +0.20% | 0.201 |
+| Future link (Δ PageRank) | validation | 24 | +5.41% | +0.36 | +0.35% | 0.176 | -0.02% | 0.519 |
+| Future link (Δ PageRank) | holdout | 33 | +21.07% | +1.54 | -0.13% | 0.666 | -1.03% | 0.822 |
+| Future link (expected PR) | development | 89 | +19.43% | +1.19 | +0.22% | 0.075 | +0.35% | 0.052 |
+| Future link (expected PR) | validation | 24 | +9.86% | +0.63 | +0.66% | 0.056 | +0.30% | 0.254 |
+| Future link (expected PR) | holdout | 33 | +22.31% | +1.50 | -0.03% | 0.528 | -0.93% | 0.797 |
+| Future link (Δ) − momentum | development | 89 | +14.59% | +0.82 | -0.09% | 0.721 | +0.04% | 0.419 |
+| Future link (Δ) − momentum | validation | 24 | +6.42% | +0.41 | +0.43% | 0.122 | +0.06% | 0.421 |
+| Future link (Δ) − momentum | holdout | 33 | +20.16% | +1.42 | -0.19% | 0.757 | -1.08% | 0.871 |
+| Future link (expected) − momentum | development | 89 | +18.30% | +1.12 | +0.14% | 0.187 | +0.28% | 0.082 |
+| Future link (expected) − momentum | validation | 24 | +7.88% | +0.52 | +0.51% | 0.109 | +0.15% | 0.359 |
+| Future link (expected) − momentum | holdout | 33 | +23.58% | +1.68 | +0.05% | 0.458 | -0.85% | 0.788 |
 
 ## Factor-neutral alpha (holdout)
 
@@ -51,10 +51,10 @@ Factors: equal-weight market, momentum long-short, low-volatility long-short, lo
 
 | Candidate | Alpha/mo | t | R² | Rank |
 |---|---:|---:|---:|---:|
-| Future link (Δ PageRank) | -0.76% | -1.98 | 0.08 | 5 |
-| Future link (expected PR) | +0.16% | +0.44 | 0.20 | 5 |
-| Future link (Δ) − momentum | -0.88% | -2.34 | 0.16 | 5 |
-| Future link (expected) − momentum | +0.37% | +0.92 | 0.25 | 5 |
+| Future link (Δ PageRank) | +0.03% | +0.08 | 0.03 | 5 |
+| Future link (expected PR) | -0.03% | -0.06 | 0.31 | 5 |
+| Future link (Δ) − momentum | -0.10% | -0.28 | 0.02 | 5 |
+| Future link (expected) − momentum | +0.25% | +0.53 | 0.28 | 5 |
 
 ## Multiple-testing ledger
 

@@ -91,4 +91,8 @@ DONE  H3 firm-state link features: follower/leader momentum, recent return, vol,
       pair features 14 -> 22; expected-residual return IC +0.020 (t 2.15), expected vol IC +0.060
       holdout still -0.76%/mo vs momentum (p 0.801), DSR 0.040; conditional momentum filters also fail
       conclusion unchanged: topology/risk value, not return alpha
+DONE  LightGBM link model on future-link-exp: 15-leaf/80-round pairwise classifier
+      holdout vs momentum: expected -0.93%/mo, delta -1.03%/mo; selected search candidate -1.00%/mo
+      topology wash: retention AUC 0.688 vs 0.677; formation AUC 0.577 vs 0.588
+      logistic + LGBM artifacts saved separately; no return edge
 TODO  Chatbot tool -> leaderboard UI (optional; standalone dashboard already works)

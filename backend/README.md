@@ -551,12 +551,6 @@ expected-PR momentum residual at top 10 had holdout Sharpe 1.99 and max drawdown
 −8.6% versus momentum's 1.28 / −23.5%, but its development Sharpe was 1.02 and
 validation 0.24, so the holdout improvement is not consistent. Do not promote it.
 
-**Conclusion:** further tuning against these folds is overfitting. The defensible
-claims for future link are topology forecasting (formation AUC 0.589 vs
-Adamic–Adar 0.513) and graph explanation, not a return alpha versus momentum.
-A new prospective protocol should be started only if a genuinely new model
-(H3) clears this gate.
-
 H3 was implemented and tested: the retention/formation models now receive
 follower and leader firm-state features (momentum, recent return, volatility,
 downside frequency), taking the pair feature vector from 14 to 22 columns. It
@@ -564,8 +558,23 @@ improved rank IC — the expected-PR momentum residual reached +0.020 (t +2.15) 
 and the expected-PR head's volatility IC rose to +0.060. But the holdout return
 result did not change: the selected blend still trailed momentum by −0.76%/mo
 (p 0.801), deflated Sharpe 0.040. Conditioning the momentum basket on the graph
-residual (gates of 30/40/50 names) also failed to beat momentum. The conclusion
-stands: no incremental return alpha versus momentum in this sample.
+residual (gates of 30/40/50 names) also failed to beat momentum.
+
+A nonlinear LightGBM link model was also tested on the experimental branch:
+a 15-leaf, 80-round gradient-boosted pairwise classifier replaces the logistic
+retention/formation model. It left the return conclusion unchanged — holdout
+−0.93%/mo for expected PR and −1.03%/mo for Δ PageRank versus momentum, with the
+selected search candidate at −1.00%/mo. Topology was a wash: retention AUC
+0.688 vs 0.677 for logistic; formation AUC 0.577 vs 0.588. The logistic and
+LightGBM artifacts are kept separately (`head_pit_details_logistic.json` /
+`head_pit_details_lgbm.json`, `method_search_logistic.*` /
+`method_search_lgbm.*`).
+
+**Conclusion:** further tuning against these folds is overfitting. The defensible
+claims for future link are topology forecasting (formation AUC 0.589 vs
+Adamic–Adar 0.513) and graph explanation, not a return alpha versus momentum.
+A new prospective protocol should be started only if a genuinely new model
+clears this gate.
 
 ## Delisting bias adjustment
 

@@ -1,0 +1,211 @@
+{
+  "generated_at": "2026-11-09T16:24:58+00:00",
+  "protocol": "head-method-search-v1",
+  "tag": "lgbm",
+  "folds": 146,
+  "start": "2014-08-01",
+  "end": "2026-09-11",
+  "top_n": 20,
+  "cost_bps": 10.0,
+  "selected": "future_link_expected_risk_seeking",
+  "selected_detail": {
+    "development": {
+      "folds": 89,
+      "net_cagr": 0.2255834471051319,
+      "net_sharpe": 1.22908388302807,
+      "net_max_drawdown": -0.18673505023029946,
+      "net_excess_mean": 0.004650820810345727,
+      "net_excess_p1": 0.0022596146170769708,
+      "vs_momentum_mean": 0.005610521082907635,
+      "vs_momentum_p1": 0.048880547835011515
+    },
+    "validation": {
+      "folds": 24,
+      "net_cagr": 0.11741078423634521,
+      "net_sharpe": 0.6600264919566186,
+      "net_max_drawdown": -0.17476113521904502,
+      "net_excess_mean": 0.008390922993255669,
+      "net_excess_p1": 0.004659956104211194,
+      "vs_momentum_mean": 0.004391631523705873,
+      "vs_momentum_p1": 0.29957335736221014
+    },
+    "holdout": {
+      "folds": 33,
+      "net_cagr": 0.21362972294972082,
+      "net_sharpe": 1.3234477027773655,
+      "net_max_drawdown": -0.13188268443210482,
+      "net_excess_mean": -0.0007799136518322874,
+      "net_excess_p1": 0.5668559986224212,
+      "vs_momentum_mean": -0.010040464777330702,
+      "vs_momentum_p1": 0.8637110782477347
+    }
+  },
+  "selected_alpha": {
+    "alpha": -0.0022231029112096254,
+    "alpha_t": -0.45572952115458754,
+    "r_squared": 0.28559589458347745
+  },
+  "selected_dsr": {
+    "sharpe": -0.029546861560034,
+    "sr0": 0.40206753591947814,
+    "dsr": 0.007016931647269134,
+    "psr": 0.4332300719034808,
+    "skew": -0.4182660269797823,
+    "kurtosis": 2.520527848337577,
+    "n": 33,
+    "trials": 98
+  },
+  "checks": {
+    "effect": false,
+    "p_value": false,
+    "deflated_sharpe": false,
+    "factor_alpha": false,
+    "sign_consistency": true
+  },
+  "failed_checks": [
+    "effect",
+    "p_value",
+    "deflated_sharpe",
+    "factor_alpha"
+  ],
+  "verdict": "fail",
+  "leaderboard": [
+    {
+      "name": "future_link_expected_risk_seeking",
+      "development": 0.005610521082907635,
+      "validation": 0.004391631523705873
+    },
+    {
+      "name": "future_link_expected",
+      "development": 0.0036609770974216044,
+      "validation": 0.0031243695753982157
+    },
+    {
+      "name": "future_link_expected_plus_resilience",
+      "development": 0.003683352168991755,
+      "validation": 0.002895505792347612
+    },
+    {
+      "name": "blend_fl_expected_0.9",
+      "development": 0.0034426149449213743,
+      "validation": 0.0028930575425973634
+    },
+    {
+      "name": "future_link_expected_momentum_resid",
+      "development": 0.0028677475473480115,
+      "validation": 0.0016172987933789028
+    },
+    {
+      "name": "blend_fl_expected_0.8",
+      "development": 0.0027796130514637822,
+      "validation": 0.0015586473335039875
+    },
+    {
+      "name": "future_link_momentum_resid",
+      "development": 0.0008285816114343738,
+      "validation": 0.0010416263061689037
+    },
+    {
+      "name": "blend_fl_expected_0.3",
+      "development": 0.0012336613679640035,
+      "validation": 0.0009011446112932933
+    },
+    {
+      "name": "future_link_expected_risk_averse",
+      "development": 0.0008058923208783024,
+      "validation": 0.000671238349417712
+    },
+    {
+      "name": "future_link",
+      "development": 0.0023986652335101976,
+      "validation": 0.00026748552545101503
+    },
+    {
+      "name": "blend_fl_expected_0.4",
+      "development": 0.00047048839767574013,
+      "validation": 0.00022121700798664662
+    },
+    {
+      "name": "blend_fl_expected_0.7",
+      "development": 0.0014025048591818409,
+      "validation": -0.000302162146174763
+    },
+    {
+      "name": "future_link_expected_resid_plus_momentum",
+      "development": 0.0014395670705585565,
+      "validation": -0.0004672023947681139
+    },
+    {
+      "name": "regime_fl_l12_s0.3",
+      "development": 0.000810009580681252,
+      "validation": -0.0006182701056375427
+    },
+    {
+      "name": "regime_exp_l12_s0.15",
+      "development": 0.0017828431108797202,
+      "validation": -0.0009491794199644712
+    },
+    {
+      "name": "blend_fl_expected_0.5",
+      "development": 0.0004588374501915208,
+      "validation": -0.0010287468954056028
+    },
+    {
+      "name": "blend_fl_expected_0.1",
+      "development": 4.077307698161348e-05,
+      "validation": -0.00114000218782496
+    },
+    {
+      "name": "blend_fl_expected_0.2",
+      "development": 0.0012498499295500079,
+      "validation": -0.0013820804282222033
+    },
+    {
+      "name": "future_link_expected_tilt",
+      "development": 0.0011391353933316913,
+      "validation": -0.0013820804282222033
+    },
+    {
+      "name": "regime_fl_l6_s0.3",
+      "development": 0.0006570565328866517,
+      "validation": -0.0014721726654857478
+    },
+    {
+      "name": "regime_exp_l12_s0.3",
+      "development": 0.0005037143340424042,
+      "validation": -0.0014890736341425653
+    },
+    {
+      "name": "regime_fl_l12_s0.15",
+      "development": 0.0004613067629275005,
+      "validation": -0.001561205552744295
+    },
+    {
+      "name": "regime_exp_l6_s0.15",
+      "development": 0.00039305264367797086,
+      "validation": -0.0021409249140181305
+    },
+    {
+      "name": "regime_exp_l6_s0.3",
+      "development": 0.0011793951801907258,
+      "validation": -0.002243123458628908
+    },
+    {
+      "name": "future_link_expected_x_momentum",
+      "development": 0.0011224499030115034,
+      "validation": -0.0025316855992841294
+    },
+    {
+      "name": "blend_fl_expected_0.6",
+      "development": 0.0007890317863324537,
+      "validation": -0.0039620360769041215
+    },
+    {
+      "name": "regime_fl_l6_s0.15",
+      "development": 0.0012822748363347381,
+      "validation": -0.004677106524260213
+    }
+  ],
+  "trial_count": 98,
+  "caveat": "Selection was made on these folds; the holdout is exploratory, not confirmatory."
+}

@@ -1,6 +1,6 @@
 PY ?= venv/bin/python
 
-.PHONY: demo backtest backtest-fast serve pagerank pit-universe prices panel features universe100 recommend ablation resilience future-link diffusion heads-eval heads-eval-expanded heads-eval-pit heads-eval-pit-wide heads-eval-pit-buffer heads-forward sandbox-run sandbox-eval method-search delisting demo-assets
+.PHONY: demo backtest backtest-fast serve pagerank pit-universe prices panel features universe100 recommend ablation resilience future-link diffusion heads-eval heads-eval-expanded heads-eval-pit heads-eval-pit-wide heads-eval-pit-buffer heads-forward sandbox-run sandbox-eval method-search method-search-lgbm delisting demo-assets
 
 # One command: build the cached reports if needed, then serve the dashboard.
 demo:
@@ -104,6 +104,11 @@ sandbox-eval:
 method-search:
 	cd backend && ../$(PY) head_pit_eval.py --sandbox --dump-scores ../data/demo/head_pit_details.json
 	cd backend && ../$(PY) method_search.py
+
+# Nonlinear LightGBM link model; writes separate lgbm report/details.
+method-search-lgbm:
+	cd backend && ../$(PY) head_pit_eval.py --sandbox --link-model lightgbm --dump-scores ../data/demo/head_pit_details_lgbm.json
+	cd backend && ../$(PY) method_search.py --details ../data/demo/head_pit_details_lgbm.json --tag lgbm
 
 # Precompute leaderboard snapshots + monthly rank history for the dashboard.
 demo-assets:

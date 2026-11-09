@@ -208,5 +208,30 @@ class NodeFeatureTests(unittest.TestCase):
         self.assertEqual(extended.shape[-1], base.shape[-1] + 2 * node.shape[1])
 
 
+class LinkModelTests(unittest.TestCase):
+    def test_lightgbm_link_model_returns_calibrated_probabilities(self):
+        from future_link import fit_link_model, predict_proba
+
+        rng = np.random.default_rng(11)
+        features = rng.normal(0.0, 1.0, (400, 5))
+        labels = (features[:, 0] + features[:, 1] > 0).astype(float)
+        model = fit_link_model(features, labels, 1.0, "lightgbm")
+        probability = predict_proba(model, features)
+        self.assertEqual(probability.shape, (400,))
+        self.assertTrue(np.isfinite(probability).all())
+        self.assertTrue(((probability >= 0.0) & (probability <= 1.0)).all())
+        self.assertGreater(probability[labels > 0].mean(), probability[labels == 0].mean())
+
+    def test_default_link_model_stays_logistic(self):
+        from future_link import fit_link_model
+
+        rng = np.random.default_rng(12)
+        features = rng.normal(0.0, 1.0, (200, 4))
+        labels = (features[:, 0] > 0).astype(float)
+        model = fit_link_model(features, labels, 1.0, "logistic")
+        self.assertIn("beta", model)
+        self.assertNotIn("booster", model)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -262,7 +262,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--details", default=os.path.join(DEMO, "head_pit_details.json"))
     parser.add_argument("--top", type=int, default=20)
+    parser.add_argument("--tag", default="", help="suffix for the report and trial ids, e.g. lgbm")
     args = parser.parse_args()
+    suffix = f"_{args.tag}" if args.tag else ""
+    report_json = os.path.join(DEMO, f"method_search{suffix}.json")
+    report_md = os.path.join(DEMO, f"method_search{suffix}.md")
+    trial_prefix = f"method_search{':' + args.tag if args.tag else ''}"
 
     with open(args.details) as handle:
         details = json.load(handle)
@@ -279,10 +284,10 @@ def main() -> None:
         development = incremental(parts["development"], name, args.top, seed=12000 + offset)
         validation = incremental(parts["validation"], name, args.top, seed=13000 + offset)
         scored[name] = {"development": development, "validation": validation}
-        if all(trial["id"] != f"method_search:{name}" for trial in log["trials"]):
+        if all(trial["id"] != f"{trial_prefix}:{name}" for trial in log["trials"]):
             net, excess = portfolio_returns(folds, name, args.top)
             log["trials"].append({
-                "id": f"method_search:{name}",
+                "id": f"{trial_prefix}:{name}",
                 "family": "method_search",
                 "scope": "head_pit_details",
                 "model": name,
@@ -335,6 +340,7 @@ def main() -> None:
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "protocol": "head-method-search-v1",
+        "tag": args.tag,
         "folds": len(folds), "start": folds[0]["date"], "end": folds[-1]["date"],
         "top_n": args.top, "cost_bps": COST_BPS,
         "selected": selected,
@@ -351,9 +357,9 @@ def main() -> None:
     os.makedirs(DEMO, exist_ok=True)
     with open(LOG_PATH, "w") as handle:
         json.dump(log, handle, indent=2)
-    with open(REPORT_JSON, "w") as handle:
+    with open(report_json, "w") as handle:
         json.dump(payload, handle, indent=2)
-    with open(REPORT_MD, "w") as handle:
+    with open(report_md, "w") as handle:
         handle.write(markdown(payload))
 
     print(f"Method search: {len(names)} candidates, {len(folds)} folds, top {args.top}")
@@ -363,7 +369,7 @@ def main() -> None:
         print(f"  {name:<12} vs momentum {item['vs_momentum_mean']:+.2%}/mo (p {item['vs_momentum_p1']:.3f})")
     print(f"  holdout alpha {holdout_alpha['alpha']:+.2%}/mo (t {holdout_alpha['alpha_t']:+.2f})  DSR {dsr['dsr']:.3f}")
     print(f"  verdict {payload['verdict'].upper()} {failed}")
-    print(f"Wrote {REPORT_MD}\nWrote {REPORT_JSON}")
+    print(f"Wrote {report_md}\nWrote {report_json}")
 
 
 if __name__ == "__main__":

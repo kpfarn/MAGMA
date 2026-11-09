@@ -35,6 +35,11 @@ from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
 
+try:  # optional nonlinear link model; logistic remains the default
+    import lightgbm as lgb
+except ImportError:  # pragma: no cover - environment dependent
+    lgb = None
+
 try:  # flat imports when run from inside backend/
     from formulas import log_returns, pagerank
     from pagerank import build_graph
@@ -273,8 +278,61 @@ def fit_logistic(features: np.ndarray, labels: np.ndarray, l2: float = 1.0) -> d
     return {"mean": mean, "scale": scale, "beta": beta}
 
 
+def fit_lightgbm(
+    features: np.ndarray, labels: np.ndarray, l2: float = 1.0,
+    *, num_leaves: int = 15, rounds: int = 80,
+) -> dict:
+    """Gradient-boosted pairwise link classifier.
+
+    The logistic model is linear in the pair features; this model can learn
+    interactions between topology and firm state. ``l2`` maps to LightGBM's
+    ``lambda_l2`` so the same regularisation knob is used by both models.
+    """
+    if lgb is None:
+        raise RuntimeError("lightgbm is not installed")
+    x = np.nan_to_num(np.asarray(features, dtype=float), nan=0.0, posinf=0.0, neginf=0.0)
+    y = np.asarray(labels, dtype=float)
+    positives = float(y.sum())
+    negatives = float(len(y) - positives)
+    if positives <= 0 or negatives <= 0:
+        return {"mean": np.zeros(x.shape[1]), "scale": np.ones(x.shape[1]), "beta": np.zeros(x.shape[1] + 1)}
+    params = {
+        "objective": "binary",
+        "metric": "binary_logloss",
+        "num_leaves": num_leaves,
+        "learning_rate": 0.06,
+        "min_data_in_leaf": 20,
+        "feature_fraction": 0.8,
+        "bagging_fraction": 0.8,
+        "bagging_freq": 1,
+        "lambda_l2": max(float(l2), 0.0),
+        "verbosity": -1,
+        "num_threads": 1,
+        "seed": 17,
+        "deterministic": True,
+        "force_row_wise": True,
+    }
+    booster = lgb.train(params, lgb.Dataset(x, label=y), num_boost_round=rounds)
+    return {
+        "kind": "lightgbm",
+        "booster": booster,
+        "mean": np.zeros(x.shape[1]),
+        "scale": np.ones(x.shape[1]),
+        "beta": np.zeros(x.shape[1] + 1),
+    }
+
+
+def fit_link_model(features: np.ndarray, labels: np.ndarray, l2: float, kind: str) -> dict:
+    """Fit the requested link model while preserving the logistic default."""
+    if kind == "lightgbm":
+        return fit_lightgbm(features, labels, l2)
+    return fit_logistic(features, labels, l2)
+
+
 def predict_proba(model: dict, features: np.ndarray) -> np.ndarray:
     features = np.nan_to_num(features, nan=0.0, posinf=0.0, neginf=0.0)
+    if model.get("kind") == "lightgbm":
+        return model["booster"].predict(features)
     X = (features - model["mean"]) / model["scale"]
     X = np.column_stack([np.ones(len(X)), X])
     z = X @ model["beta"]

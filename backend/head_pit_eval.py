@@ -43,10 +43,11 @@ from scipy import stats as scipy_stats
 try:  # flat imports when run from backend/
     from diffusion import diffuse_scenarios, select_shock_scenarios, summarize_distribution
     from future_link import (
+        fit_link_model,
         fit_logistic,
         pair_features,
         predict_proba,
-         rankdata,
+        rankdata,
         select_future_graph,
     )
     from head_ablation import resilience_scores
@@ -56,6 +57,7 @@ try:  # flat imports when run from backend/
 except ImportError:  # package import
     from .diffusion import diffuse_scenarios, select_shock_scenarios, summarize_distribution
     from .future_link import (
+        fit_link_model,
         fit_logistic,
         pair_features,
         predict_proba,
@@ -315,6 +317,7 @@ def future_link_scores_bundle(
     top_k: int,
     l2: float,
     every: int = 21,
+    link_model: str = "logistic",
 ) -> dict[str, np.ndarray]:
     """Predict next-step graph topology and return Δ PageRank, expected-graph PR, and blend."""
     train = [item for item in examples[:index] if item["sessions"] == every]
@@ -330,8 +333,8 @@ def future_link_scores_bundle(
             "future_link_expected": base_pr,
             "future_link_blend": percentile(base_pr),
         }
-    retention_model = fit_logistic(x_ret, y_ret, l2=l2)
-    formation_model = fit_logistic(x_form, y_form, l2=l2)
+    retention_model = fit_link_model(x_ret, y_ret, l2, link_model)
+    formation_model = fit_link_model(x_form, y_form, l2, link_model)
     if "pair_features" in snapshots[index]:
         features = snapshots[index]["pair_features"]
     else:
@@ -362,9 +365,11 @@ def future_link_scores_bundle(
     }
 
 
-def future_link_score(snapshots: list[dict], examples: list[dict], index: int, *, top_k: int, l2: float, every: int = 21) -> np.ndarray:
+def future_link_score(snapshots: list[dict], examples: list[dict], index: int, *, top_k: int, l2: float, every: int = 21, link_model: str = "logistic") -> np.ndarray:
     """Predict a graph one step ahead using only transitions completed by date t."""
-    return future_link_scores_bundle(snapshots, examples, index, top_k=top_k, l2=l2, every=every)["future_link"]
+    return future_link_scores_bundle(
+        snapshots, examples, index, top_k=top_k, l2=l2, every=every, link_model=link_model
+    )["future_link"]
 
 
 def percentile(values: np.ndarray) -> np.ndarray:
@@ -403,6 +408,7 @@ def populate_snapshot_scores(
     every: int,
     include_future_link: bool = True,
     sandbox: bool = False,
+    link_model: str = "logistic",
 ) -> dict[str, np.ndarray]:
     """Compute raw and composite scores for all evaluated methods at one snapshot."""
     adjacency = snapshot["adjacency"]
@@ -422,6 +428,7 @@ def populate_snapshot_scores(
     if include_future_link:
         fl_bundle = future_link_scores_bundle(
             snapshots, examples, index, top_k=top_k, l2=l2, every=every,
+            link_model=link_model,
         )
         scores.update(fl_bundle)
         p_fl = percentile(scores["future_link"])
@@ -1631,6 +1638,10 @@ def main() -> None:
         "--dump-scores", default="",
         help="write per-fold named signal scores and forward returns to this JSON path",
     )
+    parser.add_argument(
+        "--link-model", choices=("logistic", "lightgbm"), default="logistic",
+        help="pairwise link classifier for future link (default: logistic)",
+    )
     args = parser.parse_args()
 
     if args.rebalance_buffer < 0:
@@ -1690,7 +1701,7 @@ def main() -> None:
             horizon=args.horizon, scenarios=args.scenarios, max_lag=args.max_lag,
             decay=args.decay, alpha=args.alpha, top_k=args.top_k, l2=args.l2,
             every=args.every, include_future_link=True,
-            sandbox=args.sandbox,
+            sandbox=args.sandbox, link_model=args.link_model,
         )
 
     details: list[dict] | None = [] if args.dump_scores else None
@@ -1726,6 +1737,7 @@ def main() -> None:
             "window": args.window, "horizon": args.horizon, "every": args.every,
             "min_train": args.min_train, "top_n": args.top, "costs_bps": args.costs_bps,
             "rebalance_buffer": args.rebalance_buffer,
+            "link_model": args.link_model,
             "sandbox_models": list(SANDBOX_MODEL_KEYS),
             "summary": summary, "records": records,
             "caveat": "Sandbox variants are exploratory and must be judged on the pre-registered holdout split.",
@@ -1751,6 +1763,7 @@ def main() -> None:
         "folds": len(records), "start": records[0]["date"], "end": records[-1]["date"],
         "window": args.window, "horizon": args.horizon, "every": args.every,
         "rebalance_buffer": args.rebalance_buffer,
+        "link_model": args.link_model,
         "min_train": args.min_train, "top_n": args.top, "costs_bps": args.costs_bps,
         "median_names": int(np.median([r["n_names"] for r in records])),
         "min_names": min(r["n_names"] for r in records),
