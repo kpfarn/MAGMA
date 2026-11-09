@@ -31,6 +31,7 @@ venv/
 # generated walk-forward score caches; `make recommend` / `make ablation` rebuild them
 data/demo/ranker_scores.csv
 data/demo/graph_features*.csv
+data/demo/*.pkl
 
 # local-only generated charts and summaries
 .local/

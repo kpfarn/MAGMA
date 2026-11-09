@@ -273,9 +273,24 @@ def make_link_examples(snapshots: list[dict]) -> list[dict]:
             "features": features[pair_mask].astype(np.float32),
             "current_edge": current_edge,
             "next_edge": next_edge,
+            "current_weight": current["adjacency"][pair_mask].astype(np.float32),
+            "next_weight": next_adjacency[pair_mask].astype(np.float32),
             "retained_edges": int((current_edge & next_edge).sum()),
             "new_edges": int((~current_edge & next_edge).sum()),
         })
+    # The final snapshot has no following transition but still needs pair
+    # features when it is scored at the latest date.
+    if snapshots:
+        final = snapshots[-1]
+        names = final["names"]
+        history = [
+            align_adjacency(item, names) > 0
+            for item in snapshots[max(0, len(snapshots) - 3) :]
+        ]
+        previous = align_adjacency(snapshots[-2], names) if len(snapshots) > 1 else None
+        final["pair_features"] = pair_features(
+            final["adjacency"], history, previous, final.get("node_features")
+        )
     return examples
 
 

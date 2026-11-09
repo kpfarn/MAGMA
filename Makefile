@@ -1,6 +1,6 @@
 PY ?= venv/bin/python
 
-.PHONY: demo backtest backtest-fast serve pagerank pit-universe prices panel features universe100 recommend ablation resilience future-link diffusion heads-eval heads-eval-expanded heads-eval-pit heads-eval-pit-wide heads-eval-pit-buffer heads-forward sandbox-run sandbox-eval method-search method-search-lgbm delisting demo-assets
+.PHONY: demo backtest backtest-fast serve pagerank pit-universe prices panel features universe100 recommend ablation resilience future-link future-link-v2 diffusion heads-eval heads-eval-expanded heads-eval-pit heads-eval-pit-wide heads-eval-pit-buffer heads-forward sandbox-run sandbox-eval method-search method-search-lgbm delisting demo-assets
 
 # One command: build the cached reports if needed, then serve the dashboard.
 demo:
@@ -57,6 +57,10 @@ resilience:
 # Future-link beta: retention + formation models and Δ PageRank.
 future-link:
 	cd backend && ../$(PY) future_link.py
+
+# Experimental v2: edge-weight regression + direct return bridge.
+future-link-v2:
+	cd backend && ../$(PY) future_link_v2.py
 
 # Diffusion beta: 20 shock scenarios → directed cascade → confidence score.
 diffusion:

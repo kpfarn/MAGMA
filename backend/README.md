@@ -576,6 +576,16 @@ Adamic–Adar 0.513) and graph explanation, not a return alpha versus momentum.
 A new prospective protocol should be started only if a genuinely new model
 clears this gate.
 
+A v2 experiment on `future-link-exp` replaced the binary link target with a
+continuously predicted edge weight and replaced the PageRank bridge with a
+direct walk-forward return model over graph-derived node features. Full design
+and option ledger: [`FUTURE_LINK_V2.md`](FUTURE_LINK_V2.md); report:
+`data/demo/future_link_v2.md`. Edge-weight PageRank variants still trail momentum
+by 0.83–0.93%/mo on the holdout. The direct return ridge is the only positive
+holdout result (+0.45%/mo, p 0.047), but validation is −0.66%/mo, style-neutral
+alpha is −0.33%/mo (t −0.79), and deflated Sharpe is 0.152; rolling/rank variants
+remove the holdout edge. No v2 candidate clears the gate.
+
 ## Delisting bias adjustment
 
 The canonical-v2 report is refreshed from the shared market panel. The prior

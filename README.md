@@ -103,6 +103,13 @@ positive holdout incremental excess. The frozen protocol and results are in
 `backend/SANDBOX_PROTOCOL.md`, `data/demo/sandbox_eval.md`, and
 `data/demo/method_search.md`.
 
+A v2 experiment (`make future-link-v2`, branch `future-link-exp`) predicts
+continuous edge weights and feeds graph-derived node features into a direct
+walk-forward return model. It also fails the gate: edge-weight PageRank trails
+momentum by 0.83–0.93%/mo on the holdout; the direct ridge is +0.45%/mo
+(p 0.047) but has negative validation and no style-neutral alpha. Design and
+option ledger: [`backend/FUTURE_LINK_V2.md`](backend/FUTURE_LINK_V2.md).
+
 The expanded run
 is separate: `make heads-eval-expanded` writes
 `data/demo/head_ablation_expanded.md` and `.json`, plus a combination chart,

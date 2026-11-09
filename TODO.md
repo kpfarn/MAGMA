@@ -95,4 +95,9 @@ DONE  LightGBM link model on future-link-exp: 15-leaf/80-round pairwise classifi
       holdout vs momentum: expected -0.93%/mo, delta -1.03%/mo; selected search candidate -1.00%/mo
       topology wash: retention AUC 0.688 vs 0.677; formation AUC 0.577 vs 0.588
       logistic + LGBM artifacts saved separately; no return edge
+DONE  Future-link v2 on future-link-exp: continuous edge weights + direct return bridge
+      128 folds; edge-weight ridge/LGBM PageRank holdout -0.83 to -0.93%/mo vs momentum
+      direct return ridge +0.45%/mo holdout (p 0.047) but val -0.66, alpha t -0.79, DSR 0.152
+      rolling/rank direct variants remove the holdout edge; no v2 candidate clears the gate
+      design + option ledger backend/FUTURE_LINK_V2.md; report data/demo/future_link_v2.*
 TODO  Chatbot tool -> leaderboard UI (optional; standalone dashboard already works)

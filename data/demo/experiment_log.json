@@ -982,6 +982,156 @@
       "folds": 146,
       "sharpe": 0.25977624782679454,
       "mean_excess": 0.0007904512330942862
+    },
+    {
+      "id": "future_link_v2:fl_v2_weight_ridge_pr",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "fl_v2_weight_ridge_pr",
+      "label": "Edge weight ridge \u2192 PageRank",
+      "folds": 128,
+      "sharpe": 0.08546290655460585,
+      "mean_excess": 0.0013261195547323596
+    },
+    {
+      "id": "future_link_v2:fl_v2_weight_ridge_top3",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "fl_v2_weight_ridge_top3",
+      "label": "Edge weight ridge \u2192 PageRank (top-3)",
+      "folds": 128,
+      "sharpe": 0.016380593574766043,
+      "mean_excess": 0.00023829259657187613
+    },
+    {
+      "id": "future_link_v2:fl_v2_weight_ridge_delta",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "fl_v2_weight_ridge_delta",
+      "label": "Edge weight ridge \u0394 PageRank",
+      "folds": 128,
+      "sharpe": -0.2694254085937693,
+      "mean_excess": -0.005140698585573358
+    },
+    {
+      "id": "future_link_v2:fl_v2_direct_ridge",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "fl_v2_direct_ridge",
+      "label": "Direct return ridge",
+      "folds": 128,
+      "sharpe": 0.08702810446116241,
+      "mean_excess": 0.003326920373707597
+    },
+    {
+      "id": "future_link_v2:momentum_126_skip21",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "momentum_126_skip21",
+      "label": "Momentum (126d, skip 21d)",
+      "folds": 128,
+      "sharpe": 0.0476835390351862,
+      "mean_excess": 0.0018286192173431989
+    },
+    {
+      "id": "future_link_v2:low_volatility",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "low_volatility",
+      "label": "Low volatility",
+      "folds": 128,
+      "sharpe": -0.1506452477120876,
+      "mean_excess": -0.005110624735194558
+    },
+    {
+      "id": "future_link_v2:low_downside_frequency",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "low_downside_frequency",
+      "label": "Low downside frequency",
+      "folds": 128,
+      "sharpe": 0.016860575866258637,
+      "mean_excess": 0.00048063239402061067
+    },
+    {
+      "id": "future_link_v2:pagerank",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "pagerank",
+      "label": "Current PageRank",
+      "folds": 128,
+      "sharpe": 0.011391646975529815,
+      "mean_excess": 0.00018981071703606605
+    },
+    {
+      "id": "future_link_v2:resilience",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "resilience",
+      "label": "Resilience",
+      "folds": 128,
+      "sharpe": -0.09971664800211882,
+      "mean_excess": -0.001842425723893322
+    },
+    {
+      "id": "future_link_v2:fl_v2_weight_lgbm_pr",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "fl_v2_weight_lgbm_pr",
+      "label": "Edge weight LightGBM \u2192 PageRank",
+      "folds": 128,
+      "sharpe": 0.04572663260996762,
+      "mean_excess": 0.0008105346020628389
+    },
+    {
+      "id": "future_link_v2:fl_v2_direct_lgbm",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "fl_v2_direct_lgbm",
+      "label": "Direct return LightGBM",
+      "folds": 128,
+      "sharpe": 0.0483970254074835,
+      "mean_excess": 0.0014008947278122737
+    },
+    {
+      "id": "future_link_v2:fl_v2_direct_ridge_roll",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "fl_v2_direct_ridge_roll",
+      "label": "Direct return ridge (rolling 48)",
+      "folds": 128,
+      "sharpe": 0.0897537495887446,
+      "mean_excess": 0.003372162075065342
+    },
+    {
+      "id": "future_link_v2:fl_v2_direct_ridge_rank",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "fl_v2_direct_ridge_rank",
+      "label": "Direct return ridge (rank target)",
+      "folds": 128,
+      "sharpe": 0.06277792915448469,
+      "mean_excess": 0.0016387000787105705
+    },
+    {
+      "id": "future_link_v2:fl_v2_direct_ridge_roll_rank",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "fl_v2_direct_ridge_roll_rank",
+      "label": "Direct return ridge (rolling, rank)",
+      "folds": 128,
+      "sharpe": 0.022918040502516966,
+      "mean_excess": 0.0006439204702773621
+    },
+    {
+      "id": "future_link_v2:fl_v2_direct_lgbm_roll",
+      "family": "future_link_v2",
+      "scope": "future_link_v2",
+      "model": "fl_v2_direct_lgbm_roll",
+      "label": "Direct return LightGBM (rolling 48)",
+      "folds": 128,
+      "sharpe": 0.04272419172878589,
+      "mean_excess": 0.001078865975718655
     }
   ]
 }
