@@ -87,4 +87,8 @@ DONE  Method search after rebuilding the PIT panel: 27 signal/selection variants
       but dev Sharpe 1.02 and validation 0.24, so it is not consistent
       conclusion: no return alpha left to tune; further search on these folds = overfitting
       `make method-search`; report data/demo/method_search.*
+DONE  H3 firm-state link features: follower/leader momentum, recent return, vol, downside
+      pair features 14 -> 22; expected-residual return IC +0.020 (t 2.15), expected vol IC +0.060
+      holdout still -0.76%/mo vs momentum (p 0.801), DSR 0.040; conditional momentum filters also fail
+      conclusion unchanged: topology/risk value, not return alpha
 TODO  Chatbot tool -> leaderboard UI (optional; standalone dashboard already works)

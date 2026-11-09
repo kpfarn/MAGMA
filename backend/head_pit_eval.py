@@ -154,6 +154,31 @@ def load_dollar_volume(prices: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(series_by_asset, index=prices.index).reindex(columns=prices.columns, fill_value=np.nan).astype(float)
 
 
+def node_feature_matrix(panel: pd.DataFrame, horizon: int) -> np.ndarray:
+    """Cross-sectionally standardized firm-state features for link prediction.
+
+    Momentum excludes the most recent ``horizon`` sessions; volatility and
+    downside frequency use the full trailing window; recent return is the last
+    ``horizon`` sessions. These are the H3 characteristics added to the link
+    formation model.
+    """
+    length = len(panel)
+    momentum = panel.iloc[:-horizon].sum() if length > horizon else panel.sum()
+    recent = panel.iloc[-horizon:].sum() if length >= horizon else panel.sum()
+    volatility = panel.std()
+    downside = (panel < 0).mean()
+    values = np.column_stack([
+        momentum.to_numpy(dtype=float),
+        recent.to_numpy(dtype=float),
+        -volatility.to_numpy(dtype=float),
+        -downside.to_numpy(dtype=float),
+    ])
+    mean = np.nanmean(values, axis=0)
+    scale = np.nanstd(values, axis=0)
+    scale[~np.isfinite(scale) | (scale == 0)] = 1.0
+    return np.nan_to_num((values - mean) / scale, nan=0.0, posinf=0.0, neginf=0.0)
+
+
 def make_snapshots(
     prices: pd.DataFrame,
     logret: pd.DataFrame,
@@ -199,6 +224,7 @@ def make_snapshots(
             "position": position,
             "names": names,
             "adjacency": adjacency,
+            "node_features": node_feature_matrix(panel, horizon),
             "mean_dollar_volume": float(candidates.loc[names].mean()),
             "n_pit_members": int(active.sum()),
             "n_eligible": int(eligible.sum()),
@@ -231,7 +257,9 @@ def make_link_examples(snapshots: list[dict]) -> list[dict]:
             for item in snapshots[max(0, index - 2) : index + 1]
         ]
         previous = align_adjacency(snapshots[index - 1], names) if index else None
-        features = pair_features(current["adjacency"], history, previous)
+        features = pair_features(
+            current["adjacency"], history, previous, current.get("node_features")
+        )
         current["pair_features"] = features
         next_adjacency = align_adjacency(following, names)
         common = np.asarray([name in set(following["names"]) for name in names])
@@ -312,7 +340,9 @@ def future_link_scores_bundle(
             for item in snapshots[max(0, index - 2) : index + 1]
         ]
         previous = align_adjacency(snapshots[index - 1], names) if index else None
-        features = pair_features(current, feature_history, previous)
+        features = pair_features(
+            current, feature_history, previous, snapshots[index].get("node_features")
+        )
     current_mask = (current > 0) & offdiag
     formation_mask = (current <= 0) & offdiag
     retention = np.zeros_like(current)

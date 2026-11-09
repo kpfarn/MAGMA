@@ -188,5 +188,25 @@ class ForwardLabelTests(unittest.TestCase):
         self.assertEqual(prediction["settlement"]["label_start"], "2026-01-06")
 
 
+class NodeFeatureTests(unittest.TestCase):
+    def test_node_features_are_finite_and_cross_sectionally_standardized(self):
+        rng = np.random.default_rng(5)
+        panel = pd.DataFrame(rng.normal(0.0, 0.01, (126, 6)), columns=list("ABCDEF"))
+        node = evaluation.node_feature_matrix(panel, horizon=21)
+        self.assertEqual(node.shape, (6, 4))
+        self.assertTrue(np.isfinite(node).all())
+        np.testing.assert_allclose(node.mean(axis=0), 0.0, atol=1e-10)
+
+    def test_pair_features_append_follower_and_leader_columns(self):
+        from future_link import pair_features
+
+        adjacency = np.zeros((4, 4))
+        adjacency[0, 1] = 1.0
+        node = np.arange(8, dtype=float).reshape(4, 2)
+        base = pair_features(adjacency, [adjacency > 0], None)
+        extended = pair_features(adjacency, [adjacency > 0], None, node)
+        self.assertEqual(extended.shape[-1], base.shape[-1] + 2 * node.shape[1])
+
+
 if __name__ == "__main__":
     unittest.main()

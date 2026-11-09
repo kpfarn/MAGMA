@@ -114,11 +114,15 @@ def pair_features(
     adjacency: np.ndarray,
     history: list,
     previous: np.ndarray | None,
+    node_features: np.ndarray | None = None,
 ) -> np.ndarray:
     """One feature vector per directed (follower, leader) pair.
 
     ``history`` is a list of recent binary adjacency matrices ending with the
-    current graph; the last three are used for edge persistence.
+    current graph; the last three are used for edge persistence. When
+    ``node_features`` is supplied (one row per node), follower and leader
+    characteristics are appended so the link model can learn formation patterns
+    that depend on firm state rather than topology alone.
     """
     binary = (adjacency > 0).astype(float)
     n = binary.shape[0]
@@ -169,6 +173,12 @@ def pair_features(
         persistence,
         delta,
     ]
+    if node_features is not None:
+        node = np.nan_to_num(np.asarray(node_features, dtype=float), nan=0.0, posinf=0.0, neginf=0.0)
+        if node.shape[0] == n:
+            for column in range(node.shape[1]):
+                columns.append(np.broadcast_to(node[:, column][:, None], (n, n)))
+                columns.append(np.broadcast_to(node[:, column][None, :], (n, n)))
     return np.stack(columns, axis=-1)
 
 
@@ -181,7 +191,9 @@ def build_examples(snapshots: list) -> tuple:
         following = snapshots[index + 1]
         history = [item["adjacency"] > 0 for item in snapshots[max(0, index - 4) : index + 1]]
         previous = snapshots[index - 1]["adjacency"] if index else None
-        features = pair_features(current["adjacency"], history, previous)
+        features = pair_features(
+            current["adjacency"], history, previous, current.get("node_features")
+        )
         current_edge = (current["adjacency"] > 0)[off_diagonal]
         next_edge = (following["adjacency"] > 0)[off_diagonal]
         examples.append(

@@ -557,6 +557,16 @@ Adamic–Adar 0.513) and graph explanation, not a return alpha versus momentum.
 A new prospective protocol should be started only if a genuinely new model
 (H3) clears this gate.
 
+H3 was implemented and tested: the retention/formation models now receive
+follower and leader firm-state features (momentum, recent return, volatility,
+downside frequency), taking the pair feature vector from 14 to 22 columns. It
+improved rank IC — the expected-PR momentum residual reached +0.020 (t +2.15) —
+and the expected-PR head's volatility IC rose to +0.060. But the holdout return
+result did not change: the selected blend still trailed momentum by −0.76%/mo
+(p 0.801), deflated Sharpe 0.040. Conditioning the momentum basket on the graph
+residual (gates of 30/40/50 names) also failed to beat momentum. The conclusion
+stands: no incremental return alpha versus momentum in this sample.
+
 ## Delisting bias adjustment
 
 The canonical-v2 report is refreshed from the shared market panel. The prior
