@@ -506,7 +506,7 @@ def corr(x: np.ndarray, y: np.ndarray) -> float:
     return float(ra @ rb / denominator) if denominator > 0 else 0.0
 
 
-def evaluate(snapshots: list[dict], examples: list[dict], total_returns: pd.DataFrame, *, top_n: int, horizon: int, min_train: int, window: int, scenarios: int, max_lag: int, decay: float, alpha: float, top_k: int, l2: float, costs_bps: list[float], rebalance_buffer: int = 0, model_keys: tuple[str, ...] = MODEL_KEYS) -> list[dict]:
+def evaluate(snapshots: list[dict], examples: list[dict], total_returns: pd.DataFrame, *, top_n: int, horizon: int, min_train: int, window: int, scenarios: int, max_lag: int, decay: float, alpha: float, top_k: int, l2: float, costs_bps: list[float], rebalance_buffer: int = 0, model_keys: tuple[str, ...] = MODEL_KEYS, details_sink: list[dict] | None = None) -> list[dict]:
     """Score every evaluated method on identical monthly folds.
 
     Each record carries both the long-only top-N basket (the investable
@@ -575,6 +575,15 @@ def evaluate(snapshots: list[dict], examples: list[dict], total_returns: pd.Data
             "universe_return": universe_mean,
             "models": records_by_head,
         })
+        if details_sink is not None:
+            details_sink.append({
+                "date": date.date().isoformat(),
+                "names": list(snapshot["names"]),
+                "scores": {model: scores[model].tolist() for model in model_keys},
+                "forward_return": fwd.tolist(),
+                "volatility": vol.tolist(),
+                "drawdown": drawdown.tolist(),
+            })
     return records
 
 
@@ -1588,6 +1597,10 @@ def main() -> None:
         "--sandbox", action="store_true",
         help="also score pre-registered sandbox variants and write data/demo/head_pit_sandbox.json",
     )
+    parser.add_argument(
+        "--dump-scores", default="",
+        help="write per-fold named signal scores and forward returns to this JSON path",
+    )
     args = parser.parse_args()
 
     if args.rebalance_buffer < 0:
@@ -1650,15 +1663,28 @@ def main() -> None:
             sandbox=args.sandbox,
         )
 
+    details: list[dict] | None = [] if args.dump_scores else None
     records = evaluate(
         snapshots, examples, total_returns, top_n=args.top, horizon=args.horizon,
         min_train=args.min_train, window=args.window, scenarios=args.scenarios,
         max_lag=args.max_lag, decay=args.decay, alpha=args.alpha,
         top_k=args.top_k, l2=args.l2, costs_bps=args.costs_bps,
         rebalance_buffer=args.rebalance_buffer, model_keys=model_keys,
+        details_sink=details,
     )
     if not records:
         raise SystemExit("No eligible point-in-time evaluation folds")
+    if args.dump_scores and details is not None:
+        dump_path = os.path.abspath(args.dump_scores)
+        os.makedirs(os.path.dirname(dump_path), exist_ok=True)
+        with open(dump_path, "w") as handle:
+            json.dump({
+                "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "horizon": args.horizon, "top_n": args.top,
+                "costs_bps": args.costs_bps,
+                "folds": details,
+            }, handle)
+        print(f"Wrote per-fold scores {dump_path}")
     summary = summarize_records(records, args.costs_bps, model_keys=model_keys)
     if args.sandbox:
         sandbox_path = os.path.join(ROOT, "data", "demo", "head_pit_sandbox.json")

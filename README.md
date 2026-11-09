@@ -96,8 +96,12 @@ as a weak, cohort-sensitive return signal, not a durable edge.
 The pre-registered sandbox (`make sandbox-run && make sandbox-eval`) makes that
 warning concrete: on the 2024–2026 holdout, both future-link variants trail
 momentum by `−0.55%` to `−0.61%/mo` and fail every promotion check. The
-full-sample edge is concentrated in 2014–2021. The frozen protocol and results
-are in `backend/SANDBOX_PROTOCOL.md` and `data/demo/sandbox_eval.md`.
+full-sample edge is concentrated in 2014–2021. A 27-variant signal search
+(`make method-search`) also failed: the best development/validation blend
+reversed to `−0.73%/mo` versus momentum on the holdout, and no candidate had
+positive holdout incremental excess. The frozen protocol and results are in
+`backend/SANDBOX_PROTOCOL.md`, `data/demo/sandbox_eval.md`, and
+`data/demo/method_search.md`.
 
 The expanded run
 is separate: `make heads-eval-expanded` writes

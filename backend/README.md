@@ -528,6 +528,35 @@ The momentum-residual variants (H2) are implemented but require a rebuilt
 market panel to score; the formation-aware node model (H3) is registered and not
 yet implemented. No v5 protocol should start until a candidate passes this gate.
 
+After rebuilding the panel, `make method-search` evaluated 27 signal/selection
+variants (momentum residuals, 0.1-step blends, regime-switching blends, risk
+tilts) on development + validation and read the holdout once for the selected
+candidate. The selection chose an 80% expected-PageRank / 20% momentum blend:
+
+| Split | Net CAGR | Net Sharpe | vs momentum | p1 |
+|---|---:|---:|---:|---:|
+| Development (89 folds) | +18.70% | +1.05 | +0.29%/mo | 0.148 |
+| Validation (24 folds) | +8.44% | +0.53 | +0.17%/mo | 0.410 |
+| Holdout (33 folds) | +25.26% | +1.48 | **−0.73%/mo** | 0.796 |
+
+Holdout style-neutral alpha is −0.27%/mo (t −0.69), deflated Sharpe 0.044 across
+69 logged trials. The H2 momentum residuals also fail (holdout −0.57%/mo for
+expected-PR, −1.54%/mo for Δ PageRank). A post-hoc check of all 27 candidates
+found none with positive holdout incremental excess versus momentum; the best
+was −0.07%/mo (regime blend), i.e. essentially momentum. The graph signal does
+not contain incremental return information in this period.
+
+One exploratory risk result is worth noting but is **not** a return win: the
+expected-PR momentum residual at top 10 had holdout Sharpe 1.99 and max drawdown
+−8.6% versus momentum's 1.28 / −23.5%, but its development Sharpe was 1.02 and
+validation 0.24, so the holdout improvement is not consistent. Do not promote it.
+
+**Conclusion:** further tuning against these folds is overfitting. The defensible
+claims for future link are topology forecasting (formation AUC 0.589 vs
+Adamic–Adar 0.513) and graph explanation, not a return alpha versus momentum.
+A new prospective protocol should be started only if a genuinely new model
+(H3) clears this gate.
+
 ## Delisting bias adjustment
 
 The canonical-v2 report is refreshed from the shared market panel. The prior

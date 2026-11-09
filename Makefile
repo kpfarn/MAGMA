@@ -1,6 +1,6 @@
 PY ?= venv/bin/python
 
-.PHONY: demo backtest backtest-fast serve pagerank pit-universe prices panel features universe100 recommend ablation resilience future-link diffusion heads-eval heads-eval-expanded heads-eval-pit heads-eval-pit-wide heads-eval-pit-buffer heads-forward sandbox-run sandbox-eval delisting demo-assets
+.PHONY: demo backtest backtest-fast serve pagerank pit-universe prices panel features universe100 recommend ablation resilience future-link diffusion heads-eval heads-eval-expanded heads-eval-pit heads-eval-pit-wide heads-eval-pit-buffer heads-forward sandbox-run sandbox-eval method-search delisting demo-assets
 
 # One command: build the cached reports if needed, then serve the dashboard.
 demo:
@@ -99,6 +99,11 @@ sandbox-run:
 # Apply the pre-registered split/alpha/deflated-Sharpe gate.
 sandbox-eval:
 	cd backend && ../$(PY) sandbox_eval.py
+
+# Search signal/selection tweaks on dev+validation, read the holdout once.
+method-search:
+	cd backend && ../$(PY) head_pit_eval.py --sandbox --dump-scores ../data/demo/head_pit_details.json
+	cd backend && ../$(PY) method_search.py
 
 # Precompute leaderboard snapshots + monthly rank history for the dashboard.
 demo-assets:

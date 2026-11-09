@@ -89,3 +89,28 @@ make sandbox-eval  # sandbox_eval.py -> data/demo/sandbox_eval.{md,json}
 
 The sandbox run does not overwrite `head_pit_eval.{json,md,csv}` and does not
 touch `head_pit_forward_v4.json`.
+
+## Signal/selection search
+
+`method_search.py` evaluates a fixed family of signal and selection tweaks from
+one per-fold score dump:
+
+- the two future-link variants,
+- their momentum residuals (H2),
+- 0.1-step blends of expected PageRank with momentum,
+- a residual-plus-momentum blend.
+
+The search selects on **development and validation only**, using incremental net
+excess versus momentum. The holdout is then read once for the selected candidate.
+`make method-search` performs both the score dump and the search.
+
+Rules:
+
+1. Every candidate is appended to `experiment_log.json` and counted in the
+   deflated Sharpe, even if it loses.
+2. A candidate that only wins after repeated holdout peeking is not a discovery;
+   the holdout has become training data. Report it as exploratory.
+3. The architecture stays fixed: 21-session horizon, equal-weight top 20,
+   10 bps long-side cost, same graph and link models.
+4. Passing this search is necessary but still requires the 200-name cohort and a
+   new prospective protocol.

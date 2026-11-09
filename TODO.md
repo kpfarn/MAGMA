@@ -78,4 +78,13 @@ DONE  Pre-registered sandbox gate: date split, style-neutral alpha, deflated Sha
       edge is concentrated in 2014-2021 and does not survive 2022-2026
       momentum-residual variants implemented but need a rebuilt panel to score
       `make sandbox-run`, `make sandbox-eval`; report data/demo/sandbox_eval.*
+DONE  Method search after rebuilding the PIT panel: 27 signal/selection variants
+      selected 80/20 expected-PR × momentum blend on dev+validation: +0.29% / +0.17%/mo
+      holdout reversed to -0.73%/mo vs momentum (p 0.796); alpha -0.27%/mo (t -0.69)
+      H2 momentum residuals also fail: -0.57%/mo (expected) and -1.54%/mo (Δ)
+      no candidate out of 27 had positive holdout incremental excess vs momentum
+      exploratory only: H2 expected residual top-10 holdout Sharpe 1.99 / DD -8.6%,
+      but dev Sharpe 1.02 and validation 0.24, so it is not consistent
+      conclusion: no return alpha left to tune; further search on these folds = overfitting
+      `make method-search`; report data/demo/method_search.*
 TODO  Chatbot tool -> leaderboard UI (optional; standalone dashboard already works)
