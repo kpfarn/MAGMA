@@ -448,9 +448,15 @@ def main() -> None:
     parser.add_argument("--direct-min-train", type=int, default=30)
     parser.add_argument("--edge-models", default="ridge,lightgbm")
     parser.add_argument("--direct-models", default="ridge,lightgbm")
-    parser.add_argument("--cache", default=os.path.join(DEMO, "future_link_v2_cache.pkl"))
+    parser.add_argument("--cache", default="")
     parser.add_argument("--reuse-cache", action="store_true")
+    parser.add_argument("--tag", default="", help="suffix for report, cache, and trial ids")
     args = parser.parse_args()
+    suffix = f"_{args.tag}" if args.tag else ""
+    report_json = os.path.join(DEMO, f"future_link_v2{suffix}.json")
+    report_md = os.path.join(DEMO, f"future_link_v2{suffix}.md")
+    cache_path = args.cache or os.path.join(DEMO, f"future_link_v2{suffix}_cache.pkl")
+    trial_prefix = f"future_link_v2{':' + args.tag if args.tag else ''}"
 
     market = load_market_data(include_outcomes=True)
     prices = market["prices"].sort_index()
@@ -479,10 +485,10 @@ def main() -> None:
     direct_kinds = [kind.strip() for kind in args.direct_models.split(",") if kind.strip()]
 
     rows: list[dict] = []
-    if args.reuse_cache and os.path.exists(args.cache):
-        with open(args.cache, "rb") as handle:
+    if args.reuse_cache and os.path.exists(cache_path):
+        with open(cache_path, "rb") as handle:
             rows = pickle.load(handle)
-        print(f"reused edge-score cache {args.cache} ({len(rows)} folds)", flush=True)
+        print(f"reused edge-score cache {cache_path} ({len(rows)} folds)", flush=True)
     else:
         for index in range(args.min_train, len(snapshots)):
             snapshot = snapshots[index]
@@ -517,17 +523,25 @@ def main() -> None:
             if features is not None:
                 rows.append({
                     "index": index, "date": snapshot["date"].date().isoformat(),
+                    "names": list(snapshot["names"]),
                     "forward": np.asarray(targets["return"], dtype=float),
                     "features": features, "scores": scores,
                 })
             print(f"scored {snapshot['date'].date()} ({len(rows)} folds)", flush=True)
-        if args.cache:
-            with open(args.cache, "wb") as handle:
+        if cache_path:
+            with open(cache_path, "wb") as handle:
                 pickle.dump(rows, handle)
-            print(f"wrote edge-score cache {args.cache}", flush=True)
+            print(f"wrote edge-score cache {cache_path}", flush=True)
 
     if not rows:
         raise SystemExit("no evaluable folds")
+
+    # Older caches predate the names field; recover it from the snapshots so
+    # long-short diagnostics do not require a full edge rerun.
+    names_by_date = {snapshot["date"].date().isoformat(): list(snapshot["names"]) for snapshot in snapshots}
+    for row in rows:
+        if "names" not in row:
+            row["names"] = names_by_date.get(row["date"], [])
 
     # Direct return bridge: train only on earlier folds. Rolling variants use a
     # fixed lookback so they can adapt to regime changes.
@@ -551,6 +565,11 @@ def main() -> None:
             row["scores"][f"fl_v2_direct_{name}"] = np.asarray(prediction, dtype=float)
         print(f"direct {row['date']} ({position + 1}/{len(rows)})", flush=True)
 
+    if cache_path:
+        with open(cache_path, "wb") as handle:
+            pickle.dump(rows, handle)
+        print(f"wrote score cache {cache_path}", flush=True)
+
     available = [
         key for key in MODEL_KEYS
         if all(key in row["scores"] for row in rows if row["index"] >= args.direct_min_train)
@@ -572,7 +591,7 @@ def main() -> None:
     log = seed_trials(log)
     known = {trial["id"] for trial in log["trials"]}
     for key in available:
-        identifier = f"future_link_v2:{key}"
+        identifier = f"{trial_prefix}:{key}"
         if identifier in known:
             continue
         values = np.asarray([record["models"][key]["net_top_excess"][COST] for record in records])
@@ -622,11 +641,13 @@ def main() -> None:
         verdict = "FAIL: no v2 candidate clears the gate on the holdout."
     result = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "tag": args.tag,
         "folds": len(records), "start": records[0]["date"], "end": records[-1]["date"],
         "universe": args.universe_size, "top_n": args.top, "cost_bps": 10,
         "available_models": available,
         "candidates": candidates,
         "summary": summary,
+        "records": records,
         "trial_count": len(log["trials"]),
         "verdict_text": verdict,
         "caveat": "Retrospective experimental branch; holdout has been inspected. Not confirmatory.",
@@ -634,9 +655,9 @@ def main() -> None:
     os.makedirs(DEMO, exist_ok=True)
     with open(LOG_PATH, "w") as handle:
         json.dump(log, handle, indent=2)
-    with open(REPORT_JSON, "w") as handle:
+    with open(report_json, "w") as handle:
         json.dump(result, handle, indent=2)
-    with open(REPORT_MD, "w") as handle:
+    with open(report_md, "w") as handle:
         handle.write(markdown(result))
 
     print(f"Future-link v2: {len(records)} folds; {len(log['trials'])} logged trials")
@@ -647,7 +668,7 @@ def main() -> None:
             f"(p {holdout['vs_momentum_p1']:.3f}) DSR {item['dsr']['dsr']:.3f} {item['verdict'].upper()}"
         )
     print(verdict)
-    print(f"Wrote {REPORT_MD}\nWrote {REPORT_JSON}")
+    print(f"Wrote {report_md}\nWrote {report_json}")
 
 
 if __name__ == "__main__":

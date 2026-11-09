@@ -1,6 +1,6 @@
 # Future-link v2 — edge weights and a direct return bridge
 
-Generated 2026-11-09T17:06:17+00:00; 128 folds (2016-02-02 → 2026-09-11), up to 100 names, top 20, 10 bps long-side cost.
+Generated 2026-11-09T18:05:47+00:00; 128 folds (2016-02-02 → 2026-09-11), up to 100 names, top 20, 10 bps long-side cost.
 
 ## What this version uses
 

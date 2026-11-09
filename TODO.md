@@ -100,4 +100,8 @@ DONE  Future-link v2 on future-link-exp: continuous edge weights + direct return
       direct return ridge +0.45%/mo holdout (p 0.047) but val -0.66, alpha t -0.79, DSR 0.152
       rolling/rank direct variants remove the holdout edge; no v2 candidate clears the gate
       design + option ledger backend/FUTURE_LINK_V2.md; report data/demo/future_link_v2.*
+DONE  v2 long-short/neutral diagnostics from cached per-fold scores
+      direct ridge dollar long-short holdout +2.03%/mo net, but beta-neutral -0.18% (it is beta)
+      sector-demeaned holdout +1.92%/mo net (gross t 1.81, p 0.040); dev/val ~0
+      no consistent cross-sectional alpha; report data/demo/v2_long_short.md
 TODO  Chatbot tool -> leaderboard UI (optional; standalone dashboard already works)

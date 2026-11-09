@@ -584,7 +584,11 @@ and option ledger: [`FUTURE_LINK_V2.md`](FUTURE_LINK_V2.md); report:
 by 0.83–0.93%/mo on the holdout. The direct return ridge is the only positive
 holdout result (+0.45%/mo, p 0.047), but validation is −0.66%/mo, style-neutral
 alpha is −0.33%/mo (t −0.79), and deflated Sharpe is 0.152; rolling/rank variants
-remove the holdout edge. No v2 candidate clears the gate.
+remove the holdout edge. A dollar-neutral long-short of the direct ridge looks
+strong on the holdout (+2.03%/mo net), but beta-hedging reduces it to −0.18%/mo —
+it is a beta bet, not alpha. Sector-demeaning leaves +1.92%/mo on the holdout
+but essentially zero in development and validation. No v2 candidate clears the
+gate, and no construction shows consistent cross-sectional alpha.
 
 ## Delisting bias adjustment
 

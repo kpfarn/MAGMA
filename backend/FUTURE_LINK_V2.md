@@ -160,6 +160,27 @@ training window). Holdout is 2024–2026.
   a consistent edge. Rolling/rank variants remove the holdout bump and make the
   result more honest: the direct ridge advantage is regime-specific.
 
+### Long-short and neutral diagnostics
+
+The dollar-neutral long-short is strong on the holdout for the direct ridge
+(+2.03%/mo net at 10 bps), but it is almost entirely market beta: hedging the
+portfolio beta reduces it to −0.18%/mo. Sector-demeaning the score leaves
++1.92%/mo net on the holdout (gross t +1.81, p 0.040), but development and
+validation are approximately zero (+0.03%/mo and +0.01%/mo net). The same
+pattern holds for LightGBM: holdout dollar long-short +1.10%/mo, beta-neutral
++0.43%/mo, development/validation negative.
+
+| Construction (direct ridge) | Development | Validation | Holdout |
+|---|---:|---:|---:|
+| Dollar-neutral top/bottom 20, net | +0.25%/mo | +0.09%/mo | +2.03%/mo |
+| Beta-neutral, net | −0.57% | +0.12% | −0.18% |
+| Sector-demeaned, net | +0.03% | +0.01% | +1.92% |
+
+So the holdout short-horizon long-short result is either a beta bet (dollar
+construction) or a holdout-only sector effect (sector construction). It is not a
+consistent cross-sectional alpha. Present it as a lead for a new sample, not as
+evidence of a working method.
+
 ### What survives
 
 The direct return ridge is the only v2 result with a positive, nominally
