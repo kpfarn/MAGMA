@@ -1,0 +1,159 @@
+{
+  "generated_at": "2026-10-30T00:02:15+00:00",
+  "as_of": "2026-10-12",
+  "model": "LambdaRank walk-forward (classic factors)",
+  "universe": 592,
+  "members_at_as_of": 491,
+  "top_n": 20,
+  "rebalance_days": 21,
+  "cost_bps": 5.0,
+  "backtest": {
+    "strategy": {
+      "name": "Top 20 long-only",
+      "start": "2013-10-02",
+      "end": "2026-10-20",
+      "ann": 0.103572,
+      "vol": 0.262423,
+      "sharpe": 0.394677,
+      "maxdd": -0.496578,
+      "avg_positions": 20.0,
+      "annual_turnover": 15.464
+    },
+    "strategy_raw": {
+      "name": "Top 20 long-only (pre-drag)",
+      "start": "2013-10-02",
+      "end": "2026-10-20",
+      "ann": 0.120675,
+      "vol": 0.284543,
+      "sharpe": 0.424103,
+      "maxdd": -0.536192
+    },
+    "benchmark": {
+      "name": "Equal-weight index",
+      "start": "2013-10-02",
+      "end": "2026-10-20",
+      "ann": 0.106576,
+      "vol": 0.150963,
+      "sharpe": 0.705977,
+      "maxdd": -0.345331
+    },
+    "excess_ann": -0.003004,
+    "hit_rate": 0.503185,
+    "ic_mean": -0.00062,
+    "ic_median": -0.001399
+  },
+  "delisting": {
+    "unpriceable_members": 235,
+    "death_events": 223,
+    "open_gaps": 12,
+    "first_death": "2013-04-01",
+    "last_death": "2026-10-01",
+    "drag_days": 3458,
+    "drag_sum": -0.3477724759951269,
+    "drag_ann": -0.02524882280344914,
+    "method": "Unpriceable index members are held at 0% until the first trading day after their last membership snapshot, then lose 100%; still-current unpriceable names are held at 0% with no death."
+  },
+  "candidates": [
+    {
+      "rank": 1,
+      "ticker": "FIX",
+      "score": 1.264339
+    },
+    {
+      "rank": 2,
+      "ticker": "HPQ",
+      "score": 1.109721
+    },
+    {
+      "rank": 3,
+      "ticker": "LITE",
+      "score": 0.972797
+    },
+    {
+      "rank": 4,
+      "ticker": "COHR",
+      "score": 0.947743
+    },
+    {
+      "rank": 5,
+      "ticker": "AXON",
+      "score": 0.942017
+    },
+    {
+      "rank": 6,
+      "ticker": "LRCX",
+      "score": 0.940588
+    },
+    {
+      "rank": 7,
+      "ticker": "TER",
+      "score": 0.934834
+    },
+    {
+      "rank": 8,
+      "ticker": "GLW",
+      "score": 0.889005
+    },
+    {
+      "rank": 9,
+      "ticker": "CHRW",
+      "score": 0.822341
+    },
+    {
+      "rank": 10,
+      "ticker": "MRNA",
+      "score": 0.808229
+    },
+    {
+      "rank": 11,
+      "ticker": "FICO",
+      "score": 0.803446
+    },
+    {
+      "rank": 12,
+      "ticker": "CRWD",
+      "score": 0.766416
+    },
+    {
+      "rank": 13,
+      "ticker": "VLO",
+      "score": 0.761927
+    },
+    {
+      "rank": 14,
+      "ticker": "IT",
+      "score": 0.74348
+    },
+    {
+      "rank": 15,
+      "ticker": "APP",
+      "score": 0.718036
+    },
+    {
+      "rank": 16,
+      "ticker": "MPC",
+      "score": 0.708458
+    },
+    {
+      "rank": 17,
+      "ticker": "CMG",
+      "score": 0.686934
+    },
+    {
+      "rank": 18,
+      "ticker": "NRG",
+      "score": 0.685214
+    },
+    {
+      "rank": 19,
+      "ticker": "WDC",
+      "score": 0.679581
+    },
+    {
+      "rank": 20,
+      "ticker": "MRVL",
+      "score": 0.674712
+    }
+  ],
+  "caveat": "Research candidates from a point-in-time walk-forward model, not investment advice. Scores are the latest walk-forward fold and may lag the panel end. The benchmark and strategy include a total-loss drag for unpriceable index exits; because the strategy cannot hold those names, its excess return remains an upper bound. Validate out of sample after costs before presenting as a buy list."
+}

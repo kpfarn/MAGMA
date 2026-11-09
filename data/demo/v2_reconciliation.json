@@ -1,0 +1,156 @@
+{
+  "canonical_panel": {
+    "schema_version": 2,
+    "first_date": "2013-01-02",
+    "last_date": "2026-10-23",
+    "assets": 821,
+    "priceable_assets": 592,
+    "missing_price_members": 298495,
+    "synthetic_death_returns": 219
+  },
+  "pre_v2_snapshot_dir": "data/demo/pre_v2_snapshot",
+  "delisting": {
+    "pre_v2": {
+      "unpriceable_members": 235,
+      "death_events": 223,
+      "open_gaps": 12,
+      "drag_ann": -0.02524882280344914
+    },
+    "canonical_v2": {
+      "unpriceable_members": 234,
+      "death_events": 219,
+      "open_gaps": 15,
+      "current_unpriceable": 10,
+      "current_partial_history": 5,
+      "drag_ann": -0.05585497787189962
+    }
+  },
+  "long_only_recommendation": {
+    "pre_v2": {
+      "top20_ann": 0.103572,
+      "top20_sharpe": 0.394677,
+      "benchmark_ann": 0.106576,
+      "benchmark_sharpe": 0.705977,
+      "excess_ann": -0.003004,
+      "mean_ic": -0.00062
+    },
+    "canonical_v2": {
+      "top20_ann": 0.052013,
+      "top20_sharpe": 0.19519,
+      "benchmark_ann": 0.071995,
+      "benchmark_sharpe": 0.471539,
+      "excess_ann": -0.019982,
+      "mean_ic": -0.00039
+    }
+  },
+  "graph_feature_ablation": {
+    "pre_v2": {
+      "baseline": 1.017761,
+      "graph_augmented": 1.166253,
+      "graph_only": 1.496189
+    },
+    "canonical_v2": {
+      "baseline": 1.256922,
+      "graph_augmented": 0.953322,
+      "graph_only": 1.594696
+    }
+  },
+  "three_head_ablation": {
+    "pre_v2": {
+      "future_link": {
+        "mean_spread": 0.006382885566450504,
+        "sharpe": 0.7103840272936046,
+        "ic": 0.014286754721035003,
+        "ic_t": 0.9324057271508781
+      },
+      "drop_resilience": {
+        "mean_spread": 0.007901419520090361,
+        "sharpe": 0.944103828023202,
+        "ic": 0.01815275984590771,
+        "ic_t": 1.1015350954390284
+      },
+      "all_three": {
+        "mean_spread": 0.0019902824046321467,
+        "sharpe": 0.18118684582034206,
+        "ic": 0.011840352418647218,
+        "ic_t": 0.5664401268733138
+      }
+    },
+    "canonical_v2": {
+      "future_link": {
+        "mean_spread": 0.005542301159396297,
+        "sharpe": 0.6138548676569218,
+        "ic": 0.012341693579290028,
+        "ic_t": 0.7344924819967515
+      },
+      "drop_resilience": {
+        "mean_spread": 0.008828359318074307,
+        "sharpe": 1.1583728775527102,
+        "ic": 0.011319892363046945,
+        "ic_t": 0.704917105805938
+      },
+      "all_three": {
+        "mean_spread": -0.00030405184396019606,
+        "sharpe": -0.02880619759832684,
+        "ic": 0.007079531494287433,
+        "ic_t": 0.338511212480938
+      }
+    }
+  },
+  "expanded_three_head_ablation": {
+    "pre_v2": {
+      "universe": 150,
+      "folds": 90,
+      "start": "2019-04-04",
+      "end": "2026-09-11",
+      "models": {
+        "future_link+diffusion": {
+          "mean_spread": 0.0046106821072686216,
+          "sharpe": 0.40207540793059526,
+          "ic": -0.005556683861766352,
+          "ic_t": -0.3989611175197052
+        },
+        "method_map_50_30_20": {
+          "mean_spread": -0.00305288123510173,
+          "sharpe": -0.3413795419846593,
+          "ic": -0.0069170644714417005,
+          "ic_t": -0.6429082554824772
+        }
+      },
+      "best_in_sample_weight": {
+        "resilience": 0.0,
+        "future_link": 0.4,
+        "diffusion": 0.6,
+        "sharpe": 0.5471324031800052
+      }
+    },
+    "canonical_v2": {
+      "universe": 150,
+      "folds": 90,
+      "start": "2019-04-04",
+      "end": "2026-09-11",
+      "models": {
+        "future_link+diffusion": {
+          "mean_spread": 0.002169478623283915,
+          "sharpe": 0.18484681709793963,
+          "ic": -0.001004450394085233,
+          "ic_t": -0.07061370537696653
+        },
+        "method_map_50_30_20": {
+          "mean_spread": -0.0018850418533077626,
+          "sharpe": -0.19268142180597395,
+          "ic": -0.007256227409086333,
+          "ic_t": -0.6398803361975525
+        }
+      },
+      "best_in_sample_weight": {
+        "resilience": 0.1,
+        "future_link": 0.2,
+        "diffusion": 0.7,
+        "sharpe": 0.4251177350795751
+      }
+    }
+  },
+  "reconciliation_markdown": "data/demo/v2_reconciliation.md",
+  "comparison_chart": ".local/v2_reconciliation.png"
+}

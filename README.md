@@ -14,7 +14,7 @@ Rebuild the shared point-in-time market panel when source data is refreshed:
 
 ```bash
 make pit-universe  # quarterly historical S&P 500 membership (network if uncached)
-make prices        # adjusted Yahoo prices, reusing valid local cache files
+make prices        # adjusted Yahoo prices; refreshes stale verified cache tails
 make panel         # legacy files + canonical adjusted-price / membership / exit panel
 make features      # regenerate PIT features and labels from the shared panel
 ```
@@ -47,6 +47,9 @@ make future-link # retention + formation link models; writes data/demo/future_li
 make diffusion   # 20 shock scenarios → directed cascade; writes data/demo/diffusion.*
 make heads-eval  # 3-head return/risk ablation + chart in .local/heads_ablation.png
 make heads-eval-expanded # broader 3-head test, ablation combinations + weight grid/charts
+make heads-eval-pit # dynamic point-in-time universe + long-only return paths + tests
+make heads-eval-pit-wide # 200-name PIT robustness check + simple baselines
+make heads-forward # locked prospective scores; refresh prices/panel first
 make delisting   # total-loss-on-death overlay for unpriceable index members
 ```
 
@@ -75,7 +78,19 @@ future link is the best single return head (IC `+0.012`, t `+0.73`, Sharpe
 `+0.61`), while dropping resilience gives a `+0.88%` top-bottom spread
 (Sharpe `+1.16`). The method-map blend is `−0.03%` (Sharpe `−0.03`). These
 return signals are weak; resilience remains a risk proxy, not identified causal
-effect. The expanded run is separate: `make heads-eval-expanded` writes
+effect.
+
+The dynamic point-in-time report (`data/demo/head_pit_eval.md`, 146 monthly
+folds, 2014-08-01 → 2026-09-11) is organized around actual long-only returns
+rather than only the long-short spread. On the 100-name cohort, equal-weight
+returned `+14.77%` CAGR at `0.92` Sharpe; the future-link top-20 basket returned
+`+19.59%` gross and `+17.39%` net of 10 bps (`0.97` Sharpe), a `+0.21%/mo` net
+excess (one-sided p `0.068`). The expected-PageRank variant reached `+18.45%`
+net CAGR (`1.03` Sharpe, p `0.022`), but it does not beat momentum head-to-head
+(p `0.307`) and the edge vanishes on the 200-name cohort (`−0.13%/mo`, p `0.805`).
+The buffer-10 variant is consistent with the 100-name base. Treat future link
+as a weak, cohort-sensitive return signal, not a durable edge. The expanded run
+is separate: `make heads-eval-expanded` writes
 `data/demo/head_ablation_expanded.md` and `.json`, plus a combination chart,
 weight-sensitivity heatmap, and CSV under `.local/`. It compares all seven
 non-empty head subsets and a 10%-step 3-head weight grid on a wider,
@@ -95,6 +110,7 @@ The complete pre-v2 → v2 comparison is in
 [`data/demo/v2_reconciliation.md`](data/demo/v2_reconciliation.md); snapshots
 of the old reports are preserved in `data/demo/pre_v2_snapshot/`. The comparison
 chart is `.local/v2_reconciliation.png`.
+For a slide-ready overview, use `.local/v2_slide_summary.png`.
 
 The shared data contract is built by `make panel`: adjusted closes and observed
 returns are separate from point-in-time membership and the explicitly imputed

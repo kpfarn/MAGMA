@@ -392,7 +392,10 @@ the strongest pair spread (`+0.88%`, Sharpe `+1.16`); the method-map blend is
 
 This is not a validated strategy. The universe is a current-liquidity snapshot,
 the sample is 3.5 years of monthly folds, and there is no multiple-testing
-correction or transaction-cost model on the spread.
+correction or transaction-cost model on the spread. For the investable
+long-only version — CAGR, Sharpe, drawdown, costed net returns, and one-sided
+significance tests — use `make heads-eval-pit` and
+`data/demo/head_pit_eval.md`.
 
 ### Expanded test
 
@@ -411,6 +414,91 @@ not an out-of-sample weight-selection test. Although evaluation applies
 point-in-time membership, the fixed universe is selected by current liquidity;
 delisting losses and trading costs are not included. The output therefore
 remains exploratory, not a validated recommendation.
+
+### Dynamic point-in-time head test
+
+Run `make heads-eval-pit` to evaluate the heads on a universe reselected at each
+monthly date: then-current S&P 500 membership, a trailing 126-session
+adjusted-close × reported-volume liquidity proxy, and only names with a complete
+trailing return window. The future-link model trains only on graph transitions
+that had completed by each evaluation date. The report evaluates future returns,
+resilience against realized volatility/drawdown, and diffusion against downside
+outcomes separately. Outputs are `data/demo/head_pit_eval.{md,json,csv}` plus
+`.local/heads_pit_equity.png` and the head-role showcase
+`.local/heads_resilience_future_link.png` (equity paths plus return, volatility,
+and drawdown IC against the baselines).
+
+The report is organized around the investable question rather than only the
+long-short spread:
+
+1. **Long-only returns (primary):** equal-weight top 20, with CAGR, annual
+   volatility, Sharpe, max drawdown, mean monthly excess over the eligible
+   equal-weight universe, a one-sided t-test, and the share of months that beat
+   equal-weight. A second table charges 10 bps on long-side turnover and reports
+   net CAGR, net Sharpe, net excess, a bootstrap interval, t, and p-value.
+2. **Long-short diagnostic:** gross and costed top-minus-bottom spreads, clearly
+   labelled as a ranking diagnostic because borrow/locate costs are absent.
+3. **Predictive and risk metrics:** return IC, volatility IC, drawdown IC,
+   downside spread, and turnover.
+4. **Future-link method variants:** the same retention/formation models scored
+   three ways — Δ PageRank, expected PageRank from the probability-weighted edge
+   matrix, and a blend. Expected PageRank is smoother and trades far less.
+5. **Paired tests:** one-sample tests of each head versus zero plus paired
+   tests against momentum, current PageRank, low-volatility, and low-downside
+   baselines. Holm correction is applied within the return and risk families.
+6. **Cross-cohort robustness:** the report automatically compares the 100-name,
+   100-name-with-buffer, and 200-name runs when their JSON files are present.
+
+Current read (146 monthly folds, 2014-08-01 → 2026-09-11):
+
+| Run | Equal-weight CAGR | Future link net CAGR / Sharpe | Net excess/mo (p1) |
+|---|---:|---:|---:|
+| 100 names | +14.77% | +17.39% / +0.97 | +0.21% (0.068) |
+| 100 names, buffer 10 | +14.77% | +17.52% / +0.96 | +0.23% (0.071) |
+| 200 names | +13.95% | +12.21% / +0.78 | −0.13% (0.805) |
+
+The expected-PageRank variant reaches +18.45% net CAGR / +1.03 Sharpe in the
+100-name run (net excess +0.29%/mo, p1 0.022), but it does not beat momentum
+head-to-head (p1 0.307) and the edge disappears in the 200-name cohort. Treat
+future link as a weak, cohort-sensitive return signal — not a durable edge.
+Resilience is a volatility-risk ranking (vol IC +0.089, p<0.001) but costs
+return when held long-only; diffusion is not distinguishable from zero.
+
+`make heads-eval-pit-wide` runs the same design on up to 200 names and writes a
+separate `data/demo/head_pit_eval_200.{md,json,csv}` report. The buffer variant
+is `cd backend && ../venv/bin/python head_pit_eval.py --rebalance-buffer 10`.
+The wide run is a robustness check on the same historical dates, not independent
+confirmation.
+
+This is a stronger retrospective screen, not a blind holdout: earlier reports
+already examined overlapping dates, quarterly membership is cached, and
+unpriceable members cannot receive graph scores. Historical closes are adjusted
+while reported volume may not be split-adjusted, so the liquidity proxy can
+mis-rank names around splits. The 10/25 bps costs are sensitivities, not a
+market-impact or borrow-cost model. Do not tune blend weights from this report.
+
+#### Prospective holdout
+
+Use `make prices && make panel && make heads-forward` to refresh verified stale
+price tails, rebuild the panel, and record a signal. The price refresh merges
+new rows instead of replacing history when the cache has verified
+`auto_adjust=True` provenance. Legacy caches without that metadata are not
+mixed with newly adjusted rows; a full verified re-download requires
+`cd backend && ../venv/bin/python prices.py --force` (it replaces the cached
+histories, so use it only when that refresh is intended).
+The forward command refuses to log a
+signal if the newest panel date is more than seven calendar days stale, records
+the exact scores and top/bottom names in `data/demo/head_pit_forward_v4.json`, and
+settles a prediction only after its full 21-session return window is available.
+Repeated runs are idempotent, a minimum 21-session gap prevents overlapping
+labels, and the ledger rejects changed protocol settings instead of silently
+mixing experiments. The human-readable status is
+`data/demo/head_pit_forward.md`. Preserve these files; start a separate ledger
+if the frozen model or config must change. This is the confirmatory path—the
+historical `heads-eval-pit` report remains exploratory.
+The pre-registered settings and decision rules are in
+[`HEAD_PIT_PROTOCOL.md`](HEAD_PIT_PROTOCOL.md). Do not pool its forward results
+with the historical report.
 
 ## Delisting bias adjustment
 

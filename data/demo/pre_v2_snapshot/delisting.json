@@ -1,0 +1,1903 @@
+{
+  "generated_at": "2026-10-30T00:19:11+00:00",
+  "as_of": "2026-10-20",
+  "universe_priceable": 592,
+  "unpriceable_members": 235,
+  "death_events": 223,
+  "open_gaps": 12,
+  "first_death": "2013-04-01",
+  "last_death": "2026-10-01",
+  "drag_days": 3458,
+  "drag_sum": -0.3477724759951269,
+  "drag_ann": -0.02524882280344914,
+  "method": "Unpriceable index members are held at 0% until the first trading day after their last membership snapshot, then lose 100%; still-current unpriceable names are held at 0% with no death.",
+  "events": [
+    {
+      "ticker": "BIG",
+      "first_member": "2013-01-01",
+      "last_member": "2013-01-01",
+      "index_exit": "2013-01-01",
+      "status": "dead",
+      "death_date": "2013-04-01"
+    },
+    {
+      "ticker": "FII",
+      "first_member": "2013-01-01",
+      "last_member": "2013-01-01",
+      "index_exit": "2013-01-01",
+      "status": "dead",
+      "death_date": "2013-04-01"
+    },
+    {
+      "ticker": "WPI",
+      "first_member": "2013-01-01",
+      "last_member": "2013-01-01",
+      "index_exit": "2013-01-01",
+      "status": "dead",
+      "death_date": "2013-04-01"
+    },
+    {
+      "ticker": "CVH",
+      "first_member": "2013-01-01",
+      "last_member": "2013-04-01",
+      "index_exit": "2013-04-01",
+      "status": "dead",
+      "death_date": "2013-07-01"
+    },
+    {
+      "ticker": "DF",
+      "first_member": "2013-01-01",
+      "last_member": "2013-04-01",
+      "index_exit": "2013-04-01",
+      "status": "dead",
+      "death_date": "2013-07-01"
+    },
+    {
+      "ticker": "HNZ",
+      "first_member": "2013-01-01",
+      "last_member": "2013-04-01",
+      "index_exit": "2013-04-01",
+      "status": "dead",
+      "death_date": "2013-07-01"
+    },
+    {
+      "ticker": "MHP",
+      "first_member": "2013-01-01",
+      "last_member": "2013-04-01",
+      "index_exit": "2013-04-01",
+      "status": "dead",
+      "death_date": "2013-07-01"
+    },
+    {
+      "ticker": "PCS",
+      "first_member": "2013-01-01",
+      "last_member": "2013-04-01",
+      "index_exit": "2013-04-01",
+      "status": "dead",
+      "death_date": "2013-07-01"
+    },
+    {
+      "ticker": "APOL",
+      "first_member": "2013-01-01",
+      "last_member": "2013-07-01",
+      "index_exit": "2013-07-01",
+      "status": "dead",
+      "death_date": "2013-10-01"
+    },
+    {
+      "ticker": "BMC",
+      "first_member": "2013-01-01",
+      "last_member": "2013-07-01",
+      "index_exit": "2013-07-01",
+      "status": "dead",
+      "death_date": "2013-10-01"
+    },
+    {
+      "ticker": "S",
+      "first_member": "2013-01-01",
+      "last_member": "2013-07-01",
+      "index_exit": "2013-07-01",
+      "status": "dead",
+      "death_date": "2013-10-01"
+    },
+    {
+      "ticker": "JCP",
+      "first_member": "2013-01-01",
+      "last_member": "2013-10-01",
+      "index_exit": "2013-10-01",
+      "status": "dead",
+      "death_date": "2014-01-01"
+    },
+    {
+      "ticker": "JDSU",
+      "first_member": "2013-01-01",
+      "last_member": "2013-10-01",
+      "index_exit": "2013-10-01",
+      "status": "dead",
+      "death_date": "2014-01-01"
+    },
+    {
+      "ticker": "LTD",
+      "first_member": "2013-01-01",
+      "last_member": "2013-10-01",
+      "index_exit": "2013-10-01",
+      "status": "dead",
+      "death_date": "2014-01-01"
+    },
+    {
+      "ticker": "MOLX",
+      "first_member": "2013-01-01",
+      "last_member": "2013-10-01",
+      "index_exit": "2013-10-01",
+      "status": "dead",
+      "death_date": "2014-01-01"
+    },
+    {
+      "ticker": "NYX",
+      "first_member": "2013-01-01",
+      "last_member": "2013-10-01",
+      "index_exit": "2013-10-01",
+      "status": "dead",
+      "death_date": "2014-01-01"
+    },
+    {
+      "ticker": "SAI",
+      "first_member": "2013-01-01",
+      "last_member": "2013-10-01",
+      "index_exit": "2013-10-01",
+      "status": "dead",
+      "death_date": "2014-01-01"
+    },
+    {
+      "ticker": "WPO",
+      "first_member": "2013-01-01",
+      "last_member": "2013-10-01",
+      "index_exit": "2013-10-01",
+      "status": "dead",
+      "death_date": "2014-01-01"
+    },
+    {
+      "ticker": "LIFE",
+      "first_member": "2013-01-01",
+      "last_member": "2014-01-01",
+      "index_exit": "2014-01-01",
+      "status": "dead",
+      "death_date": "2014-04-01"
+    },
+    {
+      "ticker": "WPX",
+      "first_member": "2013-01-01",
+      "last_member": "2014-01-01",
+      "index_exit": "2014-01-01",
+      "status": "dead",
+      "death_date": "2014-04-01"
+    },
+    {
+      "ticker": "BEAM",
+      "first_member": "2013-01-01",
+      "last_member": "2014-04-01",
+      "index_exit": "2014-04-01",
+      "status": "dead",
+      "death_date": "2014-07-01"
+    },
+    {
+      "ticker": "FRX",
+      "first_member": "2013-01-01",
+      "last_member": "2014-04-01",
+      "index_exit": "2014-04-01",
+      "status": "dead",
+      "death_date": "2014-07-01"
+    },
+    {
+      "ticker": "IGT",
+      "first_member": "2013-01-01",
+      "last_member": "2014-04-01",
+      "index_exit": "2014-04-01",
+      "status": "dead",
+      "death_date": "2014-07-01"
+    },
+    {
+      "ticker": "LSI",
+      "first_member": "2013-01-01",
+      "last_member": "2014-04-01",
+      "index_exit": "2014-04-01",
+      "status": "dead",
+      "death_date": "2014-07-01"
+    },
+    {
+      "ticker": "BTU",
+      "first_member": "2013-01-01",
+      "last_member": "2014-07-01",
+      "index_exit": "2014-07-01",
+      "status": "dead",
+      "death_date": "2014-10-01"
+    },
+    {
+      "ticker": "RDC",
+      "first_member": "2013-01-01",
+      "last_member": "2014-07-01",
+      "index_exit": "2014-07-01",
+      "status": "dead",
+      "death_date": "2014-10-01"
+    },
+    {
+      "ticker": "X",
+      "first_member": "2013-01-01",
+      "last_member": "2014-07-01",
+      "index_exit": "2014-07-01",
+      "status": "dead",
+      "death_date": "2014-10-01"
+    },
+    {
+      "ticker": "BMS",
+      "first_member": "2013-01-01",
+      "last_member": "2014-10-01",
+      "index_exit": "2014-10-01",
+      "status": "dead",
+      "death_date": "2015-01-01"
+    },
+    {
+      "ticker": "WLP",
+      "first_member": "2013-01-01",
+      "last_member": "2014-10-01",
+      "index_exit": "2014-10-01",
+      "status": "dead",
+      "death_date": "2015-01-01"
+    },
+    {
+      "ticker": "AVP",
+      "first_member": "2013-01-01",
+      "last_member": "2015-01-01",
+      "index_exit": "2015-01-01",
+      "status": "dead",
+      "death_date": "2015-04-01"
+    },
+    {
+      "ticker": "CFN",
+      "first_member": "2013-01-01",
+      "last_member": "2015-01-01",
+      "index_exit": "2015-01-01",
+      "status": "dead",
+      "death_date": "2015-04-01"
+    },
+    {
+      "ticker": "COV",
+      "first_member": "2013-01-01",
+      "last_member": "2015-01-01",
+      "index_exit": "2015-01-01",
+      "status": "dead",
+      "death_date": "2015-04-01"
+    },
+    {
+      "ticker": "DNR",
+      "first_member": "2013-01-01",
+      "last_member": "2015-01-01",
+      "index_exit": "2015-01-01",
+      "status": "dead",
+      "death_date": "2015-04-01"
+    },
+    {
+      "ticker": "NU",
+      "first_member": "2013-01-01",
+      "last_member": "2015-01-01",
+      "index_exit": "2015-01-01",
+      "status": "dead",
+      "death_date": "2015-04-01"
+    },
+    {
+      "ticker": "PETM",
+      "first_member": "2013-01-01",
+      "last_member": "2015-01-01",
+      "index_exit": "2015-01-01",
+      "status": "dead",
+      "death_date": "2015-04-01"
+    },
+    {
+      "ticker": "SWY",
+      "first_member": "2013-01-01",
+      "last_member": "2015-01-01",
+      "index_exit": "2015-01-01",
+      "status": "dead",
+      "death_date": "2015-04-01"
+    },
+    {
+      "ticker": "WAG",
+      "first_member": "2013-01-01",
+      "last_member": "2015-01-01",
+      "index_exit": "2015-01-01",
+      "status": "dead",
+      "death_date": "2015-04-01"
+    },
+    {
+      "ticker": "ACT",
+      "first_member": "2013-04-01",
+      "last_member": "2015-04-01",
+      "index_exit": "2015-04-01",
+      "status": "dead",
+      "death_date": "2015-07-01"
+    },
+    {
+      "ticker": "GCI",
+      "first_member": "2013-01-01",
+      "last_member": "2015-04-01",
+      "index_exit": "2015-04-01",
+      "status": "dead",
+      "death_date": "2015-07-01"
+    },
+    {
+      "ticker": "LO",
+      "first_member": "2013-01-01",
+      "last_member": "2015-04-01",
+      "index_exit": "2015-04-01",
+      "status": "dead",
+      "death_date": "2015-07-01"
+    },
+    {
+      "ticker": "WIN",
+      "first_member": "2013-01-01",
+      "last_member": "2015-04-01",
+      "index_exit": "2015-04-01",
+      "status": "dead",
+      "death_date": "2015-07-01"
+    },
+    {
+      "ticker": "ZMH",
+      "first_member": "2013-01-01",
+      "last_member": "2015-04-01",
+      "index_exit": "2015-04-01",
+      "status": "dead",
+      "death_date": "2015-07-01"
+    },
+    {
+      "ticker": "DTV",
+      "first_member": "2013-01-01",
+      "last_member": "2015-07-01",
+      "index_exit": "2015-07-01",
+      "status": "dead",
+      "death_date": "2015-10-01"
+    },
+    {
+      "ticker": "FDO",
+      "first_member": "2013-01-01",
+      "last_member": "2015-07-01",
+      "index_exit": "2015-07-01",
+      "status": "dead",
+      "death_date": "2015-10-01"
+    },
+    {
+      "ticker": "HSP",
+      "first_member": "2013-01-01",
+      "last_member": "2015-07-01",
+      "index_exit": "2015-07-01",
+      "status": "dead",
+      "death_date": "2015-10-01"
+    },
+    {
+      "ticker": "KRFT",
+      "first_member": "2013-01-01",
+      "last_member": "2015-07-01",
+      "index_exit": "2015-07-01",
+      "status": "dead",
+      "death_date": "2015-10-01"
+    },
+    {
+      "ticker": "MWV",
+      "first_member": "2013-01-01",
+      "last_member": "2015-07-01",
+      "index_exit": "2015-07-01",
+      "status": "dead",
+      "death_date": "2015-10-01"
+    },
+    {
+      "ticker": "NE",
+      "first_member": "2013-01-01",
+      "last_member": "2015-07-01",
+      "index_exit": "2015-07-01",
+      "status": "dead",
+      "death_date": "2015-10-01"
+    },
+    {
+      "ticker": "PLL",
+      "first_member": "2013-01-01",
+      "last_member": "2015-07-01",
+      "index_exit": "2015-07-01",
+      "status": "dead",
+      "death_date": "2015-10-01"
+    },
+    {
+      "ticker": "QEP",
+      "first_member": "2013-01-01",
+      "last_member": "2015-07-01",
+      "index_exit": "2015-07-01",
+      "status": "dead",
+      "death_date": "2015-10-01"
+    },
+    {
+      "ticker": "TEG",
+      "first_member": "2013-01-01",
+      "last_member": "2015-07-01",
+      "index_exit": "2015-07-01",
+      "status": "dead",
+      "death_date": "2015-10-01"
+    },
+    {
+      "ticker": "ALTR",
+      "first_member": "2013-01-01",
+      "last_member": "2015-10-01",
+      "index_exit": "2015-10-01",
+      "status": "dead",
+      "death_date": "2016-01-01"
+    },
+    {
+      "ticker": "CMCSK",
+      "first_member": "2015-10-01",
+      "last_member": "2015-10-01",
+      "index_exit": "2015-10-01",
+      "status": "dead",
+      "death_date": "2016-01-01"
+    },
+    {
+      "ticker": "CSC",
+      "first_member": "2013-01-01",
+      "last_member": "2015-10-01",
+      "index_exit": "2015-10-01",
+      "status": "dead",
+      "death_date": "2016-01-01"
+    },
+    {
+      "ticker": "HCBK",
+      "first_member": "2013-01-01",
+      "last_member": "2015-10-01",
+      "index_exit": "2015-10-01",
+      "status": "dead",
+      "death_date": "2016-01-01"
+    },
+    {
+      "ticker": "JOY",
+      "first_member": "2013-01-01",
+      "last_member": "2015-10-01",
+      "index_exit": "2015-10-01",
+      "status": "dead",
+      "death_date": "2016-01-01"
+    },
+    {
+      "ticker": "SIAL",
+      "first_member": "2013-01-01",
+      "last_member": "2015-10-01",
+      "index_exit": "2015-10-01",
+      "status": "dead",
+      "death_date": "2016-01-01"
+    },
+    {
+      "ticker": "ACE",
+      "first_member": "2013-01-01",
+      "last_member": "2016-01-01",
+      "index_exit": "2016-01-01",
+      "status": "dead",
+      "death_date": "2016-04-01"
+    },
+    {
+      "ticker": "BRCM",
+      "first_member": "2013-01-01",
+      "last_member": "2016-01-01",
+      "index_exit": "2016-01-01",
+      "status": "dead",
+      "death_date": "2016-04-01"
+    },
+    {
+      "ticker": "ESV",
+      "first_member": "2013-01-01",
+      "last_member": "2016-01-01",
+      "index_exit": "2016-01-01",
+      "status": "dead",
+      "death_date": "2016-04-01"
+    },
+    {
+      "ticker": "GMCR",
+      "first_member": "2014-04-01",
+      "last_member": "2016-01-01",
+      "index_exit": "2016-01-01",
+      "status": "dead",
+      "death_date": "2016-04-01"
+    },
+    {
+      "ticker": "PCL",
+      "first_member": "2013-01-01",
+      "last_member": "2016-01-01",
+      "index_exit": "2016-01-01",
+      "status": "dead",
+      "death_date": "2016-04-01"
+    },
+    {
+      "ticker": "PCP",
+      "first_member": "2013-01-01",
+      "last_member": "2016-01-01",
+      "index_exit": "2016-01-01",
+      "status": "dead",
+      "death_date": "2016-04-01"
+    },
+    {
+      "ticker": "POM",
+      "first_member": "2013-01-01",
+      "last_member": "2016-01-01",
+      "index_exit": "2016-01-01",
+      "status": "dead",
+      "death_date": "2016-04-01"
+    },
+    {
+      "ticker": "ADT",
+      "first_member": "2013-01-01",
+      "last_member": "2016-04-01",
+      "index_exit": "2016-04-01",
+      "status": "dead",
+      "death_date": "2016-07-01"
+    },
+    {
+      "ticker": "ARG",
+      "first_member": "2013-01-01",
+      "last_member": "2016-04-01",
+      "index_exit": "2016-04-01",
+      "status": "dead",
+      "death_date": "2016-07-01"
+    },
+    {
+      "ticker": "BXLT",
+      "first_member": "2015-10-01",
+      "last_member": "2016-04-01",
+      "index_exit": "2016-04-01",
+      "status": "dead",
+      "death_date": "2016-07-01"
+    },
+    {
+      "ticker": "CAM",
+      "first_member": "2013-01-01",
+      "last_member": "2016-04-01",
+      "index_exit": "2016-04-01",
+      "status": "dead",
+      "death_date": "2016-07-01"
+    },
+    {
+      "ticker": "CCE",
+      "first_member": "2013-01-01",
+      "last_member": "2016-04-01",
+      "index_exit": "2016-04-01",
+      "status": "dead",
+      "death_date": "2016-07-01"
+    },
+    {
+      "ticker": "CVC",
+      "first_member": "2013-01-01",
+      "last_member": "2016-04-01",
+      "index_exit": "2016-04-01",
+      "status": "dead",
+      "death_date": "2016-07-01"
+    },
+    {
+      "ticker": "MHFI",
+      "first_member": "2013-07-01",
+      "last_member": "2016-04-01",
+      "index_exit": "2016-04-01",
+      "status": "dead",
+      "death_date": "2016-07-01"
+    },
+    {
+      "ticker": "TWC",
+      "first_member": "2013-01-01",
+      "last_member": "2016-04-01",
+      "index_exit": "2016-04-01",
+      "status": "dead",
+      "death_date": "2016-07-01"
+    },
+    {
+      "ticker": "CPGX",
+      "first_member": "2015-10-01",
+      "last_member": "2016-07-01",
+      "index_exit": "2016-07-01",
+      "status": "dead",
+      "death_date": "2016-10-01"
+    },
+    {
+      "ticker": "DO",
+      "first_member": "2013-01-01",
+      "last_member": "2016-07-01",
+      "index_exit": "2016-07-01",
+      "status": "dead",
+      "death_date": "2016-10-01"
+    },
+    {
+      "ticker": "EMC",
+      "first_member": "2013-01-01",
+      "last_member": "2016-07-01",
+      "index_exit": "2016-07-01",
+      "status": "dead",
+      "death_date": "2016-10-01"
+    },
+    {
+      "ticker": "GAS",
+      "first_member": "2013-01-01",
+      "last_member": "2016-07-01",
+      "index_exit": "2016-07-01",
+      "status": "dead",
+      "death_date": "2016-10-01"
+    },
+    {
+      "ticker": "HOT",
+      "first_member": "2013-01-01",
+      "last_member": "2016-07-01",
+      "index_exit": "2016-07-01",
+      "status": "dead",
+      "death_date": "2016-10-01"
+    },
+    {
+      "ticker": "TE",
+      "first_member": "2013-01-01",
+      "last_member": "2016-07-01",
+      "index_exit": "2016-07-01",
+      "status": "dead",
+      "death_date": "2016-10-01"
+    },
+    {
+      "ticker": "TYC",
+      "first_member": "2013-01-01",
+      "last_member": "2016-07-01",
+      "index_exit": "2016-07-01",
+      "status": "dead",
+      "death_date": "2016-10-01"
+    },
+    {
+      "ticker": "LM",
+      "first_member": "2013-01-01",
+      "last_member": "2016-10-01",
+      "index_exit": "2016-10-01",
+      "status": "dead",
+      "death_date": "2017-01-01"
+    },
+    {
+      "ticker": "UAC",
+      "first_member": "2016-10-01",
+      "last_member": "2016-10-01",
+      "index_exit": "2016-10-01",
+      "status": "dead",
+      "death_date": "2017-01-01"
+    },
+    {
+      "ticker": "ENDP",
+      "first_member": "2015-04-01",
+      "last_member": "2017-01-01",
+      "index_exit": "2017-01-01",
+      "status": "dead",
+      "death_date": "2017-04-01"
+    },
+    {
+      "ticker": "FTR",
+      "first_member": "2013-01-01",
+      "last_member": "2017-01-01",
+      "index_exit": "2017-01-01",
+      "status": "dead",
+      "death_date": "2017-04-01"
+    },
+    {
+      "ticker": "HAR",
+      "first_member": "2013-01-01",
+      "last_member": "2017-01-01",
+      "index_exit": "2017-01-01",
+      "status": "dead",
+      "death_date": "2017-04-01"
+    },
+    {
+      "ticker": "LLTC",
+      "first_member": "2013-01-01",
+      "last_member": "2017-01-01",
+      "index_exit": "2017-01-01",
+      "status": "dead",
+      "death_date": "2017-04-01"
+    },
+    {
+      "ticker": "SE",
+      "first_member": "2013-01-01",
+      "last_member": "2017-01-01",
+      "index_exit": "2017-01-01",
+      "status": "dead",
+      "death_date": "2017-04-01"
+    },
+    {
+      "ticker": "STJ",
+      "first_member": "2013-01-01",
+      "last_member": "2017-01-01",
+      "index_exit": "2017-01-01",
+      "status": "dead",
+      "death_date": "2017-04-01"
+    },
+    {
+      "ticker": "DNB",
+      "first_member": "2013-01-01",
+      "last_member": "2017-04-01",
+      "index_exit": "2017-04-01",
+      "status": "dead",
+      "death_date": "2017-07-01"
+    },
+    {
+      "ticker": "MJN",
+      "first_member": "2013-01-01",
+      "last_member": "2017-04-01",
+      "index_exit": "2017-04-01",
+      "status": "dead",
+      "death_date": "2017-07-01"
+    },
+    {
+      "ticker": "SWN",
+      "first_member": "2013-01-01",
+      "last_member": "2017-04-01",
+      "index_exit": "2017-04-01",
+      "status": "dead",
+      "death_date": "2017-07-01"
+    },
+    {
+      "ticker": "TGNA",
+      "first_member": "2015-07-01",
+      "last_member": "2017-04-01",
+      "index_exit": "2017-04-01",
+      "status": "dead",
+      "death_date": "2017-07-01"
+    },
+    {
+      "ticker": "YHOO",
+      "first_member": "2013-01-01",
+      "last_member": "2017-04-01",
+      "index_exit": "2017-04-01",
+      "status": "dead",
+      "death_date": "2017-07-01"
+    },
+    {
+      "ticker": "BBBY",
+      "first_member": "2013-01-01",
+      "last_member": "2017-07-01",
+      "index_exit": "2017-07-01",
+      "status": "dead",
+      "death_date": "2017-10-01"
+    },
+    {
+      "ticker": "BHI",
+      "first_member": "2013-01-01",
+      "last_member": "2017-07-01",
+      "index_exit": "2017-07-01",
+      "status": "dead",
+      "death_date": "2017-10-01"
+    },
+    {
+      "ticker": "MNK",
+      "first_member": "2014-10-01",
+      "last_member": "2017-07-01",
+      "index_exit": "2017-07-01",
+      "status": "dead",
+      "death_date": "2017-10-01"
+    },
+    {
+      "ticker": "RAI",
+      "first_member": "2013-01-01",
+      "last_member": "2017-07-01",
+      "index_exit": "2017-07-01",
+      "status": "dead",
+      "death_date": "2017-10-01"
+    },
+    {
+      "ticker": "SPLS",
+      "first_member": "2013-01-01",
+      "last_member": "2017-07-01",
+      "index_exit": "2017-07-01",
+      "status": "dead",
+      "death_date": "2017-10-01"
+    },
+    {
+      "ticker": "TSO",
+      "first_member": "2013-01-01",
+      "last_member": "2017-07-01",
+      "index_exit": "2017-07-01",
+      "status": "dead",
+      "death_date": "2017-10-01"
+    },
+    {
+      "ticker": "WFM",
+      "first_member": "2013-01-01",
+      "last_member": "2017-07-01",
+      "index_exit": "2017-07-01",
+      "status": "dead",
+      "death_date": "2017-10-01"
+    },
+    {
+      "ticker": "COH",
+      "first_member": "2013-01-01",
+      "last_member": "2017-10-01",
+      "index_exit": "2017-10-01",
+      "status": "dead",
+      "death_date": "2018-01-01"
+    },
+    {
+      "ticker": "DLPH",
+      "first_member": "2013-01-01",
+      "last_member": "2017-10-01",
+      "index_exit": "2017-10-01",
+      "status": "dead",
+      "death_date": "2018-01-01"
+    },
+    {
+      "ticker": "LVLT",
+      "first_member": "2015-01-01",
+      "last_member": "2017-10-01",
+      "index_exit": "2017-10-01",
+      "status": "dead",
+      "death_date": "2018-01-01"
+    },
+    {
+      "ticker": "BCR",
+      "first_member": "2013-01-01",
+      "last_member": "2018-01-01",
+      "index_exit": "2018-01-01",
+      "status": "dead",
+      "death_date": "2018-04-01"
+    },
+    {
+      "ticker": "CBG",
+      "first_member": "2013-01-01",
+      "last_member": "2018-01-01",
+      "index_exit": "2018-01-01",
+      "status": "dead",
+      "death_date": "2018-04-01"
+    },
+    {
+      "ticker": "CHK",
+      "first_member": "2013-01-01",
+      "last_member": "2018-01-01",
+      "index_exit": "2018-01-01",
+      "status": "dead",
+      "death_date": "2018-04-01"
+    },
+    {
+      "ticker": "HCN",
+      "first_member": "2013-01-01",
+      "last_member": "2018-01-01",
+      "index_exit": "2018-01-01",
+      "status": "dead",
+      "death_date": "2018-04-01"
+    },
+    {
+      "ticker": "PCLN",
+      "first_member": "2013-01-01",
+      "last_member": "2018-01-01",
+      "index_exit": "2018-01-01",
+      "status": "dead",
+      "death_date": "2018-04-01"
+    },
+    {
+      "ticker": "PDCO",
+      "first_member": "2013-01-01",
+      "last_member": "2018-01-01",
+      "index_exit": "2018-01-01",
+      "status": "dead",
+      "death_date": "2018-04-01"
+    },
+    {
+      "ticker": "SNI",
+      "first_member": "2013-01-01",
+      "last_member": "2018-01-01",
+      "index_exit": "2018-01-01",
+      "status": "dead",
+      "death_date": "2018-04-01"
+    },
+    {
+      "ticker": "CSRA",
+      "first_member": "2016-01-01",
+      "last_member": "2018-04-01",
+      "index_exit": "2018-04-01",
+      "status": "dead",
+      "death_date": "2018-07-01"
+    },
+    {
+      "ticker": "LUK",
+      "first_member": "2013-01-01",
+      "last_member": "2018-04-01",
+      "index_exit": "2018-04-01",
+      "status": "dead",
+      "death_date": "2018-07-01"
+    },
+    {
+      "ticker": "MON",
+      "first_member": "2013-01-01",
+      "last_member": "2018-04-01",
+      "index_exit": "2018-04-01",
+      "status": "dead",
+      "death_date": "2018-07-01"
+    },
+    {
+      "ticker": "TWX",
+      "first_member": "2013-01-01",
+      "last_member": "2018-04-01",
+      "index_exit": "2018-04-01",
+      "status": "dead",
+      "death_date": "2018-07-01"
+    },
+    {
+      "ticker": "WYN",
+      "first_member": "2013-01-01",
+      "last_member": "2018-04-01",
+      "index_exit": "2018-04-01",
+      "status": "dead",
+      "death_date": "2018-07-01"
+    },
+    {
+      "ticker": "DPS",
+      "first_member": "2013-01-01",
+      "last_member": "2018-07-01",
+      "index_exit": "2018-07-01",
+      "status": "dead",
+      "death_date": "2018-10-01"
+    },
+    {
+      "ticker": "GGP",
+      "first_member": "2014-01-01",
+      "last_member": "2018-07-01",
+      "index_exit": "2018-07-01",
+      "status": "dead",
+      "death_date": "2018-10-01"
+    },
+    {
+      "ticker": "XL",
+      "first_member": "2013-01-01",
+      "last_member": "2018-07-01",
+      "index_exit": "2018-07-01",
+      "status": "dead",
+      "death_date": "2018-10-01"
+    },
+    {
+      "ticker": "AET",
+      "first_member": "2013-01-01",
+      "last_member": "2018-10-01",
+      "index_exit": "2018-10-01",
+      "status": "dead",
+      "death_date": "2019-01-01"
+    },
+    {
+      "ticker": "ANDV",
+      "first_member": "2017-10-01",
+      "last_member": "2018-10-01",
+      "index_exit": "2018-10-01",
+      "status": "dead",
+      "death_date": "2019-01-01"
+    },
+    {
+      "ticker": "CA",
+      "first_member": "2013-01-01",
+      "last_member": "2018-10-01",
+      "index_exit": "2018-10-01",
+      "status": "dead",
+      "death_date": "2019-01-01"
+    },
+    {
+      "ticker": "COL",
+      "first_member": "2013-01-01",
+      "last_member": "2018-10-01",
+      "index_exit": "2018-10-01",
+      "status": "dead",
+      "death_date": "2019-01-01"
+    },
+    {
+      "ticker": "ESRX",
+      "first_member": "2013-01-01",
+      "last_member": "2018-10-01",
+      "index_exit": "2018-10-01",
+      "status": "dead",
+      "death_date": "2019-01-01"
+    },
+    {
+      "ticker": "EVHC",
+      "first_member": "2017-01-01",
+      "last_member": "2018-10-01",
+      "index_exit": "2018-10-01",
+      "status": "dead",
+      "death_date": "2019-01-01"
+    },
+    {
+      "ticker": "PX",
+      "first_member": "2013-01-01",
+      "last_member": "2018-10-01",
+      "index_exit": "2018-10-01",
+      "status": "dead",
+      "death_date": "2019-01-01"
+    },
+    {
+      "ticker": "SRCL",
+      "first_member": "2013-01-01",
+      "last_member": "2018-10-01",
+      "index_exit": "2018-10-01",
+      "status": "dead",
+      "death_date": "2019-01-01"
+    },
+    {
+      "ticker": "KORS",
+      "first_member": "2014-01-01",
+      "last_member": "2019-01-01",
+      "index_exit": "2019-01-01",
+      "status": "dead",
+      "death_date": "2019-04-01"
+    },
+    {
+      "ticker": "NFX",
+      "first_member": "2013-01-01",
+      "last_member": "2019-01-01",
+      "index_exit": "2019-01-01",
+      "status": "dead",
+      "death_date": "2019-04-01"
+    },
+    {
+      "ticker": "SCG",
+      "first_member": "2013-01-01",
+      "last_member": "2019-01-01",
+      "index_exit": "2019-01-01",
+      "status": "dead",
+      "death_date": "2019-04-01"
+    },
+    {
+      "ticker": "DWDP",
+      "first_member": "2017-10-01",
+      "last_member": "2019-04-01",
+      "index_exit": "2019-04-01",
+      "status": "dead",
+      "death_date": "2019-07-01"
+    },
+    {
+      "ticker": "APC",
+      "first_member": "2013-01-01",
+      "last_member": "2019-07-01",
+      "index_exit": "2019-07-01",
+      "status": "dead",
+      "death_date": "2019-10-01"
+    },
+    {
+      "ticker": "FL",
+      "first_member": "2016-07-01",
+      "last_member": "2019-07-01",
+      "index_exit": "2019-07-01",
+      "status": "dead",
+      "death_date": "2019-10-01"
+    },
+    {
+      "ticker": "HRS",
+      "first_member": "2013-01-01",
+      "last_member": "2019-07-01",
+      "index_exit": "2019-07-01",
+      "status": "dead",
+      "death_date": "2019-10-01"
+    },
+    {
+      "ticker": "LLL",
+      "first_member": "2013-01-01",
+      "last_member": "2019-07-01",
+      "index_exit": "2019-07-01",
+      "status": "dead",
+      "death_date": "2019-10-01"
+    },
+    {
+      "ticker": "RHT",
+      "first_member": "2013-01-01",
+      "last_member": "2019-07-01",
+      "index_exit": "2019-07-01",
+      "status": "dead",
+      "death_date": "2019-10-01"
+    },
+    {
+      "ticker": "TMK",
+      "first_member": "2013-01-01",
+      "last_member": "2019-07-01",
+      "index_exit": "2019-07-01",
+      "status": "dead",
+      "death_date": "2019-10-01"
+    },
+    {
+      "ticker": "TSS",
+      "first_member": "2013-01-01",
+      "last_member": "2019-07-01",
+      "index_exit": "2019-07-01",
+      "status": "dead",
+      "death_date": "2019-10-01"
+    },
+    {
+      "ticker": "BHGE",
+      "first_member": "2017-10-01",
+      "last_member": "2019-10-01",
+      "index_exit": "2019-10-01",
+      "status": "dead",
+      "death_date": "2020-01-01"
+    },
+    {
+      "ticker": "CBS",
+      "first_member": "2013-01-01",
+      "last_member": "2019-10-01",
+      "index_exit": "2019-10-01",
+      "status": "dead",
+      "death_date": "2020-01-01"
+    },
+    {
+      "ticker": "CELG",
+      "first_member": "2013-01-01",
+      "last_member": "2019-10-01",
+      "index_exit": "2019-10-01",
+      "status": "dead",
+      "death_date": "2020-01-01"
+    },
+    {
+      "ticker": "HCP",
+      "first_member": "2013-01-01",
+      "last_member": "2019-10-01",
+      "index_exit": "2019-10-01",
+      "status": "dead",
+      "death_date": "2020-01-01"
+    },
+    {
+      "ticker": "JEC",
+      "first_member": "2013-01-01",
+      "last_member": "2019-10-01",
+      "index_exit": "2019-10-01",
+      "status": "dead",
+      "death_date": "2020-01-01"
+    },
+    {
+      "ticker": "STI",
+      "first_member": "2013-01-01",
+      "last_member": "2019-10-01",
+      "index_exit": "2019-10-01",
+      "status": "dead",
+      "death_date": "2020-01-01"
+    },
+    {
+      "ticker": "SYMC",
+      "first_member": "2013-01-01",
+      "last_member": "2019-10-01",
+      "index_exit": "2019-10-01",
+      "status": "dead",
+      "death_date": "2020-01-01"
+    },
+    {
+      "ticker": "VIAB",
+      "first_member": "2013-01-01",
+      "last_member": "2019-10-01",
+      "index_exit": "2019-10-01",
+      "status": "dead",
+      "death_date": "2020-01-01"
+    },
+    {
+      "ticker": "WCG",
+      "first_member": "2018-10-01",
+      "last_member": "2020-01-01",
+      "index_exit": "2020-01-01",
+      "status": "dead",
+      "death_date": "2020-04-01"
+    },
+    {
+      "ticker": "XEC",
+      "first_member": "2014-07-01",
+      "last_member": "2020-01-01",
+      "index_exit": "2020-01-01",
+      "status": "dead",
+      "death_date": "2020-04-01"
+    },
+    {
+      "ticker": "AGN",
+      "first_member": "2013-01-01",
+      "last_member": "2020-04-01",
+      "index_exit": "2020-04-01",
+      "status": "dead",
+      "death_date": "2020-07-01"
+    },
+    {
+      "ticker": "ARNC",
+      "first_member": "2017-01-01",
+      "last_member": "2020-04-01",
+      "index_exit": "2020-04-01",
+      "status": "dead",
+      "death_date": "2020-07-01"
+    },
+    {
+      "ticker": "RTN",
+      "first_member": "2013-01-01",
+      "last_member": "2020-04-01",
+      "index_exit": "2020-04-01",
+      "status": "dead",
+      "death_date": "2020-07-01"
+    },
+    {
+      "ticker": "UTX",
+      "first_member": "2013-01-01",
+      "last_member": "2020-04-01",
+      "index_exit": "2020-04-01",
+      "status": "dead",
+      "death_date": "2020-07-01"
+    },
+    {
+      "ticker": "ADS",
+      "first_member": "2014-01-01",
+      "last_member": "2020-07-01",
+      "index_exit": "2020-07-01",
+      "status": "dead",
+      "death_date": "2020-10-01"
+    },
+    {
+      "ticker": "CTL",
+      "first_member": "2013-01-01",
+      "last_member": "2020-07-01",
+      "index_exit": "2020-07-01",
+      "status": "dead",
+      "death_date": "2020-10-01"
+    },
+    {
+      "ticker": "JWN",
+      "first_member": "2013-01-01",
+      "last_member": "2020-07-01",
+      "index_exit": "2020-07-01",
+      "status": "dead",
+      "death_date": "2020-10-01"
+    },
+    {
+      "ticker": "ETFC",
+      "first_member": "2013-01-01",
+      "last_member": "2020-10-01",
+      "index_exit": "2020-10-01",
+      "status": "dead",
+      "death_date": "2021-01-01"
+    },
+    {
+      "ticker": "MYL",
+      "first_member": "2013-01-01",
+      "last_member": "2020-10-01",
+      "index_exit": "2020-10-01",
+      "status": "dead",
+      "death_date": "2021-01-01"
+    },
+    {
+      "ticker": "NBL",
+      "first_member": "2013-01-01",
+      "last_member": "2020-10-01",
+      "index_exit": "2020-10-01",
+      "status": "dead",
+      "death_date": "2021-01-01"
+    },
+    {
+      "ticker": "CXO",
+      "first_member": "2016-04-01",
+      "last_member": "2021-01-01",
+      "index_exit": "2021-01-01",
+      "status": "dead",
+      "death_date": "2021-04-01"
+    },
+    {
+      "ticker": "TIF",
+      "first_member": "2013-01-01",
+      "last_member": "2021-01-01",
+      "index_exit": "2021-01-01",
+      "status": "dead",
+      "death_date": "2021-04-01"
+    },
+    {
+      "ticker": "FLIR",
+      "first_member": "2013-01-01",
+      "last_member": "2021-04-01",
+      "index_exit": "2021-04-01",
+      "status": "dead",
+      "death_date": "2021-07-01"
+    },
+    {
+      "ticker": "HFC",
+      "first_member": "2018-07-01",
+      "last_member": "2021-04-01",
+      "index_exit": "2021-04-01",
+      "status": "dead",
+      "death_date": "2021-07-01"
+    },
+    {
+      "ticker": "VAR",
+      "first_member": "2013-01-01",
+      "last_member": "2021-04-01",
+      "index_exit": "2021-04-01",
+      "status": "dead",
+      "death_date": "2021-07-01"
+    },
+    {
+      "ticker": "ALXN",
+      "first_member": "2013-01-01",
+      "last_member": "2021-07-01",
+      "index_exit": "2021-07-01",
+      "status": "dead",
+      "death_date": "2021-10-01"
+    },
+    {
+      "ticker": "LB",
+      "first_member": "2014-01-01",
+      "last_member": "2021-07-01",
+      "index_exit": "2021-07-01",
+      "status": "dead",
+      "death_date": "2021-10-01"
+    },
+    {
+      "ticker": "MXIM",
+      "first_member": "2019-01-01",
+      "last_member": "2021-07-01",
+      "index_exit": "2021-07-01",
+      "status": "dead",
+      "death_date": "2021-10-01"
+    },
+    {
+      "ticker": "COG",
+      "first_member": "2013-01-01",
+      "last_member": "2021-10-01",
+      "index_exit": "2021-10-01",
+      "status": "dead",
+      "death_date": "2022-01-01"
+    },
+    {
+      "ticker": "HBI",
+      "first_member": "2015-04-01",
+      "last_member": "2021-10-01",
+      "index_exit": "2021-10-01",
+      "status": "dead",
+      "death_date": "2022-01-01"
+    },
+    {
+      "ticker": "KSU",
+      "first_member": "2013-07-01",
+      "last_member": "2021-10-01",
+      "index_exit": "2021-10-01",
+      "status": "dead",
+      "death_date": "2022-01-01"
+    },
+    {
+      "ticker": "LEG",
+      "first_member": "2013-01-01",
+      "last_member": "2021-10-01",
+      "index_exit": "2021-10-01",
+      "status": "dead",
+      "death_date": "2022-01-01"
+    },
+    {
+      "ticker": "GPS",
+      "first_member": "2013-01-01",
+      "last_member": "2022-01-01",
+      "index_exit": "2022-01-01",
+      "status": "dead",
+      "death_date": "2022-04-01"
+    },
+    {
+      "ticker": "INFO",
+      "first_member": "2017-07-01",
+      "last_member": "2022-01-01",
+      "index_exit": "2022-01-01",
+      "status": "dead",
+      "death_date": "2022-04-01"
+    },
+    {
+      "ticker": "VIAC",
+      "first_member": "2020-01-01",
+      "last_member": "2022-01-01",
+      "index_exit": "2022-01-01",
+      "status": "dead",
+      "death_date": "2022-04-01"
+    },
+    {
+      "ticker": "WLTW",
+      "first_member": "2016-04-01",
+      "last_member": "2022-01-01",
+      "index_exit": "2022-01-01",
+      "status": "dead",
+      "death_date": "2022-04-01"
+    },
+    {
+      "ticker": "XLNX",
+      "first_member": "2013-01-01",
+      "last_member": "2022-01-01",
+      "index_exit": "2022-01-01",
+      "status": "dead",
+      "death_date": "2022-04-01"
+    },
+    {
+      "ticker": "ANTM",
+      "first_member": "2015-01-01",
+      "last_member": "2022-04-01",
+      "index_exit": "2022-04-01",
+      "status": "dead",
+      "death_date": "2022-07-01"
+    },
+    {
+      "ticker": "BLL",
+      "first_member": "2013-01-01",
+      "last_member": "2022-04-01",
+      "index_exit": "2022-04-01",
+      "status": "dead",
+      "death_date": "2022-07-01"
+    },
+    {
+      "ticker": "CERN",
+      "first_member": "2013-01-01",
+      "last_member": "2022-04-01",
+      "index_exit": "2022-04-01",
+      "status": "dead",
+      "death_date": "2022-07-01"
+    },
+    {
+      "ticker": "DISCA",
+      "first_member": "2013-01-01",
+      "last_member": "2022-04-01",
+      "index_exit": "2022-04-01",
+      "status": "dead",
+      "death_date": "2022-07-01"
+    },
+    {
+      "ticker": "DISCK",
+      "first_member": "2014-10-01",
+      "last_member": "2022-04-01",
+      "index_exit": "2022-04-01",
+      "status": "dead",
+      "death_date": "2022-07-01"
+    },
+    {
+      "ticker": "FB",
+      "first_member": "2014-01-01",
+      "last_member": "2022-04-01",
+      "index_exit": "2022-04-01",
+      "status": "dead",
+      "death_date": "2022-07-01"
+    },
+    {
+      "ticker": "PBCT",
+      "first_member": "2013-01-01",
+      "last_member": "2022-04-01",
+      "index_exit": "2022-04-01",
+      "status": "dead",
+      "death_date": "2022-07-01"
+    },
+    {
+      "ticker": "UA",
+      "first_member": "2014-07-01",
+      "last_member": "2022-04-01",
+      "index_exit": "2022-04-01",
+      "status": "dead",
+      "death_date": "2022-07-01"
+    },
+    {
+      "ticker": "ABMD",
+      "first_member": "2018-07-01",
+      "last_member": "2022-10-01",
+      "index_exit": "2022-10-01",
+      "status": "dead",
+      "death_date": "2023-01-01"
+    },
+    {
+      "ticker": "CTXS",
+      "first_member": "2013-01-01",
+      "last_member": "2022-10-01",
+      "index_exit": "2022-10-01",
+      "status": "dead",
+      "death_date": "2023-01-01"
+    },
+    {
+      "ticker": "DRE",
+      "first_member": "2017-10-01",
+      "last_member": "2022-10-01",
+      "index_exit": "2022-10-01",
+      "status": "dead",
+      "death_date": "2023-01-01"
+    },
+    {
+      "ticker": "FBHS",
+      "first_member": "2016-07-01",
+      "last_member": "2022-10-01",
+      "index_exit": "2022-10-01",
+      "status": "dead",
+      "death_date": "2023-01-01"
+    },
+    {
+      "ticker": "NLOK",
+      "first_member": "2020-01-01",
+      "last_member": "2022-10-01",
+      "index_exit": "2022-10-01",
+      "status": "dead",
+      "death_date": "2023-01-01"
+    },
+    {
+      "ticker": "NLSN",
+      "first_member": "2013-10-01",
+      "last_member": "2022-10-01",
+      "index_exit": "2022-10-01",
+      "status": "dead",
+      "death_date": "2023-01-01"
+    },
+    {
+      "ticker": "TWTR",
+      "first_member": "2018-07-01",
+      "last_member": "2022-10-01",
+      "index_exit": "2022-10-01",
+      "status": "dead",
+      "death_date": "2023-01-01"
+    },
+    {
+      "ticker": "SBNY",
+      "first_member": "2022-01-01",
+      "last_member": "2023-01-01",
+      "index_exit": "2023-01-01",
+      "status": "dead",
+      "death_date": "2023-04-01"
+    },
+    {
+      "ticker": "SIVB",
+      "first_member": "2018-04-01",
+      "last_member": "2023-01-01",
+      "index_exit": "2023-01-01",
+      "status": "dead",
+      "death_date": "2023-04-01"
+    },
+    {
+      "ticker": "DISH",
+      "first_member": "2017-04-01",
+      "last_member": "2023-04-01",
+      "index_exit": "2023-04-01",
+      "status": "dead",
+      "death_date": "2023-07-01"
+    },
+    {
+      "ticker": "FRC",
+      "first_member": "2019-04-01",
+      "last_member": "2023-04-01",
+      "index_exit": "2023-04-01",
+      "status": "dead",
+      "death_date": "2023-07-01"
+    },
+    {
+      "ticker": "PKI",
+      "first_member": "2013-01-01",
+      "last_member": "2023-04-01",
+      "index_exit": "2023-04-01",
+      "status": "dead",
+      "death_date": "2023-07-01"
+    },
+    {
+      "ticker": "ABC",
+      "first_member": "2013-01-01",
+      "last_member": "2023-07-01",
+      "index_exit": "2023-07-01",
+      "status": "dead",
+      "death_date": "2023-10-01"
+    },
+    {
+      "ticker": "RE",
+      "first_member": "2017-07-01",
+      "last_member": "2023-07-01",
+      "index_exit": "2023-07-01",
+      "status": "dead",
+      "death_date": "2023-10-01"
+    },
+    {
+      "ticker": "ATVI",
+      "first_member": "2015-10-01",
+      "last_member": "2023-10-01",
+      "index_exit": "2023-10-01",
+      "status": "dead",
+      "death_date": "2024-01-01"
+    },
+    {
+      "ticker": "SEE",
+      "first_member": "2013-01-01",
+      "last_member": "2023-10-01",
+      "index_exit": "2023-10-01",
+      "status": "dead",
+      "death_date": "2024-01-01"
+    },
+    {
+      "ticker": "CDAY",
+      "first_member": "2021-10-01",
+      "last_member": "2024-01-01",
+      "index_exit": "2024-01-01",
+      "status": "dead",
+      "death_date": "2024-04-01"
+    },
+    {
+      "ticker": "FLT",
+      "first_member": "2018-07-01",
+      "last_member": "2024-01-01",
+      "index_exit": "2024-01-01",
+      "status": "dead",
+      "death_date": "2024-04-01"
+    },
+    {
+      "ticker": "PEAK",
+      "first_member": "2020-01-01",
+      "last_member": "2024-01-01",
+      "index_exit": "2024-01-01",
+      "status": "dead",
+      "death_date": "2024-04-01"
+    },
+    {
+      "ticker": "CMA",
+      "first_member": "2013-01-01",
+      "last_member": "2024-04-01",
+      "index_exit": "2024-04-01",
+      "status": "dead",
+      "death_date": "2024-07-01"
+    },
+    {
+      "ticker": "PXD",
+      "first_member": "2013-01-01",
+      "last_member": "2024-04-01",
+      "index_exit": "2024-04-01",
+      "status": "dead",
+      "death_date": "2024-07-01"
+    },
+    {
+      "ticker": "WRK",
+      "first_member": "2015-10-01",
+      "last_member": "2024-07-01",
+      "index_exit": "2024-07-01",
+      "status": "dead",
+      "death_date": "2024-10-01"
+    },
+    {
+      "ticker": "CTLT",
+      "first_member": "2021-01-01",
+      "last_member": "2024-10-01",
+      "index_exit": "2024-10-01",
+      "status": "dead",
+      "death_date": "2025-01-01"
+    },
+    {
+      "ticker": "MRO",
+      "first_member": "2013-01-01",
+      "last_member": "2024-10-01",
+      "index_exit": "2024-10-01",
+      "status": "dead",
+      "death_date": "2025-01-01"
+    },
+    {
+      "ticker": "QRVO",
+      "first_member": "2015-07-01",
+      "last_member": "2024-10-01",
+      "index_exit": "2024-10-01",
+      "status": "dead",
+      "death_date": "2025-01-01"
+    },
+    {
+      "ticker": "DFS",
+      "first_member": "2013-01-01",
+      "last_member": "2025-04-01",
+      "index_exit": "2025-04-01",
+      "status": "dead",
+      "death_date": "2025-07-01"
+    },
+    {
+      "ticker": "ANSS",
+      "first_member": "2017-07-01",
+      "last_member": "2025-07-01",
+      "index_exit": "2025-07-01",
+      "status": "dead",
+      "death_date": "2025-10-01"
+    },
+    {
+      "ticker": "HES",
+      "first_member": "2013-01-01",
+      "last_member": "2025-07-01",
+      "index_exit": "2025-07-01",
+      "status": "dead",
+      "death_date": "2025-10-01"
+    },
+    {
+      "ticker": "JNPR",
+      "first_member": "2013-01-01",
+      "last_member": "2025-07-01",
+      "index_exit": "2025-07-01",
+      "status": "dead",
+      "death_date": "2025-10-01"
+    },
+    {
+      "ticker": "WBA",
+      "first_member": "2015-04-01",
+      "last_member": "2025-07-01",
+      "index_exit": "2025-07-01",
+      "status": "dead",
+      "death_date": "2025-10-01"
+    },
+    {
+      "ticker": "FI",
+      "first_member": "2023-07-01",
+      "last_member": "2025-10-01",
+      "index_exit": "2025-10-01",
+      "status": "dead",
+      "death_date": "2026-01-01"
+    },
+    {
+      "ticker": "IPG",
+      "first_member": "2013-01-01",
+      "last_member": "2025-10-01",
+      "index_exit": "2025-10-01",
+      "status": "dead",
+      "death_date": "2026-01-01"
+    },
+    {
+      "ticker": "K",
+      "first_member": "2013-01-01",
+      "last_member": "2025-10-01",
+      "index_exit": "2025-10-01",
+      "status": "dead",
+      "death_date": "2026-01-01"
+    },
+    {
+      "ticker": "DAY",
+      "first_member": "2024-04-01",
+      "last_member": "2026-01-01",
+      "index_exit": "2026-01-01",
+      "status": "dead",
+      "death_date": "2026-04-01"
+    },
+    {
+      "ticker": "MMC",
+      "first_member": "2013-01-01",
+      "last_member": "2026-01-01",
+      "index_exit": "2026-01-01",
+      "status": "dead",
+      "death_date": "2026-04-01"
+    },
+    {
+      "ticker": "BK",
+      "first_member": "2013-01-01",
+      "last_member": "2026-04-01",
+      "index_exit": "2026-04-01",
+      "status": "dead",
+      "death_date": "2026-07-01"
+    },
+    {
+      "ticker": "CTRA",
+      "first_member": "2022-01-01",
+      "last_member": "2026-04-01",
+      "index_exit": "2026-04-01",
+      "status": "dead",
+      "death_date": "2026-07-01"
+    },
+    {
+      "ticker": "HOLX",
+      "first_member": "2016-04-01",
+      "last_member": "2026-04-01",
+      "index_exit": "2026-04-01",
+      "status": "dead",
+      "death_date": "2026-07-01"
+    },
+    {
+      "ticker": "SATS",
+      "first_member": "2026-04-01",
+      "last_member": "2026-04-01",
+      "index_exit": "2026-04-01",
+      "status": "dead",
+      "death_date": "2026-07-01"
+    },
+    {
+      "ticker": "AVB",
+      "first_member": "2013-01-01",
+      "last_member": "2026-07-01",
+      "index_exit": "2026-07-01",
+      "status": "dead",
+      "death_date": "2026-10-01"
+    },
+    {
+      "ticker": "EA",
+      "first_member": "2013-01-01",
+      "last_member": "2026-07-01",
+      "index_exit": "2026-07-01",
+      "status": "dead",
+      "death_date": "2026-10-01"
+    },
+    {
+      "ticker": "EQR",
+      "first_member": "2013-01-01",
+      "last_member": "2026-07-01",
+      "index_exit": "2026-07-01",
+      "status": "dead",
+      "death_date": "2026-10-01"
+    },
+    {
+      "ticker": "BFB",
+      "first_member": "2013-01-01",
+      "last_member": "2026-10-01",
+      "index_exit": "2026-10-01",
+      "status": "open",
+      "death_date": ""
+    },
+    {
+      "ticker": "BRKB",
+      "first_member": "2013-01-01",
+      "last_member": "2026-10-01",
+      "index_exit": "2026-10-01",
+      "status": "open",
+      "death_date": ""
+    },
+    {
+      "ticker": "DELL",
+      "first_member": "2013-01-01",
+      "last_member": "2026-10-01",
+      "index_exit": "2026-10-01",
+      "status": "open",
+      "death_date": ""
+    },
+    {
+      "ticker": "DOW",
+      "first_member": "2013-01-01",
+      "last_member": "2026-10-01",
+      "index_exit": "2026-10-01",
+      "status": "open",
+      "death_date": ""
+    },
+    {
+      "ticker": "FOX",
+      "first_member": "2015-10-01",
+      "last_member": "2026-10-01",
+      "index_exit": "2026-10-01",
+      "status": "open",
+      "death_date": ""
+    },
+    {
+      "ticker": "FOXA",
+      "first_member": "2013-10-01",
+      "last_member": "2026-10-01",
+      "index_exit": "2026-10-01",
+      "status": "open",
+      "death_date": ""
+    },
+    {
+      "ticker": "IR",
+      "first_member": "2013-01-01",
+      "last_member": "2026-10-01",
+      "index_exit": "2026-10-01",
+      "status": "open",
+      "death_date": ""
+    },
+    {
+      "ticker": "NWSA",
+      "first_member": "2013-01-01",
+      "last_member": "2026-10-01",
+      "index_exit": "2026-10-01",
+      "status": "open",
+      "death_date": ""
+    },
+    {
+      "ticker": "PSKY",
+      "first_member": "2025-10-01",
+      "last_member": "2026-10-01",
+      "index_exit": "2026-10-01",
+      "status": "open",
+      "death_date": ""
+    },
+    {
+      "ticker": "Q",
+      "first_member": "2017-10-01",
+      "last_member": "2026-10-01",
+      "index_exit": "2026-10-01",
+      "status": "open",
+      "death_date": ""
+    },
+    {
+      "ticker": "SNDK",
+      "first_member": "2013-01-01",
+      "last_member": "2026-10-01",
+      "index_exit": "2026-10-01",
+      "status": "open",
+      "death_date": ""
+    },
+    {
+      "ticker": "WBD",
+      "first_member": "2022-07-01",
+      "last_member": "2026-10-01",
+      "index_exit": "2026-10-01",
+      "status": "open",
+      "death_date": ""
+    }
+  ],
+  "drag_series": {
+    "start": "2013-01-03",
+    "end": "2026-10-20",
+    "cumulative": -0.298276,
+    "worst_day": -0.01866
+  },
+  "caveat": "Total-loss-on-death is a bias adjustment, not recovered price history. Unpriceable names are cash-like until death, and the strategy adjustment assumes benchmark-equivalent exposure. The strategy still cannot select unpriceable names, so its excess return remains an upper bound."
+}

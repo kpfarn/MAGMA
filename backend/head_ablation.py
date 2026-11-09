@@ -662,6 +662,9 @@ def markdown_report(payload: dict) -> str:
         "",
         payload["caveat"],
         "",
+        "For investable long-only return paths, costed net returns, and one-sided significance tests across cohort "
+        "sizes, see `data/demo/head_pit_eval.md` (`make heads-eval-pit`).",
+        "",
     ])
     return "\n".join(lines)
 

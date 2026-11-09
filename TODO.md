@@ -59,4 +59,16 @@ DONE  Joint 3-head ablation: 41 monthly out-of-sample folds, next-21d returns
       diffusion is a downside head: downside spread +5.12%
       method-map 0.5x resilience weight hurts return: drop resilience Sharpe 0.94 vs 0.18
       chart .local/heads_ablation.png; report data/demo/head_ablation.*
+DONE  PIT test rewritten around real long-only returns, not only LS spread
+      146 monthly folds 2014-08-01 -> 2026-09-11, top-20 equal-weight, 10/25 bps costs
+      reports CAGR/vol/Sharpe/maxDD/excess + one-sided t/p + bootstrap CI
+      equal-weight +14.77% CAGR / 0.92 Sharpe (the bar)
+      future link +19.59% gross / +17.39% net CAGR, 0.97 Sharpe, +0.21%/mo net excess (p 0.068)
+      future link expected-PR variant +18.45% net CAGR, 1.03 Sharpe, +0.29%/mo (p 0.022)
+      but not better than momentum head-to-head (p 0.307) and -0.13%/mo on 200 names (p 0.805)
+      buffer-10 run consistent (+0.23%/mo, p 0.071): edge is cohort-sensitive, not durable
+      resilience is a risk ranking (vol IC +0.089, p<0.001), not a return signal
+      diffusion return contribution indistinguishable from zero
+      report data/demo/head_pit_eval.* + .local/heads_pit_equity.png
+      `make heads-eval-pit`, `make heads-eval-pit-wide`, `--rebalance-buffer 10`
 TODO  Chatbot tool -> leaderboard UI (optional; standalone dashboard already works)

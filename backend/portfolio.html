@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f46468">
+  <title>Portfolio · Magma</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --coral: #f46468;
+      --bg: #080808;
+      --panel: #0d0d0f;
+      --panel-soft: #131315;
+      --border: #38201f;
+      --line: #292426;
+      --text: #f5f0ef;
+      --muted: #aaa1a0;
+      --red: #f05245;
+      --green: #79d38b;
+      --yellow: #e2c673;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--coral); color: var(--text); font: 14px/1.45 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    button, input, select { font: inherit; }
+    button { color: inherit; cursor: pointer; }
+    .shell { width: min(1500px, calc(100% - 24px)); min-height: calc(100vh - 24px); margin: 12px auto; display: grid; grid-template-columns: 224px minmax(0, 1fr); background: var(--bg); border: 1px solid #231b1b; box-shadow: 0 18px 55px #8e393b44; }
+    aside { border-right: 1px solid var(--line); padding: 18px 13px; display: flex; flex-direction: column; min-height: calc(100vh - 26px); }
+    .brand { display: flex; gap: 9px; align-items: center; padding: 0 8px 21px; }
+    .brand-mark { width: 34px; height: 34px; color: var(--red); }
+    .brand-name { font-size: 17px; letter-spacing: .15em; font-weight: 750; }
+    .brand-caption { color: var(--muted); font-size: 9px; letter-spacing: .11em; text-transform: uppercase; }
+    .nav-label { color: #766f70; text-transform: uppercase; letter-spacing: .12em; font-size: 9px; padding: 9px 9px 6px; }
+    .nav-button { width: 100%; border: 0; text-align: left; background: transparent; color: #c6bfc0; padding: 9px; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+    .nav-button:hover, .nav-button.active { background: #1a1213; color: #fff; }
+    .nav-button.active { box-shadow: inset 2px 0 var(--coral); }
+    .nav-icon { color: var(--coral); margin-right: 8px; }
+    .nav-left { display: flex; align-items: center; }
+    .watch-head { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+    .tiny-button { border: 1px solid #4c2927; background: transparent; color: var(--coral); width: 24px; height: 24px; border-radius: 4px; }
+    .watch-list { display: grid; gap: 3px; }
+    .watch-item { display: grid; grid-template-columns: 1fr auto; text-align: left; border: 0; background: transparent; padding: 8px 9px; border-radius: 4px; }
+    .watch-item:hover { background: #171314; }
+    .watch-ticker { font-size: 11px; font-weight: 700; }
+    .watch-name { color: #8f8788; font-size: 9px; margin-top: 2px; max-width: 116px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .watch-price { font-size: 10px; text-align: right; }
+    .watch-change { font-size: 9px; text-align: right; margin-top: 2px; }
+    .side-foot { margin-top: auto; padding: 15px 9px 0; color: #7e7677; font-size: 9px; }
+    .side-foot strong { color: var(--coral); font-size: 10px; display: block; margin-bottom: 5px; }
+    main { min-width: 0; }
+    .topbar { height: 61px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 22px; }
+    .top-title { display: flex; align-items: center; gap: 13px; }
+    .home-button { border: 1px solid var(--line); border-radius: 4px; width: 30px; height: 30px; background: #111; color: var(--coral); }
+    .top-title h1 { font-size: 15px; margin: 0; font-weight: 620; }
+    .crumb { color: var(--muted); font-size: 11px; }
+    .account-chip { border: 1px solid #3d2727; background: #120e0f; padding: 7px 11px; border-radius: 4px; text-align: right; min-width: 145px; }
+    .account-chip small { display: block; font-size: 9px; color: var(--muted); }
+    .account-chip strong { font-size: 12px; }
+    .account-change { color: var(--green); font-size: 9px; margin-left: 5px; }
+    .content { padding: 20px 22px 30px; max-width: 1320px; margin: auto; }
+    .eyebrow { color: var(--coral); text-transform: uppercase; font-size: 9px; letter-spacing: .14em; font-weight: 700; }
+    .muted { color: var(--muted); }
+    .small { font-size: 10px; }
+    .hero { min-height: 230px; border: 1px solid var(--border); background: radial-gradient(ellipse at 50% 45%, #1a1010 0%, #0a0909 52%, #080808 100%); display: grid; place-items: center; position: relative; padding: 20px; }
+    .hero-logo { width: 125px; height: 125px; color: var(--red); filter: drop-shadow(0 0 13px #ed392544); }
+    .hero-title { text-align: center; margin: 2px 0 0; font-size: 13px; letter-spacing: .15em; }
+    .hero-subtitle { text-align: center; font-size: 9px; color: var(--muted); margin-top: 3px; }
+    .hero-kpis { position: absolute; right: 14px; top: 12px; border: 1px solid var(--line); padding: 7px 10px; font-size: 9px; color: var(--muted); background: #0b0a0a; }
+    .hero-kpis strong { color: var(--text); font-size: 11px; }
+    .hero-kpis span { color: var(--green); margin-left: 8px; }
+    .action-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 20px; }
+    .outline-action { min-height: 40px; border: 1px solid #762d28; background: #0b0909; color: #f17970; border-radius: 3px; font-size: 11px; }
+    .outline-action:hover { background: #20100f; border-color: var(--coral); color: white; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 20px 0 10px; }
+    .section-head h2 { margin: 0; font-size: 14px; font-weight: 620; }
+    .section-head p { margin: 3px 0 0; color: var(--muted); font-size: 10px; }
+    .pill { font-size: 9px; border: 1px solid #433335; padding: 4px 7px; color: #c9babb; border-radius: 99px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); }
+    .holdings-tools { display: flex; gap: 6px; align-items: center; }
+    .holdings-tools input { width: 190px; }
+    .field { border: 1px solid #30292a; background: #0a0a0b; color: var(--text); padding: 7px 9px; border-radius: 3px; outline: none; font-size: 10px; }
+    .field:focus { border-color: var(--coral); }
+    .primary-button { border: 1px solid #a44239; background: #3b1513; color: #ffaaa1; padding: 7px 10px; border-radius: 3px; font-size: 10px; }
+    .primary-button:hover { background: #64231e; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; }
+    th { font-size: 9px; text-transform: uppercase; letter-spacing: .07em; color: #8e8586; text-align: left; font-weight: 550; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    td { padding: 10px 12px; border-bottom: 1px solid #1e1b1c; font-size: 10px; }
+    tbody tr:hover { background: #151112; }
+    .stock-link { background: none; border: 0; color: #f3eded; font-weight: 700; padding: 0; text-align: left; }
+    .stock-link:hover { color: var(--coral); }
+    .positive { color: var(--green); }
+    .negative { color: #ff7774; }
+    .table-empty { text-align: center; padding: 25px; color: var(--muted); }
+    .demo-note { color: #908787; font-size: 9px; margin-top: 8px; }
+    .research-panel { display: none; margin: 12px 0 20px; padding: 14px; }
+    .research-panel.open { display: block; }
+    .research-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; }
+    .research-title h3 { margin: 0; font-size: 12px; }
+    .research-list { display: grid; gap: 7px; }
+    .research-row { display: grid; grid-template-columns: 90px 1fr auto; gap: 10px; padding: 9px; border: 1px solid var(--line); align-items: center; font-size: 10px; }
+    .stock-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(250px, .85fr); gap: 13px; }
+    .stock-card { padding: 15px; }
+    .stock-heading { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+    .stock-heading h2 { margin: 2px 0 0; font-size: 22px; }
+    .stock-price { text-align: right; font-size: 19px; font-weight: 700; }
+    .stock-price small { display: block; font-size: 10px; font-weight: 500; margin-top: 3px; }
+    .chart-box { height: 255px; margin: 13px 0 9px; background: #f3f1f7; border-radius: 2px; overflow: hidden; }
+    .chart-box svg { display: block; width: 100%; height: 100%; }
+    .range-row { display: flex; gap: 4px; }
+    .range-button { border: 1px solid transparent; background: transparent; color: var(--muted); font-size: 9px; padding: 4px 7px; }
+    .range-button.active { border-color: #493030; color: var(--coral); }
+    .stock-research { padding: 15px; min-height: 330px; }
+    .research-copy { color: #c8bfc0; font-size: 11px; line-height: 1.65; }
+    .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 12px; }
+    .metric { border: 1px solid var(--line); padding: 9px; }
+    .metric span { display: block; color: var(--muted); font-size: 9px; }
+    .metric strong { font-size: 13px; display: block; margin-top: 4px; }
+    .disclaimer { color: #8a8081; font-size: 9px; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 13px; }
+    .stock-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 11px; }
+    .stock-actions button { min-height: 34px; font-size: 9px; }
+    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); padding: 9px 13px; background: #211314; border: 1px solid #61312f; color: #ffe5e2; font-size: 11px; z-index: 5; display: none; }
+    .loading { color: var(--muted); font-size: 10px; padding: 14px; }
+    @media (max-width: 850px) {
+      .shell { width: 100%; min-height: 100vh; margin: 0; grid-template-columns: 180px minmax(0, 1fr); }
+      aside { min-height: 100vh; padding: 13px 8px; }
+      .content { padding: 15px 13px 25px; }
+      .topbar { padding: 0 13px; }
+      .stock-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .shell { display: block; }
+      aside { min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); padding: 8px 11px; }
+      .brand { padding: 0 4px 8px; }
+      .nav-label, .watch-head, .watch-list, .side-foot { display: none; }
+      .nav-row { display: flex; gap: 5px; }
+      .nav-button { justify-content: center; padding: 7px; }
+      .nav-button .nav-icon { margin: 0 5px 0 0; }
+      .topbar { height: 52px; }
+      .account-chip { min-width: 112px; padding: 5px 7px; }
+      .hero { min-height: 195px; }
+      .hero-kpis { position: static; justify-self: end; margin-bottom: -2px; }
+      .action-row { grid-template-columns: 1fr; gap: 6px; }
+      .section-head { align-items: start; flex-direction: column; }
+      .holdings-tools { width: 100%; }
+      .holdings-tools input { flex: 1; min-width: 0; }
+      .stock-actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 28 16 13l4 7 4-11 9 19M11 28l8-9 4 6 5-8 5 11M16 13l4 4 4-8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <div><div class="brand-name">MAGMA</div><div class="brand-caption">Portfolio research</div></div>
+      </div>
+      <div class="nav-label">Workspace</div>
+      <div class="nav-row">
+        <button class="nav-button active" id="nav-portfolio" onclick="showPortfolio()"><span class="nav-left"><span class="nav-icon">◈</span>Portfolio</span></button>
+        <button class="nav-button" onclick="showPortfolio();document.querySelector('#holdings-title').scrollIntoView({behavior:'smooth'})"><span class="nav-left"><span class="nav-icon">⌁</span>Holdings</span></button>
+      </div>
+      <div class="watch-head"><div class="nav-label" style="padding-left:9px">Watchlist</div><button class="tiny-button" title="Add symbol" onclick="promptAddWatch()">+</button></div>
+      <div class="watch-list" id="watch-list"><div class="loading">Loading quotes…</div></div>
+      <div class="side-foot"><strong>RESEARCH DEMO</strong>Prices from the cached adjusted-close panel.<br>Signals are informational, not advice.</div>
+    </aside>
+    <main>
+      <div class="topbar">
+        <div class="top-title"><button class="home-button" aria-label="Portfolio home" onclick="showPortfolio()">⌂</button><h1 id="page-title">Portfolio</h1><span class="crumb" id="page-crumb">/ Overview</span></div>
+        <div class="account-chip"><small>Simulated account</small><strong id="account-value">—</strong><span class="account-change" id="account-day"></span></div>
+      </div>
+      <section class="content" id="portfolio-view">
+        <div class="hero">
+          <div class="hero-kpis"><div>Portfolio Value&nbsp; <strong id="hero-value">—</strong></div><div>Today's Return&nbsp; <span id="hero-day">—</span></div></div>
+          <div><svg class="hero-logo" viewBox="0 0 140 140" aria-label="Magma mountain mark"><circle cx="70" cy="70" r="64" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M25 105 52 59l12 18 15-42 37 70M39 105l28-34 16 22 18-29 20 41M52 59l13 13 14-37 15 20" fill="none" stroke="currentColor" stroke-width="2"/><path d="m49 62 12 8m24-27 10 9m-7 42 9-13m-36 5 7-8" stroke="currentColor" stroke-width="1"/></svg><div class="hero-title">MARKET, IN PERSPECTIVE.</div><div class="hero-subtitle">A personal workspace for research and portfolio context</div></div>
+        </div>
+        <div class="action-row">
+          <button class="outline-action" onclick="showResearch('buy')">Find research candidates</button>
+          <button class="outline-action" onclick="showResearch('risk')">Review risk context</button>
+          <button class="outline-action" onclick="showResearch('market')">View market analysis</button>
+        </div>
+        <div class="panel research-panel" id="research-panel"><div class="research-title"><h3 id="research-heading">Research</h3><button class="tiny-button" onclick="closeResearch()">×</button></div><div id="research-content" class="research-list"><div class="loading">Loading research data…</div></div></div>
+        <div class="section-head" id="holdings-title"><div><div class="eyebrow">Your workspace</div><h2>Simulated holdings</h2><p>Example positions are stored only in this browser. Edit them to explore the quote and portfolio views.</p></div><div class="holdings-tools"><input class="field" id="holding-search" placeholder="Filter holdings…" oninput="renderHoldings()"><button class="primary-button" onclick="addHolding()">＋ Add position</button></div></div>
+        <div class="panel table-wrap"><table><thead><tr><th>Stock</th><th>Shares</th><th>Avg. cost</th><th>Last price</th><th>Market value</th><th>Total P/L</th><th>Today</th><th></th></tr></thead><tbody id="holdings-body"><tr><td colspan="8" class="table-empty">Loading portfolio…</td></tr></tbody></table></div>
+        <div class="demo-note">Simulated positions—not connected to a brokerage. Quote availability depends on the local cached universe.</div>
+      </section>
+      <section class="content" id="stock-view" hidden>
+        <div class="section-head"><div><div class="eyebrow">Stock research</div><h2 id="stock-long-name">Stock</h2><p>Adjusted close history and graph context from the research backend.</p></div><button class="primary-button" onclick="addCurrentToPortfolio()">＋ Add to simulated holdings</button></div>
+        <div class="stock-layout">
+          <div class="panel stock-card">
+            <div class="stock-heading"><div><div class="eyebrow" id="stock-ticker">—</div><h2 id="stock-company">—</h2></div><div class="stock-price"><span id="stock-price">—</span><small id="stock-change">—</small></div></div>
+            <div class="chart-box" id="price-chart"><div class="loading">Loading price history…</div></div>
+            <div class="range-row"><button class="range-button" onclick="loadStockHistory(63,this)">3M</button><button class="range-button active" onclick="loadStockHistory(126,this)">6M</button><button class="range-button" onclick="loadStockHistory(252,this)">1Y</button><button class="range-button" onclick="loadStockHistory(504,this)">2Y</button></div>
+            <div class="metric-grid"><div class="metric"><span>1-day move</span><strong id="stock-day">—</strong></div><div class="metric"><span>21-day move</span><strong id="stock-month">—</strong></div></div>
+          </div>
+          <div class="panel stock-research">
+            <div class="eyebrow">Network research</div><h2 style="margin:3px 0 7px;font-size:15px">What the model sees</h2>
+            <div class="research-copy" id="stock-explanation">Loading research context…</div>
+            <div class="metric-grid"><div class="metric"><span>PageRank percentile</span><strong id="stock-rank">—</strong></div><div class="metric"><span>Lead strength</span><strong id="stock-lead">—</strong></div><div class="metric"><span>Follow strength</span><strong id="stock-follow">—</strong></div><div class="metric"><span>Universe date</span><strong id="stock-asof">—</strong></div></div>
+            <div class="stock-actions"><button class="outline-action" onclick="showResearch('buy')">Research candidates</button><button class="outline-action" onclick="showResearch('risk')">Portfolio risk context</button><button class="outline-action" onclick="showPortfolio()">Back to portfolio</button></div>
+            <div class="disclaimer">Network scores are exploratory signals, not predictions or personalized buy/sell advice. This app does not place trades or connect to a brokerage.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script>
+    const DEFAULT_WATCH = ["AAPL", "NVDA", "MSFT", "AMZN", "GOOGL", "META", "TSLA", "AVGO"];
+    const SAMPLE_HOLDINGS = [
+      { ticker: "AAPL", shares: 12, cost: 164.5 },
+      { ticker: "NVDA", shares: 8, cost: 82.0 },
+      { ticker: "MSFT", shares: 5, cost: 380.0 },
+      { ticker: "AMZN", shares: 6, cost: 165.0 },
+      { ticker: "GOOGL", shares: 9, cost: 145.0 },
+    ];
+    const names = { AAPL: "Apple", NVDA: "NVIDIA", MSFT: "Microsoft", AMZN: "Amazon", GOOGL: "Alphabet", META: "Meta Platforms", TSLA: "Tesla", AVGO: "Broadcom", GOOG: "Alphabet", JPM: "JPMorgan Chase", WMT: "Walmart", COST: "Costco" };
+    let quotes = {};
+    let watchlist = JSON.parse(localStorage.getItem("magma-watchlist") || "null") || DEFAULT_WATCH;
+    let holdings = JSON.parse(localStorage.getItem("magma-holdings") || "null") || SAMPLE_HOLDINGS;
+    let currentTicker = "";
+    let leaderboard = null;
+
+    const money = value => Number.isFinite(value) ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(value) : "—";
+    const pct = value => Number.isFinite(value) ? `${value >= 0 ? "+" : ""}${(value * 100).toFixed(2)}%` : "—";
+    const signedClass = value => Number(value) >= 0 ? "positive" : "negative";
+    async function getJSON(url) {
+      const response = await fetch(url);
+      if (!response.ok) { const body = await response.json().catch(() => ({})); throw new Error(body.detail || `Request failed (${response.status})`); }
+      return response.json();
+    }
+    async function loadQuotes() {
+      const tickers = [...new Set([...watchlist, ...holdings.map(h => h.ticker)])];
+      try {
+        const data = await getJSON(`/api/market/quotes?tickers=${encodeURIComponent(tickers.join(","))}`);
+        quotes = Object.fromEntries(data.quotes.map(item => [item.ticker, item]));
+        renderWatchlist(); renderHoldings(); updateTotals();
+      } catch (error) { toast(error.message); }
+    }
+    function renderWatchlist() {
+      const root = document.getElementById("watch-list");
+      root.innerHTML = watchlist.map(ticker => {
+        const q = quotes[ticker];
+        return `<button class="watch-item" onclick="openStock('${ticker}')"><span><span class="watch-ticker">${ticker}</span><span class="watch-name">${names[ticker] || ticker}</span></span><span><span class="watch-price">${q ? money(q.close) : "—"}</span><span class="watch-change ${q ? signedClass(q.change_1d) : "muted"}">${q ? pct(q.change_1d) : "No quote"}</span></span></button>`;
+      }).join("");
+    }
+    function filteredHoldings() {
+      const filter = document.getElementById("holding-search").value.trim().toUpperCase();
+      return holdings.filter(h => !filter || h.ticker.includes(filter) || (names[h.ticker] || "").toUpperCase().includes(filter));
+    }
+    function renderHoldings() {
+      const body = document.getElementById("holdings-body");
+      const rows = filteredHoldings();
+      if (!rows.length) { body.innerHTML = `<tr><td colspan="8" class="table-empty">No positions match. Add one to start.</td></tr>`; return; }
+      body.innerHTML = rows.map(h => {
+        const q = quotes[h.ticker]; const value = q ? q.close * h.shares : NaN; const pnl = q ? (q.close - h.cost) * h.shares : NaN;
+        return `<tr><td><button class="stock-link" onclick="openStock('${h.ticker}')">${h.ticker}</button><div class="muted small">${names[h.ticker] || h.ticker}</div></td><td>${h.shares}</td><td>${money(h.cost)}</td><td>${q ? money(q.close) : "—"}</td><td>${money(value)}</td><td class="${signedClass(pnl)}">${money(pnl)}</td><td class="${q ? signedClass(q.change_1d) : "muted"}">${q ? pct(q.change_1d) : "—"}</td><td><button class="tiny-button" title="Remove" onclick="removeHolding('${h.ticker}')">×</button></td></tr>`;
+      }).join("");
+    }
+    function updateTotals() {
+      const value = holdings.reduce((sum, h) => sum + (quotes[h.ticker]?.close || 0) * h.shares, 0);
+      const cost = holdings.reduce((sum, h) => sum + h.cost * h.shares, 0);
+      const day = holdings.reduce((sum, h) => sum + (quotes[h.ticker]?.close || 0) * h.shares * (quotes[h.ticker]?.change_1d || 0), 0);
+      const dayPct = value ? day / value : 0;
+      document.getElementById("account-value").textContent = money(value);
+      document.getElementById("account-day").textContent = `${pct(dayPct)} today`;
+      document.getElementById("account-day").className = `account-change ${signedClass(dayPct)}`;
+      document.getElementById("hero-value").textContent = money(value);
+      document.getElementById("hero-day").textContent = `${money(day)} (${pct(dayPct)})`;
+      document.getElementById("hero-day").className = signedClass(dayPct);
+      const pnl = value - cost;
+      document.getElementById("account-value").title = `Simulated cost basis ${money(cost)} · total P/L ${money(pnl)}`;
+    }
+    function persistPortfolio() {
+      localStorage.setItem("magma-holdings", JSON.stringify(holdings));
+      localStorage.setItem("magma-watchlist", JSON.stringify(watchlist));
+    }
+    function toast(message) {
+      const node = document.getElementById("toast"); node.textContent = message; node.style.display = "block";
+      setTimeout(() => node.style.display = "none", 2600);
+    }
+    function addHolding() {
+      const ticker = prompt("Ticker symbol (must have a cached quote):")?.trim().toUpperCase(); if (!ticker) return;
+      const shares = Number(prompt("Number of shares:", "1")); if (!Number.isFinite(shares) || shares <= 0) return toast("Enter a positive share count.");
+      const cost = Number(prompt("Average cost per share (USD):", quotes[ticker]?.close || "0")); if (!Number.isFinite(cost) || cost < 0) return toast("Enter a valid average cost.");
+      if (!holdings.some(h => h.ticker === ticker)) holdings.push({ ticker, shares, cost });
+      else { const h = holdings.find(item => item.ticker === ticker); const total = h.shares + shares; h.cost = (h.cost*h.shares + cost*shares)/total; h.shares = total; }
+      if (!watchlist.includes(ticker)) watchlist.unshift(ticker); persistPortfolio(); loadQuotes(); toast(`${ticker} added to this browser's simulated portfolio.`);
+    }
+    function removeHolding(ticker) { holdings = holdings.filter(h => h.ticker !== ticker); persistPortfolio(); loadQuotes(); }
+    function promptAddWatch() { const ticker = prompt("Ticker to add to watchlist:")?.trim().toUpperCase(); if (!ticker) return; if (!watchlist.includes(ticker)) watchlist.unshift(ticker); persistPortfolio(); loadQuotes(); }
+    function addCurrentToPortfolio() { if (currentTicker) { showPortfolio(); addHoldingFor(currentTicker); } }
+    function addHoldingFor(ticker) { const shares=Number(prompt(`${ticker} shares to add:`,"1")); if (!Number.isFinite(shares)||shares<=0)return; const cost=Number(prompt("Average cost per share:",quotes[ticker]?.close||"0")); if (!Number.isFinite(cost)||cost<0)return; const old=holdings.find(h=>h.ticker===ticker); if(old){const n=old.shares+shares;old.cost=(old.cost*old.shares+cost*shares)/n;old.shares=n;}else holdings.push({ticker,shares,cost}); if(!watchlist.includes(ticker))watchlist.unshift(ticker);persistPortfolio();loadQuotes();toast(`${ticker} added to simulated holdings.`); }
+    function showPortfolio(push = true) {
+      document.getElementById("portfolio-view").hidden = false; document.getElementById("stock-view").hidden = true; document.getElementById("page-title").textContent = "Portfolio"; document.getElementById("page-crumb").textContent = "/ Overview"; document.getElementById("nav-portfolio").classList.add("active"); closeResearch(); if (push) history.pushState({},"","/portfolio");
+    }
+    function openStock(ticker, push = true) {
+      currentTicker = ticker; document.getElementById("portfolio-view").hidden = true; document.getElementById("stock-view").hidden = false; document.getElementById("page-title").textContent = ticker; document.getElementById("page-crumb").textContent = "/ Stock research"; document.getElementById("nav-portfolio").classList.remove("active"); if (push) history.pushState({},"",`/portfolio/stock/${encodeURIComponent(ticker)}`); loadStock(ticker);
+    }
+    async function loadStock(ticker) {
+      document.getElementById("stock-ticker").textContent = ticker; document.getElementById("stock-company").textContent = names[ticker] || ticker; document.getElementById("stock-long-name").textContent = `${names[ticker] || ticker} (${ticker})`;
+      try {
+        const [quoteData, board] = await Promise.all([getJSON(`/api/market/quotes?tickers=${encodeURIComponent(ticker)}`), getJSON("/api/leaderboard?min_t=2.5")]);
+        const q = quoteData.quotes[0]; if (!q) throw new Error(`No cached quote for ${ticker}.`); quotes[ticker] = q; const item = board.scores.find(row => row.ticker === ticker); leaderboard = board;
+        document.getElementById("stock-price").textContent = money(q.close); document.getElementById("stock-change").textContent = `${pct(q.change_1d)} today`;
+        document.getElementById("stock-change").className = signedClass(q.change_1d); document.getElementById("stock-day").textContent = pct(q.change_1d); document.getElementById("stock-day").className = signedClass(q.change_1d); document.getElementById("stock-month").textContent = pct(q.change_21d); document.getElementById("stock-month").className = signedClass(q.change_21d); document.getElementById("stock-asof").textContent = board.as_of;
+        document.getElementById("stock-rank").textContent = item ? `${(item.score*100).toFixed(0)} / 100` : "Not in demo graph"; document.getElementById("stock-lead").textContent = item ? item.lead_strength.toFixed(3) : "—"; document.getElementById("stock-follow").textContent = item ? item.follow_strength.toFixed(3) : "—";
+        document.getElementById("stock-explanation").textContent = item ? `${ticker} sits at percentile ${(item.score*100).toFixed(0)} of the cached lead-lag PageRank universe. It has ${item.followers.length} modeled follower links and ${item.leaders.length} modeled leader links. This is graph structure—not a return forecast.` : "This ticker has prices but is not part of the packaged 100-name graph snapshot.";
+        await loadStockHistory(126, document.querySelector(".range-button.active")); updateTotals();
+      } catch (error) { document.getElementById("stock-explanation").textContent = error.message; }
+    }
+    async function loadStockHistory(days, button) {
+      if (!currentTicker) return;
+      document.querySelectorAll(".range-button").forEach(node => node.classList.remove("active")); if (button) button.classList.add("active");
+      const chart = document.getElementById("price-chart"); chart.innerHTML = `<div class="loading">Loading price history…</div>`;
+      try { const historyData = await getJSON(`/api/market/history?ticker=${encodeURIComponent(currentTicker)}&days=${days}`); drawChart(historyData.prices); }
+      catch (error) { chart.innerHTML = `<div class="loading">${error.message}</div>`; }
+    }
+    function drawChart(points) {
+      const root = document.getElementById("price-chart"); if (!points.length) { root.innerHTML="<div class='loading'>No history available.</div>"; return; }
+      const w=760,h=255,pad=22,values=points.map(x=>x.close),min=Math.min(...values),max=Math.max(...values),span=max-min||1;
+      const coords=values.map((v,i)=>`${pad+i*(w-pad*2)/Math.max(values.length-1,1)},${h-pad-(v-min)*(h-pad*2)/span}`).join(" ");
+      const start=values[0],end=values[values.length-1],color=end>=start?"#238f63":"#dc514c";
+      root.innerHTML=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="${currentTicker} adjusted closing prices"><defs><linearGradient id="chart-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".22"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><path d="M ${coords.replaceAll(" "," L ")} L ${w-pad} ${h-pad} L ${pad} ${h-pad} Z" fill="url(#chart-fill)"/><polyline points="${coords}" fill="none" stroke="${color}" stroke-width="2.3" vector-effect="non-scaling-stroke"/><text x="${pad}" y="16" font-size="11" fill="#413b47">${money(min)} – ${money(max)}</text><text x="${pad}" y="${h-5}" font-size="10" fill="#625d68">${points[0].date}</text><text x="${w-pad}" y="${h-5}" text-anchor="end" font-size="10" fill="#625d68">${points.at(-1).date}</text></svg>`;
+    }
+    async function showResearch(type) {
+      if (!document.getElementById("stock-view").hidden) showPortfolio();
+      const panel=document.getElementById("research-panel"), content=document.getElementById("research-content"), heading=document.getElementById("research-heading"); panel.classList.add("open"); content.innerHTML=`<div class="loading">Loading backend research…</div>`;
+      try {
+        if (type === "buy") {
+          heading.textContent="Walk-forward research candidates"; const data=await getJSON("/api/recommendations"); const candidates=(data.candidates||[]).slice(0,6);
+          content.innerHTML=`<div class="muted small" style="margin-bottom:3px">${data.model} · as of ${data.as_of} · ranking output, not a personal recommendation</div>`+candidates.map(row=>`<div class="research-row"><button class="stock-link" onclick="openStock('${row.ticker}')">#${row.rank} · ${row.ticker}</button><span>Model score ${Number(row.score).toFixed(3)}</span><span class="pill">Research only</span></div>`).join("");
+        } else if (type === "risk") {
+          heading.textContent="Backtest and risk context"; const data=await getJSON("/api/backtest"); const rows=data.strategies||data.models||[]; const pretty=rows.slice(0,4).map(row=>{const metrics=row.metrics||row;return `<div class="research-row"><strong>${row.name||row.model||"Model"}</strong><span>${metrics.sharpe!=null?`Sharpe ${Number(metrics.sharpe).toFixed(2)} · ann. ${pct(metrics.ann)}`:"Historical backtest snapshot"}</span><span class="pill">${row.end||data.end||"Historical"}</span></div>`}).join("");
+          content.innerHTML=pretty||`<div class="research-row"><strong>Backtest snapshot</strong><span>Available from ${data.start||"cached research"} to ${data.end||data.as_of||"latest report"}. Review drawdown, costs, and benchmark before interpreting performance.</span><span class="pill">Historical</span></div>`;
+        } else {
+          heading.textContent="Market graph snapshot"; const data=await getJSON("/api/leaderboard?min_t=2.5"); const top=data.scores.slice(0,5);
+          content.innerHTML=`<div class="muted small">${data.universe.length}-name lead-lag graph · ${data.as_of} · ${data.edges.length} edges</div>`+top.map((row,index)=>`<div class="research-row"><button class="stock-link" onclick="openStock('${row.ticker}')">${index+1}. ${row.ticker}</button><span>PageRank percentile ${(row.score*100).toFixed(0)} · lead ${row.lead_strength.toFixed(3)}</span><span class="pill">Graph signal</span></div>`).join("");
+        }
+      } catch(error) { content.innerHTML=`<div class="research-row"><strong>Research unavailable</strong><span>${error.message}</span><span class="pill">Check cached reports</span></div>`; }
+      panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+    }
+    function closeResearch() { document.getElementById("research-panel").classList.remove("open"); }
+    window.addEventListener("popstate",()=>{const match=location.pathname.match(/\/portfolio\/stock\/([^/]+)/);if(match)openStock(decodeURIComponent(match[1]),false);else showPortfolio(false);});
+    loadQuotes();
+    const initial=location.pathname.match(/\/portfolio\/stock\/([^/]+)/); if(initial) openStock(decodeURIComponent(initial[1]),false);
+  </script>
+</body>
+</html>

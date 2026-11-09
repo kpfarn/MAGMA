@@ -1,6 +1,6 @@
 PY ?= venv/bin/python
 
-.PHONY: demo backtest backtest-fast serve pagerank pit-universe prices panel features universe100 recommend ablation resilience future-link diffusion heads-eval heads-eval-expanded delisting demo-assets
+.PHONY: demo backtest backtest-fast serve pagerank pit-universe prices panel features universe100 recommend ablation resilience future-link diffusion heads-eval heads-eval-expanded heads-eval-pit heads-eval-pit-wide heads-eval-pit-buffer heads-forward delisting demo-assets
 
 # One command: build the cached reports if needed, then serve the dashboard.
 demo:
@@ -74,6 +74,23 @@ heads-eval:
 # and a coarse blend-weight sensitivity grid. Writes a separate report/artifacts.
 heads-eval-expanded:
 	cd backend && ../$(PY) head_ablation_expanded.py
+
+# Dynamic point-in-time universe: long-only return paths, costs, and
+# one-sided significance tests for every head and baseline.
+heads-eval-pit:
+	cd backend && ../$(PY) head_pit_eval.py
+
+# Point-in-time 200-name breadth sensitivity, kept separate from the 100-name report.
+heads-eval-pit-wide:
+	cd backend && ../$(PY) head_pit_eval.py --universe-size 200
+
+# 100-name turnover-buffer sensitivity; kept separate from the base report.
+heads-eval-pit-buffer:
+	cd backend && ../$(PY) head_pit_eval.py --rebalance-buffer 10
+
+# Locked prospective holdout: append latest scores, settle matured signals.
+heads-forward:
+	cd backend && ../$(PY) head_pit_eval.py --forward-only
 
 # Precompute leaderboard snapshots + monthly rank history for the dashboard.
 demo-assets:

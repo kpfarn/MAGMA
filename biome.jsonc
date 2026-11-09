@@ -12,9 +12,13 @@
   "files": {
     "includes": [
       "**/*",
+      // Generated research artifacts (Python-written JSON/CSV) are not
+      // JavaScript sources and may contain non-strict values such as NaN.
+      "!data",
       // Standalone Python-demo dashboard with inline HTML/CSS/JS; the
       // Next.js/React lint rules do not apply to it.
       "!backend/dashboard.html",
+      "!backend/portfolio.html",
       "!components/ai-elements",
       "!components/elements",
       "!components/ui",

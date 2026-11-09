@@ -29,6 +29,10 @@ import json
 import os
 from datetime import datetime, timezone
 
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("MKL_NUM_THREADS", "1")
+
 import numpy as np
 import pandas as pd
 
@@ -48,7 +52,16 @@ REPORT_MD = os.path.join(DEMO, "resilience.md")
 def market_beta(returns: pd.DataFrame) -> pd.Series:
     """Beta to the equal-weight market return over the same window."""
     market = returns.mean(axis=1)
-    return returns.apply(lambda series: series.cov(market) / market.var())
+    market_var = float(market.var())
+    if market_var <= 0 or len(returns) < 2:
+        return pd.Series(0.0, index=returns.columns)
+    values = returns.to_numpy(dtype=float)
+    if np.isfinite(values).all():
+        centered = values - values.mean(axis=0, keepdims=True)
+        m_centered = (market.to_numpy(dtype=float) - float(market.mean()))[:, None]
+        cov = (centered * m_centered).sum(axis=0) / (len(returns) - 1)
+        return pd.Series(cov / market_var, index=returns.columns)
+    return returns.apply(lambda series: series.cov(market) / market_var)
 
 
 def market_shock_exposure(
