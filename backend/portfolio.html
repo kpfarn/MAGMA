@@ -38,51 +38,69 @@
     .order-label { color: var(--text); font-size: 11px; margin: 10px 0 12px; }
     .holding-list { display: grid; gap: 4px; margin-top: 4px; }
     .holding-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; padding: 10px 8px; border-bottom: 1px solid var(--line); }
-    .holding-ticker { font-size: 16px; font-weight: 500; color: var(--text); }
-    .holding-sub { color: var(--muted); font-size: 10px; margin-top: 2px; }
+    .holding-ticker { font-size: 24px; font-weight: 500; color: var(--text); }
+    .holding-sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
     .holding-val { font-size: 12px; text-align: right; }
-    .holding-pct { font-size: 11px; text-align: right; margin-top: 2px; }
+    .holding-pct { font-size: 12px; text-align: right; margin-top: 2px; }
     .positive { color: var(--green); }
     .negative { color: var(--red); }
     .side-foot { margin-top: auto; padding-top: 14px; color: var(--muted); font-size: 9px; border-top: 1px solid var(--line); }
     .side-foot strong { color: var(--red); font-size: 10px; display: block; margin-bottom: 4px; }
     main { min-width: 0; background: var(--bg); }
     .main-inner { padding: 18px 22px 30px; }
-    .kpi-card { border: 1px solid var(--line); padding: 10px 14px; font-size: 12px; color: var(--muted); background: var(--panel); display: inline-block; float: right; margin-bottom: 18px; }
-    .kpi-card strong { color: var(--text); font-size: 16px; margin-right: 12px; }
+
+    .kpi-card { border: 1px solid var(--line); padding: 10px 14px; font-size: 24px; color: var(--text); background: var(--panel); display: inline-block; float: right; margin-bottom: 18px; }
+    .kpi-card strong { color: var(--text); font-size: 24px; margin-right: 12px; }
     .kpi-card span { color: var(--green); margin-left: 8px; }
-    .graph-box { width: 412px; height: 412px; border: 1px solid var(--line); background: var(--panel-soft); margin: 40px auto 24px; display: grid; place-items: center; color: var(--muted); font-size: 12px; }
-    .action-grid { display: grid; grid-template-columns: repeat(3, 312px); gap: 12px; justify-content: center; margin-top: 10px; }
-    .action-button { min-height: 100px; border: 1px solid var(--line); background: var(--panel); color: #ffffff; border-radius: 3px; font-size: 14px; }
+
+    .graph-box { width: 412px; height: 412px; border: 1px solid var(--line); background: var(--panel-soft); display: grid; place-items: center; color: var(--muted); font-size: 12px; }
+    .graph-box.small { width: 383px; height: 253px; }
+
+    .home-body { display: block; }
+    .home-body.selection { display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 24px; align-items: start; }
+    .graph-wrap { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+    .home-body.selection .graph-wrap { align-items: flex-start; }
+    .query-options { display: grid; grid-template-columns: 311px; gap: 12px; justify-content: start; margin-top: 12px; }
+    .option-button { min-height: 100px; border: 1px solid var(--line); background: var(--panel); color: #ffffff; border-radius: 3px; font-size: 24px; }
+
+    .action-grid { display: grid; grid-template-columns: repeat(3, 312px); gap: 12px; justify-content: center; margin-top: 30px; }
+    .action-button { min-height: 100px; border: 1px solid var(--line); background: var(--panel); color: #ffffff; border-radius: 3px; font-size: 24px; }
     .action-button:hover { background: #1a0a0a; border-color: var(--red); color: #fff; }
-    .query-options { display: grid; grid-template-columns: repeat(3, 312px); gap: 12px; justify-content: center; margin-top: 18px; }
-    .option-button { min-height: 100px; border: 1px solid var(--line); background: var(--panel); color: #ffffff; border-radius: 3px; font-size: 14px; }
-    .graph-trigger { display: block; margin: 14px auto 0; width: 224px; min-height: 52px; border: 1px solid var(--line); background: var(--panel); color: #ffffff; border-radius: 3px; font-size: 13px; }
-    .llm-panel { max-width: 1062px; margin: 24px auto 0; border: 1px solid var(--line); background: var(--panel); padding: 18px 20px; font-size: 13px; line-height: 1.6; color: var(--text); }
+
+    .llm-panel { position: relative; max-width: 100%; min-height: 705px; margin: 0; border: 1px solid var(--line); background: var(--panel); padding: 18px 20px; font-size: 18px; line-height: 1.6; color: var(--text); }
+    .llm-tab { position: absolute; top: 0; right: 0; background: var(--panel-soft); border: 1px solid var(--line); border-top: 0; border-right: 0; padding: 8px 16px; font-size: 18px; color: var(--text); border-radius: 0 0 0 20px; }
     .llm-panel h3 { margin: 0 0 8px; font-size: 13px; color: var(--red); text-transform: uppercase; letter-spacing: .1em; }
-    .view-title { font-size: 36px; margin: 0 0 16px; color: var(--text); }
+    .graph-trigger { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 224px; min-height: 52px; border: 1px solid var(--line); background: var(--panel-soft); color: #ffffff; border-radius: 3px; font-size: 18px; }
+
+    .view-title { font-size: 36px; margin: 0 0 16px; color: var(--text); text-align: center; }
     .range-row { display: flex; gap: 4px; margin-bottom: 12px; }
     .range-button { border: 1px solid transparent; background: transparent; color: var(--muted); font-size: 11px; padding: 4px 8px; }
     .range-button.active { border-color: var(--line); color: var(--red); }
+
     .table-wrap { overflow-x: auto; border: 1px solid var(--line); }
     table { width: 100%; border-collapse: collapse; min-width: 760px; }
-    th { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); text-align: left; font-weight: 500; padding: 10px 12px; border-bottom: 1px solid var(--line); }
-    td { padding: 10px 12px; border-bottom: 1px solid var(--panel-soft); font-size: 12px; }
+    th { font-size: 28px; text-transform: none; letter-spacing: .02em; color: var(--muted); text-align: left; font-weight: 400; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--panel-soft); font-size: 28px; }
     tbody tr:hover { background: var(--panel); }
-    .stock-link { background: none; border: 0; color: var(--text); font-weight: 600; padding: 0; text-align: left; }
+    .stock-link { background: none; border: 0; color: var(--text); font-weight: 600; padding: 0; text-align: left; font-size: 28px; }
     .stock-link:hover { color: var(--red); }
+    .row-check { width: 28px; height: 28px; border: 2px solid var(--line); background: #000; position: relative; display: inline-block; }
+    .row-check::after { content: "✓"; color: var(--green); position: absolute; inset: 0; display: grid; place-items: center; font-size: 18px; }
+
     .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
     .metric { border: 1px solid var(--line); padding: 9px; background: var(--panel); }
     .metric span { display: block; color: var(--muted); font-size: 10px; }
     .metric strong { font-size: 13px; display: block; margin-top: 4px; }
     .chart-box { height: 255px; margin: 13px 0 9px; background: var(--panel-soft); border: 1px solid var(--line); overflow: hidden; }
     .chart-box svg { display: block; width: 100%; height: 100%; }
-    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); padding: 9px 13px; background: var(--panel); border: 1px solid var(--line); color: var(--text); font-size: 11px; z-index: 5; display: none; }
-    .loading { color: var(--muted); font-size: 11px; padding: 14px; }
-    .stock-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(250px, .85fr); gap: 13px; }
+
+    .stock-layout { display: grid; grid-template-columns: 524px minmax(0, 1fr); gap: 24px; }
+    .stock-left { display: flex; flex-direction: column; gap: 16px; }
+    .stock-graph { width: 524px; height: 346px; border: 1px solid var(--line); background: var(--panel-soft); display: grid; place-items: center; color: var(--muted); font-size: 12px; }
+    .stock-stats { width: 524px; min-height: 347px; border: 1px solid var(--line); background: var(--panel); padding: 16px; color: #ffffff; font-size: 24px; }
     .stock-card { padding: 15px; border: 1px solid var(--line); background: var(--panel); }
-    .stock-research { padding: 15px; min-height: 330px; border: 1px solid var(--line); background: var(--panel); }
-    .research-copy { color: var(--text); font-size: 12px; line-height: 1.65; }
+    .stock-research { padding: 15px; min-height: 705px; border: 1px solid var(--line); background: var(--panel); }
+    .research-copy { color: var(--text); font-size: 18px; line-height: 1.65; }
     .stock-heading { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
     .stock-heading h2 { margin: 2px 0 0; font-size: 22px; }
     .stock-price { text-align: right; font-size: 19px; font-weight: 700; }
@@ -90,6 +108,16 @@
     .disclaimer { color: var(--muted); font-size: 9px; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 13px; }
     .stock-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 11px; }
     .stock-actions button { min-height: 34px; font-size: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+
+    .portfolio-top { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; margin-bottom: 24px; }
+    .range-stack { display: flex; flex-direction: column; gap: 10px; padding-top: 40px; }
+    .range-option { display: flex; align-items: center; gap: 12px; font-size: 28px; color: var(--text); background: none; border: 0; cursor: pointer; }
+    .range-radio { width: 25px; height: 25px; border-radius: 50%; border: 2px solid var(--line); background: #000; position: relative; flex: 0 0 25px; }
+    .range-option.active .range-radio::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--accent); }
+    .portfolio-graph { width: 524px; height: 346px; border: 1px solid var(--line); background: var(--panel-soft); display: grid; place-items: center; color: var(--muted); font-size: 12px; }
+
+    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); padding: 9px 13px; background: var(--panel); border: 1px solid var(--line); color: var(--text); font-size: 11px; z-index: 5; display: none; }
+    .loading { color: var(--muted); font-size: 11px; padding: 14px; }
     .hidden { display: none !important; }
     @media (max-width: 900px) {
       .shell { grid-template-columns: 1fr; }
@@ -97,103 +125,374 @@
       .action-grid, .query-options { grid-template-columns: 1fr; }
       .graph-box { width: 100%; max-width: 412px; }
       .stock-layout { grid-template-columns: 1fr; }
+      .home-body.selection { grid-template-columns: 1fr; }
+      .portfolio-top { grid-template-columns: 1fr; }
+    }
+
+    /* Figma layout: a fixed portfolio rail with a spacious, black canvas. */
+    .shell { width: min(1918px, 100%); grid-template-columns: 313px minmax(0, 1fr); min-height: 100vh; border: 0; }
+    aside { position: relative; min-height: 100vh; padding: 0 4px; border-right: 1px solid var(--line); }
+    .sidebar-controls { height: 29px; display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+    .brand-title { display: block; width: 100%; margin: 5px 0 0; padding: 0; border: 0; background: transparent; color: var(--text); text-align: center; font-size: 36px; line-height: 1.1; letter-spacing: 0; }
+    .brand-caption { display: none; }
+    .last-refreshed { margin: 7px 15px 0; font-size: 16px; line-height: 1.4; white-space: nowrap; }
+    .control-row { display: contents; }
+    .chip { border-radius: 999px; padding: 3px 9px; font-size: 11px; line-height: 1.35; white-space: nowrap; }
+    .sidebar-controls .chip { height: 25px; }
+    select.chip, .order-label { appearance: none; background-color: #000; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='m2 3 3 3 3-3' fill='none' stroke='%23c5cbce' stroke-width='1.2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; padding-right: 22px; }
+    .sidebar-controls select.chip { width: 136px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .order-label { position: absolute; right: 6px; bottom: 8px; width: 162px; margin: 0; border: 1px solid var(--line); border-radius: 999px; padding: 4px 22px 4px 9px; font-size: 11px; line-height: 1.3; white-space: nowrap; }
+    .holding-list { gap: 0; margin: 0; }
+    .holding-row { width: 100%; min-height: 73px; padding: 5px 15px 7px; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--text); text-align: left; font: inherit; gap: 0 4px; align-items: center; cursor: pointer; }
+    .holding-row:hover, .holding-row:focus-visible { background: #100505; outline: none; }
+    .holding-row:focus-visible { outline: 2px solid var(--text); outline-offset: -3px; }
+    .holding-ticker { font-size: 24px; font-weight: 400; line-height: 1.15; }
+    .holding-sub { display: flex; align-items: center; gap: 4px; margin-top: 4px; color: var(--text); font-size: 12px; line-height: 1.1; }
+    .holding-total { white-space: nowrap; }
+    .holding-total.positive { color: var(--green); }
+    .holding-total.negative { color: var(--red); }
+    .holding-total::before { content: ""; display: inline-block; width: 0; height: 0; margin: 0 4px 1px 0; border-left: 4px solid transparent; border-right: 4px solid transparent; }
+    .holding-total.positive::before { border-bottom: 7px solid var(--green); }
+    .holding-total.negative::before { border-top: 7px solid var(--red); }
+    .holding-val { font-size: 12px; line-height: 1.2; }
+    .holding-pct { font-size: 24px; line-height: 1; margin-top: 0; white-space: nowrap; }
+    .holding-pct.money-view { font-size: 16px; }
+    .holding-pct::before { content: ""; display: inline-block; width: 0; height: 0; margin: 0 7px 2px 0; border-left: 8px solid transparent; border-right: 8px solid transparent; }
+    .holding-pct.positive::before { border-bottom: 15px solid var(--green); }
+    .holding-pct.negative::before { border-top: 15px solid var(--red); }
+    .holding-list .holding-row > div:first-child { align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+    .holding-list .holding-row > div:last-child { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; }
+    .side-foot { position: absolute; left: 15px; bottom: 8px; margin: 0; padding: 0; border: 0; }
+    .side-foot strong { display: none; }
+    .side-foot { font-size: 0; }
+    .brand-wordmark { display: block; width: 101px; height: 34px; object-fit: contain; }
+
+    main { position: relative; min-height: 100vh; }
+    .main-inner { min-height: 100vh; padding: 0; }
+    .home-link { position: absolute; z-index: 2; top: 15px; left: 22px; width: 48px; height: 56px; color: var(--text); }
+    .home-link svg { display: block; width: 48px; height: 48px; fill: currentColor; }
+    .kpi-card { position: absolute; z-index: 2; top: 26px; right: 26px; float: none; width: 311px; min-height: 101px; margin: 0; padding: 14px 14px 12px; border-radius: 12px; background: #000; font-size: 24px; line-height: 1.4; }
+    button.kpi-card { display: block; color: var(--text); text-align: left; }
+    .kpi-card strong { display: inline; margin: 0; font-size: 24px; font-weight: 400; white-space: nowrap; }
+    .kpi-card .kpi-label, .kpi-card .kpi-return { display: block; margin-left: 0; color: var(--text); white-space: nowrap; }
+    .kpi-card #home-day { margin-left: 8px; color: var(--text); }
+    .kpi-card #home-day::before { content: ""; display: inline-block; width: 0; height: 0; margin: 0 5px 2px 0; border-left: 8px solid transparent; border-right: 8px solid transparent; }
+    .kpi-card #home-day.positive::before { border-bottom: 13px solid var(--text); }
+    .kpi-card #home-day.negative::before { border-top: 13px solid var(--text); }
+    #home-view { position: relative; min-height: max(910px, 100vh); }
+    .home-body { position: static; }
+    .graph-wrap { position: absolute; top: 163px; left: calc(50% - 228px); display: block; width: 412px; }
+    .graph-box { display: block; width: 412px; height: 412px; margin: 0; border: 0; background: transparent; }
+    .graph-art { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .action-grid { position: absolute; top: 669px; left: calc(50% - 604px); display: grid; grid-template-columns: repeat(3, 311px); gap: 117px; width: max-content; margin: 0; }
+    .action-button, .option-button { min-height: 101px; border-radius: 11px; background: #000; color: var(--accent); font-size: 24px; font-weight: 600; }
+    .action-button:hover, .option-button:hover { background: #100505; border-color: var(--red); color: var(--red); }
+    .option-button.selected { background: #160707; border-color: var(--red); color: var(--red); }
+    .home-body.selection { display: block; }
+    .home-body.selection .graph-wrap { top: 72px; left: 41px; width: 420px; }
+    .home-body.selection.showing-chart .graph-wrap { top: 143px; left: 46px; }
+    .home-body.selection .graph-box { width: 412px; height: 412px; margin: 0 auto; }
+    .home-body.selection .graph-box.small { width: 383px; height: 253px; }
+    .home-body.selection .graph-box.small + .query-options { margin-top: 109px; }
+    .query-options { display: grid; grid-template-columns: 311px; gap: 26px; justify-content: center; margin: 21px 0 0; }
+    .query-options .option-button { width: 311px; }
+    .llm-panel { position: absolute; top: 154px; right: 26px; left: max(485px, calc(50% - 303px)); min-height: 705px; margin: 0; padding: 66px 16px 20px; border-radius: 20px; background: #000; font-size: 18px; line-height: 1.55; }
+    .llm-panel p { margin: 11px 0 24px; }
+    .llm-panel ol { margin: 0 0 26px; padding-left: 42px; }
+    .llm-panel li { padding-left: 4px; }
+    .llm-tab { top: 16px; right: 13px; border: 0; border-radius: 999px; padding: 8px 25px; background: #1f1f1f; font-size: 16px; }
+    .graph-trigger { top: auto; right: 13px; bottom: 301px; width: 246px; min-height: 40px; border: 0; border-radius: 999px; background: #1f1f1f; color: var(--text); font-size: 16px; }
+    .view-title { margin: 84px 0 0; font-size: 36px; font-weight: 400; line-height: 1.2; }
+    #portfolio-view { position: relative; min-height: 100vh; padding-top: 1px; }
+    #portfolio-view > .view-title { position: relative; left: -91px; }
+    .portfolio-top { position: relative; display: block; height: 395px; margin: 0; }
+    .range-stack { position: absolute; top: 60px; left: calc(50% - 524px); gap: 9px; padding: 0; }
+    .range-option { gap: 10px; font-size: 28px; line-height: 1.2; }
+    .portfolio-graph { position: absolute; top: 0; left: calc(50% - 353px); width: 524px; height: 346px; border: 0; object-fit: cover; }
+    .table-wrap { position: relative; overflow-x: auto; border: 0; border-top: 1px solid var(--line); }
+    .table-view { position: absolute; right: 4px; top: -29px; z-index: 1; }
+    .table-view select { min-width: 160px; }
+    table { width: 100%; min-width: 1080px; table-layout: auto; }
+    th { padding: 4px 12px; color: var(--text); font-size: 28px; line-height: 1.2; white-space: nowrap; }
+    td { padding: 17px 12px; border-bottom: 1px solid var(--line); font-size: 28px; line-height: 1.2; white-space: nowrap; }
+    .stock-link { font-size: 28px; font-weight: 400; }
+    .portfolio-table th:first-child, .portfolio-table td:first-child { width: 58px; padding-left: 16px; padding-right: 8px; }
+    .portfolio-table td:nth-child(2) > div { display: none; }
+    input.row-check { appearance: none; display: inline-grid; place-content: center; width: 28px; height: 28px; margin: 0; border: 2px solid var(--green); background: #000; cursor: pointer; vertical-align: middle; }
+    input.row-check::after { content: ""; width: 8px; height: 15px; border: solid var(--green); border-width: 0 2px 2px 0; transform: rotate(42deg); opacity: 0; }
+    input.row-check::after { position: static; inset: auto; display: block; font-size: 0; }
+    input.row-check:checked::after { opacity: 1; }
+    input.row-check:indeterminate::after { width: 13px; height: 0; border-width: 0 0 2px; transform: none; opacity: 1; }
+    input.row-check:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+    #stock-view { position: relative; min-height: 100vh; padding-top: 1px; }
+    #stock-view > div:first-child { position: absolute; top: 83px; left: 0; width: 100%; margin: 0 !important; }
+    #stock-view > div:first-child > div { display: none; }
+    #stock-view .view-title { margin: 0; }
+    #stock-view > div:first-child { left: -24px; }
+    .stock-layout { position: absolute; top: 156px; left: 88px; right: 13px; display: grid; grid-template-columns: 524px minmax(0, 1fr); gap: 24px; }
+    .stock-left { gap: 37px; }
+    .stock-graph { width: 524px; height: 346px; border: 0; background: transparent; }
+    .stock-graph svg { display: block; width: 100%; height: 100%; }
+    .stock-stats { width: 524px; min-height: 347px; padding: 10px 14px; border-radius: 19px; border-color: var(--line); background: #000; font-size: 24px; }
+    .stock-stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 22px; margin-top: 17px; }
+    .stock-stat { min-width: 0; }
+    .stock-stat span { display: block; color: var(--muted); font-size: 12px; line-height: 1.2; }
+    .stock-stat strong { display: block; margin-top: 4px; color: var(--text); font-size: 18px; font-weight: 500; line-height: 1.2; overflow-wrap: anywhere; }
+    .stats-note { margin: 12px 0 0; color: var(--muted); font-size: 10px; line-height: 1.3; }
+    .stock-dialog { width: min(680px, calc(100vw - 32px)); max-height: min(820px, calc(100vh - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 16px; background: #000; color: var(--text); box-shadow: 0 24px 90px #000c; }
+    .stock-dialog::backdrop { background: #000b; backdrop-filter: blur(3px); }
+    .stock-dialog-inner { padding: 22px; }
+    .stock-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    .stock-dialog-header h2 { margin: 0; color: var(--text); font-size: 26px; font-weight: 400; }
+    .editor-list { display: grid; gap: 6px; max-height: 190px; margin-bottom: 20px; overflow: auto; }
+    .editor-holding { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; width: 100%; padding: 9px 11px; border: 1px solid #3d1513; border-radius: 8px; background: #080303; color: var(--text); text-align: left; }
+    .editor-holding:hover, .editor-holding[aria-current="true"] { border-color: var(--red); background: #120606; }
+    .editor-holding strong { font-size: 16px; font-weight: 500; }
+    .editor-holding span { color: var(--muted); font-size: 12px; }
+    .editor-form { border-top: 1px solid var(--line); padding-top: 17px; }
+    .editor-form h3 { margin: 0 0 13px; color: var(--text); font-size: 17px; font-weight: 500; }
+    .editor-mode { display: inline-flex; gap: 3px; margin-bottom: 12px; padding: 3px; border: 1px solid #54201c; border-radius: 999px; background: #080303; }
+    .editor-mode button { min-height: 28px; padding: 4px 12px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; }
+    .editor-mode button.active { background: #2a0c0a; color: var(--text); }
+    .editor-mode button:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
+    .editor-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .editor-field { display: grid; gap: 5px; color: var(--muted); font-size: 12px; }
+    .editor-field input { width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid #54201c; border-radius: 7px; outline: none; background: #080303; color: var(--text); }
+    .editor-field input:focus { border-color: var(--red); box-shadow: 0 0 0 2px #ff101433; }
+    .editor-message { min-height: 18px; margin: 10px 0 0; color: var(--red); font-size: 12px; }
+    .editor-hint { margin: 8px 0 0; color: var(--muted); font-size: 11px; line-height: 1.35; }
+    .editor-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .editor-actions .chip { min-height: 34px; padding: 6px 13px; }
+    .editor-actions .primary { background: #170606; color: var(--text); }
+    .editor-actions .danger { margin-right: auto; color: var(--red); }
+    .editor-empty { padding: 12px; color: var(--muted); font-size: 12px; }
+    .stock-research { min-height: 705px; padding: 26px 15px 15px; border-radius: 20px; background: #000; }
+    .stock-research > div:first-child, .stock-research > h2, .stock-research .metric-grid, .stock-research .stock-actions, .stock-research .disclaimer { display: none; }
+    .research-copy { font-size: 18px; line-height: 1.6; }
+    .research-copy p:first-child { margin-top: 0; }
+    .research-copy ol { margin: 24px 0; padding-left: 60px; }
+    @media (max-width: 1250px) and (min-width: 901px) {
+      .action-grid { left: 50%; transform: translateX(-50%); grid-template-columns: repeat(3, minmax(210px, 1fr)); gap: 24px; width: calc(100% - 60px); }
+      .action-button { font-size: clamp(16px, 1.6vw, 24px); }
+      .home-body.selection .graph-wrap { left: 24px; }
+      .llm-panel { left: 470px; }
+      .stock-layout { left: 24px; grid-template-columns: minmax(360px, 0.9fr) minmax(400px, 1fr); }
+      .stock-graph, .stock-stats { width: 100%; }
+      .stock-left { min-width: 0; }
+    }
+    @media (max-width: 900px) {
+      .shell { display: block; }
+      aside { min-height: 0; height: auto; padding: 0 10px 10px; border-right: 0; }
+      .sidebar-controls { height: 29px; }
+      .brand-title { font-size: 28px; }
+      .last-refreshed { margin: 3px 0 7px; text-align: center; }
+      .holding-list { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+      .holding-row { padding-left: 7px; padding-right: 7px; }
+      .side-foot { display: none; }
+      .order-label { position: static; width: max-content; max-width: 100%; margin: 8px 0 0 auto; }
+      main, .main-inner { min-height: 910px; }
+      .home-link { top: 8px; left: 10px; transform: scale(.75); transform-origin: top left; }
+      .kpi-card { top: 10px; right: 10px; transform: scale(.78); transform-origin: top right; }
+      button.kpi-card { width: 311px; }
+      #home-view { min-height: 850px; }
+      .graph-wrap { top: 125px; left: 50%; transform: translateX(-50%); width: min(412px, calc(100vw - 32px)); }
+      .graph-box { width: 100%; height: auto; aspect-ratio: 1; }
+      .action-grid { top: 570px; left: 16px; right: 16px; transform: none; grid-template-columns: 1fr; gap: 12px; width: auto; }
+      .action-button { min-height: 64px; font-size: 18px; }
+      .home-body.selection { position: static; }
+      .home-body.selection .graph-wrap { top: 95px; left: 50%; transform: translateX(-50%); width: min(412px, calc(100vw - 32px)); }
+      .query-options { grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+      .query-options .option-button { width: 100%; min-height: 64px; }
+      .llm-panel { top: 485px; left: 12px; right: 12px; min-height: 380px; font-size: 15px; }
+      #home-view.selection-state { min-height: 0; padding-bottom: 16px; }
+      #home-view.selection-state .home-body.selection .graph-wrap { position: relative; top: auto; left: auto; transform: none; width: min(412px, calc(100vw - 32px)); margin: 95px auto 0; }
+      #home-view.selection-state .home-body.selection .graph-box { width: 100%; height: auto; aspect-ratio: 1; }
+      #home-view.selection-state .home-body.selection.showing-chart .graph-wrap { margin-top: 118px; }
+      #home-view.selection-state .home-body.selection .graph-box.small { width: min(383px, calc(100vw - 40px)); height: auto; aspect-ratio: 383 / 253; }
+      #home-view.selection-state .home-body.selection .query-options { grid-template-columns: 1fr; width: 100%; margin-top: 12px; }
+      #home-view.selection-state .home-body.selection .query-options .option-button { width: 100%; }
+      #home-view.selection-state .llm-panel { position: relative; top: auto; left: auto; right: auto; width: auto; height: auto; min-height: 380px; margin: 24px 12px 0; }
+      #portfolio-view, #stock-view { padding-top: 1px; }
+      .view-title { margin-top: 70px; font-size: 30px; }
+      #portfolio-view > .view-title, #stock-view > div:first-child { left: 0; }
+      .portfolio-top { height: 340px; }
+      .portfolio-graph { top: 12px; left: 50%; transform: translateX(-50%); width: min(524px, calc(100vw - 32px)); height: auto; aspect-ratio: 524 / 346; }
+      .range-stack { top: 20px; left: 12px; gap: 6px; }
+      .range-option { font-size: 18px; }
+      .range-radio { width: 17px; height: 17px; flex-basis: 17px; }
+      .table-wrap { margin-top: 0; }
+      th, td { font-size: 16px; }
+      .stock-layout { top: 130px; left: 12px; right: 12px; grid-template-columns: 1fr; gap: 16px; }
+      .stock-graph { width: 100%; height: auto; aspect-ratio: 524 / 346; }
+      .stock-left { gap: 16px; }
+      .stock-stats { width: 100%; min-height: 120px; }
+      .stock-research { min-height: 380px; }
+      .stock-dialog-inner { padding: 16px; }
+      .editor-fields { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 901px) and (max-height: 909px) {
+      html, body { height: 100%; overflow: hidden; }
+      .shell, aside, main, .main-inner { height: 100vh; min-height: 0; }
+      #home-view, #portfolio-view, #stock-view { height: 100vh; min-height: 0; overflow: hidden; }
+
+      #home-view { --home-graph: min(412px, 45.3vh); }
+      .graph-wrap { top: 17.9vh; left: calc(50% - min(228px, 25.1vh)); width: var(--home-graph); }
+      .graph-box { width: var(--home-graph); height: var(--home-graph); }
+      .action-grid { top: max(calc(100vh - 241px), calc(63.2vh + 24px)); }
+      .action-button { min-height: clamp(62px, 11.1vh, 101px); }
+
+      .home-body.selection .graph-wrap { top: 7.9vh; left: 41px; width: min(420px, 46vh); }
+      .home-body.selection .graph-box { width: min(412px, 45.3vh); height: min(412px, 45.3vh); }
+      .home-body.selection.showing-chart .graph-wrap { top: 15.7vh; left: 46px; width: min(383px, 42.1vh); }
+      .home-body.selection .graph-box.small { width: min(383px, 42.1vh); height: min(253px, 27.8vh); }
+      .home-body.selection .graph-box.small + .query-options { margin-top: 12vh; }
+      .query-options { gap: min(26px, 2.85vh); margin-top: 2.3vh; }
+      .query-options .option-button { width: min(311px, 34.2vh); min-height: clamp(60px, 11.1vh, 101px); }
+      .llm-panel { top: 16.9vh; min-height: 0; height: calc(83.1vh - 51px); }
+      .graph-trigger { bottom: 42.8%; }
+
+      #portfolio-view > .view-title { margin-top: 9.2vh; font-size: min(36px, 4vh); }
+      .portfolio-top { height: calc(min(346px, 38vh) + 49px); }
+      .portfolio-graph { top: 0; left: calc(50% - 38.8vh); width: min(524px, 57.6vh); height: min(346px, 38vh); }
+      .range-stack { top: 6.6vh; left: calc(50% - 57.6vh); gap: 1vh; }
+      .range-option { font-size: min(28px, 3.08vh); }
+      th { padding: 4px 10px; font-size: min(28px, 2.6vh); }
+      td { padding: 1.4vh 10px; font-size: min(28px, 2.3vh); }
+      input.row-check { width: min(28px, 3vh); height: min(28px, 3vh); }
+      input.row-check::after { width: min(8px, .9vh); height: min(15px, 1.6vh); }
+
+      #stock-view > div:first-child { top: 9.1vh; }
+      .stock-layout { top: 17.15vh; left: 9.7vh; grid-template-columns: minmax(0, min(524px, 57.6vh)) minmax(0, 1fr); gap: 2.65vh; }
+      .stock-left { gap: 4.1vh; }
+      .stock-graph { width: 100%; height: min(346px, 34vh); }
+      .stock-stats { width: 100%; min-height: min(347px, 34vh); font-size: min(24px, 2.65vh); }
+      .stock-research { height: calc(82.85vh - 49px); min-height: 0; }
     }
   </style>
 </head>
 <body>
   <div class="shell">
     <aside>
-      <h1 class="brand-title">Portfolio</h1>
-      <div class="brand-caption">Personal workspace</div>
-      <div class="last-refreshed" id="last-refreshed">Last Refreshed: 10 min ago</div>
-      <div class="control-row">
-        <button class="chip" onclick="toast('Edit stock coming soon')">Edit stock</button>
-        <button class="chip">View: Current Value</button>
+      <div class="sidebar-controls">
+        <button class="chip" onclick="openStockEditor()">Edit stock</button>
+      <select class="chip" id="sidebar-view" aria-label="Holding value display" onchange="setViewMode(this.value)">
+          <option value="current-value">View: Current Value</option>
+          <option value="total-change">View: Total Change (%)</option>
+          <option value="today-change">View: Today Change (%)</option>
+          <option value="total-gain">View: Gain/Loss ($)</option>
+        </select>
       </div>
-      <div class="order-label">Order: Buy date (ascending)</div>
+      <button class="brand-title" onclick="showPortfolio()">Portfolio</button>
+      <div class="brand-caption">Personal workspace</div>
+      <div class="last-refreshed" id="last-refreshed" aria-live="polite" title="No successful quote refresh yet">Last Refreshed: —</div>
       <div class="holding-list" id="sidebar-holdings"><div class="loading">Loading holdings…</div></div>
-      <div class="side-foot"><strong>RESEARCH DEMO</strong>Prices from the cached adjusted-close panel.<br>Signals are informational, not advice.</div>
+      <div class="side-foot"><img class="brand-wordmark" src="/portfolio/assets/magma-wordmark.png" alt="Magma"></div>
+      <select class="order-label" id="holding-sort" aria-label="Order holdings" onchange="setHoldingSort(this.value)">
+        <option value="buy-date">Order: Buy date ↑</option>
+        <option value="name">Order: Name A–Z</option>
+        <option value="total-value">Order: Total value ↓</option>
+        <option value="total-return">Order: Total return ↓</option>
+        <option value="today-change">Order: Today change ↓</option>
+      </select>
     </aside>
     <main>
+      <a class="home-link" href="/portfolio" aria-label="Back to portfolio home">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 22.4 24 3l21 19.4h-5v21H27V30h-6v13.4H8v-21H3z"/><path d="M20 43h8v-9h-8z" fill="#0f0101"/></svg>
+      </a>
       <div class="main-inner">
+        <button class="kpi-card" onclick="showPortfolio()" aria-label="Open portfolio details"><span class="kpi-label">Portfolio Value: <strong id="home-value">—</strong></span><span class="kpi-return">Today’s Return: <span id="home-day">—</span></span></button>
         <section id="home-view">
-          <div class="kpi-card"><strong id="home-value">—</strong> Today’s Return: <span id="home-day">—</span></div>
-          <div class="graph-box" id="home-graph">Market graph placeholder</div>
-          <div class="action-grid">
+          <div class="home-body" id="home-body">
+            <div class="graph-wrap" id="graph-wrap">
+              <div class="graph-box" id="home-graph"><img class="graph-art" src="/portfolio/assets/magma-emblem.png" alt="Magma portfolio emblem"></div>
+              <div class="query-options hidden" id="query-options">
+                <button class="option-button" aria-pressed="false" onclick="selectOption(this)">option1</button>
+                <button class="option-button" aria-pressed="false" onclick="selectOption(this)">option2</button>
+                <button class="option-button" aria-pressed="false" onclick="selectOption(this)">option3</button>
+              </div>
+            </div>
+            <div class="llm-panel hidden" id="llm-panel">
+              <div class="llm-tab" id="llm-tab">Recommend a stock buy</div>
+              <p>Sample LLM text. Formats will vary. Sometimes, might have bullet points like this:</p>
+              <ol>
+                <li>Stock number 1</li>
+                <li>Stock number 2</li>
+                <li>Stock number 3</li>
+              </ol>
+              <p>The questions will be answered according to the code. Note how much space there is to answer questions, which allow for multiturn conversations.</p>
+              <button class="graph-trigger hidden" id="graph-trigger" onclick="showGraph()">Show a graph of stock 1</button>
+            </div>
+          </div>
+          <div class="action-grid" id="action-grid">
             <button class="action-button" onclick="selectQuery('buy')">Recommend a stock buy</button>
             <button class="action-button" onclick="selectQuery('sell')">Recommend a stock sell</button>
             <button class="action-button" onclick="selectQuery('market')">Give a market analysis</button>
-          </div>
-          <div class="query-options hidden" id="query-options">
-            <button class="option-button" onclick="toast('Option 1 selected')">option1</button>
-            <button class="option-button" onclick="toast('Option 2 selected')">option2</button>
-            <button class="option-button" onclick="toast('Option 3 selected')">option3</button>
-          </div>
-          <button class="graph-trigger hidden" id="graph-trigger" onclick="toast('Showing graph for stock 1')">Show a graph of stock 1</button>
-          <div class="llm-panel hidden" id="llm-panel">
-            <h3>Assistant response</h3>
-            <p>Sample LLM text. Formats will vary. Sometimes, might have bullet points like this:</p>
-            <ol>
-              <li>Stock number 1</li>
-              <li>Stock number 2</li>
-              <li>Stock number 3</li>
-            </ol>
-            <p>The questions will be answered according to the code. Note how much space there is to answer questions, which allow for multiturn conversations.</p>
           </div>
         </section>
 
         <section id="portfolio-view" class="hidden">
           <h1 class="view-title">Kevin’s Portfolio</h1>
-          <div class="range-row">
-            <button class="range-button active">Today</button>
-            <button class="range-button">1w</button>
-            <button class="range-button">3m</button>
-            <button class="range-button">YTD</button>
-            <button class="range-button">5y</button>
+          <div class="portfolio-top">
+            <div class="range-stack" id="range-stack">
+              <button class="range-option active" onclick="setRange(this)"><span class="range-radio"></span>Today</button>
+              <button class="range-option" onclick="setRange(this)"><span class="range-radio"></span>1w</button>
+              <button class="range-option" onclick="setRange(this)"><span class="range-radio"></span>3m</button>
+              <button class="range-option" onclick="setRange(this)"><span class="range-radio"></span>YTD</button>
+              <button class="range-option" onclick="setRange(this)"><span class="range-radio"></span>5y</button>
+            </div>
+            <img class="portfolio-graph" src="/portfolio/assets/portfolio-history.png" alt="Portfolio value history chart">
           </div>
+          <label class="table-view">
+            <span class="sr-only">Holding value display</span>
+            <select class="chip" id="portfolio-view-mode" aria-label="Holding value display" onchange="setViewMode(this.value)">
+              <option value="current-value">View: Current Value</option>
+              <option value="total-change">View: Total Change (%)</option>
+              <option value="today-change">View: Today Change (%)</option>
+              <option value="total-gain">View: Gain/Loss ($)</option>
+            </select>
+          </label>
           <div class="table-wrap">
-            <table>
-              <thead><tr><th>Stock Name</th><th>Shares</th><th>Date Bought</th><th>P/E Ratio</th><th>Implied Volatility (30d)</th><th>Diversity</th><th>Sector</th></tr></thead>
+            <table class="portfolio-table">
+              <thead><tr><th><input class="row-check" id="select-all-holdings" type="checkbox" aria-label="Select or deselect all holdings" onchange="toggleAllHoldings(this.checked)"></th><th>Stock Name</th><th>Shares</th><th>Date Bought</th><th>P/E Ratio</th><th>30d Realized Volatility</th><th>Diversity</th><th>Sector</th></tr></thead>
               <tbody id="portfolio-table-body">
-                <tr><td colspan="7" class="loading">Loading portfolio…</td></tr>
+                <tr><td colspan="8" class="loading">Loading portfolio…</td></tr>
               </tbody>
             </table>
           </div>
         </section>
 
         <section id="stock-view" class="hidden">
-          <div style="display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:12px">
-            <div>
-              <div style="color:var(--red);text-transform:uppercase;font-size:9px;letter-spacing:.14em;font-weight:700">Stock research</div>
-              <h1 class="view-title" id="stock-long-name">Stock</h1>
-            </div>
-            <button class="chip" onclick="addCurrentToPortfolio()">＋ Add to simulated holdings</button>
+          <div style="text-align:center;margin-bottom:12px">
+            <div style="color:var(--red);text-transform:uppercase;font-size:9px;letter-spacing:.14em;font-weight:700">Stock research</div>
+            <h1 class="view-title" id="stock-long-name">Stock</h1>
           </div>
           <div class="stock-layout">
-            <div class="stock-card">
-              <div class="stock-heading">
-                <div>
-                  <div style="color:var(--red);text-transform:uppercase;font-size:9px;letter-spacing:.14em;font-weight:700" id="stock-ticker">—</div>
-                  <h2 id="stock-company">—</h2>
+            <div class="stock-left">
+              <div class="stock-graph" id="price-chart"><img class="graph-art" src="/portfolio/assets/stock-history.png" alt="Stock price history chart"></div>
+              <div class="stock-stats" id="stock-stats">
+                <div>Statistics for <span id="stock-stats-name">Stock</span>:</div>
+                <div class="stock-stat-grid">
+                  <div class="stock-stat"><span>Price</span><strong id="stat-price">—</strong></div>
+                  <div class="stock-stat"><span>P/E ratio</span><strong id="stat-pe">Not in cache</strong></div>
+                  <div class="stock-stat"><span>Today’s change</span><strong id="stat-day">—</strong></div>
+                  <div class="stock-stat"><span>21-day change</span><strong id="stat-month">—</strong></div>
+                  <div class="stock-stat"><span>30-day realized volatility</span><strong id="stat-volatility">—</strong></div>
+                  <div class="stock-stat"><span>52-week price range</span><strong id="stat-range">—</strong></div>
+                  <div class="stock-stat"><span>Latest annual revenue</span><strong id="stat-revenue">—</strong></div>
+                  <div class="stock-stat"><span>Latest annual net income</span><strong id="stat-net-income">—</strong></div>
                 </div>
-                <div class="stock-price"><span id="stock-price">—</span><small id="stock-change">—</small></div>
-              </div>
-              <div class="chart-box" id="price-chart"><div class="loading">Loading price history…</div></div>
-              <div class="range-row">
-                <button class="range-button" onclick="loadStockHistory(63,this)">3M</button>
-                <button class="range-button active" onclick="loadStockHistory(126,this)">6M</button>
-                <button class="range-button" onclick="loadStockHistory(252,this)">1Y</button>
-                <button class="range-button" onclick="loadStockHistory(504,this)">2Y</button>
-              </div>
-              <div class="metric-grid">
-                <div class="metric"><span>1-day move</span><strong id="stock-day">—</strong></div>
-                <div class="metric"><span>21-day move</span><strong id="stock-month">—</strong></div>
+                <p class="stats-note" id="stats-note">P/E is unavailable because cached fundamentals are not provided.</p>
               </div>
             </div>
             <div class="stock-research">
               <div style="color:var(--red);text-transform:uppercase;font-size:9px;letter-spacing:.14em;font-weight:700">Network research</div>
               <h2 style="margin:3px 0 7px;font-size:15px">What the model sees</h2>
-              <div class="research-copy" id="stock-explanation">Loading research context…</div>
+              <div class="research-copy">
+                <p id="stock-explanation">Sample LLM text. Formats will vary. Sometimes, might have bullet points like this:</p>
+                <ol><li>Data insight 1</li><li>Data insight 2</li><li>Data insight 3</li></ol>
+                <p>This will be generated according to the code. This is not an interactive LLM page, that is left for the main page.</p>
+              </div>
               <div class="metric-grid">
                 <div class="metric"><span>PageRank percentile</span><strong id="stock-rank">—</strong></div>
                 <div class="metric"><span>Lead strength</span><strong id="stock-lead">—</strong></div>
@@ -212,6 +511,47 @@
       </div>
     </main>
   </div>
+  <dialog class="stock-dialog" id="stock-editor" aria-labelledby="stock-editor-title">
+    <div class="stock-dialog-inner">
+      <div class="stock-dialog-header">
+        <h2 id="stock-editor-title">Edit stock</h2>
+        <button class="chip" type="button" aria-label="Close stock editor" onclick="closeStockEditor()">Close</button>
+      </div>
+      <div class="editor-list" id="editor-holdings" aria-label="Current holdings"></div>
+      <form class="editor-form" id="stock-editor-form" onsubmit="saveStockEditor(event)">
+        <h3 id="stock-editor-mode">Add a holding</h3>
+        <div class="editor-mode" role="group" aria-label="How to enter this holding">
+          <button class="active" type="button" id="editor-mode-shares" aria-pressed="true" onclick="setEditorInputMode('shares')">Shares</button>
+          <button type="button" id="editor-mode-amount" aria-pressed="false" onclick="setEditorInputMode('amount')">Total amount ($)</button>
+        </div>
+        <div class="editor-fields">
+          <label class="editor-field">Ticker
+            <input id="editor-ticker" name="ticker" type="text" maxlength="12" autocomplete="off" placeholder="AAPL" list="ticker-suggestions" required>
+          </label>
+          <label class="editor-field" id="editor-shares-field">Shares
+            <input id="editor-shares" name="shares" type="number" min="0.01" step="any" placeholder="1" required>
+          </label>
+          <label class="editor-field hidden" id="editor-amount-field">Total amount ($)
+            <input id="editor-amount" name="amount" type="number" min="0.01" step="0.01" placeholder="1000.00" inputmode="decimal">
+          </label>
+          <label class="editor-field">Average cost
+            <input id="editor-cost" name="cost" type="number" min="0" step="0.01" placeholder="0.00" required>
+          </label>
+          <label class="editor-field">Buy date
+            <input id="editor-buy-date" name="buyDate" type="date">
+          </label>
+        </div>
+        <datalist id="ticker-suggestions"></datalist>
+        <p class="editor-hint" id="editor-hint">Enter the share count and the average cost per share.</p>
+        <p class="editor-message" id="editor-message" role="status"></p>
+        <div class="editor-actions">
+          <button class="chip danger hidden" type="button" id="editor-remove" onclick="removeEditingHolding()">Remove stock</button>
+          <button class="chip" type="button" onclick="startNewHolding()">New stock</button>
+          <button class="chip primary" type="submit" id="editor-submit">Add to portfolio</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
   <div class="toast" id="toast"></div>
   <script>
     const DEFAULT_WATCH = ["AAPL", "NVDA", "MSFT", "AMZN", "GOOGL", "META", "TSLA", "AVGO"];
@@ -226,43 +566,201 @@
     let quotes = {};
     let watchlist = JSON.parse(localStorage.getItem("magma-watchlist") || "null") || DEFAULT_WATCH;
     let holdings = JSON.parse(localStorage.getItem("magma-holdings") || "null") || SAMPLE_HOLDINGS;
+    let holdingSort = localStorage.getItem("magma-holding-sort") || "buy-date";
+    let holdingView = localStorage.getItem("magma-holding-view") || "current-value";
+    let selectedTickers = new Set(JSON.parse(localStorage.getItem("magma-selected-holdings") || "null") || holdings.map(holding => holding.ticker));
     let currentTicker = "";
+    let currentFundamentals = null;
+    let editingTicker = null;
+    let editorInputMode = "shares";
+    let lastRefreshedAt = null;
+    let lastMarketDataAsOf = null;
     let leaderboard = null;
 
     const money = value => Number.isFinite(value) ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(value) : "—";
-    const pct = value => Number.isFinite(value) ? `${value >= 0 ? "+" : ""}${(value * 100).toFixed(2)}%` : "—";
+    const compactMoney = value => Number.isFinite(value) ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 1 }).format(value) : "—";
+    const pct = value => Number.isFinite(value) ? `${(value * 100).toFixed(2)}%` : "—";
     const signedClass = value => Number(value) >= 0 ? "positive" : "negative";
+    const escapeHtml = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+    const holdingValue = holding => (quotes[holding.ticker]?.close || 0) * Number(holding.shares || 0);
+    const holdingReturn = holding => {
+      const quote = quotes[holding.ticker];
+      return quote && Number(holding.cost) > 0 ? quote.close / holding.cost - 1 : null;
+    };
+    function sortedHoldings() {
+      const rows = [...holdings];
+      rows.sort((a, b) => {
+        let difference = 0;
+        if (holdingSort === "name") difference = a.ticker.localeCompare(b.ticker);
+        else if (holdingSort === "total-value") difference = holdingValue(b) - holdingValue(a);
+        else if (holdingSort === "total-return") {
+          const valueA = holdingReturn(a), valueB = holdingReturn(b);
+          difference = valueA == null ? (valueB == null ? 0 : 1) : valueB == null ? -1 : valueB - valueA;
+        } else if (holdingSort === "today-change") {
+          const valueA = quotes[a.ticker]?.change_1d, valueB = quotes[b.ticker]?.change_1d;
+          difference = valueA == null ? (valueB == null ? 0 : 1) : valueB == null ? -1 : valueB - valueA;
+        }
+        else {
+          const dateA = Date.parse(a.buyDate || a.dateBought || a.purchaseDate || "");
+          const dateB = Date.parse(b.buyDate || b.dateBought || b.purchaseDate || "");
+          difference = !Number.isFinite(dateA) ? (Number.isFinite(dateB) ? 1 : 0) : !Number.isFinite(dateB) ? -1 : dateA - dateB;
+        }
+        return Number.isFinite(difference) && difference !== 0 ? difference : a.ticker.localeCompare(b.ticker);
+      });
+      return rows;
+    }
+    function setHoldingSort(value) {
+      holdingSort = value;
+      localStorage.setItem("magma-holding-sort", value);
+      renderSidebarHoldings();
+    }
+    function setViewMode(value) {
+      holdingView = value;
+      localStorage.setItem("magma-holding-view", value);
+      document.getElementById("sidebar-view").value = value;
+      document.getElementById("portfolio-view-mode").value = value;
+      renderSidebarHoldings();
+    }
+    function persistSelection() {
+      localStorage.setItem("magma-selected-holdings", JSON.stringify([...selectedTickers]));
+    }
+    function updateSelectAll() {
+      const selectAll = document.getElementById("select-all-holdings");
+      if (!selectAll) return;
+      const count = holdings.filter(holding => selectedTickers.has(holding.ticker)).length;
+      selectAll.checked = holdings.length > 0 && count === holdings.length;
+      selectAll.indeterminate = count > 0 && count < holdings.length;
+      selectAll.disabled = holdings.length === 0;
+    }
+    function toggleAllHoldings(checked) {
+      selectedTickers = new Set(checked ? holdings.map(holding => holding.ticker) : []);
+      document.querySelectorAll(".holding-selection").forEach(input => { input.checked = checked; });
+      persistSelection();
+      updateSelectAll();
+    }
+    function updateStockStats(quote, prices = [], fundamentals = currentFundamentals) {
+      const setValue = (id, value) => { const element = document.getElementById(id); if (element) element.textContent = value; };
+      setValue("stat-price", quote ? money(quote.close) : "—");
+      setValue("stat-pe", Number.isFinite(quote?.pe_ratio) ? quote.pe_ratio.toFixed(2) : "Not available");
+      setValue("stat-day", quote?.change_1d == null ? "—" : pct(quote.change_1d));
+      setValue("stat-month", quote?.change_21d == null ? "—" : pct(quote.change_21d));
+      setValue("stat-volatility", Number.isFinite(quote?.realized_vol_30d) ? `${pct(quote.realized_vol_30d)} annualized` : "Not enough data");
+      setValue("stat-range", Number.isFinite(quote?.low_52w) && Number.isFinite(quote?.high_52w) ? `${money(quote.low_52w)} – ${money(quote.high_52w)}` : "Not enough data");
+      setValue("stat-revenue", fundamentals?.available ? compactMoney(fundamentals.revenue) : "Not available");
+      setValue("stat-net-income", fundamentals?.available ? compactMoney(fundamentals.net_income) : "Not available");
+      const period = fundamentals?.available ? `SEC annual filing for ${fundamentals.period_end || "the latest period"}${fundamentals.filed ? `, filed ${fundamentals.filed}` : ""}. ` : "Annual SEC data unavailable. ";
+      setValue("stats-note", `${period}P/E is not present in the cached fundamentals. Volatility is annualized from adjusted daily prices${quote?.as_of ? ` through ${quote.as_of}` : ""}.`);
+      const day = document.getElementById("stat-day");
+      const month = document.getElementById("stat-month");
+      if (day) day.className = quote?.change_1d == null ? "" : signedClass(quote.change_1d);
+      if (month) month.className = quote?.change_21d == null ? "" : signedClass(quote.change_21d);
+      if (prices.length) {
+        const closes = prices.map(point => point.close).filter(Number.isFinite);
+        const changes = closes.slice(-31).slice(1).map((close, index) => close / closes.slice(-31)[index] - 1).filter(Number.isFinite);
+        if (changes.length > 1) {
+          const mean = changes.reduce((sum, value) => sum + value, 0) / changes.length;
+          const variance = changes.reduce((sum, value) => sum + (value - mean) ** 2, 0) / (changes.length - 1);
+          setValue("stat-volatility", `${pct(Math.sqrt(variance * 252))} annualized`);
+        }
+      }
+    }
     async function getJSON(url) {
       const response = await fetch(url);
       if (!response.ok) { const body = await response.json().catch(() => ({})); throw new Error(body.detail || `Request failed (${response.status})`); }
       return response.json();
     }
+    function markQuotesRefreshed(asOf) {
+      lastRefreshedAt = new Date();
+      lastMarketDataAsOf = asOf || null;
+      updateRefreshLabel();
+    }
+    function updateRefreshLabel() {
+      const label = document.getElementById("last-refreshed");
+      if (!label) return;
+      if (!lastRefreshedAt) {
+        label.textContent = "Last Refreshed: —";
+        label.title = "No successful quote refresh yet";
+        return;
+      }
+      const seconds = Math.max(0, Math.floor((Date.now() - lastRefreshedAt.getTime()) / 1000));
+      let age = "just now";
+      if (seconds >= 60 && seconds < 3600) {
+        const minutes = Math.floor(seconds / 60);
+        age = `${minutes} minute${minutes === 1 ? "" : "s"} ago`;
+      } else if (seconds >= 3600 && seconds < 86400) {
+        const hours = Math.floor(seconds / 3600);
+        age = `${hours} hour${hours === 1 ? "" : "s"} ago`;
+      } else if (seconds >= 86400) {
+        const days = Math.floor(seconds / 86400);
+        age = `${days} day${days === 1 ? "" : "s"} ago`;
+      }
+      label.textContent = `Last Refreshed: ${age}`;
+      label.title = `Fetched ${lastRefreshedAt.toLocaleString()}${lastMarketDataAsOf ? `; quote data date${lastMarketDataAsOf.includes(" to ") ? "s" : ""}: ${lastMarketDataAsOf}` : "; market data date unavailable"}`;
+    }
     async function loadQuotes() {
       const tickers = [...new Set([...holdings.map(h => h.ticker)])];
+      if (!tickers.length) {
+        quotes = {};
+        renderSidebarHoldings(); updateTotals(); renderPortfolioTable();
+        return;
+      }
       try {
         const data = await getJSON(`/api/market/quotes?tickers=${encodeURIComponent(tickers.join(","))}`);
         quotes = Object.fromEntries(data.quotes.map(item => [item.ticker, item]));
+        const quoteDates = data.quotes.map(item => item.as_of).filter(Boolean).sort();
+        const dateRange = quoteDates.length ? quoteDates[0] === quoteDates.at(-1) ? quoteDates[0] : `${quoteDates[0]} to ${quoteDates.at(-1)}` : data.as_of;
+        markQuotesRefreshed(dateRange);
         renderSidebarHoldings(); updateTotals();
         renderPortfolioTable();
       } catch (error) { toast(error.message); }
     }
     function renderSidebarHoldings() {
       const root = document.getElementById("sidebar-holdings");
-      root.innerHTML = holdings.map(h => {
+      document.getElementById("holding-sort").value = holdingSort;
+      document.getElementById("sidebar-view").value = holdingView;
+      document.getElementById("portfolio-view-mode").value = holdingView;
+      root.innerHTML = sortedHoldings().map(h => {
         const q = quotes[h.ticker];
         const val = q ? q.close * h.shares : NaN;
-        const change = q ? q.change_1d : null;
-        return `<div class="holding-row">
+        const today = q ? q.change_1d : null;
+        const total = holdingReturn(h);
+        let highlight = today;
+        let shownValue = money(val);
+        let lowerLabel = "Total Pct";
+        let lowerValue = total != null ? pct(total) : "—";
+        if (holdingView === "total-change") {
+          highlight = total;
+          shownValue = q && h.cost ? money((q.close - h.cost) * h.shares) : "—";
+          lowerLabel = "Today Pct";
+          lowerValue = today != null ? pct(today) : "—";
+        } else if (holdingView === "today-change") {
+          shownValue = q && today != null ? money(q.close * h.shares * today) : "—";
+        } else if (holdingView === "total-gain") {
+          highlight = q && h.cost ? (q.close - h.cost) * h.shares : null;
+          shownValue = money(val);
+        }
+        return `<div class="holding-row" role="button" tabindex="0" data-ticker="${escapeHtml(h.ticker)}" aria-label="Open ${escapeHtml(h.ticker)} stock details">
           <div>
-            <div class="holding-ticker">${h.ticker}</div>
-            <div class="holding-sub">${names[h.ticker] || h.ticker}</div>
+            <div class="holding-ticker">${escapeHtml(h.ticker)}</div>
+            <div class="holding-sub"><span>${lowerLabel}</span><span class="holding-total ${lowerValue !== "—" ? signedClass(holdingView === "total-change" ? today : total) : "muted"}">${lowerValue}</span></div>
           </div>
           <div>
-            <div class="holding-val">${money(val)}</div>
-            <div class="holding-pct ${change != null ? signedClass(change) : "muted"}">${change != null ? pct(change) : "—"}${q ? ` · ${pct(q.change_1d ? q.change_1d : 0)}` : ""}</div>
+            <div class="holding-pct ${holdingView === "total-gain" ? "money-view" : ""} ${highlight != null ? signedClass(highlight) : "muted"}">${highlight == null ? "—" : holdingView === "total-gain" ? money(highlight) : pct(highlight)}</div>
+            <div class="holding-val">${shownValue}</div>
           </div>
         </div>`;
       }).join("") || `<div class="loading">No positions yet.</div>`;
+      root.onclick = event => {
+        const row = event.target.closest("[data-ticker]");
+        if (row) openStock(row.dataset.ticker);
+      };
+      root.onkeydown = event => {
+        const row = event.target.closest("[data-ticker]");
+        if (row && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          openStock(row.dataset.ticker);
+        }
+      };
     }
     function updateTotals() {
       const value = holdings.reduce((sum, h) => sum + (quotes[h.ticker]?.close || 0) * h.shares, 0);
@@ -279,6 +777,197 @@
     function toast(message) {
       const node = document.getElementById("toast"); node.textContent = message; node.style.display = "block";
       setTimeout(() => node.style.display = "none", 2600);
+    }
+    async function loadTickerUniverse() {
+      const list = document.getElementById("ticker-suggestions");
+      if (!list || list.options.length) return;
+      try {
+        const data = await getJSON("/api/market/universe");
+        const tickers = Array.isArray(data.tickers) ? data.tickers : [];
+        list.innerHTML = tickers.map(ticker => {
+          const company = names[ticker];
+          return `<option value="${escapeHtml(ticker)}"${company ? ` label="${escapeHtml(company)}"` : ""}></option>`;
+        }).join("");
+      } catch (error) {
+        // Suggestions are optional; quote lookup still validates the ticker on save.
+      }
+    }
+    function setEditorInputMode(mode) {
+      const next = mode === "amount" ? "amount" : "shares";
+      const previous = editorInputMode;
+      const sharesInput = document.getElementById("editor-shares");
+      const amountInput = document.getElementById("editor-amount");
+      const costInput = document.getElementById("editor-cost");
+      if (next !== previous) {
+        const shares = Number(sharesInput.value);
+        const amount = Number(amountInput.value);
+        const cost = Number(costInput.value);
+        if (next === "amount" && Number.isFinite(shares) && shares > 0 && Number.isFinite(cost) && cost > 0) {
+          amountInput.value = (shares * cost).toFixed(2);
+        } else if (next === "shares" && Number.isFinite(amount) && amount > 0 && Number.isFinite(cost) && cost > 0) {
+          sharesInput.value = String(Number((amount / cost).toFixed(6)));
+        }
+      }
+      editorInputMode = next;
+      const isAmount = next === "amount";
+      document.getElementById("editor-shares-field").classList.toggle("hidden", isAmount);
+      document.getElementById("editor-amount-field").classList.toggle("hidden", !isAmount);
+      sharesInput.required = !isAmount;
+      amountInput.required = isAmount;
+      costInput.required = !isAmount;
+      const sharesButton = document.getElementById("editor-mode-shares");
+      const amountButton = document.getElementById("editor-mode-amount");
+      sharesButton.classList.toggle("active", !isAmount);
+      amountButton.classList.toggle("active", isAmount);
+      sharesButton.setAttribute("aria-pressed", String(!isAmount));
+      amountButton.setAttribute("aria-pressed", String(isAmount));
+      document.getElementById("editor-hint").textContent = isAmount
+        ? "Enter the total money invested. Leave average cost blank to use the latest cached price."
+        : "Enter the share count and the average cost per share.";
+    }
+    function openStockEditor() {
+      const dialog = document.getElementById("stock-editor");
+      renderEditorHoldings();
+      startNewHolding();
+      loadTickerUniverse();
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else dialog.setAttribute("open", "");
+    }
+    function closeStockEditor() {
+      const dialog = document.getElementById("stock-editor");
+      if (typeof dialog.close === "function") dialog.close();
+      else dialog.removeAttribute("open");
+    }
+    function renderEditorHoldings() {
+      const root = document.getElementById("editor-holdings");
+      root.innerHTML = holdings.length ? holdings.map(holding => `<button class="editor-holding" type="button" data-editor-ticker="${escapeHtml(holding.ticker)}" aria-current="${holding.ticker === editingTicker}"><strong>${escapeHtml(holding.ticker)}</strong><span>${Number(holding.shares).toFixed(2)} shares</span><span>Edit</span></button>`).join("") : `<div class="editor-empty">No holdings yet. Add a stock below.</div>`;
+      root.onclick = event => {
+        const button = event.target.closest("[data-editor-ticker]");
+        if (button) startEditingHolding(button.dataset.editorTicker);
+      };
+    }
+    function startNewHolding() {
+      editingTicker = null;
+      document.getElementById("stock-editor-form").reset();
+      setEditorInputMode("shares");
+      document.getElementById("editor-ticker").readOnly = false;
+      document.getElementById("stock-editor-mode").textContent = "Add a holding";
+      document.getElementById("editor-submit").textContent = "Add to portfolio";
+      document.getElementById("editor-remove").classList.add("hidden");
+      document.getElementById("editor-message").textContent = "";
+      renderEditorHoldings();
+    }
+    function startEditingHolding(ticker) {
+      const holding = holdings.find(item => item.ticker === ticker);
+      if (!holding) return;
+      editingTicker = ticker;
+      setEditorInputMode("shares");
+      document.getElementById("editor-ticker").value = ticker;
+      document.getElementById("editor-ticker").readOnly = true;
+      document.getElementById("editor-shares").value = holding.shares;
+      document.getElementById("editor-cost").value = holding.cost;
+      const date = holding.buyDate || holding.dateBought || holding.purchaseDate || "";
+      document.getElementById("editor-buy-date").value = /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : "";
+      document.getElementById("stock-editor-mode").textContent = `Edit ${ticker}`;
+      document.getElementById("editor-submit").textContent = "Save changes";
+      document.getElementById("editor-remove").classList.remove("hidden");
+      document.getElementById("editor-message").textContent = "";
+      renderEditorHoldings();
+    }
+    async function saveStockEditor(event) {
+      event.preventDefault();
+      const message = document.getElementById("editor-message");
+      const submit = document.getElementById("editor-submit");
+      const ticker = document.getElementById("editor-ticker").value.trim().toUpperCase();
+      const buyDate = document.getElementById("editor-buy-date").value;
+      const sharesInput = document.getElementById("editor-shares");
+      const amountInput = document.getElementById("editor-amount");
+      const costInput = document.getElementById("editor-cost");
+      const sharesValue = Number(sharesInput.value);
+      const amountValue = Number(amountInput.value);
+      const enteredCost = costInput.value.trim();
+      const costValue = enteredCost === "" ? null : Number(enteredCost);
+      if (!ticker) {
+        message.textContent = "Enter a ticker symbol.";
+        return;
+      }
+      if (costValue !== null && (!Number.isFinite(costValue) || costValue < 0)) {
+        message.textContent = "Enter a valid average cost, or leave it blank to use the latest price.";
+        return;
+      }
+      if (editorInputMode === "amount") {
+        if (!Number.isFinite(amountValue) || amountValue <= 0) {
+          message.textContent = "Enter a positive total amount invested.";
+          return;
+        }
+        if (costValue === 0) {
+          message.textContent = "Average cost must be greater than zero to convert an amount into shares.";
+          return;
+        }
+      } else if (!Number.isFinite(sharesValue) || sharesValue <= 0 || costValue === null) {
+        message.textContent = "Enter a ticker, positive share count, and valid average cost.";
+        return;
+      }
+      submit.disabled = true;
+      message.textContent = "";
+      try {
+        if (!editingTicker && holdings.some(item => item.ticker === ticker)) {
+          throw new Error(`${ticker} is already held. Select it above to edit it.`);
+        }
+        const needsQuote = !editingTicker || (editorInputMode === "amount" && costValue === null);
+        if (needsQuote) {
+          const quoteData = await getJSON(`/api/market/quotes?tickers=${encodeURIComponent(ticker)}`);
+          const quote = quoteData.quotes[0];
+          if (!quote) throw new Error(`No cached market data is available for ${ticker}.`);
+          quotes[ticker] = quote;
+          markQuotesRefreshed(quoteData.as_of || quote.as_of);
+        }
+        const cost = editorInputMode === "amount" && costValue === null ? quotes[ticker]?.close : costValue;
+        if (!Number.isFinite(cost) || cost < 0) throw new Error(`No cached price is available for ${ticker}.`);
+        if (editorInputMode === "amount" && cost <= 0) throw new Error("A positive price is required to convert the total amount into shares.");
+        const shares = editorInputMode === "amount" ? Number((amountValue / cost).toFixed(6)) : sharesValue;
+        if (!Number.isFinite(shares) || shares <= 0) throw new Error("That amount is too small to create a holding.");
+        if (editingTicker) {
+          const holding = holdings.find(item => item.ticker === editingTicker);
+          if (!holding) throw new Error("That holding no longer exists.");
+          holding.shares = shares;
+          holding.cost = cost;
+          if (buyDate) holding.buyDate = buyDate;
+          else delete holding.buyDate;
+        } else {
+          const newHolding = { ticker, shares, cost };
+          if (buyDate) newHolding.buyDate = buyDate;
+          holdings.push(newHolding);
+          selectedTickers.add(ticker);
+        }
+        persistPortfolio();
+        persistSelection();
+        renderSidebarHoldings();
+        updateTotals();
+        renderPortfolioTable();
+        renderEditorHoldings();
+        closeStockEditor();
+        toast(editingTicker ? `${ticker} updated.` : `${ticker} added to your portfolio.`);
+      } catch (error) {
+        message.textContent = error.message;
+      } finally {
+        submit.disabled = false;
+      }
+    }
+    function removeEditingHolding() {
+      if (!editingTicker) return;
+      const removedTicker = editingTicker;
+      if (!window.confirm(`Remove ${removedTicker} from your portfolio?`)) return;
+      holdings = holdings.filter(holding => holding.ticker !== removedTicker);
+      selectedTickers.delete(removedTicker);
+      persistPortfolio();
+      persistSelection();
+      renderSidebarHoldings();
+      updateTotals();
+      renderPortfolioTable();
+      editingTicker = null;
+      startNewHolding();
+      toast(`${removedTicker} removed from your portfolio.`);
     }
     function addHolding() {
       const ticker = prompt("Ticker symbol (must have a cached quote):")?.trim().toUpperCase(); if (!ticker) return;
@@ -301,95 +990,162 @@
       document.getElementById("home-view").classList.remove("hidden");
       document.getElementById("portfolio-view").classList.add("hidden");
       document.getElementById("stock-view").classList.add("hidden");
-      if (push) history.pushState({}, "", "/portfolio");
+      document.getElementById("home-body").classList.remove("selection");
+      document.getElementById("home-body").classList.remove("showing-chart");
+      document.getElementById("home-view").classList.remove("selection-state");
+      document.getElementById("action-grid").classList.remove("hidden");
+      document.getElementById("query-options").classList.add("hidden");
+      document.getElementById("llm-panel").classList.add("hidden");
+      document.getElementById("graph-trigger").classList.add("hidden");
+      document.getElementById("home-graph").classList.remove("small");
+      document.querySelector("#home-graph img").src = "/portfolio/assets/magma-emblem.png";
+      document.querySelector("#llm-panel .graph-response")?.remove();
+      if (push) history.pushState({ view: "home" }, "", "/portfolio");
     }
     function showPortfolio(push = true) {
       document.getElementById("home-view").classList.add("hidden");
       document.getElementById("portfolio-view").classList.remove("hidden");
       document.getElementById("stock-view").classList.add("hidden");
-      if (push) history.pushState({}, "", "/portfolio");
+      if (push) history.pushState({ view: "portfolio" }, "", "/portfolio");
     }
     function openStock(ticker, push = true) {
       currentTicker = ticker;
+      currentFundamentals = null;
       document.getElementById("home-view").classList.add("hidden");
       document.getElementById("portfolio-view").classList.add("hidden");
       document.getElementById("stock-view").classList.remove("hidden");
-      if (push) history.pushState({}, "", `/portfolio/stock/${encodeURIComponent(ticker)}`);
+      if (push) history.pushState({ view: "stock", ticker }, "", `/portfolio/stock/${encodeURIComponent(ticker)}`);
       loadStock(ticker);
     }
     function selectQuery(type) {
+      const graph = document.getElementById("home-graph");
+      graph.classList.remove("small");
+      graph.querySelector("img").src = "/portfolio/assets/magma-emblem.png";
+      document.getElementById("home-body").classList.remove("showing-chart");
+      document.querySelector("#llm-panel .graph-response")?.remove();
       document.getElementById("query-options").classList.remove("hidden");
-      document.getElementById("graph-trigger").classList.remove("hidden");
       document.getElementById("llm-panel").classList.remove("hidden");
-      if (type === "buy") {
-        document.getElementById("llm-panel").querySelector("p").textContent = "Recommend a stock buy: here are suggested candidates based on the research backend.";
-      } else if (type === "sell") {
-        document.getElementById("llm-panel").querySelector("p").textContent = "Recommend a stock sell: review positions with weak momentum or high risk.";
-      } else {
-        document.getElementById("llm-panel").querySelector("p").textContent = "Give a market analysis: broad market context and sector rotation.";
-      }
+      document.getElementById("graph-trigger").classList.remove("hidden");
+      document.getElementById("home-body").classList.add("selection");
+      document.getElementById("home-view").classList.add("selection-state");
+      document.getElementById("action-grid").classList.add("hidden");
+      const tab = document.getElementById("llm-tab");
+      if (type === "buy") { tab.textContent = "Recommend a stock buy"; document.getElementById("llm-panel").querySelector("p").textContent = "Recommend a stock buy: here are suggested candidates based on the research backend."; }
+      else if (type === "sell") { tab.textContent = "Recommend a stock sell"; document.getElementById("llm-panel").querySelector("p").textContent = "Recommend a stock sell: review positions with weak momentum or high risk."; }
+      else { tab.textContent = "Give a market analysis"; document.getElementById("llm-panel").querySelector("p").textContent = "Give a market analysis: broad market context and sector rotation."; }
+    }
+    function selectOption(button) {
+      document.querySelectorAll(".option-button").forEach(option => {
+        const selected = option === button;
+        option.setAttribute("aria-pressed", String(selected));
+        option.classList.toggle("selected", selected);
+      });
+      toast(`${button.textContent} selected`);
+    }
+    function showGraph() {
+      const graph = document.getElementById("home-graph");
+      graph.classList.add("small");
+      graph.querySelector("img").src = "/portfolio/assets/query-history.png";
+      document.getElementById("home-body").classList.add("showing-chart");
+      document.getElementById("graph-trigger").classList.add("hidden");
+      const panel = document.getElementById("llm-panel");
+      const extra = document.createElement("p");
+      extra.className = "graph-response";
+      extra.textContent = "Of course! See the graph to the left of the chat.";
+      panel.appendChild(extra);
+    }
+    function setRange(button) {
+      document.querySelectorAll(".range-option").forEach(node => node.classList.remove("active"));
+      button.classList.add("active");
     }
     async function loadStock(ticker) {
-      document.getElementById("stock-ticker").textContent = ticker;
-      document.getElementById("stock-company").textContent = names[ticker] || ticker;
-      document.getElementById("stock-long-name").textContent = `${names[ticker] || ticker} (${ticker})`;
+      document.getElementById("stock-ticker") && (document.getElementById("stock-ticker").textContent = ticker);
+      const company = names[ticker] || ticker;
+      document.getElementById("stock-company") && (document.getElementById("stock-company").textContent = company);
+      document.getElementById("stock-long-name").textContent = `${company} (${ticker})`;
+      document.getElementById("stock-stats-name").textContent = company;
       try {
-        const [quoteData, board] = await Promise.all([getJSON(`/api/market/quotes?tickers=${encodeURIComponent(ticker)}`), getJSON("/api/leaderboard?min_t=2.5")]);
+        const [quoteData, board, fundamentals] = await Promise.all([
+          getJSON(`/api/market/quotes?tickers=${encodeURIComponent(ticker)}`),
+          getJSON("/api/leaderboard?min_t=2.5"),
+          getJSON(`/api/market/fundamentals?ticker=${encodeURIComponent(ticker)}`).catch(() => null),
+        ]);
         const q = quoteData.quotes[0]; if (!q) throw new Error(`No cached quote for ${ticker}.`);
         quotes[ticker] = q; const item = board.scores.find(row => row.ticker === ticker); leaderboard = board;
-        document.getElementById("stock-price").textContent = money(q.close);
-        document.getElementById("stock-change").textContent = `${pct(q.change_1d)} today`;
-        document.getElementById("stock-change").className = signedClass(q.change_1d);
-        document.getElementById("stock-day").textContent = pct(q.change_1d);
-        document.getElementById("stock-day").className = signedClass(q.change_1d);
-        document.getElementById("stock-month").textContent = pct(q.change_21d);
-        document.getElementById("stock-month").className = signedClass(q.change_21d);
-        document.getElementById("stock-asof").textContent = board.as_of;
-        document.getElementById("stock-rank").textContent = item ? `${(item.score*100).toFixed(0)} / 100` : "Not in demo graph";
-        document.getElementById("stock-lead").textContent = item ? item.lead_strength.toFixed(3) : "—";
-        document.getElementById("stock-follow").textContent = item ? item.follow_strength.toFixed(3) : "—";
-        document.getElementById("stock-explanation").textContent = item ? `${ticker} sits at percentile ${(item.score*100).toFixed(0)} of the cached lead-lag PageRank universe. It has ${item.followers.length} modeled follower links and ${item.leaders.length} modeled leader links. This is graph structure—not a return forecast.` : "This ticker has prices but is not part of the packaged 100-name graph snapshot.";
-        await loadStockHistory(126, document.querySelector(".range-button.active")); updateTotals();
-      } catch (error) { document.getElementById("stock-explanation").textContent = error.message; }
+        markQuotesRefreshed(quoteData.as_of || q.as_of);
+        currentFundamentals = fundamentals?.available ? fundamentals : null;
+        updateStockStats(q, [], currentFundamentals);
+        const priceEl = document.getElementById("stock-price"); if (priceEl) priceEl.textContent = money(q.close);
+        const changeEl = document.getElementById("stock-change"); if (changeEl) { changeEl.textContent = `${pct(q.change_1d)} today`; changeEl.className = signedClass(q.change_1d); }
+        const dayEl = document.getElementById("stock-day"); if (dayEl) { dayEl.textContent = pct(q.change_1d); dayEl.className = signedClass(q.change_1d); }
+        const monthEl = document.getElementById("stock-month"); if (monthEl) { monthEl.textContent = pct(q.change_21d); monthEl.className = signedClass(q.change_21d); }
+        const asofEl = document.getElementById("stock-asof"); if (asofEl) asofEl.textContent = board.as_of;
+        const rankEl = document.getElementById("stock-rank"); if (rankEl) rankEl.textContent = item ? `${(item.score*100).toFixed(0)} / 100` : "Not in demo graph";
+        const leadEl = document.getElementById("stock-lead"); if (leadEl) leadEl.textContent = item ? item.lead_strength.toFixed(3) : "—";
+        const followEl = document.getElementById("stock-follow"); if (followEl) followEl.textContent = item ? item.follow_strength.toFixed(3) : "—";
+        const explEl = document.getElementById("stock-explanation"); if (explEl) explEl.textContent = item ? `${ticker} sits at percentile ${(item.score*100).toFixed(0)} of the cached lead-lag PageRank universe. It has ${item.followers.length} modeled follower links and ${item.leaders.length} modeled leader links. This is graph structure—not a return forecast.` : "This ticker has prices but is not part of the packaged 100-name graph snapshot.";
+        await loadStockHistory(252, document.querySelector(".range-button.active")); updateTotals();
+      } catch (error) { const explEl = document.getElementById("stock-explanation"); if (explEl) explEl.textContent = error.message; }
     }
     async function loadStockHistory(days, button) {
       if (!currentTicker) return;
       document.querySelectorAll(".range-button").forEach(node => node.classList.remove("active")); if (button) button.classList.add("active");
       const chart = document.getElementById("price-chart"); chart.innerHTML = `<div class="loading">Loading price history…</div>`;
-      try { const historyData = await getJSON(`/api/market/history?ticker=${encodeURIComponent(currentTicker)}&days=${days}`); drawChart(historyData.prices); }
+      try { const historyData = await getJSON(`/api/market/history?ticker=${encodeURIComponent(currentTicker)}&days=${days}`); updateStockStats(quotes[currentTicker], historyData.prices); drawChart(historyData.prices); }
       catch (error) { chart.innerHTML = `<div class="loading">${error.message}</div>`; }
     }
     function drawChart(points) {
       const root = document.getElementById("price-chart"); if (!points.length) { root.innerHTML="<div class='loading'>No history available.</div>"; return; }
-      const w=760,h=255,pad=22,values=points.map(x=>x.close),min=Math.min(...values),max=Math.max(...values),span=max-min||1;
+      const w=524,h=346,pad=10,values=points.map(x=>x.close),min=Math.min(...values),max=Math.max(...values),span=max-min||1;
       const coords=values.map((v,i)=>`${pad+i*(w-pad*2)/Math.max(values.length-1,1)},${h-pad-(v-min)*(h-pad*2)/span}`).join(" ");
-      const start=values[0],end=values[values.length-1],color=end>=start?"#52ff58":"#ff1014";
-      root.innerHTML=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="${currentTicker} adjusted closing prices"><defs><linearGradient id="chart-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".22"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><path d="M ${coords.replaceAll(" "," L ")} L ${w-pad} ${h-pad} L ${pad} ${h-pad} Z" fill="url(#chart-fill)"/><polyline points="${coords}" fill="none" stroke="${color}" stroke-width="2.3" vector-effect="non-scaling-stroke"/><text x="${pad}" y="16" font-size="11" fill="#8a8a8a">${money(min)} – ${money(max)}</text><text x="${pad}" y="${h-5}" font-size="10" fill="#8a8a8a">${points[0].date}</text><text x="${w-pad}" y="${h-5}" text-anchor="end" font-size="10" fill="#8a8a8a">${points.at(-1).date}</text></svg>`;
+      const gridX=Array.from({length:6},(_,i)=>`<line x1="${i*w/5}" y1="0" x2="${i*w/5}" y2="${h}"/>`).join("");
+      const gridY=Array.from({length:5},(_,i)=>`<line x1="0" y1="${i*h/4}" x2="${w}" y2="${i*h/4}"/>`).join("");
+      root.innerHTML=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="${currentTicker} adjusted closing prices"><rect width="${w}" height="${h}" fill="#e9eaf2"/><g stroke="#fff" stroke-width="1" opacity=".9">${gridX}${gridY}</g><polyline points="${coords}" fill="none" stroke="#7194ca" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
     }
     function renderPortfolioTable() {
       const body = document.getElementById("portfolio-table-body");
-      if (!holdings.length) { body.innerHTML = `<tr><td colspan="7" class="loading">No positions yet.</td></tr>`; return; }
+      if (!holdings.length) { body.innerHTML = `<tr><td colspan="8" class="loading">No positions yet.</td></tr>`; updateSelectAll(); return; }
       body.innerHTML = holdings.map(h => {
         const q = quotes[h.ticker];
         return `<tr>
-          <td><button class="stock-link" onclick="openStock('${h.ticker}')">${names[h.ticker] || h.ticker}</button><div style="color:var(--muted);font-size:10px">${h.ticker}</div></td>
+          <td><input class="row-check holding-selection" type="checkbox" data-ticker="${escapeHtml(h.ticker)}" aria-label="Select ${escapeHtml(h.ticker)}" ${selectedTickers.has(h.ticker) ? "checked" : ""}></td>
+          <td><button class="stock-link" data-ticker="${escapeHtml(h.ticker)}">${escapeHtml(h.ticker)}</button><div style="color:var(--muted);font-size:10px">${escapeHtml(h.ticker)}</div></td>
           <td>${h.shares.toFixed(2)}</td>
-          <td>${new Date().toLocaleDateString()}</td>
-          <td>${q ? "—" : "—"}</td>
-          <td>${q ? pct(q.change_21d || 0) : "—"}</td>
-          <td>20.00%</td>
-          <td>Technology</td>
+          <td>${escapeHtml(h.buyDate || h.dateBought || h.purchaseDate || "—")}</td>
+          <td>${Number.isFinite(q?.pe_ratio) ? q.pe_ratio.toFixed(2) : "—"}</td>
+          <td>${Number.isFinite(q?.realized_vol_30d) ? `${pct(q.realized_vol_30d)} ann.` : "—"}</td>
+          <td>—</td>
+          <td>—</td>
         </tr>`;
       }).join("");
+      body.onclick = event => {
+        const button = event.target.closest("[data-ticker]");
+        if (button && button.matches("button")) openStock(button.dataset.ticker);
+      };
+      body.onchange = event => {
+        const input = event.target.closest(".holding-selection");
+        if (!input) return;
+        if (input.checked) selectedTickers.add(input.dataset.ticker);
+        else selectedTickers.delete(input.dataset.ticker);
+        persistSelection();
+        updateSelectAll();
+      };
+      updateSelectAll();
     }
     async function showResearch(type) {
       toast(type === "buy" ? "Research candidates loading…" : type === "risk" ? "Risk context loading…" : "Market graph loading…");
     }
-    window.addEventListener("popstate", () => {
+    window.addEventListener("popstate", event => {
       const match = location.pathname.match(/\/portfolio\/stock\/([^/]+)/);
       if (match) openStock(decodeURIComponent(match[1]), false);
+      else if (event.state?.view === "portfolio") showPortfolio(false);
       else showHome(false);
     });
+    document.getElementById("stock-editor").addEventListener("click", event => {
+      if (event.target === event.currentTarget) closeStockEditor();
+    });
+    setInterval(updateRefreshLabel, 30_000);
+    loadTickerUniverse();
     loadQuotes();
     const initial = location.pathname.match(/\/portfolio\/stock\/([^/]+)/);
     if (initial) openStock(decodeURIComponent(initial[1]), false); else showHome(false);

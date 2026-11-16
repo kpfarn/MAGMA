@@ -9,9 +9,11 @@ Then open http://127.0.0.1:8000/.
 
 import json
 import os
+import time
 from functools import lru_cache
 
 import pandas as pd
+import yfinance as yf
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import (
@@ -39,8 +41,10 @@ DATA = os.path.join(ROOT, "..", "data")
 RAW = os.path.join(DATA, "raw")
 DEMO = os.path.join(DATA, "demo")
 DEMO_CLOSES = os.path.join(DEMO, "closes100.csv")
+ANNUAL_FACTS = os.path.join(DATA, "external", "sec_annual_fundamentals_v1.json")
 DASHBOARD = os.path.join(ROOT, "dashboard.html")
 PORTFOLIO_PAGE = os.path.join(ROOT, "portfolio.html")
+PORTFOLIO_ASSETS = os.path.join(ROOT, "assets")
 
 
 def _demo_universe() -> tuple:
@@ -124,6 +128,81 @@ def market_series(ticker: str) -> pd.Series:
     if "Close" not in frame:
         return pd.Series(dtype=float)
     return pd.to_numeric(frame["Close"], errors="coerce").dropna()
+
+
+LIVE_QUOTE_TTL_SECONDS = 120
+_LIVE_CLOSES: dict[tuple, tuple[float, dict]] = {}
+
+
+def live_closes(names: tuple) -> dict:
+    """Recent Yahoo closes for portfolio quotes, cached briefly in-process.
+
+    The packaged demo closes are a research snapshot and can be weeks old, so
+    the portfolio views merge this short live tail over the cached history.
+    Network failures fall back to the local cache instead of breaking quotes.
+    """
+    key = tuple(sorted(set(names)))
+    cached = _LIVE_CLOSES.get(key)
+    now = time.time()
+    if cached and now - cached[0] < LIVE_QUOTE_TTL_SECONDS:
+        return cached[1]
+    try:
+        data = yf.download(
+            list(key),
+            period="1mo",
+            interval="1d",
+            auto_adjust=True,
+            progress=False,
+            threads=False,
+            group_by="column",
+        )
+    except Exception:
+        return cached[1] if cached else {}
+
+    if data is None or data.empty:
+        return cached[1] if cached else {}
+    if isinstance(data.columns, pd.MultiIndex):
+        try:
+            close = data.xs("Close", axis=1, level=0)
+        except (KeyError, ValueError):
+            return cached[1] if cached else {}
+    elif "Close" in data:
+        close = data[["Close"]].copy()
+        close.columns = key[: len(close.columns)]
+    else:
+        return cached[1] if cached else {}
+
+    result = {}
+    for ticker in key:
+        if ticker not in close.columns:
+            continue
+        series = pd.to_numeric(close[ticker], errors="coerce").dropna()
+        if series.empty:
+            continue
+        index = pd.to_datetime(series.index)
+        if getattr(index, "tz", None) is not None:
+            index = index.tz_localize(None)
+        series.index = index
+        result[ticker] = series.loc[~series.index.duplicated(keep="last")].sort_index()
+    if result:
+        if len(_LIVE_CLOSES) > 64:
+            _LIVE_CLOSES.clear()
+        _LIVE_CLOSES[key] = (now, result)
+        return result
+    return cached[1] if cached else {}
+
+
+def portfolio_series(ticker: str, live: dict) -> pd.Series:
+    """Cached history with the newest live observations appended."""
+    series = market_series(ticker)
+    fresh = live.get(ticker)
+    if fresh is None or fresh.empty:
+        return series
+    if series.empty:
+        return fresh
+    first = fresh.index[0]
+    combined = pd.concat([series[series.index < first], fresh])
+    return combined.loc[~combined.index.duplicated(keep="last")].sort_index()
 
 
 def returns_for(names: tuple) -> pd.DataFrame:
@@ -234,6 +313,24 @@ def dashboard_alias():
     return RedirectResponse(url="/")
 
 
+@app.get("/portfolio/assets/{asset_name}", include_in_schema=False)
+def portfolio_asset(asset_name: str):
+    """Serve the small set of design assets used by the portfolio mockup."""
+    allowed_assets = {
+        "magma-emblem.png",
+        "magma-wordmark.png",
+        "portfolio-history.png",
+        "stock-history.png",
+        "query-history.png",
+    }
+    if asset_name not in allowed_assets:
+        raise HTTPException(status_code=404, detail="Portfolio asset not found")
+    path = os.path.join(PORTFOLIO_ASSETS, asset_name)
+    if not os.path.isfile(path):
+        raise HTTPException(status_code=404, detail="Portfolio asset not found")
+    return FileResponse(path, media_type="image/png")
+
+
 @app.get("/portfolio", include_in_schema=False)
 @app.get("/portfolio/stock/{ticker}", include_in_schema=False)
 def portfolio_page(ticker: str | None = None):
@@ -250,6 +347,7 @@ def api_index() -> dict:
         "docs": "/docs",
         "health": "/api/health",
         "leaderboard": "/api/leaderboard",
+        "universe": "/api/market/universe",
         "history": "/api/history",
         "sectors": "/api/sectors",
         "backtest": "/api/backtest",
@@ -342,9 +440,10 @@ async def not_found(request: Request, _exc):
             content={
                 "detail": "Not Found",
                 "endpoints": [
-                    "/", "/api/health", "/api/leaderboard", "/api/backtest",
-                    "/api/resilience", "/api/future-link", "/api/diffusion",
-                    "/api/delisting", "/api/architecture", "/docs",
+                    "/", "/api/health", "/api/leaderboard", "/api/market/universe",
+                    "/api/market/quotes", "/api/backtest", "/api/resilience",
+                    "/api/future-link", "/api/diffusion", "/api/delisting",
+                    "/api/architecture", "/docs",
                 ],
             },
         )
@@ -427,11 +526,18 @@ def api_market_quotes(tickers: str | None = None) -> dict:
         raise HTTPException(status_code=404, detail=f"unknown cached tickers: {', '.join(missing)}")
 
     quotes = []
+    live = live_closes(names)
     for ticker in names:
-        series = market_series(ticker)
+        series = portfolio_series(ticker, live)
         if series.empty:
             continue
         last = float(series.iloc[-1])
+        recent_returns = series.pct_change().dropna().tail(30)
+        year_prices = series.tail(252)
+        realized_volatility = (
+            float(recent_returns.std(ddof=1) * (252**0.5))
+            if len(recent_returns) > 1 else None
+        )
 
         def change(lookback: int) -> float | None:
             if len(series) <= lookback:
@@ -445,9 +551,59 @@ def api_market_quotes(tickers: str | None = None) -> dict:
             "change_1d": change(1),
             "change_5d": change(5),
             "change_21d": change(21),
+            "realized_vol_30d": round(realized_volatility, 4) if realized_volatility is not None else None,
+            "high_52w": round(float(year_prices.max()), 4) if not year_prices.empty else None,
+            "low_52w": round(float(year_prices.min()), 4) if not year_prices.empty else None,
+            # Fundamentals aren't part of the cached market panel; keep this
+            # explicit rather than implying a live or estimated P/E.
+            "pe_ratio": None,
             "as_of": pd.Timestamp(series.index[-1]).date().isoformat(),
         })
     return {"as_of": quotes[0]["as_of"] if quotes else None, "quotes": quotes}
+
+
+@app.get("/api/market/universe")
+def api_market_universe() -> dict:
+    """Tickers with cached prices, used to suggest valid portfolio holdings."""
+    return {
+        "tickers": sorted(known_tickers()),
+        "demo_universe": list(DEMO_UNIVERSE),
+    }
+
+
+@lru_cache(maxsize=1)
+def load_annual_fundamentals() -> dict:
+    if not os.path.exists(ANNUAL_FACTS):
+        return {}
+    try:
+        with open(ANNUAL_FACTS) as handle:
+            return json.load(handle)
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+@app.get("/api/market/fundamentals")
+def api_market_fundamentals(ticker: str) -> dict:
+    """Return the most recently filed annual fundamentals, if cached."""
+    name = normalize_symbol(ticker)
+    payload = load_annual_fundamentals()
+    if not payload:
+        return {"ticker": name, "available": False, "source": "SEC annual facts cache unavailable"}
+    records = payload.get("companies", {}).get(name, {}).get("records", [])
+    if not records:
+        return {"ticker": name, "available": False, "source": "No annual facts for this ticker"}
+    record = max(records, key=lambda item: (item.get("filed", ""), item.get("end", "")))
+    return {
+        "ticker": name,
+        "available": True,
+        "period_end": record.get("end"),
+        "filed": record.get("filed"),
+        "revenue": record.get("revenue"),
+        "net_income": record.get("net_income"),
+        "operating_income": record.get("operating_income"),
+        "assets": record.get("assets"),
+        "source": payload.get("source", "SEC CompanyFacts"),
+    }
 
 
 @app.get("/api/market/history")
@@ -458,7 +614,7 @@ def api_market_history(ticker: str, days: int = 126) -> dict:
         raise HTTPException(status_code=400, detail="days must be between 2 and 1260")
     if name not in known_tickers():
         raise HTTPException(status_code=404, detail=f"no cached prices for {name}")
-    series = market_series(name).tail(days)
+    series = portfolio_series(name, live_closes((name,))).tail(days)
     if series.empty:
         raise HTTPException(status_code=404, detail=f"no usable price history for {name}")
     return {
