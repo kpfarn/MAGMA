@@ -67,7 +67,7 @@
     .action-button { min-height: 100px; border: 1px solid var(--line); background: var(--panel); color: #ffffff; border-radius: 3px; font-size: 24px; }
     .action-button:hover { background: #1a0a0a; border-color: var(--red); color: #fff; }
 
-    .llm-panel { position: relative; max-width: 100%; min-height: 705px; margin: 0; border: 1px solid var(--line); background: var(--panel); padding: 18px 20px; font-size: 18px; line-height: 1.6; color: var(--text); }
+    .llm-panel { position: relative; max-width: 100%; min-height: 705px; margin: 0; border: 1px solid var(--line); background: var(--panel); padding: 18px 20px; font-size: 18px; line-height: 1.6; color: var(--text); overflow-y: auto; }
     .llm-tab { position: absolute; top: 0; right: 0; background: var(--panel-soft); border: 1px solid var(--line); border-top: 0; border-right: 0; padding: 8px 16px; font-size: 18px; color: var(--text); border-radius: 0 0 0 20px; }
     .llm-panel h3 { margin: 0 0 8px; font-size: 13px; color: var(--red); text-transform: uppercase; letter-spacing: .1em; }
 
@@ -212,6 +212,21 @@
     .llm-panel p { margin: 11px 0 24px; }
     .llm-panel ol { margin: 0 0 26px; padding-left: 42px; }
     .llm-panel li { padding-left: 4px; }
+    .llm-panel .research-headline { margin: 0 0 16px; color: var(--text); font-size: 22px; font-weight: 500; line-height: 1.25; }
+    .llm-panel .research-list { margin: 0 0 24px; padding-left: 34px; }
+    .llm-panel .research-list li { margin: 0 0 14px; padding-left: 4px; }
+    .llm-panel .research-pick { margin: 0 0 22px; padding: 14px 16px; border: 1px solid var(--red); border-radius: 10px; background: #170303; }
+    .llm-panel .research-pick-label { display: block; margin-bottom: 4px; color: var(--red); font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+    .llm-panel .research-pick strong { display: block; color: var(--text); font-size: 23px; font-weight: 600; }
+    .llm-panel .research-pick p { margin: 6px 0 0; color: var(--text); font-size: 14px; line-height: 1.45; }
+    .llm-panel .research-ticker { color: var(--red); font-size: 20px; font-weight: 600; letter-spacing: .02em; }
+    .llm-panel .research-score { margin-left: 8px; color: var(--text); font-size: 14px; }
+    .llm-panel .research-tags { margin-top: 3px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+    .llm-panel .research-notes p { margin: 0 0 16px; }
+    .llm-panel .research-notes strong { color: var(--text); font-weight: 600; }
+    .llm-panel .research-caveat { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .llm-panel .research-sources { margin: 10px 0 0; color: var(--muted); font-size: 10px; line-height: 1.4; }
+    .llm-panel .research-loading { color: var(--muted); font-size: 14px; }
     .llm-tab { top: 16px; right: 13px; border: 0; border-radius: 999px; padding: 8px 25px; background: #1f1f1f; font-size: 16px; }
     .view-title { margin: 84px 0 0; font-size: 36px; font-weight: 400; line-height: 1.2; }
     #portfolio-view { position: relative; min-height: 100vh; padding-top: 1px; }
@@ -427,13 +442,9 @@
             </div>
             <div class="llm-panel hidden" id="llm-panel">
               <div class="llm-tab" id="llm-tab">Recommend a stock buy</div>
-              <p>Sample LLM text. Formats will vary. Sometimes, might have bullet points like this:</p>
-              <ol>
-                <li>Stock number 1</li>
-                <li>Stock number 2</li>
-                <li>Stock number 3</li>
-              </ol>
-              <p>The questions will be answered according to the code. Note how much space there is to answer questions, which allow for multiturn conversations.</p>
+              <div id="llm-body">
+                <p class="research-loading">Select a prompt to read the latest model output.</p>
+              </div>
             </div>
           </div>
           <div class="action-grid" id="action-grid">
@@ -595,6 +606,7 @@
     const historyRequests = new Map();
     let portfolioChartRequest = 0;
     let chartRenderId = 0;
+    let researchRequest = 0;
 
     const money = value => Number.isFinite(value) ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(value) : "—";
     const compactMoney = value => Number.isFinite(value) ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 1 }).format(value) : "—";
@@ -1062,10 +1074,55 @@
       document.getElementById("home-body").classList.add("selection");
       document.getElementById("home-view").classList.add("selection-state");
       document.getElementById("action-grid").classList.add("hidden");
-      const tab = document.getElementById("llm-tab");
-      if (type === "buy") { tab.textContent = "Recommend a stock buy"; document.getElementById("llm-panel").querySelector("p").textContent = "Recommend a stock buy: here are suggested candidates based on the research backend."; }
-      else if (type === "sell") { tab.textContent = "Recommend a stock sell"; document.getElementById("llm-panel").querySelector("p").textContent = "Recommend a stock sell: review positions with weak momentum or high risk."; }
-      else { tab.textContent = "Give a market analysis"; document.getElementById("llm-panel").querySelector("p").textContent = "Give a market analysis: broad market context and sector rotation."; }
+      const titles = {
+        buy: "Recommend a stock buy",
+        sell: "Recommend a stock sell",
+        market: "Give a market analysis",
+      };
+      document.getElementById("llm-tab").textContent = titles[type] || "Research";
+      loadResearch(type);
+    }
+    async function loadResearch(topic) {
+      const body = document.getElementById("llm-body");
+      const requestId = ++researchRequest;
+      body.innerHTML = `<p class="research-loading">Reading the latest model outputs…</p>`;
+      try {
+        const tickers = [...new Set(holdings.map(holding => holding.ticker))];
+        const query = topic === "sell" && tickers.length ? `?tickers=${encodeURIComponent(tickers.join(","))}` : "";
+        const data = await getJSON(`/api/research/${encodeURIComponent(topic)}${query}`);
+        if (requestId !== researchRequest) return;
+        renderResearch(data);
+      } catch (error) {
+        if (requestId !== researchRequest) return;
+        body.innerHTML = `<p class="research-loading">${escapeHtml(error.message)}</p>`;
+      }
+    }
+    function renderResearch(data) {
+      const body = document.getElementById("llm-body");
+      const candidates = (data.candidates || []).map(item => {
+        const score = Number(item.score);
+        const scoreText = Number.isFinite(score) ? `<span class="research-score">${score.toFixed(3)}</span>` : "";
+        const tags = (item.tags || []).map(tag => escapeHtml(tag)).join(" · ");
+        return `<li><span class="research-ticker">${escapeHtml(item.ticker)}</span>${scoreText}${tags ? `<div class="research-tags">${tags}</div>` : ""}</li>`;
+      }).join("");
+      const notes = (data.notes || []).map(note => `<p><strong>${escapeHtml(note.label)}.</strong> ${escapeHtml(note.text)}</p>`).join("");
+      const sources = (data.sources || []).map(source => escapeHtml(source)).join(" · ");
+      const pick = data.pick
+        ? `<div class="research-pick">
+             <span class="research-pick-label">${escapeHtml(data.pick.label || "Best choice")}</span>
+             <strong>${escapeHtml(data.pick.ticker || "")}</strong>
+             <p>${escapeHtml(data.pick.reason || "")}</p>
+           </div>`
+        : "";
+      body.innerHTML = `
+        <p class="research-headline">${escapeHtml(data.headline || "")}</p>
+        ${pick}
+        <p>${escapeHtml(data.summary || "")}</p>
+        ${candidates ? `<ol class="research-list">${candidates}</ol>` : ""}
+        ${notes ? `<div class="research-notes">${notes}</div>` : ""}
+        ${data.caveat ? `<p class="research-caveat">${escapeHtml(data.caveat)}</p>` : ""}
+        ${sources ? `<p class="research-sources">Sources: ${sources}</p>` : ""}
+      `;
     }
     function selectOption(button) {
       document.querySelectorAll(".option-button").forEach(option => {
