@@ -8,8 +8,10 @@ Then open http://127.0.0.1:8000/.
 """
 
 import json
+import math
 import os
 import time
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 
 import pandas as pd
@@ -348,6 +350,7 @@ def api_index() -> dict:
         "health": "/api/health",
         "leaderboard": "/api/leaderboard",
         "universe": "/api/market/universe",
+        "profiles": "/api/market/profiles",
         "history": "/api/history",
         "sectors": "/api/sectors",
         "backtest": "/api/backtest",
@@ -580,6 +583,93 @@ def load_annual_fundamentals() -> dict:
             return json.load(handle)
     except (OSError, json.JSONDecodeError):
         return {}
+
+
+PROFILE_TTL_SECONDS = 3600
+_PROFILE_CACHE: dict[str, tuple[float, dict]] = {}
+
+
+def _finite_number(value) -> float | None:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return number if math.isfinite(number) else None
+
+
+def _latest_annual_net_income(ticker: str) -> float | None:
+    records = load_annual_fundamentals().get("companies", {}).get(ticker, {}).get("records", [])
+    if not records:
+        return None
+    record = max(records, key=lambda item: (item.get("filed", ""), item.get("end", "")))
+    return _finite_number(record.get("net_income"))
+
+
+def _profile_snapshot(ticker: str) -> dict:
+    """Valuation and company metadata from Yahoo, cached in-process."""
+    now = time.time()
+    cached = _PROFILE_CACHE.get(ticker)
+    if cached and now < cached[0]:
+        return cached[1]
+
+    try:
+        info = yf.Ticker(ticker).info or {}
+    except Exception:
+        info = {}
+
+    pe_ratio = _finite_number(info.get("trailingPE"))
+    pe_source = "trailingPE" if pe_ratio is not None else None
+    if pe_ratio is None:
+        market_cap = _finite_number(info.get("marketCap"))
+        net_income = _latest_annual_net_income(ticker)
+        if market_cap and net_income and net_income > 0:
+            pe_ratio = market_cap / net_income
+            pe_source = "market_cap/net_income"
+
+    def rounded(value, digits=4):
+        number = _finite_number(value)
+        return round(number, digits) if number is not None else None
+
+    profile = {
+        "ticker": ticker,
+        "name": info.get("shortName") or info.get("longName"),
+        "sector": info.get("sector"),
+        "industry": info.get("industry"),
+        "pe_ratio": rounded(pe_ratio),
+        "pe_source": pe_source,
+        "forward_pe": rounded(info.get("forwardPE")),
+        "market_cap": rounded(info.get("marketCap"), 0),
+        "shares_outstanding": rounded(info.get("sharesOutstanding"), 0),
+        "trailing_eps": rounded(info.get("trailingEps")),
+        "as_of": pd.Timestamp.now().date().isoformat(),
+    }
+    ttl = PROFILE_TTL_SECONDS if info else 300
+    _PROFILE_CACHE[ticker] = (now + ttl, profile)
+    return profile
+
+
+@app.get("/api/market/profiles")
+def api_market_profiles(tickers: str | None = None) -> dict:
+    """Trailing P/E and company metadata for portfolio/watchlist views."""
+    names = tuple(
+        dict.fromkeys(
+            normalize_symbol(name)
+            for name in (tickers or ",".join(DEMO_UNIVERSE)).split(",")
+            if name.strip()
+        )
+    )
+    if not names:
+        raise HTTPException(status_code=400, detail="provide at least one ticker")
+    if len(names) > 100:
+        raise HTTPException(status_code=400, detail="request at most 100 tickers")
+    available = known_tickers()
+    missing = [name for name in names if name not in available]
+    if missing:
+        raise HTTPException(status_code=404, detail=f"unknown cached tickers: {', '.join(missing)}")
+
+    with ThreadPoolExecutor(max_workers=min(8, len(names))) as pool:
+        profiles = list(pool.map(_profile_snapshot, names))
+    return {"profiles": profiles}
 
 
 @app.get("/api/market/fundamentals")

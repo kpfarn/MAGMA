@@ -70,7 +70,6 @@
     .llm-panel { position: relative; max-width: 100%; min-height: 705px; margin: 0; border: 1px solid var(--line); background: var(--panel); padding: 18px 20px; font-size: 18px; line-height: 1.6; color: var(--text); }
     .llm-tab { position: absolute; top: 0; right: 0; background: var(--panel-soft); border: 1px solid var(--line); border-top: 0; border-right: 0; padding: 8px 16px; font-size: 18px; color: var(--text); border-radius: 0 0 0 20px; }
     .llm-panel h3 { margin: 0 0 8px; font-size: 13px; color: var(--red); text-transform: uppercase; letter-spacing: .1em; }
-    .graph-trigger { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 224px; min-height: 52px; border: 1px solid var(--line); background: var(--panel-soft); color: #ffffff; border-radius: 3px; font-size: 18px; }
 
     .view-title { font-size: 36px; margin: 0 0 16px; color: var(--text); text-align: center; }
     .range-row { display: flex; gap: 4px; margin-bottom: 12px; }
@@ -94,10 +93,10 @@
     .chart-box { height: 255px; margin: 13px 0 9px; background: var(--panel-soft); border: 1px solid var(--line); overflow: hidden; }
     .chart-box svg { display: block; width: 100%; height: 100%; }
 
-    .stock-layout { display: grid; grid-template-columns: 524px minmax(0, 1fr); gap: 24px; }
+    .stock-layout { display: grid; grid-template-columns: 552px minmax(0, 1fr); gap: 24px; }
     .stock-left { display: flex; flex-direction: column; gap: 16px; }
-    .stock-graph { width: 524px; height: 346px; border: 1px solid var(--line); background: var(--panel-soft); display: grid; place-items: center; color: var(--muted); font-size: 12px; }
-    .stock-stats { width: 524px; min-height: 347px; border: 1px solid var(--line); background: var(--panel); padding: 16px; color: #ffffff; font-size: 24px; }
+    .stock-graph { width: 552px; height: 364px; border: 1px solid var(--line); background: var(--panel-soft); display: grid; place-items: center; color: var(--muted); font-size: 12px; }
+    .stock-stats { width: 552px; min-height: 365px; border: 1px solid var(--line); background: var(--panel); padding: 16px; color: #ffffff; font-size: 24px; }
     .stock-card { padding: 15px; border: 1px solid var(--line); background: var(--panel); }
     .stock-research { padding: 15px; min-height: 705px; border: 1px solid var(--line); background: var(--panel); }
     .research-copy { color: var(--text); font-size: 18px; line-height: 1.65; }
@@ -114,7 +113,18 @@
     .range-option { display: flex; align-items: center; gap: 12px; font-size: 28px; color: var(--text); background: none; border: 0; cursor: pointer; }
     .range-radio { width: 25px; height: 25px; border-radius: 50%; border: 2px solid var(--line); background: #000; position: relative; flex: 0 0 25px; }
     .range-option.active .range-radio::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--accent); }
-    .portfolio-graph { width: 524px; height: 346px; border: 1px solid var(--line); background: var(--panel-soft); display: grid; place-items: center; color: var(--muted); font-size: 12px; }
+    .portfolio-graph { width: 552px; height: 364px; border: 1px solid var(--line); background: #000; display: grid; place-items: center; color: var(--muted); font-size: 12px; }
+    .portfolio-graph svg, .stock-graph svg { display: block; width: 100%; height: 100%; }
+    .chart-label { fill: var(--muted); font-size: 9px; font-family: Jost, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .chart-axis { stroke: var(--line); stroke-width: 1.75; opacity: .95; }
+    .chart-grid { stroke: var(--line); stroke-width: 1; opacity: .22; stroke-dasharray: 2 5; }
+    .chart-crosshair { stroke: var(--text); stroke-width: 1.25; stroke-dasharray: 3 3; opacity: .8; }
+    .chart-hover-dot { fill: var(--text); stroke: #000; stroke-width: 2; }
+    .chart-hover-surface { cursor: crosshair; }
+    .chart-tooltip { filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .7)); }
+    .chart-tooltip-box { fill: #170303; stroke: var(--red); stroke-width: 1.5; }
+    .chart-tooltip-date { fill: #b6bcc0; font-size: 10px; letter-spacing: .02em; }
+    .chart-tooltip-value { fill: #ffffff; font-size: 15px; font-weight: 600; }
 
     .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); padding: 9px 13px; background: var(--panel); border: 1px solid var(--line); color: var(--text); font-size: 11px; z-index: 5; display: none; }
     .loading { color: var(--muted); font-size: 11px; padding: 14px; }
@@ -177,9 +187,11 @@
     .kpi-card strong { display: inline; margin: 0; font-size: 24px; font-weight: 400; white-space: nowrap; }
     .kpi-card .kpi-label, .kpi-card .kpi-return { display: block; margin-left: 0; color: var(--text); white-space: nowrap; }
     .kpi-card #home-day { margin-left: 8px; color: var(--text); }
+    .kpi-card #home-day.positive { color: var(--green); }
+    .kpi-card #home-day.negative { color: var(--red); }
     .kpi-card #home-day::before { content: ""; display: inline-block; width: 0; height: 0; margin: 0 5px 2px 0; border-left: 8px solid transparent; border-right: 8px solid transparent; }
-    .kpi-card #home-day.positive::before { border-bottom: 13px solid var(--text); }
-    .kpi-card #home-day.negative::before { border-top: 13px solid var(--text); }
+    .kpi-card #home-day.positive::before { border-bottom: 13px solid currentColor; }
+    .kpi-card #home-day.negative::before { border-top: 13px solid currentColor; }
     #home-view { position: relative; min-height: max(910px, 100vh); }
     .home-body { position: static; }
     .graph-wrap { position: absolute; top: 163px; left: calc(50% - 228px); display: block; width: 412px; }
@@ -191,7 +203,6 @@
     .option-button.selected { background: #160707; border-color: var(--red); color: var(--red); }
     .home-body.selection { display: block; }
     .home-body.selection .graph-wrap { top: 72px; left: 41px; width: 420px; }
-    .home-body.selection.showing-chart .graph-wrap { top: 143px; left: 46px; }
     .home-body.selection .graph-box { width: 412px; height: 412px; margin: 0 auto; }
     .home-body.selection .graph-box.small { width: 383px; height: 253px; }
     .home-body.selection .graph-box.small + .query-options { margin-top: 109px; }
@@ -202,14 +213,13 @@
     .llm-panel ol { margin: 0 0 26px; padding-left: 42px; }
     .llm-panel li { padding-left: 4px; }
     .llm-tab { top: 16px; right: 13px; border: 0; border-radius: 999px; padding: 8px 25px; background: #1f1f1f; font-size: 16px; }
-    .graph-trigger { top: auto; right: 13px; bottom: 301px; width: 246px; min-height: 40px; border: 0; border-radius: 999px; background: #1f1f1f; color: var(--text); font-size: 16px; }
     .view-title { margin: 84px 0 0; font-size: 36px; font-weight: 400; line-height: 1.2; }
     #portfolio-view { position: relative; min-height: 100vh; padding-top: 1px; }
     #portfolio-view > .view-title { position: relative; left: -91px; }
     .portfolio-top { position: relative; display: block; height: 395px; margin: 0; }
     .range-stack { position: absolute; top: 60px; left: calc(50% - 524px); gap: 9px; padding: 0; }
     .range-option { gap: 10px; font-size: 28px; line-height: 1.2; }
-    .portfolio-graph { position: absolute; top: 0; left: calc(50% - 353px); width: 524px; height: 346px; border: 0; object-fit: cover; }
+    .portfolio-graph { position: absolute; top: 0; left: calc(50% - 362px); width: 552px; height: 364px; border: 0; object-fit: cover; }
     .table-wrap { position: relative; overflow-x: auto; border: 0; border-top: 1px solid var(--line); }
     .table-view { position: absolute; right: 4px; top: -29px; z-index: 1; }
     .table-view select { min-width: 160px; }
@@ -218,7 +228,6 @@
     td { padding: 17px 12px; border-bottom: 1px solid var(--line); font-size: 28px; line-height: 1.2; white-space: nowrap; }
     .stock-link { font-size: 28px; font-weight: 400; }
     .portfolio-table th:first-child, .portfolio-table td:first-child { width: 58px; padding-left: 16px; padding-right: 8px; }
-    .portfolio-table td:nth-child(2) > div { display: none; }
     input.row-check { appearance: none; display: inline-grid; place-content: center; width: 28px; height: 28px; margin: 0; border: 2px solid var(--green); background: #000; cursor: pointer; vertical-align: middle; }
     input.row-check::after { content: ""; width: 8px; height: 15px; border: solid var(--green); border-width: 0 2px 2px 0; transform: rotate(42deg); opacity: 0; }
     input.row-check::after { position: static; inset: auto; display: block; font-size: 0; }
@@ -230,11 +239,11 @@
     #stock-view > div:first-child > div { display: none; }
     #stock-view .view-title { margin: 0; }
     #stock-view > div:first-child { left: -24px; }
-    .stock-layout { position: absolute; top: 156px; left: 88px; right: 13px; display: grid; grid-template-columns: 524px minmax(0, 1fr); gap: 24px; }
+    .stock-layout { position: absolute; top: 156px; left: 88px; right: 13px; display: grid; grid-template-columns: 552px minmax(0, 1fr); gap: 24px; }
     .stock-left { gap: 37px; }
-    .stock-graph { width: 524px; height: 346px; border: 0; background: transparent; }
+    .stock-graph { width: 552px; height: 364px; border: 0; background: transparent; }
     .stock-graph svg { display: block; width: 100%; height: 100%; }
-    .stock-stats { width: 524px; min-height: 347px; padding: 10px 14px; border-radius: 19px; border-color: var(--line); background: #000; font-size: 24px; }
+    .stock-stats { width: 552px; min-height: 365px; padding: 10px 14px; border-radius: 19px; border-color: var(--line); background: #000; font-size: 24px; }
     .stock-stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 22px; margin-top: 17px; }
     .stock-stat { min-width: 0; }
     .stock-stat span { display: block; color: var(--muted); font-size: 12px; line-height: 1.2; }
@@ -308,7 +317,6 @@
       #home-view.selection-state { min-height: 0; padding-bottom: 16px; }
       #home-view.selection-state .home-body.selection .graph-wrap { position: relative; top: auto; left: auto; transform: none; width: min(412px, calc(100vw - 32px)); margin: 95px auto 0; }
       #home-view.selection-state .home-body.selection .graph-box { width: 100%; height: auto; aspect-ratio: 1; }
-      #home-view.selection-state .home-body.selection.showing-chart .graph-wrap { margin-top: 118px; }
       #home-view.selection-state .home-body.selection .graph-box.small { width: min(383px, calc(100vw - 40px)); height: auto; aspect-ratio: 383 / 253; }
       #home-view.selection-state .home-body.selection .query-options { grid-template-columns: 1fr; width: 100%; margin-top: 12px; }
       #home-view.selection-state .home-body.selection .query-options .option-button { width: 100%; }
@@ -317,19 +325,26 @@
       .view-title { margin-top: 70px; font-size: 30px; }
       #portfolio-view > .view-title, #stock-view > div:first-child { left: 0; }
       .portfolio-top { height: 340px; }
-      .portfolio-graph { top: 12px; left: 50%; transform: translateX(-50%); width: min(524px, calc(100vw - 32px)); height: auto; aspect-ratio: 524 / 346; }
+      .portfolio-graph { top: 12px; left: 50%; transform: translateX(-50%); width: min(552px, calc(100vw - 32px)); height: auto; aspect-ratio: 552 / 364; }
       .range-stack { top: 20px; left: 12px; gap: 6px; }
       .range-option { font-size: 18px; }
       .range-radio { width: 17px; height: 17px; flex-basis: 17px; }
       .table-wrap { margin-top: 0; }
       th, td { font-size: 16px; }
       .stock-layout { top: 130px; left: 12px; right: 12px; grid-template-columns: 1fr; gap: 16px; }
-      .stock-graph { width: 100%; height: auto; aspect-ratio: 524 / 346; }
+      .stock-graph { width: 100%; height: auto; aspect-ratio: 552 / 364; }
       .stock-left { gap: 16px; }
       .stock-stats { width: 100%; min-height: 120px; }
       .stock-research { min-height: 380px; }
       .stock-dialog-inner { padding: 16px; }
       .editor-fields { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 1251px) {
+      .portfolio-top { height: 449px; }
+      .portfolio-graph { left: calc(50% - 400px); width: 636px; height: 420px; }
+      .stock-layout { grid-template-columns: 636px minmax(0, 1fr); }
+      .stock-graph { width: 636px; height: 420px; }
+      .stock-stats { width: 636px; min-height: 420px; }
     }
     @media (min-width: 901px) and (max-height: 909px) {
       html, body { height: 100%; overflow: hidden; }
@@ -344,13 +359,11 @@
 
       .home-body.selection .graph-wrap { top: 7.9vh; left: 41px; width: min(420px, 46vh); }
       .home-body.selection .graph-box { width: min(412px, 45.3vh); height: min(412px, 45.3vh); }
-      .home-body.selection.showing-chart .graph-wrap { top: 15.7vh; left: 46px; width: min(383px, 42.1vh); }
       .home-body.selection .graph-box.small { width: min(383px, 42.1vh); height: min(253px, 27.8vh); }
       .home-body.selection .graph-box.small + .query-options { margin-top: 12vh; }
       .query-options { gap: min(26px, 2.85vh); margin-top: 2.3vh; }
       .query-options .option-button { width: min(311px, 34.2vh); min-height: clamp(60px, 11.1vh, 101px); }
       .llm-panel { top: 16.9vh; min-height: 0; height: calc(83.1vh - 51px); }
-      .graph-trigger { bottom: 42.8%; }
 
       #portfolio-view > .view-title { margin-top: 9.2vh; font-size: min(36px, 4vh); }
       .portfolio-top { height: calc(min(346px, 38vh) + 49px); }
@@ -421,7 +434,6 @@
                 <li>Stock number 3</li>
               </ol>
               <p>The questions will be answered according to the code. Note how much space there is to answer questions, which allow for multiturn conversations.</p>
-              <button class="graph-trigger hidden" id="graph-trigger" onclick="showGraph()">Show a graph of stock 1</button>
             </div>
           </div>
           <div class="action-grid" id="action-grid">
@@ -435,13 +447,13 @@
           <h1 class="view-title">Kevin’s Portfolio</h1>
           <div class="portfolio-top">
             <div class="range-stack" id="range-stack">
-              <button class="range-option active" onclick="setRange(this)"><span class="range-radio"></span>Today</button>
-              <button class="range-option" onclick="setRange(this)"><span class="range-radio"></span>1w</button>
-              <button class="range-option" onclick="setRange(this)"><span class="range-radio"></span>3m</button>
-              <button class="range-option" onclick="setRange(this)"><span class="range-radio"></span>YTD</button>
-              <button class="range-option" onclick="setRange(this)"><span class="range-radio"></span>5y</button>
+              <button class="range-option" data-range="today" onclick="setRange(this)"><span class="range-radio"></span>Today</button>
+              <button class="range-option" data-range="1w" onclick="setRange(this)"><span class="range-radio"></span>1w</button>
+              <button class="range-option" data-range="3m" onclick="setRange(this)"><span class="range-radio"></span>3m</button>
+              <button class="range-option active" data-range="ytd" onclick="setRange(this)"><span class="range-radio"></span>YTD</button>
+              <button class="range-option" data-range="5y" onclick="setRange(this)"><span class="range-radio"></span>5y</button>
             </div>
-            <img class="portfolio-graph" src="/portfolio/assets/portfolio-history.png" alt="Portfolio value history chart">
+            <div class="portfolio-graph" id="portfolio-chart" role="img" aria-label="Selected portfolio value history chart"><div class="loading">Select a holding to chart your portfolio.</div></div>
           </div>
           <label class="table-view">
             <span class="sr-only">Holding value display</span>
@@ -454,7 +466,7 @@
           </label>
           <div class="table-wrap">
             <table class="portfolio-table">
-              <thead><tr><th><input class="row-check" id="select-all-holdings" type="checkbox" aria-label="Select or deselect all holdings" onchange="toggleAllHoldings(this.checked)"></th><th>Stock Name</th><th>Shares</th><th>Date Bought</th><th>P/E Ratio</th><th>30d Realized Volatility</th><th>Diversity</th><th>Sector</th></tr></thead>
+              <thead><tr><th><input class="row-check" id="select-all-holdings" type="checkbox" aria-label="Select or deselect all holdings" onchange="toggleAllHoldings(this.checked)"></th><th>Stock Name</th><th>Shares</th><th>Date Bought</th><th>P/E Ratio</th><th>30d Realized Volatility</th><th>Market Value</th><th>Sector</th></tr></thead>
               <tbody id="portfolio-table-body">
                 <tr><td colspan="8" class="loading">Loading portfolio…</td></tr>
               </tbody>
@@ -564,6 +576,9 @@
     ];
     const names = { AAPL: "Apple", NVDA: "NVIDIA", MSFT: "Microsoft", AMZN: "Amazon", GOOGL: "Alphabet", META: "Meta Platforms", TSLA: "Tesla", AVGO: "Broadcom", GOOG: "Alphabet", JPM: "JPMorgan Chase", WMT: "Walmart", COST: "Costco", TSLA: "Tesla" };
     let quotes = {};
+    let profiles = {};
+    let sectorMap = {};
+    let currentProfile = null;
     let watchlist = JSON.parse(localStorage.getItem("magma-watchlist") || "null") || DEFAULT_WATCH;
     let holdings = JSON.parse(localStorage.getItem("magma-holdings") || "null") || SAMPLE_HOLDINGS;
     let holdingSort = localStorage.getItem("magma-holding-sort") || "buy-date";
@@ -576,6 +591,10 @@
     let lastRefreshedAt = null;
     let lastMarketDataAsOf = null;
     let leaderboard = null;
+    const historyCache = new Map();
+    const historyRequests = new Map();
+    let portfolioChartRequest = 0;
+    let chartRenderId = 0;
 
     const money = value => Number.isFinite(value) ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(value) : "—";
     const compactMoney = value => Number.isFinite(value) ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 1 }).format(value) : "—";
@@ -637,11 +656,13 @@
       document.querySelectorAll(".holding-selection").forEach(input => { input.checked = checked; });
       persistSelection();
       updateSelectAll();
+      refreshPortfolioChart();
     }
-    function updateStockStats(quote, prices = [], fundamentals = currentFundamentals) {
+    function updateStockStats(quote, prices = [], fundamentals = currentFundamentals, profile = currentProfile) {
       const setValue = (id, value) => { const element = document.getElementById(id); if (element) element.textContent = value; };
+      const pe = Number.isFinite(profile?.pe_ratio) ? profile.pe_ratio : Number.isFinite(quote?.pe_ratio) ? quote.pe_ratio : null;
       setValue("stat-price", quote ? money(quote.close) : "—");
-      setValue("stat-pe", Number.isFinite(quote?.pe_ratio) ? quote.pe_ratio.toFixed(2) : "Not available");
+      setValue("stat-pe", pe != null ? (pe > 0 ? pe.toFixed(2) : "N/M") : "Not available");
       setValue("stat-day", quote?.change_1d == null ? "—" : pct(quote.change_1d));
       setValue("stat-month", quote?.change_21d == null ? "—" : pct(quote.change_21d));
       setValue("stat-volatility", Number.isFinite(quote?.realized_vol_30d) ? `${pct(quote.realized_vol_30d)} annualized` : "Not enough data");
@@ -649,7 +670,8 @@
       setValue("stat-revenue", fundamentals?.available ? compactMoney(fundamentals.revenue) : "Not available");
       setValue("stat-net-income", fundamentals?.available ? compactMoney(fundamentals.net_income) : "Not available");
       const period = fundamentals?.available ? `SEC annual filing for ${fundamentals.period_end || "the latest period"}${fundamentals.filed ? `, filed ${fundamentals.filed}` : ""}. ` : "Annual SEC data unavailable. ";
-      setValue("stats-note", `${period}P/E is not present in the cached fundamentals. Volatility is annualized from adjusted daily prices${quote?.as_of ? ` through ${quote.as_of}` : ""}.`);
+      const peNote = pe == null ? "Trailing P/E is unavailable. " : profile?.pe_source === "market_cap/net_income" ? "P/E uses market capitalization over latest annual net income. " : `Trailing P/E from Yahoo Finance${profile?.as_of ? ` as of ${profile.as_of}` : ""}. `;
+      setValue("stats-note", `${period}${peNote}Volatility is annualized from adjusted daily prices${quote?.as_of ? ` through ${quote.as_of}` : ""}.`);
       const day = document.getElementById("stat-day");
       const month = document.getElementById("stat-month");
       if (day) day.className = quote?.change_1d == null ? "" : signedClass(quote.change_1d);
@@ -701,17 +723,28 @@
       const tickers = [...new Set([...holdings.map(h => h.ticker)])];
       if (!tickers.length) {
         quotes = {};
+        profiles = {};
+        sectorMap = {};
         renderSidebarHoldings(); updateTotals(); renderPortfolioTable();
+        refreshPortfolioChart();
         return;
       }
       try {
-        const data = await getJSON(`/api/market/quotes?tickers=${encodeURIComponent(tickers.join(","))}`);
+        const encoded = encodeURIComponent(tickers.join(","));
+        const [data, profileData, sectors] = await Promise.all([
+          getJSON(`/api/market/quotes?tickers=${encoded}`),
+          getJSON(`/api/market/profiles?tickers=${encoded}`).catch(() => ({ profiles: [] })),
+          getJSON("/api/sectors").catch(() => ({})),
+        ]);
         quotes = Object.fromEntries(data.quotes.map(item => [item.ticker, item]));
+        profiles = Object.fromEntries((profileData.profiles || []).map(item => [item.ticker, item]));
+        sectorMap = sectors && !sectors.detail ? sectors : {};
         const quoteDates = data.quotes.map(item => item.as_of).filter(Boolean).sort();
         const dateRange = quoteDates.length ? quoteDates[0] === quoteDates.at(-1) ? quoteDates[0] : `${quoteDates[0]} to ${quoteDates.at(-1)}` : data.as_of;
         markQuotesRefreshed(dateRange);
         renderSidebarHoldings(); updateTotals();
         renderPortfolioTable();
+        refreshPortfolioChart();
       } catch (error) { toast(error.message); }
     }
     function renderSidebarHoldings() {
@@ -946,6 +979,7 @@
         updateTotals();
         renderPortfolioTable();
         renderEditorHoldings();
+        refreshPortfolioChart();
         closeStockEditor();
         toast(editingTicker ? `${ticker} updated.` : `${ticker} added to your portfolio.`);
       } catch (error) {
@@ -967,6 +1001,7 @@
       renderPortfolioTable();
       editingTicker = null;
       startNewHolding();
+      refreshPortfolioChart();
       toast(`${removedTicker} removed from your portfolio.`);
     }
     function addHolding() {
@@ -991,12 +1026,10 @@
       document.getElementById("portfolio-view").classList.add("hidden");
       document.getElementById("stock-view").classList.add("hidden");
       document.getElementById("home-body").classList.remove("selection");
-      document.getElementById("home-body").classList.remove("showing-chart");
       document.getElementById("home-view").classList.remove("selection-state");
       document.getElementById("action-grid").classList.remove("hidden");
       document.getElementById("query-options").classList.add("hidden");
       document.getElementById("llm-panel").classList.add("hidden");
-      document.getElementById("graph-trigger").classList.add("hidden");
       document.getElementById("home-graph").classList.remove("small");
       document.querySelector("#home-graph img").src = "/portfolio/assets/magma-emblem.png";
       document.querySelector("#llm-panel .graph-response")?.remove();
@@ -1007,10 +1040,12 @@
       document.getElementById("portfolio-view").classList.remove("hidden");
       document.getElementById("stock-view").classList.add("hidden");
       if (push) history.pushState({ view: "portfolio" }, "", "/portfolio");
+      refreshPortfolioChart();
     }
     function openStock(ticker, push = true) {
       currentTicker = ticker;
       currentFundamentals = null;
+      currentProfile = null;
       document.getElementById("home-view").classList.add("hidden");
       document.getElementById("portfolio-view").classList.add("hidden");
       document.getElementById("stock-view").classList.remove("hidden");
@@ -1021,11 +1056,9 @@
       const graph = document.getElementById("home-graph");
       graph.classList.remove("small");
       graph.querySelector("img").src = "/portfolio/assets/magma-emblem.png";
-      document.getElementById("home-body").classList.remove("showing-chart");
       document.querySelector("#llm-panel .graph-response")?.remove();
       document.getElementById("query-options").classList.remove("hidden");
       document.getElementById("llm-panel").classList.remove("hidden");
-      document.getElementById("graph-trigger").classList.remove("hidden");
       document.getElementById("home-body").classList.add("selection");
       document.getElementById("home-view").classList.add("selection-state");
       document.getElementById("action-grid").classList.add("hidden");
@@ -1042,21 +1075,245 @@
       });
       toast(`${button.textContent} selected`);
     }
-    function showGraph() {
-      const graph = document.getElementById("home-graph");
-      graph.classList.add("small");
-      graph.querySelector("img").src = "/portfolio/assets/query-history.png";
-      document.getElementById("home-body").classList.add("showing-chart");
-      document.getElementById("graph-trigger").classList.add("hidden");
-      const panel = document.getElementById("llm-panel");
-      const extra = document.createElement("p");
-      extra.className = "graph-response";
-      extra.textContent = "Of course! See the graph to the left of the chat.";
-      panel.appendChild(extra);
+    function activePortfolioRange() {
+      const active = document.querySelector("#range-stack .range-option.active");
+      return active?.dataset.range || "ytd";
+    }
+    function slicePortfolioRange(points, range) {
+      if (!points.length) return points;
+      if (range === "today") return points.slice(-2);
+      if (range === "1w") return points.slice(-5);
+      if (range === "3m") return points.slice(-63);
+      if (range === "ytd") {
+        const start = `${new Date().getFullYear()}-01-01`;
+        const currentYear = points.filter(point => point.date >= start);
+        return currentYear.length ? currentYear : points.slice(-1);
+      }
+      return points;
+    }
+    async function getHistory(ticker) {
+      if (historyCache.has(ticker)) return historyCache.get(ticker);
+      if (historyRequests.has(ticker)) return historyRequests.get(ticker);
+      const request = getJSON(`/api/market/history?ticker=${encodeURIComponent(ticker)}&days=1260`)
+        .then(data => {
+          const prices = Array.isArray(data.prices) ? data.prices : [];
+          historyCache.set(ticker, prices);
+          historyRequests.delete(ticker);
+          return prices;
+        })
+        .catch(error => {
+          historyRequests.delete(ticker);
+          throw error;
+        });
+      historyRequests.set(ticker, request);
+      return request;
+    }
+    function niceTicks(min, max, count = 5) {
+      if (!Number.isFinite(min) || !Number.isFinite(max)) return [0, 1];
+      if (min === max) {
+        const pad = Math.abs(min) * 0.05 || 1;
+        min -= pad;
+        max += pad;
+      }
+      const padding = (max - min) * 0.08;
+      min -= padding;
+      max += padding;
+      const rawStep = (max - min) / Math.max(1, count - 1);
+      const magnitude = 10 ** Math.floor(Math.log10(rawStep));
+      const residual = rawStep / magnitude;
+      const step = (residual >= 7.5 ? 10 : residual >= 3.5 ? 5 : residual >= 1.5 ? 2 : 1) * magnitude;
+      const start = Math.floor(min / step) * step;
+      const end = Math.ceil(max / step) * step;
+      const ticks = [];
+      for (let value = start; value <= end + step * 0.5; value += step) ticks.push(Number(value.toFixed(10)));
+      return ticks.length > 1 ? ticks : [start, start + step];
+    }
+    function axisMoney(value) {
+      if (!Number.isFinite(value)) return "—";
+      const absolute = Math.abs(value);
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        notation: absolute >= 100000 ? "compact" : "standard",
+        maximumFractionDigits: absolute >= 1000 ? 0 : 2,
+        minimumFractionDigits: 0,
+      }).format(value);
+    }
+    function chartDateLabel(dateString, longSpan) {
+      const date = new Date(`${dateString}T00:00:00`);
+      if (Number.isNaN(date.getTime())) return dateString;
+      return date.toLocaleDateString("en-US", longSpan ? { month: "short", year: "numeric" } : { month: "short", day: "numeric" });
+    }
+    function renderLineChart(root, { points, ariaLabel, empty, formatValue = money }) {
+      if (!points.length) {
+        root.innerHTML = `<div class="loading">${escapeHtml(empty || "No history available.")}</div>`;
+        return;
+      }
+      const width = 600;
+      const height = 400;
+      const margin = { top: 14, right: 14, bottom: 32, left: 58 };
+      const plotWidth = width - margin.left - margin.right;
+      const plotHeight = height - margin.top - margin.bottom;
+      const plotBottom = margin.top + plotHeight;
+      const values = points.map(point => point.value);
+      const ticks = niceTicks(Math.min(...values), Math.max(...values));
+      const domainMin = ticks[0];
+      const domainMax = ticks.at(-1);
+      const domainSpan = domainMax - domainMin || 1;
+      const x = index => margin.left + (points.length === 1 ? plotWidth / 2 : index * plotWidth / (points.length - 1));
+      const y = value => plotBottom - ((value - domainMin) / domainSpan) * plotHeight;
+      const linePath = points.map((point, index) => `${index ? "L" : "M"}${x(index).toFixed(2)},${y(point.value).toFixed(2)}`).join(" ");
+      const areaPath = `${linePath} L${x(points.length - 1).toFixed(2)},${plotBottom} L${x(0).toFixed(2)},${plotBottom} Z`;
+      const first = points[0];
+      const last = points.at(-1);
+      const lineColor = last.value >= first.value ? "#52ff58" : "#ff1014";
+      const spanDays = (Date.parse(last.date) - Date.parse(first.date)) / 86_400_000;
+      const longSpan = spanDays > 240;
+      const yGrid = ticks.map(tick => {
+        const tickY = y(tick);
+        return `<line class="chart-grid" x1="${margin.left}" y1="${tickY.toFixed(2)}" x2="${width - margin.right}" y2="${tickY.toFixed(2)}"></line>
+          <text class="chart-label" x="${margin.left - 8}" y="${(tickY + 3).toFixed(2)}" text-anchor="end">${escapeHtml(axisMoney(tick))}</text>`;
+      }).join("");
+      const xTickCount = Math.min(points.length, 4);
+      const xIndices = [...new Set(Array.from({ length: xTickCount }, (_, index) => Math.round(index * (points.length - 1) / Math.max(1, xTickCount - 1))))];
+      const xLabels = xIndices.map(index => {
+        const anchor = index === 0 ? "start" : index === points.length - 1 ? "end" : "middle";
+        return `<text class="chart-label" x="${x(index).toFixed(2)}" y="${height - 10}" text-anchor="${anchor}">${escapeHtml(chartDateLabel(points[index].date, longSpan))}</text>`;
+      }).join("");
+      const gradientId = `chart-gradient-${++chartRenderId}`;
+      const clipId = `chart-clip-${chartRenderId}`;
+      root.innerHTML = `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${escapeHtml(ariaLabel || "Price history")}">
+        <defs>
+          <linearGradient id="${gradientId}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${lineColor}" stop-opacity=".22"></stop>
+            <stop offset="100%" stop-color="${lineColor}" stop-opacity="0"></stop>
+          </linearGradient>
+          <clipPath id="${clipId}"><rect x="${margin.left}" y="${margin.top}" width="${plotWidth}" height="${plotHeight}"></rect></clipPath>
+        </defs>
+        ${yGrid}
+        ${xLabels}
+        <line class="chart-axis" x1="${margin.left}" y1="${plotBottom}" x2="${width - margin.right}" y2="${plotBottom}"></line>
+        <line class="chart-axis" x1="${margin.left}" y1="${margin.top}" x2="${margin.left}" y2="${plotBottom}"></line>
+        <g clip-path="url(#${clipId})">
+          <path d="${areaPath}" fill="url(#${gradientId})"></path>
+          <path d="${linePath}" fill="none" stroke="${lineColor}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+        </g>
+        <circle cx="${x(points.length - 1).toFixed(2)}" cy="${y(last.value).toFixed(2)}" r="4" fill="${lineColor}" stroke="#000" stroke-width="2"></circle>
+        <g class="chart-hover" visibility="hidden" pointer-events="none">
+          <line class="chart-crosshair" x1="0" y1="${margin.top}" x2="0" y2="${plotBottom}"></line>
+          <circle class="chart-hover-dot" cx="0" cy="0" r="5.5"></circle>
+          <g class="chart-tooltip">
+            <rect class="chart-tooltip-box" x="0" y="0" width="176" height="58" rx="7" ry="7"></rect>
+            <text class="chart-tooltip-date" x="12" y="21"></text>
+            <text class="chart-tooltip-value" x="12" y="43"></text>
+          </g>
+        </g>
+        <rect class="chart-hover-surface" x="${margin.left}" y="${margin.top}" width="${plotWidth}" height="${plotHeight}" fill="transparent"></rect>
+      </svg>`;
+      const svg = root.querySelector("svg");
+      const hover = svg.querySelector(".chart-hover");
+      const crosshair = hover.querySelector(".chart-crosshair");
+      const hoverDot = hover.querySelector(".chart-hover-dot");
+      const tooltip = hover.querySelector(".chart-tooltip");
+      const tooltipBox = tooltip.querySelector(".chart-tooltip-box");
+      const tooltipDate = tooltip.querySelector(".chart-tooltip-date");
+      const tooltipValue = tooltip.querySelector(".chart-tooltip-value");
+      const hideHover = () => hover.setAttribute("visibility", "hidden");
+      svg.addEventListener("pointermove", event => {
+        const rect = svg.getBoundingClientRect();
+        const scale = Math.min(rect.width / width, rect.height / height);
+        const offsetX = (rect.width - width * scale) / 2;
+        const offsetY = (rect.height - height * scale) / 2;
+        const svgX = (event.clientX - rect.left - offsetX) / scale;
+        const svgY = (event.clientY - rect.top - offsetY) / scale;
+        if (svgX < margin.left || svgX > width - margin.right || svgY < margin.top || svgY > plotBottom) {
+          hideHover();
+          return;
+        }
+        const ratio = points.length === 1 ? 0 : (svgX - margin.left) / plotWidth;
+        const index = Math.max(0, Math.min(points.length - 1, Math.round(ratio * (points.length - 1))));
+        const point = points[index];
+        const pointX = x(index);
+        const pointY = y(point.value);
+        const tooltipWidth = 176;
+        const tooltipHeight = 58;
+        let tooltipX = pointX + 14;
+        if (tooltipX + tooltipWidth > width - 6) tooltipX = pointX - tooltipWidth - 14;
+        tooltipX = Math.max(6, Math.min(width - tooltipWidth - 6, tooltipX));
+        let tooltipY = pointY - tooltipHeight - 14;
+        if (tooltipY < 6) tooltipY = pointY + 16;
+        tooltipY = Math.max(6, Math.min(height - tooltipHeight - 6, tooltipY));
+        crosshair.setAttribute("x1", pointX.toFixed(2));
+        crosshair.setAttribute("x2", pointX.toFixed(2));
+        hoverDot.setAttribute("cx", pointX.toFixed(2));
+        hoverDot.setAttribute("cy", pointY.toFixed(2));
+        tooltip.setAttribute("transform", `translate(${tooltipX.toFixed(2)} ${tooltipY.toFixed(2)})`);
+        tooltipBox.setAttribute("width", tooltipWidth);
+        tooltipDate.textContent = new Date(`${point.date}T00:00:00`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+        tooltipValue.textContent = formatValue(point.value);
+        hover.setAttribute("visibility", "visible");
+      });
+      svg.addEventListener("pointerleave", hideHover);
+    }
+    async function refreshPortfolioChart() {
+      if (document.getElementById("portfolio-view").classList.contains("hidden")) return;
+      const root = document.getElementById("portfolio-chart");
+      const selected = holdings.filter(holding => selectedTickers.has(holding.ticker));
+      const requestId = ++portfolioChartRequest;
+      if (!selected.length) {
+        root.innerHTML = `<div class="loading">Select a holding below to chart your portfolio.</div>`;
+        return;
+      }
+      root.innerHTML = `<div class="loading">Loading portfolio history…</div>`;
+      try {
+        const histories = await Promise.all(selected.map(async holding => ({ holding, prices: await getHistory(holding.ticker) })));
+        if (requestId !== portfolioChartRequest) return;
+        const positions = histories.map(({ holding, prices }) => {
+          const entry = prices.find(point => Number.isFinite(point.close) && (!holding.buyDate || point.date >= holding.buyDate));
+          const cost = Number(holding.cost);
+          return {
+            holding,
+            series: new Map(prices.map(point => [point.date, point.close])),
+            // Subtract cost basis so adding a position never looks like instant profit.
+            basis: cost > 0 ? cost : entry?.close,
+          };
+        });
+        const dates = [...new Set(histories.flatMap(({ prices }) => prices.map(point => point.date)))].sort();
+        const values = [];
+        for (const date of dates) {
+          const active = positions.filter(({ holding }) => !holding.buyDate || date >= holding.buyDate);
+          if (!active.length) continue;
+          // Chart profit/loss against cost basis so buying a position never reads as earnings.
+          let value = 0;
+          let complete = true;
+          for (const position of active) {
+            const close = position.series.get(date);
+            if (!Number.isFinite(close) || !Number.isFinite(position.basis)) { complete = false; break; }
+            value += (close - position.basis) * Number(position.holding.shares || 0);
+          }
+          if (complete) values.push({ date, value });
+        }
+        const range = activePortfolioRange();
+        const visible = slicePortfolioRange(values, range);
+        // Rebase to the first point in the selected range so the chart and hover
+        // gain describe that range rather than lifetime profit and loss.
+        const baseline = visible[0]?.value ?? 0;
+        const ranged = visible.map(point => ({ date: point.date, value: point.value - baseline }));
+        renderLineChart(root, {
+          points: ranged,
+          ariaLabel: `Portfolio gain history (${range}) for ${selected.map(holding => holding.ticker).join(", ")}`,
+          empty: "No price history for the selected holdings.",
+          formatValue: value => `${value < 0 ? "Loss" : "Gain"} ${money(Math.abs(value))}`,
+        });
+      } catch (error) {
+        if (requestId !== portfolioChartRequest) return;
+        root.innerHTML = `<div class="loading">${escapeHtml(error.message)}</div>`;
+      }
     }
     function setRange(button) {
-      document.querySelectorAll(".range-option").forEach(node => node.classList.remove("active"));
+      document.querySelectorAll("#range-stack .range-option").forEach(node => node.classList.remove("active"));
       button.classList.add("active");
+      refreshPortfolioChart();
     }
     async function loadStock(ticker) {
       document.getElementById("stock-ticker") && (document.getElementById("stock-ticker").textContent = ticker);
@@ -1065,16 +1322,20 @@
       document.getElementById("stock-long-name").textContent = `${company} (${ticker})`;
       document.getElementById("stock-stats-name").textContent = company;
       try {
-        const [quoteData, board, fundamentals] = await Promise.all([
-          getJSON(`/api/market/quotes?tickers=${encodeURIComponent(ticker)}`),
+        const encoded = encodeURIComponent(ticker);
+        const [quoteData, board, fundamentals, profileData] = await Promise.all([
+          getJSON(`/api/market/quotes?tickers=${encoded}`),
           getJSON("/api/leaderboard?min_t=2.5"),
-          getJSON(`/api/market/fundamentals?ticker=${encodeURIComponent(ticker)}`).catch(() => null),
+          getJSON(`/api/market/fundamentals?ticker=${encoded}`).catch(() => null),
+          getJSON(`/api/market/profiles?tickers=${encoded}`).catch(() => null),
         ]);
         const q = quoteData.quotes[0]; if (!q) throw new Error(`No cached quote for ${ticker}.`);
         quotes[ticker] = q; const item = board.scores.find(row => row.ticker === ticker); leaderboard = board;
         markQuotesRefreshed(quoteData.as_of || q.as_of);
         currentFundamentals = fundamentals?.available ? fundamentals : null;
-        updateStockStats(q, [], currentFundamentals);
+        currentProfile = profileData?.profiles?.[0] || profiles[ticker] || null;
+        if (currentProfile) profiles[ticker] = currentProfile;
+        updateStockStats(q, [], currentFundamentals, currentProfile);
         const priceEl = document.getElementById("stock-price"); if (priceEl) priceEl.textContent = money(q.close);
         const changeEl = document.getElementById("stock-change"); if (changeEl) { changeEl.textContent = `${pct(q.change_1d)} today`; changeEl.className = signedClass(q.change_1d); }
         const dayEl = document.getElementById("stock-day"); if (dayEl) { dayEl.textContent = pct(q.change_1d); dayEl.className = signedClass(q.change_1d); }
@@ -1084,38 +1345,50 @@
         const leadEl = document.getElementById("stock-lead"); if (leadEl) leadEl.textContent = item ? item.lead_strength.toFixed(3) : "—";
         const followEl = document.getElementById("stock-follow"); if (followEl) followEl.textContent = item ? item.follow_strength.toFixed(3) : "—";
         const explEl = document.getElementById("stock-explanation"); if (explEl) explEl.textContent = item ? `${ticker} sits at percentile ${(item.score*100).toFixed(0)} of the cached lead-lag PageRank universe. It has ${item.followers.length} modeled follower links and ${item.leaders.length} modeled leader links. This is graph structure—not a return forecast.` : "This ticker has prices but is not part of the packaged 100-name graph snapshot.";
-        await loadStockHistory(252, document.querySelector(".range-button.active")); updateTotals();
+        await loadStockHistory(252); updateTotals();
       } catch (error) { const explEl = document.getElementById("stock-explanation"); if (explEl) explEl.textContent = error.message; }
     }
-    async function loadStockHistory(days, button) {
+    async function loadStockHistory(days) {
       if (!currentTicker) return;
-      document.querySelectorAll(".range-button").forEach(node => node.classList.remove("active")); if (button) button.classList.add("active");
-      const chart = document.getElementById("price-chart"); chart.innerHTML = `<div class="loading">Loading price history…</div>`;
-      try { const historyData = await getJSON(`/api/market/history?ticker=${encodeURIComponent(currentTicker)}&days=${days}`); updateStockStats(quotes[currentTicker], historyData.prices); drawChart(historyData.prices); }
-      catch (error) { chart.innerHTML = `<div class="loading">${error.message}</div>`; }
+      const chart = document.getElementById("price-chart");
+      chart.innerHTML = `<div class="loading">Loading price history…</div>`;
+      try {
+        const history = await getHistory(currentTicker);
+        const points = history.slice(-days);
+        updateStockStats(quotes[currentTicker], points);
+        drawChart(points);
+      } catch (error) {
+        chart.innerHTML = `<div class="loading">${escapeHtml(error.message)}</div>`;
+      }
     }
     function drawChart(points) {
-      const root = document.getElementById("price-chart"); if (!points.length) { root.innerHTML="<div class='loading'>No history available.</div>"; return; }
-      const w=524,h=346,pad=10,values=points.map(x=>x.close),min=Math.min(...values),max=Math.max(...values),span=max-min||1;
-      const coords=values.map((v,i)=>`${pad+i*(w-pad*2)/Math.max(values.length-1,1)},${h-pad-(v-min)*(h-pad*2)/span}`).join(" ");
-      const gridX=Array.from({length:6},(_,i)=>`<line x1="${i*w/5}" y1="0" x2="${i*w/5}" y2="${h}"/>`).join("");
-      const gridY=Array.from({length:5},(_,i)=>`<line x1="0" y1="${i*h/4}" x2="${w}" y2="${i*h/4}"/>`).join("");
-      root.innerHTML=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="${currentTicker} adjusted closing prices"><rect width="${w}" height="${h}" fill="#e9eaf2"/><g stroke="#fff" stroke-width="1" opacity=".9">${gridX}${gridY}</g><polyline points="${coords}" fill="none" stroke="#7194ca" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
+      renderLineChart(document.getElementById("price-chart"), {
+        points: points.map(point => ({ date: point.date, value: point.close })),
+        ariaLabel: `${currentTicker} adjusted closing prices`,
+        empty: "No history available.",
+      });
     }
     function renderPortfolioTable() {
       const body = document.getElementById("portfolio-table-body");
       if (!holdings.length) { body.innerHTML = `<tr><td colspan="8" class="loading">No positions yet.</td></tr>`; updateSelectAll(); return; }
+      const totalValue = holdings.reduce((sum, h) => sum + (quotes[h.ticker]?.close || 0) * Number(h.shares || 0), 0);
       body.innerHTML = holdings.map(h => {
         const q = quotes[h.ticker];
+        const profile = profiles[h.ticker] || {};
+        const pe = Number.isFinite(profile.pe_ratio) ? profile.pe_ratio : Number.isFinite(q?.pe_ratio) ? q.pe_ratio : null;
+        const value = q ? q.close * Number(h.shares || 0) : null;
+        const weight = totalValue && value != null ? value / totalValue : null;
+        const company = profile.name || names[h.ticker] || h.ticker;
+        const sector = sectorMap[h.ticker] || profile.sector || "—";
         return `<tr>
           <td><input class="row-check holding-selection" type="checkbox" data-ticker="${escapeHtml(h.ticker)}" aria-label="Select ${escapeHtml(h.ticker)}" ${selectedTickers.has(h.ticker) ? "checked" : ""}></td>
-          <td><button class="stock-link" data-ticker="${escapeHtml(h.ticker)}">${escapeHtml(h.ticker)}</button><div style="color:var(--muted);font-size:10px">${escapeHtml(h.ticker)}</div></td>
+          <td><button class="stock-link" data-ticker="${escapeHtml(h.ticker)}">${escapeHtml(h.ticker)}</button><div style="color:var(--muted);font-size:10px">${escapeHtml(company)}</div></td>
           <td>${h.shares.toFixed(2)}</td>
           <td>${escapeHtml(h.buyDate || h.dateBought || h.purchaseDate || "—")}</td>
-          <td>${Number.isFinite(q?.pe_ratio) ? q.pe_ratio.toFixed(2) : "—"}</td>
+          <td>${pe != null ? (pe > 0 ? pe.toFixed(2) : "N/M") : "—"}</td>
           <td>${Number.isFinite(q?.realized_vol_30d) ? `${pct(q.realized_vol_30d)} ann.` : "—"}</td>
-          <td>—</td>
-          <td>—</td>
+          <td>${value != null ? money(value) : "—"}${weight != null ? `<div style="color:var(--muted);font-size:10px">${(weight * 100).toFixed(1)}% of portfolio</div>` : ""}</td>
+          <td>${escapeHtml(sector)}</td>
         </tr>`;
       }).join("");
       body.onclick = event => {
@@ -1129,6 +1402,7 @@
         else selectedTickers.delete(input.dataset.ticker);
         persistSelection();
         updateSelectAll();
+        refreshPortfolioChart();
       };
       updateSelectAll();
     }
