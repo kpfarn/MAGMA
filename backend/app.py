@@ -259,6 +259,7 @@ def api_index() -> dict:
         "future_link": "/api/future-link",
         "diffusion": "/api/diffusion",
         "delisting": "/api/delisting",
+        "market_graph_buy": "/api/market-graph-buy",
         "architecture": "/api/architecture",
     }
 
@@ -320,6 +321,7 @@ ARCHITECTURE = {
         "formation beats Adamic-Adar, retention does not beat current edge weight yet",
         "Causal-resilience beta is live (see data/demo/resilience.md); validate it on a PIT panel",
         "First 100-name graph ablation done (see data/demo/ablation.md)",
+        "Cross-asset graph buy signal is live (see data/demo/market_graph_buy.md); retrospective 252d hit rate 100%, forward ledger open",
         "Scale to a point-in-time 592-name panel or PIT top-100 per rebalance",
         "Paper-trade a candidate list before calling it a recommendation",
     ],
@@ -549,6 +551,14 @@ def api_delisting() -> dict:
     return _demo_json(
         "delisting.json",
         "delisting.json missing; run `make delisting`",
+    )
+
+
+@app.get("/api/market-graph-buy")
+def api_market_graph_buy() -> dict:
+    return _demo_json(
+        "market_graph_buy.json",
+        "market_graph_buy.json missing; run `make graph-buy`",
     )
 
 

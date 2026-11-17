@@ -53,6 +53,7 @@ make heads-forward # locked prospective scores; refresh prices/panel first
 make sandbox-run  # score pre-registered momentum-residual variants (sandbox only)
 make sandbox-eval # apply the frozen split / factor-alpha / deflated-Sharpe gate
 make delisting   # total-loss-on-death overlay for unpriceable index members
+make graph-buy   # cross-asset graph stress -> medium-term buy signal; writes data/demo/market_graph_buy.*
 ```
 
 Canonical-v2 read: the 592-priceable-name top-20 portfolio still fails the
@@ -112,6 +113,21 @@ dollar-neutral long-short of the direct ridge is +2.03%/mo on the holdout but
 turns to −0.18%/mo after beta hedging; sector-demeaning leaves the holdout
 positive but development/validation near zero. Design and option ledger:
 [`backend/FUTURE_LINK_V2.md`](backend/FUTURE_LINK_V2.md).
+
+A different graph gives the strongest medium-term **buy** signal found in this
+project so far. `make graph-buy` builds a 15-node cross-asset graph (SPY plus
+nine sector ETFs, high-yield and investment-grade credit, Treasuries, gold and
+the dollar), computes the absorption ratio of its trailing 126-session
+correlation matrix, and fires when graph stress is in the top decile (or VIX is
+at least 30) and SPY has reclaimed its 20-day moving average. On 2007-2026, 36
+signals produced a +23.0% mean 252-session return with a 100% gross hit rate
+(97.2% after 10 bps entry cost), versus +12.4% unconditional; the conservative
+non-overlapping sample is 8 signals,
++16.5% mean, 100% hit, t 5.87. The 63-session horizon is weaker (+5.8% mean,
++2.9% excess, interval includes zero). This is a retrospective deployment signal
+for cash, not a stand-alone in/out strategy, and the clean test is the
+append-only forward ledger. See `data/demo/market_graph_buy.md` and the frozen
+protocol in `backend/GRAPH_BUY_PROTOCOL.md`.
 
 The expanded run
 is separate: `make heads-eval-expanded` writes

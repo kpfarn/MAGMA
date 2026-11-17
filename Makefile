@@ -1,6 +1,6 @@
 PY ?= venv/bin/python
 
-.PHONY: demo backtest backtest-fast serve pagerank pit-universe prices panel features universe100 recommend ablation resilience future-link future-link-v2 diffusion heads-eval heads-eval-expanded heads-eval-pit heads-eval-pit-wide heads-eval-pit-buffer heads-forward sandbox-run sandbox-eval method-search method-search-lgbm delisting demo-assets
+.PHONY: demo backtest backtest-fast serve pagerank pit-universe prices panel features universe100 recommend ablation resilience future-link future-link-v2 diffusion heads-eval heads-eval-expanded heads-eval-pit heads-eval-pit-wide heads-eval-pit-buffer heads-forward sandbox-run sandbox-eval method-search method-search-lgbm delisting demo-assets graph-buy
 
 # One command: build the cached reports if needed, then serve the dashboard.
 demo:
@@ -9,6 +9,7 @@ demo:
 	@test -f data/demo/resilience.json || $(MAKE) resilience
 	@test -f data/demo/future_link.json || $(MAKE) future-link
 	@test -f data/demo/diffusion.json || $(MAKE) diffusion
+	@test -f data/demo/market_graph_buy.json || $(MAKE) graph-buy
 	cd backend && ../$(PY) -m uvicorn app:app --reload
 
 # Full precompute including LambdaRank (~4 min).
@@ -113,6 +114,10 @@ method-search:
 method-search-lgbm:
 	cd backend && ../$(PY) head_pit_eval.py --sandbox --link-model lightgbm --dump-scores ../data/demo/head_pit_details_lgbm.json
 	cd backend && ../$(PY) method_search.py --details ../data/demo/head_pit_details_lgbm.json --tag lgbm
+
+# Cross-asset graph stress buy signal: event study, benchmarks, forward ledger.
+graph-buy:
+	cd backend && ../$(PY) market_graph.py --report
 
 # Precompute leaderboard snapshots + monthly rank history for the dashboard.
 demo-assets:

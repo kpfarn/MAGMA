@@ -108,4 +108,9 @@ DONE  v2 breadth check at 200 names (fits RAM; 629 would OOM at ~10.6GB)
       edge-weight and direct-ridge holdout all negative; direct LGBM +0.25%/mo (p 0.402, DSR 0.594)
       breadth hurts, so the full 629-name refactor is not worth it for return alpha
       report data/demo/future_link_v2_200.*
+DONE  Cross-asset graph stress buy signal: 15-node graph (SPY, 9 sectors, credit, rates, gold, dollar)
+      absorption ratio top decile or VIX>=30 + SPY>20d MA; 36 signals 2007-2026
+      252d mean +23.0%, hit 100%, excess +10.6% (CI +5.3,+15.8); non-overlap 8 signals, t 5.87
+      63d weaker (+5.8%, excess +2.9%, CI includes 0); realized-vol benchmark negative
+      append-only forward ledger; `make graph-buy`; report data/demo/market_graph_buy.*
 TODO  Chatbot tool -> leaderboard UI (optional; standalone dashboard already works)

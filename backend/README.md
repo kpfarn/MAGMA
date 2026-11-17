@@ -102,6 +102,7 @@ this demo has no brokerage or server-side user-account integration.
 | `GET /api/future-link` | Future-link beta: retention/formation validation, predicted graph, Δ PageRank |
 | `GET /api/diffusion` | Diffusion beta: 20 shock scenarios, directed cascade, confidence scores |
 | `GET /api/delisting` | Total-loss-on-death overlay and unpriceable-member drag |
+| `GET /api/market-graph-buy` | Cross-asset graph stress buy signal, current status, event study, forward ledger |
 | `GET /api/architecture` | Built / next / planned status for the shared backbone and three heads |
 | `GET /api/health` | Data/artifact availability |
 | `GET /api/market/quotes?tickers=AAPL,NVDA` | Cached adjusted close + 1d/5d/21d changes |
@@ -116,6 +117,7 @@ uses `min_t=1.5` for a denser demo graph.
 ```bash
 curl 'http://127.0.0.1:8000/api/leaderboard?tickers=AAPL,MSFT,NVDA&window=252'
 curl 'http://127.0.0.1:8000/api/leaderboard?min_t=1.5'
+curl 'http://127.0.0.1:8000/api/market-graph-buy'
 ```
 
 ## What is actually being shown
@@ -593,6 +595,52 @@ breadth check made the return result worse (edge-weight and direct-ridge holdout
 all negative; best was direct LightGBM at +0.25%/mo, p 0.402), so expanding to
 the full 629-name panel is not a promising use of the memory refactor.
 
+## Cross-asset graph buy signal
+
+The existing production graph is a stock-to-stock lead-lag network. `make
+graph-buy` deliberately uses a different graph: 15 liquid cross-asset nodes
+(SPY, nine sector ETFs, high-yield and investment-grade credit, Treasuries,
+gold and the dollar). It computes the absorption ratio (largest eigenvalue
+share) of the trailing 126-session correlation matrix; a high ratio means one
+common factor is driving cross-asset returns, i.e. systemic stress.
+
+The rule is fixed:
+
+- **Stress:** absorption ratio in the top decile of its trailing 504-session
+  distribution, **or** VIX >= 30.
+- **Trigger:** SPY closes above its 20-day simple moving average.
+- **Signal:** first day both are true; de-duplicated for 21 calendar days.
+  Entry is the next session's close.
+- **Primary horizon:** 252 sessions. Secondary: 63 sessions.
+
+On 2007-2026 the rule produced 36 signals. The 252-session mean return was
+**+23.0%** with a **100% hit rate**, versus **+12.4%** unconditional, a
+**+10.6%** excess (block-bootstrap 95% CI **+5.3% to +15.8%**). The
+conservative non-overlapping sample has 8 events, +16.5% mean, 100% hit,
+one-sided t **5.87** (p 0.0003). The 63-session horizon is weaker: +5.8% mean,
+80.6% hit, +2.9% excess, interval includes zero.
+
+The graph is not a repackaged realized-vol filter: the 21-day realized-vol
+benchmark has negative 252-day excess (-2.2%), and the graph composite beats
+the VIX-percentile rule. A raw VIX>=30 rule is stronger per signal (+18.4%
+excess) but fires only 16 times versus 36 for the graph composite.
+
+This is a **retrospective deployment signal for cash**, not a stand-alone in/out
+strategy: a buy-and-hold investor already owns the market. The 2007-2026 sample
+contains only eight non-overlapping 252-day episodes, and the dot-com bust is
+untested by the cross-asset graph. The only clean test is
+`data/demo/market_graph_buy_forward.json`, an append-only prospective ledger
+that never backfills signals before its creation date.
+
+```bash
+cd ..
+make graph-buy
+# or: cd backend && ../venv/bin/python market_graph.py --asof 2026-11-13
+```
+
+It writes `data/demo/market_graph_buy.json` and `.md`, and updates the forward
+ledger.
+
 ## Delisting bias adjustment
 
 The canonical-v2 report is refreshed from the shared market panel. The prior
@@ -645,6 +693,7 @@ and `build_demo.py` apply the adjustment automatically.
 | `future_link.py` | Future-link beta: retention + formation link models and Δ PageRank |
 | `diffusion.py` | Diffusion beta: 20 shock scenarios, directed cascade, confidence score |
 | `delisting.py` | Total-loss-on-death adjustment for unpriceable index members |
+| `market_graph.py` | Cross-asset graph stress buy signal: absorption ratio, event study, forward ledger |
 | `head_ablation.py` | Joint 3-head return/risk ablation + `.local/heads_ablation.png` chart |
 | `head_ablation_expanded.py` | Broader head combinations + exploratory weight sensitivity |
 | `pagerank.py` | Directed lead-lag graph + PageRank score (vectorized lag correlations) |
