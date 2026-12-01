@@ -1,0 +1,4074 @@
+{
+  "protocol": "matched-pit-left-tail-diagnostics-v1",
+  "generated_at": "2026-11-10T20:04:10+00:00",
+  "folds": 128,
+  "start": "2016-02-02",
+  "end": "2026-09-11",
+  "block_length": 6,
+  "bootstrap_samples": 4000,
+  "costs_bps": [
+    10,
+    25
+  ],
+  "models": [
+    "momentum_126_skip21",
+    "future_link_expected",
+    "low_volatility",
+    "low_downside_frequency",
+    "resilience",
+    "quality_only",
+    "quality_momentum_equal_blend"
+  ],
+  "results": {
+    "development": {
+      "n": 71,
+      "models": {
+        "momentum_126_skip21": {
+          "10": {
+            "n": 71,
+            "mean_monthly": 0.015590258224678922,
+            "cagr": 0.17917826978967466,
+            "annualized_volatility": 0.20767933633662,
+            "sharpe": 0.9008267360451824,
+            "max_drawdown": -0.20432910986580022,
+            "var_10": -0.05473074232856834,
+            "expected_shortfall_10": -0.09223368249751315,
+            "worst_month": -0.15535379605493618,
+            "downside_mean": -0.048762193741222516
+          },
+          "25": {
+            "n": 71,
+            "mean_monthly": 0.01441561033735498,
+            "cagr": 0.16277830551739214,
+            "annualized_volatility": 0.20802452586982553,
+            "sharpe": 0.8315717741691149,
+            "max_drawdown": -0.21899671722040226,
+            "var_10": -0.05623074232856834,
+            "expected_shortfall_10": -0.09356493249751316,
+            "worst_month": -0.1565537960549362,
+            "downside_mean": -0.04795533235960913
+          }
+        },
+        "future_link_expected": {
+          "10": {
+            "n": 71,
+            "mean_monthly": 0.022180971514879206,
+            "cagr": 0.2783099289993114,
+            "annualized_volatility": 0.1936205436088716,
+            "sharpe": 1.3747077309948974,
+            "max_drawdown": -0.22303945957784144,
+            "var_10": -0.03582444467539855,
+            "expected_shortfall_10": -0.07253518466915226,
+            "worst_month": -0.16993215146083354,
+            "downside_mean": -0.04135854124623877
+          },
+          "25": {
+            "n": 71,
+            "mean_monthly": 0.020974633486710196,
+            "cagr": 0.26028202006175927,
+            "annualized_volatility": 0.19354743619552398,
+            "sharpe": 1.3004336651933555,
+            "max_drawdown": -0.22515732562181923,
+            "var_10": -0.037024444675398546,
+            "expected_shortfall_10": -0.07367893466915226,
+            "worst_month": -0.17113215146083355,
+            "downside_mean": -0.042550207912905445
+          }
+        },
+        "low_volatility": {
+          "10": {
+            "n": 71,
+            "mean_monthly": 0.013576416737752662,
+            "cagr": 0.16407118065711157,
+            "annualized_volatility": 0.14184892293944967,
+            "sharpe": 1.1485247647779142,
+            "max_drawdown": -0.18207540278074197,
+            "var_10": -0.03514084053895218,
+            "expected_shortfall_10": -0.06465546831246145,
+            "worst_month": -0.13188794696808617,
+            "downside_mean": -0.030740499176811154
+          },
+          "25": {
+            "n": 71,
+            "mean_monthly": 0.013136980118034351,
+            "cagr": 0.15801875874229254,
+            "annualized_volatility": 0.14182559464725417,
+            "sharpe": 1.11153252562417,
+            "max_drawdown": -0.18343256518072726,
+            "var_10": -0.03544084053895218,
+            "expected_shortfall_10": -0.06519921831246145,
+            "worst_month": -0.13263794696808617,
+            "downside_mean": -0.0312109537222657
+          }
+        },
+        "low_downside_frequency": {
+          "10": {
+            "n": 71,
+            "mean_monthly": 0.015195392115747513,
+            "cagr": 0.18178200261050703,
+            "annualized_volatility": 0.16940845667018545,
+            "sharpe": 1.076361292541433,
+            "max_drawdown": -0.18381972394710977,
+            "var_10": -0.038796246812079695,
+            "expected_shortfall_10": -0.07595430674695149,
+            "worst_month": -0.139491015873212,
+            "downside_mean": -0.03483935286194911
+          },
+          "25": {
+            "n": 71,
+            "mean_monthly": 0.014179194932648924,
+            "cagr": 0.1676362365040156,
+            "annualized_volatility": 0.16938851827653936,
+            "sharpe": 1.0044974767062074,
+            "max_drawdown": -0.185602388260088,
+            "var_10": -0.03969624681207969,
+            "expected_shortfall_10": -0.07696680674695147,
+            "worst_month": -0.140691015873212,
+            "downside_mean": -0.03580535286194911
+          }
+        },
+        "resilience": {
+          "10": {
+            "n": 71,
+            "mean_monthly": 0.015281595384779379,
+            "cagr": 0.18225729335997598,
+            "annualized_volatility": 0.17208190907311888,
+            "sharpe": 1.0656503382899671,
+            "max_drawdown": -0.24228360039529484,
+            "var_10": -0.0370166792960307,
+            "expected_shortfall_10": -0.07926037385462724,
+            "worst_month": -0.17276480743411776,
+            "downside_mean": -0.03610441145577331
+          },
+          "25": {
+            "n": 71,
+            "mean_monthly": 0.013521736229849805,
+            "cagr": 0.15789529185375573,
+            "annualized_volatility": 0.17178587077273816,
+            "sharpe": 0.9445528554141595,
+            "max_drawdown": -0.24640258406446847,
+            "var_10": -0.0388166792960307,
+            "expected_shortfall_10": -0.08087287385462724,
+            "worst_month": -0.17441480743411777,
+            "downside_mean": -0.03620662597315677
+          }
+        },
+        "quality_only": {
+          "10": {
+            "n": 71,
+            "mean_monthly": 0.018635987069855368,
+            "cagr": 0.2215111799130869,
+            "annualized_volatility": 0.21087970251142335,
+            "sharpe": 1.0604711699370415,
+            "max_drawdown": -0.23672891211281222,
+            "var_10": -0.04324659877324909,
+            "expected_shortfall_10": -0.0924183561782292,
+            "worst_month": -0.18527596760713894,
+            "downside_mean": -0.04249852266884152
+          },
+          "25": {
+            "n": 71,
+            "mean_monthly": 0.018407818055770856,
+            "cagr": 0.2182096402725322,
+            "annualized_volatility": 0.21090988541884237,
+            "sharpe": 1.0473374267430897,
+            "max_drawdown": -0.23753525702344946,
+            "var_10": -0.04324659877324909,
+            "expected_shortfall_10": -0.0926621061782292,
+            "worst_month": -0.18587596760713893,
+            "downside_mean": -0.040941931330219804
+          }
+        },
+        "quality_momentum_equal_blend": {
+          "10": {
+            "n": 71,
+            "mean_monthly": 0.01734629722191188,
+            "cagr": 0.2046139564173899,
+            "annualized_volatility": 0.2049486715857122,
+            "sharpe": 1.015647308432976,
+            "max_drawdown": -0.22215134516156498,
+            "var_10": -0.0450258327039688,
+            "expected_shortfall_10": -0.08978143774885902,
+            "worst_month": -0.1600490842104185,
+            "downside_mean": -0.0453065370163702
+          },
+          "25": {
+            "n": 71,
+            "mean_monthly": 0.016482212714869625,
+            "cagr": 0.19230274706790973,
+            "annualized_volatility": 0.2051387497848364,
+            "sharpe": 0.9641598809873199,
+            "max_drawdown": -0.22484971410371857,
+            "var_10": -0.0457758327039688,
+            "expected_shortfall_10": -0.09079393774885902,
+            "worst_month": -0.1613990842104185,
+            "downside_mean": -0.04615199156182474
+          }
+        }
+      },
+      "paired_vs_momentum": {
+        "future_link_expected@10": {
+          "n": 71,
+          "mean_monthly_difference": 0.0065907132902002855,
+          "mean_difference_ci95": [
+            0.0003699489796622351,
+            0.012709414924049537
+          ],
+          "expected_shortfall_10_difference": 0.01969849782836089,
+          "expected_shortfall_difference_ci95": [
+            0.0008187097149814709,
+            0.03771632001698473
+          ]
+        },
+        "future_link_expected@25": {
+          "n": 71,
+          "mean_monthly_difference": 0.0065590231493552155,
+          "mean_difference_ci95": [
+            0.0003899810281398337,
+            0.012996063783009626
+          ],
+          "expected_shortfall_10_difference": 0.019885997828360896,
+          "expected_shortfall_difference_ci95": [
+            0.001235752156450734,
+            0.038387025595962077
+          ]
+        },
+        "low_volatility@10": {
+          "n": 71,
+          "mean_monthly_difference": -0.002013841486926263,
+          "mean_difference_ci95": [
+            -0.010759036198948411,
+            0.006601746905585061
+          ],
+          "expected_shortfall_10_difference": 0.0275782141850517,
+          "expected_shortfall_difference_ci95": [
+            0.008207052688127289,
+            0.04441378391206427
+          ]
+        },
+        "low_volatility@25": {
+          "n": 71,
+          "mean_monthly_difference": -0.0012786302193206294,
+          "mean_difference_ci95": [
+            -0.010177619776184473,
+            0.0074206406737979186
+          ],
+          "expected_shortfall_10_difference": 0.02836571418505171,
+          "expected_shortfall_difference_ci95": [
+            0.009443006933268057,
+            0.04490019848260571
+          ]
+        },
+        "low_downside_frequency@10": {
+          "n": 71,
+          "mean_monthly_difference": -0.0003948661089314082,
+          "mean_difference_ci95": [
+            -0.008423892782709774,
+            0.0061173384356229986
+          ],
+          "expected_shortfall_10_difference": 0.016279375750561667,
+          "expected_shortfall_difference_ci95": [
+            0.007435875884768379,
+            0.023010448671518205
+          ]
+        },
+        "low_downside_frequency@25": {
+          "n": 71,
+          "mean_monthly_difference": -0.00023641540470605553,
+          "mean_difference_ci95": [
+            -0.008495661801790717,
+            0.006191979712420867
+          ],
+          "expected_shortfall_10_difference": 0.016598125750561687,
+          "expected_shortfall_difference_ci95": [
+            0.007366504606223822,
+            0.023360837782757382
+          ]
+        },
+        "resilience@10": {
+          "n": 71,
+          "mean_monthly_difference": -0.00030866283989954186,
+          "mean_difference_ci95": [
+            -0.008009448211175215,
+            0.006627223194215394
+          ],
+          "expected_shortfall_10_difference": 0.012973308642885914,
+          "expected_shortfall_difference_ci95": [
+            -0.007696818661944434,
+            0.03011738343425854
+          ]
+        },
+        "resilience@25": {
+          "n": 71,
+          "mean_monthly_difference": -0.0008938741075051768,
+          "mean_difference_ci95": [
+            -0.008328616254029404,
+            0.0065455436011350905
+          ],
+          "expected_shortfall_10_difference": 0.012692058642885917,
+          "expected_shortfall_difference_ci95": [
+            -0.007757836387028002,
+            0.030600041445791794
+          ]
+        },
+        "quality_only@10": {
+          "n": 71,
+          "mean_monthly_difference": 0.003045728845176438,
+          "mean_difference_ci95": [
+            -0.004831930791809441,
+            0.01061988555371561
+          ],
+          "expected_shortfall_10_difference": -0.00018467368071604928,
+          "expected_shortfall_difference_ci95": [
+            -0.011352478835825408,
+            0.009689465830997316
+          ]
+        },
+        "quality_only@25": {
+          "n": 71,
+          "mean_monthly_difference": 0.0039922077184158765,
+          "mean_difference_ci95": [
+            -0.0037742901916454374,
+            0.012066216041335735
+          ],
+          "expected_shortfall_10_difference": 0.0009028263192839558,
+          "expected_shortfall_difference_ci95": [
+            -0.010476490194565202,
+            0.010695534301537118
+          ]
+        },
+        "quality_momentum_equal_blend@10": {
+          "n": 71,
+          "mean_monthly_difference": 0.0017560389972329585,
+          "mean_difference_ci95": [
+            -0.0022391756578974188,
+            0.005995459776205538
+          ],
+          "expected_shortfall_10_difference": 0.002452244748654131,
+          "expected_shortfall_difference_ci95": [
+            -0.0028540613382083318,
+            0.008512504559407526
+          ]
+        },
+        "quality_momentum_equal_blend@25": {
+          "n": 71,
+          "mean_monthly_difference": 0.0020666023775146487,
+          "mean_difference_ci95": [
+            -0.0019448947298019346,
+            0.006209315438172182
+          ],
+          "expected_shortfall_10_difference": 0.0027709947486541375,
+          "expected_shortfall_difference_ci95": [
+            -0.002533182478580559,
+            0.008822320557009086
+          ]
+        }
+      },
+      "spy_risk_off": {
+        "n": 7,
+        "models": {
+          "momentum_126_skip21": {
+            "n": 7,
+            "mean_monthly": 0.03535687698208905,
+            "cagr": 0.4437671940173895,
+            "annualized_volatility": 0.34243564965188206,
+            "sharpe": 1.2390138825101635,
+            "max_drawdown": -0.15535379605493604,
+            "var_10": -0.047567563098039764,
+            "expected_shortfall_10": -0.15535379605493618,
+            "worst_month": -0.15535379605493618,
+            "downside_mean": -0.15535379605493618
+          },
+          "future_link_expected": {
+            "n": 7,
+            "mean_monthly": 0.06481927238748376,
+            "cagr": 0.9741029704018453,
+            "annualized_volatility": 0.42307155758240206,
+            "sharpe": 1.8385335877803746,
+            "max_drawdown": -0.16993215146083362,
+            "var_10": -0.052676403911457864,
+            "expected_shortfall_10": -0.16993215146083354,
+            "worst_month": -0.16993215146083354,
+            "downside_mean": -0.16993215146083354
+          },
+          "low_volatility": {
+            "n": 7,
+            "mean_monthly": 0.03053701747200172,
+            "cagr": 0.3907666050956482,
+            "annualized_volatility": 0.26759433237221514,
+            "sharpe": 1.369401984023744,
+            "max_drawdown": -0.13188794696808614,
+            "var_10": -0.037469210286935145,
+            "expected_shortfall_10": -0.13188794696808617,
+            "worst_month": -0.13188794696808617,
+            "downside_mean": -0.13188794696808617
+          },
+          "low_downside_frequency": {
+            "n": 7,
+            "mean_monthly": 0.03541567742569375,
+            "cagr": 0.4577138552593023,
+            "annualized_volatility": 0.3108361168315866,
+            "sharpe": 1.3672417910772796,
+            "max_drawdown": -0.1394910158732119,
+            "var_10": -0.038978518406086494,
+            "expected_shortfall_10": -0.139491015873212,
+            "worst_month": -0.139491015873212,
+            "downside_mean": -0.139491015873212
+          },
+          "resilience": {
+            "n": 7,
+            "mean_monthly": 0.04046397568010724,
+            "cagr": 0.5172599901445138,
+            "annualized_volatility": 0.36985174243557273,
+            "sharpe": 1.312871219596516,
+            "max_drawdown": -0.1727648074341177,
+            "var_10": -0.061341080846618774,
+            "expected_shortfall_10": -0.17276480743411776,
+            "worst_month": -0.17276480743411776,
+            "downside_mean": -0.17276480743411776
+          },
+          "quality_only": {
+            "n": 7,
+            "mean_monthly": 0.05594164280510257,
+            "cagr": 0.7752909647176391,
+            "annualized_volatility": 0.4359395334680321,
+            "sharpe": 1.539891801784611,
+            "max_drawdown": -0.18527596760713894,
+            "var_10": -0.053849380723817224,
+            "expected_shortfall_10": -0.18527596760713894,
+            "worst_month": -0.18527596760713894,
+            "downside_mean": -0.18527596760713894
+          },
+          "quality_momentum_equal_blend": {
+            "n": 7,
+            "mean_monthly": 0.04017652936513049,
+            "cagr": 0.510612310385145,
+            "annualized_volatility": 0.3808801009079671,
+            "sharpe": 1.265800841871918,
+            "max_drawdown": -0.16004908421041852,
+            "var_10": -0.05919692342405643,
+            "expected_shortfall_10": -0.1600490842104185,
+            "worst_month": -0.1600490842104185,
+            "downside_mean": -0.1600490842104185
+          }
+        }
+      },
+      "negative_universe": {
+        "n": 20,
+        "models": {
+          "momentum_126_skip21": {
+            "n": 20,
+            "mean_monthly": -0.04784392287256313,
+            "cagr": -0.4526657631881539,
+            "annualized_volatility": 0.16407179482897616,
+            "sharpe": -3.4992429690259157,
+            "max_drawdown": -0.6418398791006792,
+            "var_10": -0.11868674740011166,
+            "expected_shortfall_10": -0.137678358724104,
+            "worst_month": -0.15535379605493618,
+            "downside_mean": -0.06003261620097436
+          },
+          "future_link_expected": {
+            "n": 20,
+            "mean_monthly": -0.035515331743531456,
+            "cagr": -0.3594787816206656,
+            "annualized_volatility": 0.14614358241201758,
+            "sharpe": -2.916200450874754,
+            "max_drawdown": -0.524055986609455,
+            "var_10": -0.07306666343939659,
+            "expected_shortfall_10": -0.13619211930035272,
+            "worst_month": -0.16993215146083354,
+            "downside_mean": -0.04248392264722787
+          },
+          "low_volatility": {
+            "n": 20,
+            "mean_monthly": -0.029157055365064227,
+            "cagr": -0.3056660441144583,
+            "annualized_volatility": 0.1367472791057051,
+            "sharpe": -2.558622494494469,
+            "max_drawdown": -0.47401621415378636,
+            "var_10": -0.06348827180700026,
+            "expected_shortfall_10": -0.1201469451537239,
+            "worst_month": -0.13188794696808617,
+            "downside_mean": -0.04222167674371751
+          },
+          "low_downside_frequency": {
+            "n": 20,
+            "mean_monthly": -0.03804648584066939,
+            "cagr": -0.37854603780269847,
+            "annualized_volatility": 0.13928641491365365,
+            "sharpe": -3.277834599814072,
+            "max_drawdown": -0.5482165304981285,
+            "var_10": -0.09325314721782517,
+            "expected_shortfall_10": -0.11969271443109689,
+            "worst_month": -0.139491015873212,
+            "downside_mean": -0.04646716130651084
+          },
+          "resilience": {
+            "n": 20,
+            "mean_monthly": -0.03799190574452126,
+            "cagr": -0.3800339666713002,
+            "annualized_volatility": 0.15702043836100008,
+            "sharpe": -2.903461954972416,
+            "max_drawdown": -0.549551740202687,
+            "var_10": -0.08578232872586929,
+            "expected_shortfall_10": -0.1393242988659464,
+            "worst_month": -0.17276480743411776,
+            "downside_mean": -0.04857152090492655
+          },
+          "quality_only": {
+            "n": 20,
+            "mean_monthly": -0.042357627848910596,
+            "cagr": -0.41589708289106353,
+            "annualized_volatility": 0.1840060320355046,
+            "sharpe": -2.7623634321338466,
+            "max_drawdown": -0.6048277239083679,
+            "var_10": -0.1158917760754511,
+            "expected_shortfall_10": -0.15368379511683664,
+            "worst_month": -0.18527596760713894,
+            "downside_mean": -0.05632221711570665
+          },
+          "quality_momentum_equal_blend": {
+            "n": 20,
+            "mean_monthly": -0.045273455973069636,
+            "cagr": -0.4351013998676745,
+            "annualized_volatility": 0.16809561386857583,
+            "sharpe": -3.23197886710831,
+            "max_drawdown": -0.6170624532572768,
+            "var_10": -0.11806290947168188,
+            "expected_shortfall_10": -0.14298478090709005,
+            "worst_month": -0.1600490842104185,
+            "downside_mean": -0.05622016977697526
+          }
+        }
+      },
+      "universe_below_minus_3pct": {
+        "n": 9,
+        "models": {
+          "momentum_126_skip21": {
+            "n": 9,
+            "mean_monthly": -0.08364473154679995,
+            "cagr": -0.6534674284207487,
+            "annualized_volatility": 0.14735071187475382,
+            "sharpe": -6.811889578210945,
+            "max_drawdown": -0.548343727413001,
+            "var_10": -0.12707309632560468,
+            "expected_shortfall_10": -0.15535379605493618,
+            "worst_month": -0.15535379605493618,
+            "downside_mean": -0.08364473154679995
+          },
+          "future_link_expected": {
+            "n": 9,
+            "mean_monthly": -0.06362181216230403,
+            "cagr": -0.5523143598978428,
+            "annualized_volatility": 0.16748693660139968,
+            "sharpe": -4.5583360794555725,
+            "max_drawdown": -0.4526944235162983,
+            "var_10": -0.11594810000406422,
+            "expected_shortfall_10": -0.16993215146083354,
+            "worst_month": -0.16993215146083354,
+            "downside_mean": -0.06362181216230403
+          },
+          "low_volatility": {
+            "n": 9,
+            "mean_monthly": -0.05708102601586879,
+            "cagr": -0.5109234921748733,
+            "annualized_volatility": 0.139596402078118,
+            "sharpe": -4.906804917558804,
+            "max_drawdown": -0.4151660148064351,
+            "var_10": -0.11310234406510655,
+            "expected_shortfall_10": -0.13188794696808617,
+            "worst_month": -0.13188794696808617,
+            "downside_mean": -0.06435727218265035
+          },
+          "low_downside_frequency": {
+            "n": 9,
+            "mean_monthly": -0.06815326662633306,
+            "cagr": -0.5752972820887352,
+            "annualized_volatility": 0.134022163521972,
+            "sharpe": -6.1022682967054,
+            "max_drawdown": -0.47390547736438426,
+            "var_10": -0.10781373356582781,
+            "expected_shortfall_10": -0.139491015873212,
+            "worst_month": -0.139491015873212,
+            "downside_mean": -0.06815326662633306
+          },
+          "resilience": {
+            "n": 9,
+            "mean_monthly": -0.07030302713883868,
+            "cagr": -0.5892758389432728,
+            "annualized_volatility": 0.16822986498737127,
+            "sharpe": -5.014783348541559,
+            "max_drawdown": -0.48694646015485865,
+            "var_10": -0.1192599937250436,
+            "expected_shortfall_10": -0.17276480743411776,
+            "worst_month": -0.17276480743411776,
+            "downside_mean": -0.07030302713883868
+          },
+          "quality_only": {
+            "n": 9,
+            "mean_monthly": -0.08142756600528175,
+            "cagr": -0.6456904773552093,
+            "annualized_volatility": 0.18438036786107198,
+            "sharpe": -5.299538141716016,
+            "max_drawdown": -0.5407627383644406,
+            "var_10": -0.13472849162265527,
+            "expected_shortfall_10": -0.18527596760713894,
+            "worst_month": -0.18527596760713894,
+            "downside_mean": -0.08142756600528175
+          },
+          "quality_momentum_equal_blend": {
+            "n": 9,
+            "mean_monthly": -0.0809389894900189,
+            "cagr": -0.641799029217226,
+            "annualized_volatility": 0.1611002668428686,
+            "sharpe": -6.028965022308538,
+            "max_drawdown": -0.5369849913785076,
+            "var_10": -0.132746198925093,
+            "expected_shortfall_10": -0.1600490842104185,
+            "worst_month": -0.1600490842104185,
+            "downside_mean": -0.0809389894900189
+          }
+        }
+      }
+    },
+    "validation": {
+      "n": 24,
+      "models": {
+        "momentum_126_skip21": {
+          "10": {
+            "n": 24,
+            "mean_monthly": 0.006070443959121044,
+            "cagr": 0.06014657860111727,
+            "annualized_volatility": 0.1721983341602404,
+            "sharpe": 0.42303154594785897,
+            "max_drawdown": -0.20261672120229435,
+            "var_10": -0.05492960737920847,
+            "expected_shortfall_10": -0.08196205577152431,
+            "worst_month": -0.09798128750801623,
+            "downside_mean": -0.04297675097900985
+          },
+          "25": {
+            "n": 24,
+            "mean_monthly": 0.004970443959121044,
+            "cagr": 0.04627460315563492,
+            "annualized_volatility": 0.17225954851141145,
+            "sharpe": 0.34625266363972423,
+            "max_drawdown": -0.20824113840370717,
+            "var_10": -0.055934607379208474,
+            "expected_shortfall_10": -0.08321205577152431,
+            "worst_month": -0.09948128750801623,
+            "downside_mean": -0.04414341764567652
+          }
+        },
+        "future_link_expected": {
+          "10": {
+            "n": 24,
+            "mean_monthly": 0.003385814939053563,
+            "cagr": 0.02277379786833178,
+            "annualized_volatility": 0.19628974998943366,
+            "sharpe": 0.20698879727968406,
+            "max_drawdown": -0.18960276360255124,
+            "var_10": -0.06006394865069482,
+            "expected_shortfall_10": -0.06472141997497056,
+            "worst_month": -0.06800024844220567,
+            "downside_mean": -0.043501491755481736
+          },
+          "25": {
+            "n": 24,
+            "mean_monthly": 0.0022108149390535643,
+            "cagr": 0.008443844867008332,
+            "annualized_volatility": 0.19632830527489437,
+            "sharpe": 0.13512967084138164,
+            "max_drawdown": -0.1952607466981876,
+            "var_10": -0.06114394865069482,
+            "expected_shortfall_10": -0.06567141997497057,
+            "worst_month": -0.06890024844220567,
+            "downside_mean": -0.04471399175548174
+          }
+        },
+        "low_volatility": {
+          "10": {
+            "n": 24,
+            "mean_monthly": 0.0005841982708140164,
+            "cagr": 0.0011381428334786836,
+            "annualized_volatility": 0.11120187249970585,
+            "sharpe": 0.06304191730032908,
+            "max_drawdown": -0.10461632284810052,
+            "var_10": -0.034266227532481854,
+            "expected_shortfall_10": -0.04449219948917635,
+            "worst_month": -0.056113598564803094,
+            "downside_mean": -0.02164207857492152
+          },
+          "25": {
+            "n": 24,
+            "mean_monthly": 0.00022794827081401686,
+            "cagr": -0.0031483620100037912,
+            "annualized_volatility": 0.11133924279583715,
+            "sharpe": 0.024567970655091205,
+            "max_drawdown": -0.10814152114197773,
+            "var_10": -0.03461122753248185,
+            "expected_shortfall_10": -0.04474219948917635,
+            "worst_month": -0.05626359856480309,
+            "downside_mean": -0.02200636428920724
+          }
+        },
+        "low_downside_frequency": {
+          "10": {
+            "n": 24,
+            "mean_monthly": -0.0010467200899195374,
+            "cagr": -0.02093784034589985,
+            "annualized_volatility": 0.13303561263508212,
+            "sharpe": -0.09441562924574488,
+            "max_drawdown": -0.14964579878874673,
+            "var_10": -0.060212425749724297,
+            "expected_shortfall_10": -0.06923039975860792,
+            "worst_month": -0.079271706572951,
+            "downside_mean": -0.03177034989514004
+          },
+          "25": {
+            "n": 24,
+            "mean_monthly": -0.0020154700899195376,
+            "cagr": -0.03231303060158286,
+            "annualized_volatility": 0.13325488468462196,
+            "sharpe": -0.18149909578380766,
+            "max_drawdown": -0.16027909916718863,
+            "var_10": -0.0615174257497243,
+            "expected_shortfall_10": -0.07018039975860792,
+            "worst_month": -0.080021706572951,
+            "downside_mean": -0.03280784989514004
+          }
+        },
+        "resilience": {
+          "10": {
+            "n": 24,
+            "mean_monthly": 0.003457910968079812,
+            "cagr": 0.030362459848472634,
+            "annualized_volatility": 0.15604501685351693,
+            "sharpe": 0.265916416003915,
+            "max_drawdown": -0.15563322128682944,
+            "var_10": -0.0454452465027792,
+            "expected_shortfall_10": -0.05786528026332014,
+            "worst_month": -0.06692200029897678,
+            "downside_mean": -0.03569588145292719
+          },
+          "25": {
+            "n": 24,
+            "mean_monthly": 0.0018204109680798098,
+            "cagr": 0.01031797297750825,
+            "annualized_volatility": 0.1561110074116655,
+            "sharpe": 0.13993203925302025,
+            "max_drawdown": -0.1679889356010985,
+            "var_10": -0.04723024650277921,
+            "expected_shortfall_10": -0.05936528026332014,
+            "worst_month": -0.06857200029897678,
+            "downside_mean": -0.03738338145292719
+          }
+        },
+        "quality_only": {
+          "10": {
+            "n": 24,
+            "mean_monthly": -0.0010263804706435846,
+            "cagr": -0.04527209930920573,
+            "annualized_volatility": 0.268047517755089,
+            "sharpe": -0.04594918748315541,
+            "max_drawdown": -0.33625628107175654,
+            "var_10": -0.08751516410854669,
+            "expected_shortfall_10": -0.10442756473690003,
+            "worst_month": -0.12049890444260662,
+            "downside_mean": -0.06532993748576903
+          },
+          "25": {
+            "n": 24,
+            "mean_monthly": -0.0012451304706435813,
+            "cagr": -0.04778085003062149,
+            "annualized_volatility": 0.26801881062671196,
+            "sharpe": -0.05574819772084247,
+            "max_drawdown": -0.3376784102887497,
+            "var_10": -0.08766516410854669,
+            "expected_shortfall_10": -0.10462756473690003,
+            "worst_month": -0.12049890444260662,
+            "downside_mean": -0.06550493748576902
+          }
+        },
+        "quality_momentum_equal_blend": {
+          "10": {
+            "n": 24,
+            "mean_monthly": 0.0035636022407504408,
+            "cagr": 0.02205456571260833,
+            "annualized_volatility": 0.2083292199446345,
+            "sharpe": 0.20526754192412386,
+            "max_drawdown": -0.27253917783785986,
+            "var_10": -0.08366153835425398,
+            "expected_shortfall_10": -0.09772133823602593,
+            "worst_month": -0.10284264117831558,
+            "downside_mean": -0.04908634228225855
+          },
+          "25": {
+            "n": 24,
+            "mean_monthly": 0.0026886022407504374,
+            "cagr": 0.011384240935928602,
+            "annualized_volatility": 0.20827194470826083,
+            "sharpe": 0.1549091354296341,
+            "max_drawdown": -0.2770815928766648,
+            "var_10": -0.08459153835425398,
+            "expected_shortfall_10": -0.09857133823602593,
+            "worst_month": -0.10374264117831558,
+            "downside_mean": -0.04993179682771309
+          }
+        }
+      },
+      "paired_vs_momentum": {
+        "future_link_expected@10": {
+          "n": 24,
+          "mean_monthly_difference": -0.002684629020067482,
+          "mean_difference_ci95": [
+            -0.017253403085266517,
+            0.01054446991568917
+          ],
+          "expected_shortfall_10_difference": 0.017240635796553744,
+          "expected_shortfall_difference_ci95": [
+            -0.005228757092675572,
+            0.034386087573274576
+          ]
+        },
+        "future_link_expected@25": {
+          "n": 24,
+          "mean_monthly_difference": -0.0027596290200674815,
+          "mean_difference_ci95": [
+            -0.017936599058764286,
+            0.010588243391278883
+          ],
+          "expected_shortfall_10_difference": 0.01754063579655374,
+          "expected_shortfall_difference_ci95": [
+            -0.005237250699062446,
+            0.03491209689884004
+          ]
+        },
+        "low_volatility@10": {
+          "n": 24,
+          "mean_monthly_difference": -0.005486245688307027,
+          "mean_difference_ci95": [
+            -0.02303087897896977,
+            0.012577005538984653
+          ],
+          "expected_shortfall_10_difference": 0.03746985628234796,
+          "expected_shortfall_difference_ci95": [
+            0.0040893533166001805,
+            0.06597690235366256
+          ]
+        },
+        "low_volatility@25": {
+          "n": 24,
+          "mean_monthly_difference": -0.004742495688307025,
+          "mean_difference_ci95": [
+            -0.022111146969587915,
+            0.013327811482669894
+          ],
+          "expected_shortfall_10_difference": 0.03846985628234796,
+          "expected_shortfall_difference_ci95": [
+            0.004839353316600167,
+            0.06695424501195142
+          ]
+        },
+        "low_downside_frequency@10": {
+          "n": 24,
+          "mean_monthly_difference": -0.007117164049040582,
+          "mean_difference_ci95": [
+            -0.020109766427071313,
+            0.0055256474826929245
+          ],
+          "expected_shortfall_10_difference": 0.012731656012916384,
+          "expected_shortfall_difference_ci95": [
+            -0.006999202725307345,
+            0.027383508669959783
+          ]
+        },
+        "low_downside_frequency@25": {
+          "n": 24,
+          "mean_monthly_difference": -0.006985914049040581,
+          "mean_difference_ci95": [
+            -0.02034427937106425,
+            0.005587783674644625
+          ],
+          "expected_shortfall_10_difference": 0.013031656012916393,
+          "expected_shortfall_difference_ci95": [
+            -0.00729920272530734,
+            0.028133508669959784
+          ]
+        },
+        "resilience@10": {
+          "n": 24,
+          "mean_monthly_difference": -0.0026125329910412325,
+          "mean_difference_ci95": [
+            -0.012541887337628083,
+            0.006996343447784122
+          ],
+          "expected_shortfall_10_difference": 0.024096775508204167,
+          "expected_shortfall_difference_ci95": [
+            -0.0017800388632323444,
+            0.04271006868907188
+          ]
+        },
+        "resilience@25": {
+          "n": 24,
+          "mean_monthly_difference": -0.0031500329910412335,
+          "mean_difference_ci95": [
+            -0.013000955927152582,
+            0.006339427143100967
+          ],
+          "expected_shortfall_10_difference": 0.023846775508204167,
+          "expected_shortfall_difference_ci95": [
+            -0.0050800300077498695,
+            0.04262468942226718
+          ]
+        },
+        "quality_only@10": {
+          "n": 24,
+          "mean_monthly_difference": -0.007096824429764628,
+          "mean_difference_ci95": [
+            -0.01645130911455777,
+            0.002035653999055954
+          ],
+          "expected_shortfall_10_difference": -0.02246550896537572,
+          "expected_shortfall_difference_ci95": [
+            -0.03673944646572905,
+            -0.0006025006727893856
+          ]
+        },
+        "quality_only@25": {
+          "n": 24,
+          "mean_monthly_difference": -0.006215574429764624,
+          "mean_difference_ci95": [
+            -0.015178114516788618,
+            0.0032529764958855855
+          ],
+          "expected_shortfall_10_difference": -0.021415508965375724,
+          "expected_shortfall_difference_ci95": [
+            -0.03583944646572905,
+            0.0005158655285772043
+          ]
+        },
+        "quality_momentum_equal_blend@10": {
+          "n": 24,
+          "mean_monthly_difference": -0.0025068417183706053,
+          "mean_difference_ci95": [
+            -0.008492523142267571,
+            0.0026634404135864537
+          ],
+          "expected_shortfall_10_difference": -0.015759282464501617,
+          "expected_shortfall_difference_ci95": [
+            -0.016534676312531194,
+            -0.0012854435040837511
+          ]
+        },
+        "quality_momentum_equal_blend@25": {
+          "n": 24,
+          "mean_monthly_difference": -0.0022818417183706045,
+          "mean_difference_ci95": [
+            -0.008107476055126187,
+            0.0029823891760300736
+          ],
+          "expected_shortfall_10_difference": -0.01535928246450162,
+          "expected_shortfall_difference_ci95": [
+            -0.01946636498953764,
+            -0.0020545654336959623
+          ]
+        }
+      },
+      "spy_risk_off": {
+        "n": 9,
+        "models": {
+          "momentum_126_skip21": {
+            "n": 9,
+            "mean_monthly": 0.013681459844500322,
+            "cagr": 0.16340464067912608,
+            "annualized_volatility": 0.16126815893263166,
+            "sharpe": 1.0180405060777529,
+            "max_drawdown": -0.09274540479960036,
+            "var_10": -0.021715397275942266,
+            "expected_shortfall_10": -0.0927454047996004,
+            "worst_month": -0.0927454047996004,
+            "downside_mean": -0.04835165009731407
+          },
+          "future_link_expected": {
+            "n": 9,
+            "mean_monthly": 0.02245918761620035,
+            "cagr": 0.2636120814634193,
+            "annualized_volatility": 0.2760688122765267,
+            "sharpe": 0.9762430213393569,
+            "max_drawdown": -0.12822755270313135,
+            "var_10": -0.06529732034565627,
+            "expected_shortfall_10": -0.06800024844220567,
+            "worst_month": -0.06800024844220567,
+            "downside_mean": -0.058135479303673146
+          },
+          "low_volatility": {
+            "n": 9,
+            "mean_monthly": 0.001528404931550209,
+            "cagr": 0.009744400433378653,
+            "annualized_volatility": 0.14070220591887994,
+            "sharpe": 0.1303523214780065,
+            "max_drawdown": -0.09792204112340352,
+            "var_10": -0.03821996966829469,
+            "expected_shortfall_10": -0.039450717089810114,
+            "worst_month": -0.039450717089810114,
+            "downside_mean": -0.023522403997814422
+          },
+          "low_downside_frequency": {
+            "n": 9,
+            "mean_monthly": 0.004367204501692586,
+            "cagr": 0.0428064349204218,
+            "annualized_volatility": 0.15223958945469399,
+            "sharpe": 0.3442367009003727,
+            "max_drawdown": -0.09631879272675559,
+            "var_10": -0.03852433728900289,
+            "expected_shortfall_10": -0.079271706572951,
+            "worst_month": -0.079271706572951,
+            "downside_mean": -0.034113290682699235
+          },
+          "resilience": {
+            "n": 9,
+            "mean_monthly": 0.01024540003610979,
+            "cagr": 0.11367734375796679,
+            "annualized_volatility": 0.1835549271658899,
+            "sharpe": 0.6697984212769439,
+            "max_drawdown": -0.10890343314543449,
+            "var_10": -0.044679348646809613,
+            "expected_shortfall_10": -0.06692200029897678,
+            "worst_month": -0.06692200029897678,
+            "downside_mean": -0.03974702861237539
+          },
+          "quality_only": {
+            "n": 9,
+            "mean_monthly": 0.018528910801211117,
+            "cagr": 0.17890029810657992,
+            "annualized_volatility": 0.3606361130062289,
+            "sharpe": 0.6165409441696511,
+            "max_drawdown": -0.18215063972457501,
+            "var_10": -0.09677593145462615,
+            "expected_shortfall_10": -0.12049890444260662,
+            "worst_month": -0.12049890444260662,
+            "downside_mean": -0.06333065489855708
+          },
+          "quality_momentum_equal_blend": {
+            "n": 9,
+            "mean_monthly": 0.01876812157002835,
+            "cagr": 0.22772891292260566,
+            "annualized_volatility": 0.20217604269774755,
+            "sharpe": 1.1139670943952515,
+            "max_drawdown": -0.09730238462507335,
+            "var_10": -0.04250191511807289,
+            "expected_shortfall_10": -0.09688907753566281,
+            "worst_month": -0.09688907753566281,
+            "downside_mean": -0.04208395008360899
+          }
+        }
+      },
+      "negative_universe": {
+        "n": 12,
+        "models": {
+          "momentum_126_skip21": {
+            "n": 12,
+            "mean_monthly": -0.029015393907002533,
+            "cagr": -0.3041300126447658,
+            "annualized_volatility": 0.13691551533786117,
+            "sharpe": -2.5430626034224697,
+            "max_drawdown": -0.3041300126447658,
+            "var_10": -0.08898681182033599,
+            "expected_shortfall_10": -0.09536334615380831,
+            "worst_month": -0.09798128750801623,
+            "downside_mean": -0.04297675097900985
+          },
+          "future_link_expected": {
+            "n": 12,
+            "mean_monthly": -0.043501491755481736,
+            "cagr": -0.4150782880918049,
+            "annualized_volatility": 0.0718117227505075,
+            "sharpe": -7.269257456465792,
+            "max_drawdown": -0.4150782880918049,
+            "var_10": -0.06431367180548574,
+            "expected_shortfall_10": -0.06631091838186229,
+            "worst_month": -0.06800024844220567,
+            "downside_mean": -0.043501491755481736
+          },
+          "low_volatility": {
+            "n": 12,
+            "mean_monthly": -0.019097631334544243,
+            "cagr": -0.2078000654149219,
+            "annualized_volatility": 0.05685415524929883,
+            "sharpe": -4.030867664986672,
+            "max_drawdown": -0.2078000654149219,
+            "var_10": -0.03669693105277117,
+            "expected_shortfall_10": -0.04701294068885946,
+            "worst_month": -0.056113598564803094,
+            "downside_mean": -0.021134655705636794
+          },
+          "low_downside_frequency": {
+            "n": 12,
+            "mean_monthly": -0.02639279979204079,
+            "cagr": -0.27904494769638644,
+            "annualized_volatility": 0.11301751941325436,
+            "sharpe": -2.8023407268957117,
+            "max_drawdown": -0.27904494769638644,
+            "var_10": -0.0658506012467746,
+            "expected_shortfall_10": -0.07276626077178008,
+            "worst_month": -0.079271706572951,
+            "downside_mean": -0.039241305303773615
+          },
+          "resilience": {
+            "n": 12,
+            "mean_monthly": -0.03569588145292719,
+            "cagr": -0.3545878389959046,
+            "annualized_volatility": 0.05833342251170249,
+            "sharpe": -7.343141530041258,
+            "max_drawdown": -0.3545878389959046,
+            "var_10": -0.05854414706210914,
+            "expected_shortfall_10": -0.06338397703262012,
+            "worst_month": -0.06692200029897678,
+            "downside_mean": -0.03569588145292719
+          },
+          "quality_only": {
+            "n": 12,
+            "mean_monthly": -0.061176573206781354,
+            "cagr": -0.535396869681087,
+            "annualized_volatility": 0.13257216669262842,
+            "sharpe": -5.5375038124212566,
+            "max_drawdown": -0.535396869681087,
+            "var_10": -0.10082926022517931,
+            "expected_shortfall_10": -0.11121875300153453,
+            "worst_month": -0.12049890444260662,
+            "downside_mean": -0.068327595505867
+          },
+          "quality_momentum_equal_blend": {
+            "n": 12,
+            "mean_monthly": -0.042714371525156856,
+            "cagr": -0.4142383655755141,
+            "annualized_volatility": 0.14828794024256176,
+            "sharpe": -3.456602455084632,
+            "max_drawdown": -0.4142383655755141,
+            "var_10": -0.09654339938150647,
+            "expected_shortfall_10": -0.09986585935698919,
+            "worst_month": -0.10284264117831558,
+            "downside_mean": -0.0539612740701428
+          }
+        }
+      },
+      "universe_below_minus_3pct": {
+        "n": 10,
+        "models": {
+          "momentum_126_skip21": {
+            "n": 10,
+            "mean_monthly": -0.03618441280865227,
+            "cagr": -0.3632375982761141,
+            "annualized_volatility": 0.13639006559858596,
+            "sharpe": -3.1836112974809576,
+            "max_drawdown": -0.313488457655546,
+            "var_10": -0.09326899307044198,
+            "expected_shortfall_10": -0.09798128750801623,
+            "worst_month": -0.09798128750801623,
+            "downside_mean": -0.048126082920618846
+          },
+          "future_link_expected": {
+            "n": 10,
+            "mean_monthly": -0.049028541645405634,
+            "cagr": -0.4539640994094972,
+            "annualized_volatility": 0.06075739891446651,
+            "sharpe": -9.683470824238686,
+            "max_drawdown": -0.3960268049980513,
+            "var_10": -0.06495945433358759,
+            "expected_shortfall_10": -0.06800024844220567,
+            "worst_month": -0.06800024844220567,
+            "downside_mean": -0.049028541645405634
+          },
+          "low_volatility": {
+            "n": 10,
+            "mean_monthly": -0.021694598003171167,
+            "cagr": -0.23261701368251897,
+            "annualized_volatility": 0.057557889021509684,
+            "sharpe": -4.5230146633898505,
+            "max_drawdown": -0.1979954998514234,
+            "var_10": -0.039732414388104556,
+            "expected_shortfall_10": -0.056113598564803094,
+            "worst_month": -0.056113598564803094,
+            "downside_mean": -0.024472846308798386
+          },
+          "low_downside_frequency": {
+            "n": 10,
+            "mean_monthly": -0.035087236025848005,
+            "cagr": -0.3515797298201654,
+            "annualized_volatility": 0.0972962888891572,
+            "sharpe": -4.32747062726971,
+            "max_drawdown": -0.30303042681221204,
+            "var_10": -0.06756190413084333,
+            "expected_shortfall_10": -0.079271706572951,
+            "worst_month": -0.079271706572951,
+            "downside_mean": -0.039241305303773615
+          },
+          "resilience": {
+            "n": 10,
+            "mean_monthly": -0.03972393154786523,
+            "cagr": -0.38597301635613035,
+            "annualized_volatility": 0.05151797961794058,
+            "sharpe": -9.252831382548658,
+            "max_drawdown": -0.33397650885986707,
+            "var_10": -0.0605535584195348,
+            "expected_shortfall_10": -0.06692200029897678,
+            "worst_month": -0.06692200029897678,
+            "downside_mean": -0.03972393154786523
+          },
+          "quality_only": {
+            "n": 10,
+            "mean_monthly": -0.07266013732282532,
+            "cagr": -0.5975974424746548,
+            "annualized_volatility": 0.09862970180008565,
+            "sharpe": -8.840355713953366,
+            "max_drawdown": -0.53167147544128,
+            "var_10": -0.10379463184867686,
+            "expected_shortfall_10": -0.12049890444260662,
+            "worst_month": -0.12049890444260662,
+            "downside_mean": -0.07266013732282532
+          },
+          "quality_momentum_equal_blend": {
+            "n": 10,
+            "mean_monthly": -0.05373644099007807,
+            "cagr": -0.48888270617731766,
+            "annualized_volatility": 0.12903933307674376,
+            "sharpe": -4.997215008058293,
+            "max_drawdown": -0.4283891289187034,
+            "var_10": -0.09748443389992809,
+            "expected_shortfall_10": -0.10284264117831558,
+            "worst_month": -0.10284264117831558,
+            "downside_mean": -0.059804056503119755
+          }
+        }
+      }
+    },
+    "holdout": {
+      "n": 33,
+      "models": {
+        "momentum_126_skip21": {
+          "10": {
+            "n": 33,
+            "mean_monthly": 0.02698873158898789,
+            "cagr": 0.32744276436078423,
+            "annualized_volatility": 0.2726637878842518,
+            "sharpe": 1.1877806788385783,
+            "max_drawdown": -0.20523880786855386,
+            "var_10": -0.02933597043257762,
+            "expected_shortfall_10": -0.1141290695633875,
+            "worst_month": -0.20523880786855392,
+            "downside_mean": -0.06176536260117286
+          },
+          "25": {
+            "n": 33,
+            "mean_monthly": 0.025988731588987898,
+            "cagr": 0.31191337454862467,
+            "annualized_volatility": 0.27264614469047105,
+            "sharpe": 1.1438444487154134,
+            "max_drawdown": -0.20658880786855394,
+            "var_10": -0.02993597043257762,
+            "expected_shortfall_10": -0.11514156956338752,
+            "worst_month": -0.2065888078685539,
+            "downside_mean": -0.06274869593450619
+          }
+        },
+        "future_link_expected": {
+          "10": {
+            "n": 33,
+            "mean_monthly": 0.01755921954870886,
+            "cagr": 0.21875415583571334,
+            "annualized_volatility": 0.15278449348552756,
+            "sharpe": 1.3791362577280513,
+            "max_drawdown": -0.12080937032939298,
+            "var_10": -0.03733155512460266,
+            "expected_shortfall_10": -0.0598448666032113,
+            "worst_month": -0.08028251728192774,
+            "downside_mean": -0.031160338390038803
+          },
+          "25": {
+            "n": 33,
+            "mean_monthly": 0.016409219548708855,
+            "cagr": 0.20223639116780046,
+            "annualized_volatility": 0.15310863319358176,
+            "sharpe": 1.2860844648488483,
+            "max_drawdown": -0.12319110387181842,
+            "var_10": -0.03847155512460266,
+            "expected_shortfall_10": -0.0613448666032113,
+            "worst_month": -0.08133251728192774,
+            "downside_mean": -0.03238761111731154
+          }
+        },
+        "low_volatility": {
+          "10": {
+            "n": 33,
+            "mean_monthly": 0.008395683594027299,
+            "cagr": 0.10172192848297379,
+            "annualized_volatility": 0.08515942560594003,
+            "sharpe": 1.1830540472938582,
+            "max_drawdown": -0.041638998203673006,
+            "var_10": -0.01956501755972386,
+            "expected_shortfall_10": -0.028270845185458304,
+            "worst_month": -0.04101364477116358,
+            "downside_mean": -0.015722192823611793
+          },
+          "25": {
+            "n": 33,
+            "mean_monthly": 0.007991138139481845,
+            "cagr": 0.09642434441038161,
+            "annualized_volatility": 0.08518710326540173,
+            "sharpe": 1.125682808758316,
+            "max_drawdown": -0.04295420219285184,
+            "var_10": -0.019985017559723862,
+            "expected_shortfall_10": -0.028720845185458307,
+            "worst_month": -0.04131364477116358,
+            "downside_mean": -0.016137577438996405
+          }
+        },
+        "low_downside_frequency": {
+          "10": {
+            "n": 33,
+            "mean_monthly": 0.027785856362497363,
+            "cagr": 0.3692522613289242,
+            "annualized_volatility": 0.17689841485020033,
+            "sharpe": 1.8848686497972353,
+            "max_drawdown": -0.11069675383061917,
+            "var_10": -0.03569883039063221,
+            "expected_shortfall_10": -0.06590292860898933,
+            "worst_month": -0.108535893896494,
+            "downside_mean": -0.03416979716026651
+          },
+          "25": {
+            "n": 33,
+            "mean_monthly": 0.026926765453406457,
+            "cagr": 0.35557084862630894,
+            "annualized_volatility": 0.1768065937770591,
+            "sharpe": 1.8275403566018074,
+            "max_drawdown": -0.11264739991513306,
+            "var_10": -0.036478830390632204,
+            "expected_shortfall_10": -0.06669042860898933,
+            "worst_month": -0.109285893896494,
+            "downside_mean": -0.034986463826933184
+          }
+        },
+        "resilience": {
+          "10": {
+            "n": 33,
+            "mean_monthly": 0.013075162867888228,
+            "cagr": 0.16142217697094008,
+            "annualized_volatility": 0.11452703823608253,
+            "sharpe": 1.3699992318951428,
+            "max_drawdown": -0.09224039915586768,
+            "var_10": -0.034988995231272496,
+            "expected_shortfall_10": -0.04262247567322848,
+            "worst_month": -0.05091688793149578,
+            "downside_mean": -0.028857003966698897
+          },
+          "25": {
+            "n": 33,
+            "mean_monthly": 0.011375162867888224,
+            "cagr": 0.13821999584055078,
+            "annualized_volatility": 0.11456810347959998,
+            "sharpe": 1.1914481454165318,
+            "max_drawdown": -0.09893550738450729,
+            "var_10": -0.0364889952312725,
+            "expected_shortfall_10": -0.04449747567322848,
+            "worst_month": -0.053316887931495784,
+            "downside_mean": -0.02780681979775815
+          }
+        },
+        "quality_only": {
+          "10": {
+            "n": 33,
+            "mean_monthly": 0.022952508816905828,
+            "cagr": 0.29350975787331746,
+            "annualized_volatility": 0.17731095857762802,
+            "sharpe": 1.553373282804089,
+            "max_drawdown": -0.13440851344507132,
+            "var_10": -0.020895430666070008,
+            "expected_shortfall_10": -0.06770306239839421,
+            "worst_month": -0.1344085134450713,
+            "downside_mean": -0.036316338905192654
+          },
+          "25": {
+            "n": 33,
+            "mean_monthly": 0.0227752360896331,
+            "cagr": 0.2907988242470303,
+            "annualized_volatility": 0.17740083410692914,
+            "sharpe": 1.5405949721232015,
+            "max_drawdown": -0.13440851344507132,
+            "var_10": -0.02104543066607001,
+            "expected_shortfall_10": -0.06789056239839422,
+            "worst_month": -0.1344085134450713,
+            "downside_mean": -0.03658300557185931
+          }
+        },
+        "quality_momentum_equal_blend": {
+          "10": {
+            "n": 33,
+            "mean_monthly": 0.02682586622256542,
+            "cagr": 0.32957802316031093,
+            "annualized_volatility": 0.2613526647119368,
+            "sharpe": 1.2317088675012937,
+            "max_drawdown": -0.18014319963673242,
+            "var_10": -0.03343132558288232,
+            "expected_shortfall_10": -0.11011741076990542,
+            "worst_month": -0.18014319963673237,
+            "downside_mean": -0.05858890792732582
+          },
+          "25": {
+            "n": 33,
+            "mean_monthly": 0.026071320768019966,
+            "cagr": 0.3178569956239934,
+            "annualized_volatility": 0.26128011028281317,
+            "sharpe": 1.1973963455450172,
+            "max_drawdown": -0.18104319963673232,
+            "var_10": -0.03439132558288231,
+            "expected_shortfall_10": -0.1108674107699054,
+            "worst_month": -0.18104319963673238,
+            "downside_mean": -0.059322241260659166
+          }
+        }
+      },
+      "paired_vs_momentum": {
+        "future_link_expected@10": {
+          "n": 33,
+          "mean_monthly_difference": -0.00942951204027903,
+          "mean_difference_ci95": [
+            -0.030055107875401325,
+            0.009155830117203799
+          ],
+          "expected_shortfall_10_difference": 0.054284202960176206,
+          "expected_shortfall_difference_ci95": [
+            -0.029396580663496888,
+            0.13794305859696787
+          ]
+        },
+        "future_link_expected@25": {
+          "n": 33,
+          "mean_monthly_difference": -0.00957951204027903,
+          "mean_difference_ci95": [
+            -0.02960669224831602,
+            0.010658914709821653
+          ],
+          "expected_shortfall_10_difference": 0.05379670296017622,
+          "expected_shortfall_difference_ci95": [
+            -0.029846580663496887,
+            0.1375386000540164
+          ]
+        },
+        "low_volatility@10": {
+          "n": 33,
+          "mean_monthly_difference": -0.018593047994960595,
+          "mean_difference_ci95": [
+            -0.041644931907924544,
+            0.0032116885678302796
+          ],
+          "expected_shortfall_10_difference": 0.0858582243779292,
+          "expected_shortfall_difference_ci95": [
+            0.005991162237902949,
+            0.16779958216340068
+          ]
+        },
+        "low_volatility@25": {
+          "n": 33,
+          "mean_monthly_difference": -0.017997593449506053,
+          "mean_difference_ci95": [
+            -0.04081060357145488,
+            0.0041829819953787175
+          ],
+          "expected_shortfall_10_difference": 0.0864207243779292,
+          "expected_shortfall_difference_ci95": [
+            0.006240533856954242,
+            0.16718327255558746
+          ]
+        },
+        "low_downside_frequency@10": {
+          "n": 33,
+          "mean_monthly_difference": 0.000797124773509471,
+          "mean_difference_ci95": [
+            -0.008290249656610642,
+            0.010635045648446369
+          ],
+          "expected_shortfall_10_difference": 0.04822614095439817,
+          "expected_shortfall_difference_ci95": [
+            -0.006607376993076508,
+            0.11153538131881156
+          ]
+        },
+        "low_downside_frequency@25": {
+          "n": 33,
+          "mean_monthly_difference": 0.0009380338644185613,
+          "mean_difference_ci95": [
+            -0.008328835463884087,
+            0.010839166242531749
+          ],
+          "expected_shortfall_10_difference": 0.04845114095439819,
+          "expected_shortfall_difference_ci95": [
+            -0.006307376993076506,
+            0.11191038131881158
+          ]
+        },
+        "resilience@10": {
+          "n": 33,
+          "mean_monthly_difference": -0.013913568721099664,
+          "mean_difference_ci95": [
+            -0.03470960474418855,
+            0.00469059456228284
+          ],
+          "expected_shortfall_10_difference": 0.07150659389015902,
+          "expected_shortfall_difference_ci95": [
+            -0.012481257909657338,
+            0.15759546972413413
+          ]
+        },
+        "resilience@25": {
+          "n": 33,
+          "mean_monthly_difference": -0.01461356872109967,
+          "mean_difference_ci95": [
+            -0.03512648408947514,
+            0.005022597457977583
+          ],
+          "expected_shortfall_10_difference": 0.07064409389015903,
+          "expected_shortfall_difference_ci95": [
+            -0.013270473767449746,
+            0.1568829697241341
+          ]
+        },
+        "quality_only@10": {
+          "n": 33,
+          "mean_monthly_difference": -0.004036222772082064,
+          "mean_difference_ci95": [
+            -0.016371960190456256,
+            0.008184802297481704
+          ],
+          "expected_shortfall_10_difference": 0.04642600716499329,
+          "expected_shortfall_difference_ci95": [
+            0.010434029308466937,
+            0.10767996332098566
+          ]
+        },
+        "quality_only@25": {
+          "n": 33,
+          "mean_monthly_difference": -0.0032134954993547895,
+          "mean_difference_ci95": [
+            -0.015858858757852905,
+            0.009080093895719283
+          ],
+          "expected_shortfall_10_difference": 0.047251007164993294,
+          "expected_shortfall_difference_ci95": [
+            0.00895276147535623,
+            0.09592295537417626
+          ]
+        },
+        "quality_momentum_equal_blend@10": {
+          "n": 33,
+          "mean_monthly_difference": -0.0001628653664224725,
+          "mean_difference_ci95": [
+            -0.004010484904516089,
+            0.004076544212281287
+          ],
+          "expected_shortfall_10_difference": 0.004011658793482087,
+          "expected_shortfall_difference_ci95": [
+            -0.013282288375847925,
+            0.022251216250894046
+          ]
+        },
+        "quality_momentum_equal_blend@25": {
+          "n": 33,
+          "mean_monthly_difference": 8.258917903207275e-05,
+          "mean_difference_ci95": [
+            -0.003973969984129209,
+            0.004519476955828107
+          ],
+          "expected_shortfall_10_difference": 0.0042741587934821135,
+          "expected_shortfall_difference_ci95": [
+            -0.013111072407763548,
+            0.02270121625089397
+          ]
+        }
+      },
+      "spy_risk_off": {
+        "n": 3,
+        "models": {
+          "momentum_126_skip21": {
+            "n": 3,
+            "mean_monthly": 0.05445262287770173,
+            "cagr": 0.8841859346706951,
+            "annualized_volatility": 0.09561327187895985,
+            "sharpe": 6.834108504932476,
+            "max_drawdown": 0.0,
+            "var_10": 0.03152583778466575,
+            "expected_shortfall_10": 0.023056593650247103,
+            "worst_month": 0.023056593650247103,
+            "downside_mean": 0.0
+          },
+          "future_link_expected": {
+            "n": 3,
+            "mean_monthly": 0.042932053267317555,
+            "cagr": 0.6421177844476216,
+            "annualized_volatility": 0.16467280045887975,
+            "sharpe": 3.1285351179562695,
+            "max_drawdown": -0.011135874627549391,
+            "var_10": 0.0034443169940540676,
+            "expected_shortfall_10": -0.01113587462754943,
+            "worst_month": -0.01113587462754943,
+            "downside_mean": -0.01113587462754943
+          },
+          "low_volatility": {
+            "n": 3,
+            "mean_monthly": 0.0035508945544664382,
+            "cagr": 0.04002204129959619,
+            "annualized_volatility": 0.09918790147296254,
+            "sharpe": 0.429596090055524,
+            "max_drawdown": -0.02951086794503255,
+            "var_10": -0.019633914125555534,
+            "expected_shortfall_10": -0.02951086794503251,
+            "worst_month": -0.02951086794503251,
+            "downside_mean": -0.02951086794503251
+          },
+          "low_downside_frequency": {
+            "n": 3,
+            "mean_monthly": 0.041430204702375156,
+            "cagr": 0.6188770517506552,
+            "annualized_volatility": 0.13167715843515115,
+            "sharpe": 3.775616533169237,
+            "max_drawdown": -0.002423944967980929,
+            "var_10": 0.010415040503184625,
+            "expected_shortfall_10": -0.0024239449679808894,
+            "worst_month": -0.0024239449679808894,
+            "downside_mean": -0.0024239449679808894
+          },
+          "resilience": {
+            "n": 3,
+            "mean_monthly": 0.009845408924165659,
+            "cagr": 0.11853078302180431,
+            "annualized_volatility": 0.12987531035353078,
+            "sharpe": 0.909679497730463,
+            "max_drawdown": -0.030424986015682998,
+            "var_10": -0.021095990267137085,
+            "expected_shortfall_10": -0.030424986015683036,
+            "worst_month": -0.030424986015683036,
+            "downside_mean": -0.030424986015683036
+          },
+          "quality_only": {
+            "n": 3,
+            "mean_monthly": 0.03242673963814286,
+            "cagr": 0.4450145989792287,
+            "annualized_volatility": 0.2160221848610767,
+            "sharpe": 1.8013005280358447,
+            "max_drawdown": -0.03620090331430015,
+            "var_10": -0.019388765420655187,
+            "expected_shortfall_10": -0.036200903314300176,
+            "worst_month": -0.036200903314300176,
+            "downside_mean": -0.036200903314300176
+          },
+          "quality_momentum_equal_blend": {
+            "n": 3,
+            "mean_monthly": 0.06194992032744847,
+            "cagr": 1.0442523714945575,
+            "annualized_volatility": 0.14604178069534204,
+            "sharpe": 5.090317581652796,
+            "max_drawdown": 0.0,
+            "var_10": 0.031226910692745687,
+            "expected_shortfall_10": 0.02624854465334263,
+            "worst_month": 0.02624854465334263,
+            "downside_mean": 0.0
+          }
+        }
+      },
+      "negative_universe": {
+        "n": 10,
+        "models": {
+          "momentum_126_skip21": {
+            "n": 10,
+            "mean_monthly": -0.03993781200119722,
+            "cagr": -0.41590948672090855,
+            "annualized_volatility": 0.3051469398313143,
+            "sharpe": -1.570567098851782,
+            "max_drawdown": -0.38209154554173674,
+            "var_10": -0.1876357005532703,
+            "expected_shortfall_10": -0.20523880786855392,
+            "worst_month": -0.20523880786855392,
+            "downside_mean": -0.07274006776905513
+          },
+          "future_link_expected": {
+            "n": 10,
+            "mean_monthly": -0.033426890860764856,
+            "cagr": -0.33803789762315206,
+            "annualized_volatility": 0.0967802691814809,
+            "sharpe": -4.144674257693983,
+            "max_drawdown": -0.2909215737096228,
+            "var_10": -0.07779130364054666,
+            "expected_shortfall_10": -0.08028251728192774,
+            "worst_month": -0.08028251728192774,
+            "downside_mean": -0.033426890860764856
+          },
+          "low_volatility": {
+            "n": 10,
+            "mean_monthly": -0.0020767151999556274,
+            "cagr": -0.028173341346259595,
+            "annualized_volatility": 0.08986960104663538,
+            "sharpe": -0.27729712949916924,
+            "max_drawdown": -0.07629300508881265,
+            "var_10": -0.030661145627645617,
+            "expected_shortfall_10": -0.04101364477116358,
+            "worst_month": -0.04101364477116358,
+            "downside_mean": -0.017804859431800525
+          },
+          "low_downside_frequency": {
+            "n": 10,
+            "mean_monthly": -0.021091980323808164,
+            "cagr": -0.23574965901573497,
+            "annualized_volatility": 0.1658252620548772,
+            "sharpe": -1.5263281405334812,
+            "max_drawdown": -0.20674087401254326,
+            "var_10": -0.07313382576510839,
+            "expected_shortfall_10": -0.108535893896494,
+            "worst_month": -0.108535893896494,
+            "downside_mean": -0.04297604041242163
+          },
+          "resilience": {
+            "n": 10,
+            "mean_monthly": -0.02657522455429523,
+            "cagr": -0.2779897378323902,
+            "annualized_volatility": 0.07310975171526758,
+            "sharpe": -4.361972064869507,
+            "max_drawdown": -0.2377113116071845,
+            "var_10": -0.044283753234754725,
+            "expected_shortfall_10": -0.05091688793149578,
+            "worst_month": -0.05091688793149578,
+            "downside_mean": -0.03190567420640794
+          },
+          "quality_only": {
+            "n": 10,
+            "mean_monthly": -0.02990845623793057,
+            "cagr": -0.3135422357181844,
+            "annualized_volatility": 0.15366875689678045,
+            "sharpe": -2.3355526660259347,
+            "max_drawdown": -0.26912206427842067,
+            "var_10": -0.0843212083296398,
+            "expected_shortfall_10": -0.1344085134450713,
+            "worst_month": -0.1344085134450713,
+            "downside_mean": -0.03870563287277738
+          },
+          "quality_momentum_equal_blend": {
+            "n": 10,
+            "mean_monthly": -0.03486945688227827,
+            "cagr": -0.3715161005952483,
+            "annualized_volatility": 0.27383723403868176,
+            "sharpe": -1.52803720814764,
+            "max_drawdown": -0.3465331235786022,
+            "var_10": -0.1727799034527879,
+            "expected_shortfall_10": -0.18014319963673237,
+            "worst_month": -0.18014319963673237,
+            "downside_mean": -0.06270506961934183
+          }
+        }
+      },
+      "universe_below_minus_3pct": {
+        "n": 3,
+        "models": {
+          "momentum_126_skip21": {
+            "n": 3,
+            "mean_monthly": -0.14238758847715574,
+            "cagr": -0.8486454303396981,
+            "annualized_volatility": 0.3202272868404766,
+            "sharpe": -5.33574474113146,
+            "max_drawdown": -0.376266766741723,
+            "var_10": -0.20132700624293534,
+            "expected_shortfall_10": -0.20523880786855392,
+            "worst_month": -0.20523880786855392,
+            "downside_mean": -0.14238758847715574
+          },
+          "future_link_expected": {
+            "n": 3,
+            "mean_monthly": -0.05272159443424106,
+            "cagr": -0.4790395460013931,
+            "annualized_volatility": 0.07549824134666677,
+            "sharpe": -8.379786362253117,
+            "max_drawdown": -0.15042604624782108,
+            "var_10": -0.07082449344303778,
+            "expected_shortfall_10": -0.07751450212483765,
+            "worst_month": -0.07751450212483765,
+            "downside_mean": -0.05272159443424106
+          },
+          "low_volatility": {
+            "n": 3,
+            "mean_monthly": -0.0025533965167430866,
+            "cagr": -0.03231739520897514,
+            "annualized_volatility": 0.08068088918478215,
+            "sharpe": -0.37977715058074035,
+            "max_drawdown": -0.030300551810654053,
+            "var_10": -0.01987910118843437,
+            "expected_shortfall_10": -0.022974226533616887,
+            "worst_month": -0.022974226533616887,
+            "downside_mean": -0.015236413170660592
+          },
+          "low_downside_frequency": {
+            "n": 3,
+            "mean_monthly": -0.07550008579714994,
+            "cagr": -0.6118555488849999,
+            "annualized_volatility": 0.10523873657715707,
+            "sharpe": -8.609007092189419,
+            "max_drawdown": -0.210688654300203,
+            "var_10": -0.10066876764507497,
+            "expected_shortfall_10": -0.108535893896494,
+            "worst_month": -0.108535893896494,
+            "downside_mean": -0.07550008579714994
+          },
+          "resilience": {
+            "n": 3,
+            "mean_monthly": -0.04120913544572182,
+            "cagr": -0.3967151601563623,
+            "annualized_volatility": 0.03227971437950856,
+            "sharpe": -15.319516757018793,
+            "max_drawdown": -0.11868613419188234,
+            "var_10": -0.04880833627404378,
+            "expected_shortfall_10": -0.05091688793149578,
+            "worst_month": -0.05091688793149578,
+            "downside_mean": -0.04120913544572182
+          },
+          "quality_only": {
+            "n": 3,
+            "mean_monthly": -0.07820378209309223,
+            "cagr": -0.6292438979317968,
+            "annualized_volatility": 0.19566229961915327,
+            "sharpe": -4.796250411774485,
+            "max_drawdown": -0.2196811882906783,
+            "var_10": -0.12327800119719762,
+            "expected_shortfall_10": -0.1344085134450713,
+            "worst_month": -0.1344085134450713,
+            "downside_mean": -0.07820378209309223
+          },
+          "quality_momentum_equal_blend": {
+            "n": 3,
+            "mean_monthly": -0.12655019957504485,
+            "cagr": -0.8100538476425982,
+            "annualized_volatility": 0.297351532456508,
+            "sharpe": -5.107094563646332,
+            "max_drawdown": -0.3398272025485539,
+            "var_10": -0.17850691159585583,
+            "expected_shortfall_10": -0.18014319963673237,
+            "worst_month": -0.18014319963673237,
+            "downside_mean": -0.12655019957504485
+          }
+        }
+      }
+    },
+    "all": {
+      "n": 128,
+      "models": {
+        "momentum_126_skip21": {
+          "10": {
+            "n": 128,
+            "mean_monthly": 0.016743961964122728,
+            "cagr": 0.19172309860883385,
+            "annualized_volatility": 0.22015948700049176,
+            "sharpe": 0.9126454022352618,
+            "max_drawdown": -0.2673681030786873,
+            "var_10": -0.0544944974053617,
+            "expected_shortfall_10": -0.1057441719156687,
+            "worst_month": -0.20523880786855392,
+            "downside_mean": -0.0503465726407259
+          },
+          "25": {
+            "n": 128,
+            "mean_monthly": 0.015628336964122726,
+            "cagr": 0.17601080673151914,
+            "annualized_volatility": 0.22035947183946544,
+            "sharpe": 0.851064136267752,
+            "max_drawdown": -0.2792960174298861,
+            "var_10": -0.055568117208878075,
+            "expected_shortfall_10": -0.10703647960797638,
+            "worst_month": -0.2065888078685539,
+            "downside_mean": -0.05030849997267294
+          }
+        },
+        "future_link_expected": {
+          "10": {
+            "n": 128,
+            "mean_monthly": 0.017465334228133608,
+            "cagr": 0.21097078838843442,
+            "annualized_volatility": 0.18471996865653953,
+            "sharpe": 1.1346039752058148,
+            "max_drawdown": -0.22303945957784144,
+            "var_10": -0.047558703498335,
+            "expected_shortfall_10": -0.07576976164408655,
+            "worst_month": -0.16993215146083354,
+            "downside_mean": -0.03924964306801233
+          },
+          "25": {
+            "n": 128,
+            "mean_monthly": 0.016279396728133607,
+            "cagr": 0.19408511728094457,
+            "annualized_volatility": 0.18474747440794814,
+            "sharpe": 1.057404229008496,
+            "max_drawdown": -0.22515732562181923,
+            "var_10": -0.049013703498335004,
+            "expected_shortfall_10": -0.07705053087485578,
+            "worst_month": -0.17113215146083355,
+            "downside_mean": -0.040456960141183065
+          }
+        },
+        "low_volatility": {
+          "10": {
+            "n": 128,
+            "mean_monthly": 0.00980471801158497,
+            "cagr": 0.11567406357051802,
+            "annualized_volatility": 0.12430444806855705,
+            "sharpe": 0.9465197582803234,
+            "max_drawdown": -0.18207540278074197,
+            "var_10": -0.0332504832196576,
+            "expected_shortfall_10": -0.05585692053611502,
+            "worst_month": -0.13188794696808617,
+            "downside_mean": -0.024156501809095916
+          },
+          "25": {
+            "n": 128,
+            "mean_monthly": 0.00938987426158497,
+            "cagr": 0.11017762074448889,
+            "annualized_volatility": 0.1243016470708567,
+            "sharpe": 0.9064923417691204,
+            "max_drawdown": -0.18343256518072726,
+            "var_10": -0.0336554832196576,
+            "expected_shortfall_10": -0.05629538207457656,
+            "worst_month": -0.13263794696808617,
+            "downside_mean": -0.02458201201317755
+          }
+        },
+        "low_downside_frequency": {
+          "10": {
+            "n": 128,
+            "mean_monthly": 0.015395975140800138,
+            "cagr": 0.18494895424719626,
+            "annualized_volatility": 0.16733380450598104,
+            "sharpe": 1.104090725929787,
+            "max_drawdown": -0.18381972394710977,
+            "var_10": -0.0438352947711516,
+            "expected_shortfall_10": -0.07822906812678451,
+            "worst_month": -0.139491015873212,
+            "downside_mean": -0.033907743363756675
+          },
+          "25": {
+            "n": 128,
+            "mean_monthly": 0.014429178265800136,
+            "cagr": 0.17144719593459778,
+            "annualized_volatility": 0.1673556789794269,
+            "sharpe": 1.0346236246389167,
+            "max_drawdown": -0.185602388260088,
+            "var_10": -0.045110294771151596,
+            "expected_shortfall_10": -0.07915214504986143,
+            "worst_month": -0.140691015873212,
+            "downside_mean": -0.03486317814636537
+          }
+        },
+        "resilience": {
+          "10": {
+            "n": 128,
+            "mean_monthly": 0.012495808673387213,
+            "cagr": 0.14689413682110808,
+            "annualized_volatility": 0.1558037307170837,
+            "sharpe": 0.9624269161624429,
+            "max_drawdown": -0.24228360039529484,
+            "var_10": -0.04050831267519181,
+            "expected_shortfall_10": -0.06979575880890851,
+            "worst_month": -0.17276480743411776,
+            "downside_mean": -0.0343458561165711
+          },
+          "25": {
+            "n": 128,
+            "mean_monthly": 0.010774324298387209,
+            "cagr": 0.12369453314218282,
+            "annualized_volatility": 0.1556278330247069,
+            "sharpe": 0.830776147606711,
+            "max_drawdown": -0.24640258406446847,
+            "var_10": -0.042113312675191805,
+            "expected_shortfall_10": -0.07150345111660082,
+            "worst_month": -0.17441480743411777,
+            "downside_mean": -0.03450495636071895
+          }
+        },
+        "quality_only": {
+          "10": {
+            "n": 128,
+            "mean_monthly": 0.01606214641892326,
+            "cagr": 0.18370636549051067,
+            "annualized_volatility": 0.21517352743193838,
+            "sharpe": 0.8957689141757765,
+            "max_drawdown": -0.3362562810717564,
+            "var_10": -0.06376207700988597,
+            "expected_shortfall_10": -0.10173338615848768,
+            "worst_month": -0.18527596760713894,
+            "downside_mean": -0.04746073457634811
+          },
+          "25": {
+            "n": 128,
+            "mean_monthly": 0.01584886516892326,
+            "cagr": 0.18070889011531155,
+            "annualized_volatility": 0.21520541874756866,
+            "sharpe": 0.8837434630313081,
+            "max_drawdown": -0.3376784102887498,
+            "var_10": -0.06401707700988596,
+            "expected_shortfall_10": -0.10194107846617997,
+            "worst_month": -0.18587596760713893,
+            "downside_mean": -0.04662028115336083
+          }
+        },
+        "quality_momentum_equal_blend": {
+          "10": {
+            "n": 128,
+            "mean_monthly": 0.0172059932959251,
+            "cagr": 0.19816512944471842,
+            "annualized_volatility": 0.22120879219649864,
+            "sharpe": 0.933380258085281,
+            "max_drawdown": -0.28236574469941467,
+            "var_10": -0.05438264870708187,
+            "expected_shortfall_10": -0.10702730297878915,
+            "worst_month": -0.18014319963673237,
+            "downside_mean": -0.049142708352640965
+          },
+          "25": {
+            "n": 128,
+            "mean_monthly": 0.016368102670925103,
+            "cagr": 0.18630398202731135,
+            "annualized_volatility": 0.2212909714346853,
+            "sharpe": 0.8875971341156788,
+            "max_drawdown": -0.2878155145525788,
+            "var_10": -0.05502764870708187,
+            "expected_shortfall_10": -0.10801961067109686,
+            "worst_month": -0.18104319963673238,
+            "downside_mean": -0.049964136924069535
+          }
+        }
+      },
+      "paired_vs_momentum": {
+        "future_link_expected@10": {
+          "n": 128,
+          "mean_monthly_difference": 0.0007213722640108803,
+          "mean_difference_ci95": [
+            -0.007505086859057803,
+            0.0077248773078507915
+          ],
+          "expected_shortfall_10_difference": 0.029974410271582153,
+          "expected_shortfall_difference_ci95": [
+            0.0038795355675500546,
+            0.061125726063713984
+          ]
+        },
+        "future_link_expected@25": {
+          "n": 128,
+          "mean_monthly_difference": 0.0006510597640108802,
+          "mean_difference_ci95": [
+            -0.006967194155021714,
+            0.007788245734294226
+          ],
+          "expected_shortfall_10_difference": 0.029985948733120604,
+          "expected_shortfall_difference_ci95": [
+            0.004873516579764518,
+            0.06241058102312297
+          ]
+        },
+        "low_volatility@10": {
+          "n": 128,
+          "mean_monthly_difference": -0.0069392439525377565,
+          "mean_difference_ci95": [
+            -0.01627749506865733,
+            0.0018349377351621382
+          ],
+          "expected_shortfall_10_difference": 0.04988725137955369,
+          "expected_shortfall_difference_ci95": [
+            0.02041048342047447,
+            0.08108870985040052
+          ]
+        },
+        "low_volatility@25": {
+          "n": 128,
+          "mean_monthly_difference": -0.006238462702537757,
+          "mean_difference_ci95": [
+            -0.015135886078333629,
+            0.002334172911557208
+          ],
+          "expected_shortfall_10_difference": 0.05074109753339982,
+          "expected_shortfall_difference_ci95": [
+            0.021138659583540016,
+            0.0841379338547785
+          ]
+        },
+        "low_downside_frequency@10": {
+          "n": 128,
+          "mean_monthly_difference": -0.0013479868233225887,
+          "mean_difference_ci95": [
+            -0.0075304072632495596,
+            0.0040464928283286
+          ],
+          "expected_shortfall_10_difference": 0.027515103788884193,
+          "expected_shortfall_difference_ci95": [
+            0.00939080444241097,
+            0.05037432702547997
+          ]
+        },
+        "low_downside_frequency@25": {
+          "n": 128,
+          "mean_monthly_difference": -0.001199158698322589,
+          "mean_difference_ci95": [
+            -0.007002104445916848,
+            0.004466274662186073
+          ],
+          "expected_shortfall_10_difference": 0.027884334558114954,
+          "expected_shortfall_difference_ci95": [
+            0.009573066016046648,
+            0.05150190199698632
+          ]
+        },
+        "resilience@10": {
+          "n": 128,
+          "mean_monthly_difference": -0.0042481532907355166,
+          "mean_difference_ci95": [
+            -0.01221694656944702,
+            0.002822097336543647
+          ],
+          "expected_shortfall_10_difference": 0.035948413106760196,
+          "expected_shortfall_difference_ci95": [
+            0.005315384303007513,
+            0.06944906673138135
+          ]
+        },
+        "resilience@25": {
+          "n": 128,
+          "mean_monthly_difference": -0.004854012665735516,
+          "mean_difference_ci95": [
+            -0.012554713039577154,
+            0.002183619082614369
+          ],
+          "expected_shortfall_10_difference": 0.03553302849137556,
+          "expected_shortfall_difference_ci95": [
+            0.006490163117603117,
+            0.06923776861342218
+          ]
+        },
+        "quality_only@10": {
+          "n": 128,
+          "mean_monthly_difference": -0.0006818155451994693,
+          "mean_difference_ci95": [
+            -0.006779262298949414,
+            0.005422592687092241
+          ],
+          "expected_shortfall_10_difference": 0.004010785757181029,
+          "expected_shortfall_difference_ci95": [
+            -0.016504716066366918,
+            0.032128850951746404
+          ]
+        },
+        "quality_only@25": {
+          "n": 128,
+          "mean_monthly_difference": 0.000220528204800532,
+          "mean_difference_ci95": [
+            -0.005955162590134532,
+            0.005973044480996519
+          ],
+          "expected_shortfall_10_difference": 0.005095401141796407,
+          "expected_shortfall_difference_ci95": [
+            -0.015552894230738879,
+            0.03232840293500278
+          ]
+        },
+        "quality_momentum_equal_blend@10": {
+          "n": 128,
+          "mean_monthly_difference": 0.00046203133180237476,
+          "mean_difference_ci95": [
+            -0.0022944104246761152,
+            0.0033621961314851223
+          ],
+          "expected_shortfall_10_difference": -0.0012831310631204462,
+          "expected_shortfall_difference_ci95": [
+            -0.009661404034834922,
+            0.007189639615858463
+          ]
+        },
+        "quality_momentum_equal_blend@25": {
+          "n": 128,
+          "mean_monthly_difference": 0.0007397657068023745,
+          "mean_difference_ci95": [
+            -0.0020720032908095017,
+            0.0037563896643479345
+          ],
+          "expected_shortfall_10_difference": -0.0009831310631204793,
+          "expected_shortfall_difference_ci95": [
+            -0.008977341063493773,
+            0.0075642772610368045
+          ]
+        }
+      },
+      "spy_risk_off": {
+        "n": 19,
+        "models": {
+          "momentum_126_skip21": {
+            "n": 19,
+            "mean_monthly": 0.028104691900433233,
+            "cagr": 0.3593720824583193,
+            "annualized_volatility": 0.2335466868660731,
+            "sharpe": 1.4440637430176764,
+            "max_drawdown": -0.15535379605493604,
+            "var_10": -0.021715397275942266,
+            "expected_shortfall_10": -0.12404960042726829,
+            "worst_month": -0.15535379605493618,
+            "downside_mean": -0.0840190320831881
+          },
+          "future_link_expected": {
+            "n": 19,
+            "mean_monthly": 0.04129809237158644,
+            "cagr": 0.5522601115963972,
+            "annualized_volatility": 0.3182226570626928,
+            "sharpe": 1.5573281708894913,
+            "max_drawdown": -0.16993215146083362,
+            "var_10": -0.06529732034565627,
+            "expected_shortfall_10": -0.11896619995151961,
+            "worst_month": -0.16993215146083354,
+            "downside_mean": -0.0689349905505126
+          },
+          "low_volatility": {
+            "n": 19,
+            "mean_monthly": 0.01253512896586122,
+            "cagr": 0.14146791848670603,
+            "annualized_volatility": 0.19016151192024458,
+            "sharpe": 0.7910199391632033,
+            "max_drawdown": -0.13188794696808614,
+            "var_10": -0.03821996966829469,
+            "expected_shortfall_10": -0.08566933202894814,
+            "worst_month": -0.13188794696808617,
+            "downside_mean": -0.03781665486250065
+          },
+          "low_downside_frequency": {
+            "n": 19,
+            "mean_monthly": 0.021658168242221842,
+            "cagr": 0.264610807915171,
+            "annualized_volatility": 0.2188440850938552,
+            "sharpe": 1.18759444101585,
+            "max_drawdown": -0.1394910158732119,
+            "var_10": -0.03852433728900289,
+            "expected_shortfall_10": -0.10938136122308151,
+            "worst_month": -0.139491015873212,
+            "downside_mean": -0.0463946872619983
+          },
+          "resilience": {
+            "n": 19,
+            "mean_monthly": 0.02131540299253873,
+            "cagr": 0.24892613544515574,
+            "annualized_volatility": 0.25525450187147686,
+            "sharpe": 1.0020776677202539,
+            "max_drawdown": -0.1727648074341177,
+            "var_10": -0.044679348646809613,
+            "expected_shortfall_10": -0.11984340386654727,
+            "worst_month": -0.17276480743411776,
+            "downside_mean": -0.06036298464988372
+          },
+          "quality_only": {
+            "n": 19,
+            "mean_monthly": 0.03450694293479194,
+            "cagr": 0.4155874209709416,
+            "annualized_volatility": 0.360584362444953,
+            "sharpe": 1.1483673679296542,
+            "max_drawdown": -0.18527596760713894,
+            "var_10": -0.09677593145462615,
+            "expected_shortfall_10": -0.15288743602487279,
+            "worst_month": -0.18527596760713894,
+            "downside_mean": -0.07687573505917492
+          },
+          "quality_momentum_equal_blend": {
+            "n": 19,
+            "mean_monthly": 0.03347360845623758,
+            "cagr": 0.43628937707433924,
+            "annualized_volatility": 0.26836926620850443,
+            "sharpe": 1.4967559704201399,
+            "max_drawdown": -0.16004908421041852,
+            "var_10": -0.04250191511807289,
+            "expected_shortfall_10": -0.12846908087304065,
+            "worst_month": -0.1600490842104185,
+            "downside_mean": -0.07157523361531137
+          }
+        }
+      },
+      "negative_universe": {
+        "n": 42,
+        "models": {
+          "momentum_126_skip21": {
+            "n": 42,
+            "mean_monthly": -0.04058193581779203,
+            "cagr": -0.4046580924608718,
+            "annualized_volatility": 0.19678386189274874,
+            "sharpe": -2.4747112142708136,
+            "max_drawdown": -0.8459968970596683,
+            "var_10": -0.1164845840115861,
+            "expected_shortfall_10": -0.1569631661805078,
+            "worst_month": -0.20523880786855392,
+            "downside_mean": -0.05807653662457693
+          },
+          "future_link_expected": {
+            "n": 42,
+            "mean_monthly": -0.03729984391771568,
+            "cagr": -0.37097077460100636,
+            "annualized_volatility": 0.11633923073431109,
+            "sharpe": -3.847353332039708,
+            "max_drawdown": -0.8025996660628729,
+            "var_10": -0.06962147956962998,
+            "expected_shortfall_10": -0.09999657487380738,
+            "worst_month": -0.16993215146083354,
+            "downside_mean": -0.040474704991700076
+          },
+          "low_volatility": {
+            "n": 42,
+            "mean_monthly": -0.01983523417417552,
+            "cagr": -0.21891734238305804,
+            "annualized_volatility": 0.11286934685769409,
+            "sharpe": -2.1088348317475947,
+            "max_drawdown": -0.6065277277048456,
+            "var_10": -0.05539368789985419,
+            "expected_shortfall_10": -0.08254341893428643,
+            "worst_month": -0.13188794696808617,
+            "downside_mean": -0.03039486001589283
+          },
+          "low_downside_frequency": {
+            "n": 42,
+            "mean_monthly": -0.030680074227522836,
+            "cagr": -0.31887845653329605,
+            "annualized_volatility": 0.13822040465884364,
+            "sharpe": -2.6635784466046872,
+            "max_drawdown": -0.7416231477465166,
+            "var_10": -0.08074463173916192,
+            "expected_shortfall_10": -0.10426896832969172,
+            "worst_month": -0.139491015873212,
+            "downside_mean": -0.04375593251004843
+          },
+          "resilience": {
+            "n": 42,
+            "mean_monthly": -0.034617641377821515,
+            "cagr": -0.3496978720532431,
+            "annualized_volatility": 0.11735401565547353,
+            "sharpe": -3.5398166327211054,
+            "max_drawdown": -0.7783837851295771,
+            "var_10": -0.06749211560692507,
+            "expected_shortfall_10": -0.1026135276446686,
+            "worst_month": -0.17276480743411776,
+            "downside_mean": -0.040341783237070876
+          },
+          "quality_only": {
+            "n": 42,
+            "mean_monthly": -0.04477038090092605,
+            "cagr": -0.43143044319676993,
+            "annualized_volatility": 0.16497035739863894,
+            "sharpe": -3.256612759302569,
+            "max_drawdown": -0.8614065811455788,
+            "var_10": -0.11387647396884391,
+            "expected_shortfall_10": -0.13549558247155863,
+            "worst_month": -0.18527596760713894,
+            "downside_mean": -0.05606868821137321
+          },
+          "quality_momentum_equal_blend": {
+            "n": 42,
+            "mean_monthly": -0.042065146347287086,
+            "cagr": -0.4145361797846874,
+            "annualized_volatility": 0.1888588919367175,
+            "sharpe": -2.672798463397669,
+            "max_drawdown": -0.853420764401942,
+            "var_10": -0.11575512582913727,
+            "expected_shortfall_10": -0.15105287344583146,
+            "worst_month": -0.18014319963673237,
+            "downside_mean": -0.0568909151248647
+          }
+        }
+      },
+      "universe_below_minus_3pct": {
+        "n": 22,
+        "models": {
+          "momentum_126_skip21": {
+            "n": 22,
+            "mean_monthly": -0.0700822489745086,
+            "cagr": -0.5918747045174038,
+            "annualized_volatility": 0.20611746437286194,
+            "sharpe": -4.080134549747693,
+            "max_drawdown": -0.8066007551832513,
+            "var_10": -0.15181870858876975,
+            "expected_shortfall_10": -0.18209080122131704,
+            "worst_month": -0.20523880786855392,
+            "downside_mean": -0.07824870063588088
+          },
+          "future_link_expected": {
+            "n": 22,
+            "mean_monthly": -0.055502114055341625,
+            "cagr": -0.4997882937333531,
+            "annualized_volatility": 0.11577187810431384,
+            "sharpe": -5.752911497764519,
+            "max_drawdown": -0.7191666199314324,
+            "var_10": -0.07674321354851049,
+            "expected_shortfall_10": -0.11663291357518102,
+            "worst_month": -0.16993215146083354,
+            "downside_mean": -0.055502114055341625
+          },
+          "low_volatility": {
+            "n": 22,
+            "mean_monthly": -0.03356070016930728,
+            "cagr": -0.34125979956342767,
+            "annualized_volatility": 0.12149609023794929,
+            "sharpe": -3.314743719266574,
+            "max_drawdown": -0.5347968565986583,
+            "var_10": -0.05842889611153066,
+            "expected_shortfall_10": -0.09959710324065447,
+            "worst_month": -0.13188794696808617,
+            "downside_mean": -0.04029403266219524
+          },
+          "low_downside_frequency": {
+            "n": 22,
+            "mean_monthly": -0.05412509169486034,
+            "cagr": -0.49150477514821167,
+            "annualized_volatility": 0.12578120654616726,
+            "sharpe": -5.1637372400298,
+            "max_drawdown": -0.710581728994167,
+            "var_10": -0.09915649456996437,
+            "expected_shortfall_10": -0.11597377425289591,
+            "worst_month": -0.139491015873212,
+            "downside_mean": -0.056811971655352865
+          },
+          "resilience": {
+            "n": 22,
+            "mean_monthly": -0.05243608936660755,
+            "cagr": -0.48036340275542244,
+            "annualized_volatility": 0.1216527498660284,
+            "sharpe": -5.172370317088937,
+            "max_drawdown": -0.6988500199719931,
+            "var_10": -0.08352542427044578,
+            "expected_shortfall_10": -0.12073247690918344,
+            "worst_month": -0.17276480743411776,
+            "downside_mean": -0.05243608936660755
+          },
+          "quality_only": {
+            "n": 22,
+            "mean_monthly": -0.07700276425250298,
+            "cagr": -0.6222571456298611,
+            "annualized_volatility": 0.1448342647462076,
+            "sharpe": -6.379934835511573,
+            "max_drawdown": -0.8321737827713375,
+            "var_10": -0.12193235080814158,
+            "expected_shortfall_10": -0.1472587012262482,
+            "worst_month": -0.18527596760713894,
+            "downside_mean": -0.07700276425250298
+          },
+          "quality_momentum_equal_blend": {
+            "n": 22,
+            "mean_monthly": -0.07479390518345842,
+            "cagr": -0.6138659547808359,
+            "annualized_volatility": 0.18100836649616261,
+            "sharpe": -4.958482746268685,
+            "max_drawdown": -0.8252757544788305,
+            "var_10": -0.15663622354975282,
+            "expected_shortfall_10": -0.17071801442650017,
+            "worst_month": -0.18014319963673237,
+            "downside_mean": -0.07839704822206583
+          }
+        }
+      }
+    }
+  },
+  "cohort_robustness": {
+    "100 names": {
+      "folds": 146,
+      "start": "2014-08-01",
+      "end": "2026-09-11",
+      "splits": {
+        "development": {
+          "n": 89,
+          "models": {
+            "momentum_126_skip21": {
+              "10": {
+                "n": 89,
+                "mean_monthly": 0.012687241066959176,
+                "cagr": 0.14193336588716288,
+                "annualized_volatility": 0.1954521952865086,
+                "sharpe": 0.7789469572359374,
+                "max_drawdown": -0.20483177859821045,
+                "var_10": -0.05603180701913628,
+                "expected_shortfall_10": -0.09249145163877512,
+                "worst_month": -0.15588743655065726,
+                "downside_mean": -0.045265322111293194
+              },
+              "25": {
+                "n": 89,
+                "mean_monthly": 0.011547915224262548,
+                "cagr": 0.1265034806405534,
+                "annualized_volatility": 0.19573812379597766,
+                "sharpe": 0.707961126855341,
+                "max_drawdown": -0.22112149898012579,
+                "var_10": -0.05723180701913628,
+                "expected_shortfall_10": -0.09367478497210843,
+                "worst_month": -0.15693743655065726,
+                "downside_mean": -0.04500990471369662
+              }
+            },
+            "future_link_expected": {
+              "10": {
+                "n": 89,
+                "mean_monthly": 0.01806828877468318,
+                "cagr": 0.21938420227237176,
+                "annualized_volatility": 0.18617790145145724,
+                "sharpe": 1.1645821743926477,
+                "max_drawdown": -0.22303945957784144,
+                "var_10": -0.038987071639713565,
+                "expected_shortfall_10": -0.07740873974176093,
+                "worst_month": -0.16993215146083354,
+                "downside_mean": -0.039285803653789024
+              },
+              "25": {
+                "n": 89,
+                "mean_monthly": 0.016812670797155094,
+                "cagr": 0.20141099727654277,
+                "annualized_volatility": 0.1861603389979421,
+                "sharpe": 1.083754201629872,
+                "max_drawdown": -0.22515732562181923,
+                "var_10": -0.04030707163971357,
+                "expected_shortfall_10": -0.07854207307509425,
+                "worst_month": -0.17113215146083355,
+                "downside_mean": -0.039087651031289326
+              }
+            },
+            "low_volatility": {
+              "10": {
+                "n": 89,
+                "mean_monthly": 0.011879789024345423,
+                "cagr": 0.1417374791846049,
+                "annualized_volatility": 0.1362277103384857,
+                "sharpe": 1.0464645404222956,
+                "max_drawdown": -0.18207545868999464,
+                "var_10": -0.03543300688721729,
+                "expected_shortfall_10": -0.06683352855320729,
+                "worst_month": -0.13188801075198348,
+                "downside_mean": -0.02708402469680282
+              },
+              "25": {
+                "n": 89,
+                "mean_monthly": 0.011441586777154414,
+                "cagr": 0.13581004639780025,
+                "annualized_volatility": 0.1361996078275565,
+                "sharpe": 1.00807222220264,
+                "max_drawdown": -0.18343262104575953,
+                "var_10": -0.03579300688721729,
+                "expected_shortfall_10": -0.0673835285532073,
+                "worst_month": -0.13263801075198348,
+                "downside_mean": -0.027519508567770558
+              }
+            },
+            "low_downside_frequency": {
+              "10": {
+                "n": 89,
+                "mean_monthly": 0.012541657286243965,
+                "cagr": 0.1455819141242296,
+                "annualized_volatility": 0.16694949056279915,
+                "sharpe": 0.901469581773393,
+                "max_drawdown": -0.18381976375931897,
+                "var_10": -0.04066166092533382,
+                "expected_shortfall_10": -0.08328167867072978,
+                "worst_month": -0.1394909553755877,
+                "downside_mean": -0.0382890154432864
+              },
+              "25": {
+                "n": 89,
+                "mean_monthly": 0.011540533690738345,
+                "cagr": 0.13202957857874886,
+                "annualized_volatility": 0.16697037354063773,
+                "sharpe": 0.8294070460060083,
+                "max_drawdown": -0.18560242798213222,
+                "var_10": -0.04156166092533382,
+                "expected_shortfall_10": -0.0843150120040631,
+                "worst_month": -0.1406909553755877,
+                "downside_mean": -0.039279015443286394
+              }
+            }
+          }
+        },
+        "validation": {
+          "n": 24,
+          "models": {
+            "momentum_126_skip21": {
+              "10": {
+                "n": 24,
+                "mean_monthly": 0.005689700670075601,
+                "cagr": 0.055451255653767184,
+                "annualized_volatility": 0.17154442982518475,
+                "sharpe": 0.39801005553188423,
+                "max_drawdown": -0.20264496713728408,
+                "var_10": -0.05482960750297605,
+                "expected_shortfall_10": -0.08193939353928653,
+                "worst_month": -0.09801327924721447,
+                "downside_mean": -0.042958078510923
+              },
+              "25": {
+                "n": 24,
+                "mean_monthly": 0.0046209506700756,
+                "cagr": 0.04204529247876021,
+                "annualized_volatility": 0.1714912549501507,
+                "sharpe": 0.32334831334125974,
+                "max_drawdown": -0.2081373480282961,
+                "var_10": -0.055684607502976054,
+                "expected_shortfall_10": -0.08308939353928653,
+                "worst_month": -0.09936327924721447,
+                "downside_mean": -0.04407474517758968
+              }
+            },
+            "future_link_expected": {
+              "10": {
+                "n": 24,
+                "mean_monthly": 0.003385814939053563,
+                "cagr": 0.02277379786833178,
+                "annualized_volatility": 0.19628974998943366,
+                "sharpe": 0.20698879727968406,
+                "max_drawdown": -0.18960276360255124,
+                "var_10": -0.06006394865069482,
+                "expected_shortfall_10": -0.06472141997497056,
+                "worst_month": -0.06800024844220567,
+                "downside_mean": -0.043501491755481736
+              },
+              "25": {
+                "n": 24,
+                "mean_monthly": 0.0022108149390535643,
+                "cagr": 0.008443844867008332,
+                "annualized_volatility": 0.19632830527489437,
+                "sharpe": 0.13512967084138164,
+                "max_drawdown": -0.1952607466981876,
+                "var_10": -0.06114394865069482,
+                "expected_shortfall_10": -0.06567141997497057,
+                "worst_month": -0.06890024844220567,
+                "downside_mean": -0.04471399175548174
+              }
+            },
+            "low_volatility": {
+              "10": {
+                "n": 24,
+                "mean_monthly": 0.00034979321139298633,
+                "cagr": -0.0015748969307293192,
+                "annualized_volatility": 0.11026443275122605,
+                "sharpe": 0.03806774706932107,
+                "max_drawdown": -0.10461623726447988,
+                "var_10": -0.03426620667579369,
+                "expected_shortfall_10": -0.04449220359963729,
+                "worst_month": -0.05611357706295276,
+                "downside_mean": -0.02150939711658281
+              },
+              "25": {
+                "n": 24,
+                "mean_monthly": -6.456788607014351e-06,
+                "cagr": -0.005848741536264912,
+                "annualized_volatility": 0.11038371865125896,
+                "sharpe": -0.0007019283661656973,
+                "max_drawdown": -0.10814143581890867,
+                "var_10": -0.03461120667579369,
+                "expected_shortfall_10": -0.044742203599637285,
+                "worst_month": -0.056263577062952756,
+                "downside_mean": -0.021873682830868522
+              }
+            },
+            "low_downside_frequency": {
+              "10": {
+                "n": 24,
+                "mean_monthly": -0.0016500313683543665,
+                "cagr": -0.027831519781642444,
+                "annualized_volatility": 0.13139087631895688,
+                "sharpe": -0.1506982598410117,
+                "max_drawdown": -0.15279404816005526,
+                "var_10": -0.06041980801959009,
+                "expected_shortfall_10": -0.07041424563676724,
+                "worst_month": -0.07927172298418758,
+                "downside_mean": -0.03488748659830472
+              },
+              "25": {
+                "n": 24,
+                "mean_monthly": -0.002612531368354367,
+                "cagr": -0.039064005198237384,
+                "annualized_volatility": 0.13163616185107418,
+                "sharpe": -0.23815930196840945,
+                "max_drawdown": -0.16339767211470668,
+                "var_10": -0.061724808019590086,
+                "expected_shortfall_10": -0.07141424563676724,
+                "worst_month": -0.08002172298418758,
+                "downside_mean": -0.03589657750739564
+              }
+            }
+          }
+        },
+        "holdout": {
+          "n": 33,
+          "models": {
+            "momentum_126_skip21": {
+              "10": {
+                "n": 33,
+                "mean_monthly": 0.023058347022492594,
+                "cagr": 0.2790678286793724,
+                "annualized_volatility": 0.23525513370994405,
+                "sharpe": 1.1761705681248442,
+                "max_drawdown": -0.19446033433756238,
+                "var_10": -0.04118152249246408,
+                "expected_shortfall_10": -0.10938897402206582,
+                "worst_month": -0.19446033433756232,
+                "downside_mean": -0.06622096390444521
+              },
+              "25": {
+                "n": 33,
+                "mean_monthly": 0.02206743793158351,
+                "cagr": 0.2641813714203791,
+                "annualized_volatility": 0.23532639219868384,
+                "sharpe": 1.1252849827206213,
+                "max_drawdown": -0.19581033433756234,
+                "var_10": -0.04214152249246408,
+                "expected_shortfall_10": -0.11043897402206582,
+                "worst_month": -0.19581033433756231,
+                "downside_mean": -0.0672334639044452
+              }
+            },
+            "future_link_expected": {
+              "10": {
+                "n": 33,
+                "mean_monthly": 0.01755921954870886,
+                "cagr": 0.21875415583571334,
+                "annualized_volatility": 0.15278449348552756,
+                "sharpe": 1.3791362577280513,
+                "max_drawdown": -0.12080937032939298,
+                "var_10": -0.03733155512460266,
+                "expected_shortfall_10": -0.0598448666032113,
+                "worst_month": -0.08028251728192774,
+                "downside_mean": -0.031160338390038803
+              },
+              "25": {
+                "n": 33,
+                "mean_monthly": 0.016409219548708855,
+                "cagr": 0.20223639116780046,
+                "annualized_volatility": 0.15310863319358176,
+                "sharpe": 1.2860844648488483,
+                "max_drawdown": -0.12319110387181842,
+                "var_10": -0.03847155512460266,
+                "expected_shortfall_10": -0.0613448666032113,
+                "worst_month": -0.08133251728192774,
+                "downside_mean": -0.03238761111731154
+              }
+            },
+            "low_volatility": {
+              "10": {
+                "n": 33,
+                "mean_monthly": 0.00868003021909048,
+                "cagr": 0.10525334542211295,
+                "annualized_volatility": 0.08741259610068129,
+                "sharpe": 1.191594430042033,
+                "max_drawdown": -0.04572743892489384,
+                "var_10": -0.017750243470637212,
+                "expected_shortfall_10": -0.02870486113129817,
+                "worst_month": -0.04572743892489396,
+                "downside_mean": -0.015912890325958474
+              },
+              "25": {
+                "n": 33,
+                "mean_monthly": 0.008252757491817756,
+                "cagr": 0.09963436459166419,
+                "annualized_volatility": 0.08752536542397138,
+                "sharpe": 1.1314787367307577,
+                "max_drawdown": -0.046027438924893804,
+                "var_10": -0.018260243470637212,
+                "expected_shortfall_10": -0.02922986113129817,
+                "worst_month": -0.046027438924893964,
+                "downside_mean": -0.01639750571057386
+              }
+            },
+            "low_downside_frequency": {
+              "10": {
+                "n": 33,
+                "mean_monthly": 0.023494032919882994,
+                "cagr": 0.30480345449521007,
+                "annualized_volatility": 0.16313811013018137,
+                "sharpe": 1.7281577849199181,
+                "max_drawdown": -0.11263149624224111,
+                "var_10": -0.03799228733298366,
+                "expected_shortfall_10": -0.06758443144320447,
+                "worst_month": -0.10003432482579792,
+                "downside_mean": -0.03787620621902017
+              },
+              "25": {
+                "n": 33,
+                "mean_monthly": 0.022607669283519358,
+                "cagr": 0.2913035539111337,
+                "annualized_volatility": 0.16302503507955102,
+                "sharpe": 1.6641127006649648,
+                "max_drawdown": -0.11458493936049763,
+                "var_10": -0.03889228733298366,
+                "expected_shortfall_10": -0.06833443144320447,
+                "worst_month": -0.10078432482579792,
+                "downside_mean": -0.038742872885686834
+              }
+            }
+          }
+        },
+        "all": {
+          "n": 146,
+          "models": {
+            "momentum_126_skip21": {
+              "10": {
+                "n": 146,
+                "mean_monthly": 0.013881114539612579,
+                "cagr": 0.15651402975247053,
+                "annualized_volatility": 0.201097120619711,
+                "sharpe": 0.8283230210459007,
+                "max_drawdown": -0.24058617505468471,
+                "var_10": -0.05489512628570904,
+                "expected_shortfall_10": -0.09877307393441763,
+                "worst_month": -0.19446033433756232,
+                "downside_mean": -0.04839042725899287
+              },
+              "25": {
+                "n": 146,
+                "mean_monthly": 0.0127869364574208,
+                "cagr": 0.14153060904672965,
+                "annualized_volatility": 0.2012899161202001,
+                "sharpe": 0.76229967425403,
+                "max_drawdown": -0.252577998875797,
+                "var_10": -0.05609512628570904,
+                "expected_shortfall_10": -0.09998116000358588,
+                "worst_month": -0.19581033433756231,
+                "downside_mean": -0.048538488832467995
+              }
+            },
+            "future_link_expected": {
+              "10": {
+                "n": 146,
+                "mean_monthly": 0.01553966783966768,
+                "cagr": 0.18450621285294488,
+                "annualized_volatility": 0.18069639636568496,
+                "sharpe": 1.031985240583496,
+                "max_drawdown": -0.22303945957784144,
+                "var_10": -0.049888200019999496,
+                "expected_shortfall_10": -0.07581523509141025,
+                "worst_month": -0.16993215146083354,
+                "downside_mean": -0.0384941330276474
+              },
+              "25": {
+                "n": 146,
+                "mean_monthly": 0.014321174688982745,
+                "cagr": 0.16750651463343136,
+                "annualized_volatility": 0.1807451287375932,
+                "sharpe": 0.9508090064064281,
+                "max_drawdown": -0.22515732562181923,
+                "var_10": -0.051313200019999505,
+                "expected_shortfall_10": -0.07707523509141026,
+                "worst_month": -0.17113215146083355,
+                "downside_mean": -0.03896396402402039
+              }
+            },
+            "low_volatility": {
+              "10": {
+                "n": 146,
+                "mean_monthly": 0.00926121409226137,
+                "cagr": 0.10867129714797419,
+                "annualized_volatility": 0.12282820884678479,
+                "sharpe": 0.9047967901719145,
+                "max_drawdown": -0.18207545868999464,
+                "var_10": -0.033580664476924885,
+                "expected_shortfall_10": -0.05668351325625385,
+                "worst_month": -0.13188801075198348,
+                "downside_mean": -0.02323454999087081
+              },
+              "25": {
+                "n": 146,
+                "mean_monthly": 0.008838953818288767,
+                "cagr": 0.10310848768385461,
+                "annualized_volatility": 0.12283210481024806,
+                "sharpe": 0.8635156580872644,
+                "max_drawdown": -0.18343262104575953,
+                "var_10": -0.033955664476924885,
+                "expected_shortfall_10": -0.05712351325625386,
+                "worst_month": -0.13263801075198348,
+                "downside_mean": -0.023663860335698398
+              }
+            },
+            "low_downside_frequency": {
+              "10": {
+                "n": 146,
+                "mean_monthly": 0.012684313917748949,
+                "cagr": 0.1483729685176085,
+                "annualized_volatility": 0.16203298218401901,
+                "sharpe": 0.9393875553072412,
+                "max_drawdown": -0.18381976375931897,
+                "var_10": -0.04752448801548779,
+                "expected_shortfall_10": -0.08038967271074646,
+                "worst_month": -0.1394909553755877,
+                "downside_mean": -0.037466373437022506
+              },
+              "25": {
+                "n": 146,
+                "mean_monthly": 0.011715478301310594,
+                "cagr": 0.13522464616710783,
+                "annualized_volatility": 0.16206670433995568,
+                "sharpe": 0.8674560279872818,
+                "max_drawdown": -0.18560242798213222,
+                "var_10": -0.04864948801548779,
+                "expected_shortfall_10": -0.08132967271074645,
+                "worst_month": -0.1406909553755877,
+                "downside_mean": -0.038438373437022506
+              }
+            }
+          },
+          "paired_vs_momentum": {
+            "future_link_expected": {
+              "10": {
+                "n": 146,
+                "mean_monthly_difference": 0.0016585533000550976,
+                "mean_difference_ci95": [
+                  -0.004420891371218077,
+                  0.007294696235339928
+                ],
+                "expected_shortfall_10_difference": 0.02295783884300738,
+                "expected_shortfall_difference_ci95": [
+                  0.003676542185477298,
+                  0.04725519470668337
+                ]
+              },
+              "25": {
+                "n": 146,
+                "mean_monthly_difference": 0.0015342382315619459,
+                "mean_difference_ci95": [
+                  -0.004888688940300517,
+                  0.00738726344068096
+                ],
+                "expected_shortfall_10_difference": 0.02290592491217562,
+                "expected_shortfall_difference_ci95": [
+                  0.0036231999563723603,
+                  0.0479368212763649
+                ]
+              }
+            },
+            "low_volatility": {
+              "10": {
+                "n": 146,
+                "mean_monthly_difference": -0.0046199004473512105,
+                "mean_difference_ci95": [
+                  -0.0121052756929611,
+                  0.002671064918543974
+                ],
+                "expected_shortfall_10_difference": 0.04208956067816378,
+                "expected_shortfall_difference_ci95": [
+                  0.020220303457384153,
+                  0.06658128598239253
+                ]
+              },
+              "25": {
+                "n": 146,
+                "mean_monthly_difference": -0.003947982639132031,
+                "mean_difference_ci95": [
+                  -0.011598377609407328,
+                  0.0031326868981005596
+                ],
+                "expected_shortfall_10_difference": 0.04285764674733202,
+                "expected_shortfall_difference_ci95": [
+                  0.020544185183391253,
+                  0.06725730960348063
+                ]
+              }
+            },
+            "low_downside_frequency": {
+              "10": {
+                "n": 146,
+                "mean_monthly_difference": -0.0011968006218636307,
+                "mean_difference_ci95": [
+                  -0.006052610779949844,
+                  0.0033622988571485506
+                ],
+                "expected_shortfall_10_difference": 0.018383401223671172,
+                "expected_shortfall_difference_ci95": [
+                  0.003613153220851146,
+                  0.037256808620562853
+                ]
+              },
+              "25": {
+                "n": 146,
+                "mean_monthly_difference": -0.0010714581561102063,
+                "mean_difference_ci95": [
+                  -0.006178023856075808,
+                  0.003446260868440245
+                ],
+                "expected_shortfall_10_difference": 0.018651487292839428,
+                "expected_shortfall_difference_ci95": [
+                  0.0046667238650646104,
+                  0.03779187905207109
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "100 names, buffer 10": {
+      "folds": 146,
+      "start": "2014-08-01",
+      "end": "2026-09-11",
+      "splits": {
+        "development": {
+          "n": 89,
+          "models": {
+            "momentum_126_skip21": {
+              "10": {
+                "n": 89,
+                "mean_monthly": 0.01339446099191374,
+                "cagr": 0.1520483444648446,
+                "annualized_volatility": 0.1930762364022285,
+                "sharpe": 0.8324873889095016,
+                "max_drawdown": -0.20764487142333676,
+                "var_10": -0.052402417063134754,
+                "expected_shortfall_10": -0.09274527344189183,
+                "worst_month": -0.14823891259800198,
+                "downside_mean": -0.04346828842450733
+              },
+              "25": {
+                "n": 89,
+                "mean_monthly": 0.012630977845846327,
+                "cagr": 0.14159823177934228,
+                "annualized_volatility": 0.1932907392693308,
+                "sharpe": 0.784164490875873,
+                "max_drawdown": -0.22046774527928448,
+                "var_10": -0.053152417063134755,
+                "expected_shortfall_10": -0.0936119401085585,
+                "worst_month": -0.149138912598002,
+                "downside_mean": -0.04426667552128152
+              }
+            },
+            "future_link_expected": {
+              "10": {
+                "n": 89,
+                "mean_monthly": 0.01762690850059194,
+                "cagr": 0.21290541136131735,
+                "annualized_volatility": 0.18651668413549613,
+                "sharpe": 1.1340696034111415,
+                "max_drawdown": -0.22609081399565922,
+                "var_10": -0.036952330033576515,
+                "expected_shortfall_10": -0.0802387804919686,
+                "worst_month": -0.17093177019453745,
+                "downside_mean": -0.041569891104209396
+              },
+              "25": {
+                "n": 89,
+                "mean_monthly": 0.01674376243317621,
+                "cagr": 0.20032109113011698,
+                "annualized_volatility": 0.1864045759637495,
+                "sharpe": 1.0778981586653154,
+                "max_drawdown": -0.22783187752596934,
+                "var_10": -0.03725233003357651,
+                "expected_shortfall_10": -0.08102211382530194,
+                "worst_month": -0.17213177019453746,
+                "downside_mean": -0.03786014604064699
+              }
+            },
+            "low_volatility": {
+              "10": {
+                "n": 89,
+                "mean_monthly": 0.011479440172131804,
+                "cagr": 0.13709744321962058,
+                "annualized_volatility": 0.13110471748505578,
+                "sharpe": 1.0507118638296422,
+                "max_drawdown": -0.17140898426150852,
+                "var_10": -0.029760347292061524,
+                "expected_shortfall_10": -0.06463383100853964,
+                "worst_month": -0.12484672247395484,
+                "downside_mean": -0.02688098880282684
+              },
+              "25": {
+                "n": 89,
+                "mean_monthly": 0.011273822194603714,
+                "cagr": 0.13433971619527552,
+                "annualized_volatility": 0.13098193517434706,
+                "sharpe": 1.0328589675757092,
+                "max_drawdown": -0.17182425084512487,
+                "var_10": -0.029880347292061522,
+                "expected_shortfall_10": -0.06480049767520629,
+                "worst_month": -0.12514672247395484,
+                "downside_mean": -0.027035827512504256
+              }
+            },
+            "low_downside_frequency": {
+              "10": {
+                "n": 89,
+                "mean_monthly": 0.013062723490773635,
+                "cagr": 0.15234781862591462,
+                "annualized_volatility": 0.16877810472805435,
+                "sharpe": 0.9287501014533441,
+                "max_drawdown": -0.18686738788402124,
+                "var_10": -0.04038157547487582,
+                "expected_shortfall_10": -0.08411208508277762,
+                "worst_month": -0.13866421328235723,
+                "downside_mean": -0.03929544831540252
+              },
+              "25": {
+                "n": 89,
+                "mean_monthly": 0.012440813378414083,
+                "cagr": 0.14388640858290214,
+                "annualized_volatility": 0.16867780912947974,
+                "sharpe": 0.8850586885816841,
+                "max_drawdown": -0.18795025138889077,
+                "var_10": -0.04056157547487582,
+                "expected_shortfall_10": -0.0846787517494443,
+                "worst_month": -0.13926421328235722,
+                "downside_mean": -0.03733436692839476
+              }
+            }
+          }
+        },
+        "validation": {
+          "n": 24,
+          "models": {
+            "momentum_126_skip21": {
+              "10": {
+                "n": 24,
+                "mean_monthly": 0.003832838223021391,
+                "cagr": 0.028742016642558488,
+                "annualized_volatility": 0.1900138457335955,
+                "sharpe": 0.2420563538340337,
+                "max_drawdown": -0.26799751632409397,
+                "var_10": -0.07145021024601626,
+                "expected_shortfall_10": -0.09563306528769588,
+                "worst_month": -0.12042028189206655,
+                "downside_mean": -0.053574512261902546
+              },
+              "25": {
+                "n": 24,
+                "mean_monthly": 0.003107838223021391,
+                "cagr": 0.019806403296073638,
+                "annualized_volatility": 0.19014192367873678,
+                "sharpe": 0.1961380107801403,
+                "max_drawdown": -0.2719827377791998,
+                "var_10": -0.07227521024601626,
+                "expected_shortfall_10": -0.09668306528769588,
+                "worst_month": -0.12147028189206655,
+                "downside_mean": -0.05437451226190254
+              }
+            },
+            "future_link_expected": {
+              "10": {
+                "n": 24,
+                "mean_monthly": 0.002150571676766263,
+                "cagr": 0.011006757276448287,
+                "annualized_volatility": 0.1773087517174449,
+                "sharpe": 0.14554758223282946,
+                "max_drawdown": -0.16565783726310968,
+                "var_10": -0.054834061754302756,
+                "expected_shortfall_10": -0.0631452227717654,
+                "worst_month": -0.0757372915430361,
+                "downside_mean": -0.04045424251089997
+              },
+              "25": {
+                "n": 24,
+                "mean_monthly": 0.0013255716767662628,
+                "cagr": 0.001063933780702131,
+                "annualized_volatility": 0.17716907917817426,
+                "sharpe": 0.08978350056895675,
+                "max_drawdown": -0.16993474540201092,
+                "var_10": -0.05552406175430276,
+                "expected_shortfall_10": -0.0638452227717654,
+                "worst_month": -0.0767872915430361,
+                "downside_mean": -0.041241742510899966
+              }
+            },
+            "low_volatility": {
+              "10": {
+                "n": 24,
+                "mean_monthly": 0.0008272622374565613,
+                "cagr": 0.00384198070276609,
+                "annualized_volatility": 0.11356260470217512,
+                "sharpe": 0.08741563189320362,
+                "max_drawdown": -0.11077938146559341,
+                "var_10": -0.03397374860776007,
+                "expected_shortfall_10": -0.0362283860145968,
+                "worst_month": -0.03738514615377577,
+                "downside_mean": -0.021387686780681984
+              },
+              "25": {
+                "n": 24,
+                "mean_monthly": 0.0006772622374565616,
+                "cagr": 0.0020342756925035843,
+                "annualized_volatility": 0.1135856381947654,
+                "sharpe": 0.07155083141359045,
+                "max_drawdown": -0.11239337424449092,
+                "var_10": -0.034183748607760064,
+                "expected_shortfall_10": -0.03632838601459679,
+                "worst_month": -0.03738514615377577,
+                "downside_mean": -0.021547686780681984
+              }
+            },
+            "low_downside_frequency": {
+              "10": {
+                "n": 24,
+                "mean_monthly": 6.390600094834543e-05,
+                "cagr": -0.008017325807090692,
+                "annualized_volatility": 0.13476965765143706,
+                "sharpe": 0.005690242334543526,
+                "max_drawdown": -0.15846159440938046,
+                "var_10": -0.05910310372343158,
+                "expected_shortfall_10": -0.06779298906917783,
+                "worst_month": -0.08280888280973223,
+                "downside_mean": -0.03284447751927905
+              },
+              "25": {
+                "n": 24,
+                "mean_monthly": -0.0004985939990516542,
+                "cagr": -0.014742975692055182,
+                "annualized_volatility": 0.13508519975967498,
+                "sharpe": -0.04429151379473257,
+                "max_drawdown": -0.16119064011097162,
+                "var_10": -0.059883103723431585,
+                "expected_shortfall_10": -0.06849298906917783,
+                "worst_month": -0.08325888280973223,
+                "downside_mean": -0.033485386610188135
+              }
+            }
+          }
+        },
+        "holdout": {
+          "n": 33,
+          "models": {
+            "momentum_126_skip21": {
+              "10": {
+                "n": 33,
+                "mean_monthly": 0.02525297365287034,
+                "cagr": 0.3073472363873744,
+                "annualized_volatility": 0.25294575851637346,
+                "sharpe": 1.1980263500438502,
+                "max_drawdown": -0.19162863582753165,
+                "var_10": -0.041346557206292246,
+                "expected_shortfall_10": -0.11375302238849827,
+                "worst_month": -0.19162863582753162,
+                "downside_mean": -0.06155834898347539
+              },
+              "25": {
+                "n": 33,
+                "mean_monthly": 0.02453024638014307,
+                "cagr": 0.2962683398675019,
+                "annualized_volatility": 0.2529540148599137,
+                "sharpe": 1.1637014606181895,
+                "max_drawdown": -0.19282863582753162,
+                "var_10": -0.042156557206292244,
+                "expected_shortfall_10": -0.11446552238849829,
+                "worst_month": -0.19282863582753162,
+                "downside_mean": -0.06225834898347539
+              }
+            },
+            "future_link_expected": {
+              "10": {
+                "n": 33,
+                "mean_monthly": 0.017231196574265452,
+                "cagr": 0.21530075791341874,
+                "annualized_volatility": 0.1452879223658061,
+                "sharpe": 1.4232040456230675,
+                "max_drawdown": -0.10568331004467546,
+                "var_10": -0.03771329866582875,
+                "expected_shortfall_10": -0.05716558578639789,
+                "worst_month": -0.08193424587568228,
+                "downside_mean": -0.031215416000881104
+              },
+              "25": {
+                "n": 33,
+                "mean_monthly": 0.01645392384699272,
+                "cagr": 0.20415077730732434,
+                "annualized_volatility": 0.14549853940894067,
+                "sharpe": 1.3570382697036187,
+                "max_drawdown": -0.10639308357477273,
+                "var_10": -0.038763298665828755,
+                "expected_shortfall_10": -0.05795308578639789,
+                "worst_month": -0.08328424587568228,
+                "downside_mean": -0.032033597819062926
+              }
+            },
+            "low_volatility": {
+              "10": {
+                "n": 33,
+                "mean_monthly": 0.010607274593013919,
+                "cagr": 0.1301522929618424,
+                "annualized_volatility": 0.09497743472476124,
+                "sharpe": 1.3401845973734474,
+                "max_drawdown": -0.04737984527916961,
+                "var_10": -0.019242868462481643,
+                "expected_shortfall_10": -0.030338422779628088,
+                "worst_month": -0.04737984527916972,
+                "downside_mean": -0.014909179231518004
+              },
+              "25": {
+                "n": 33,
+                "mean_monthly": 0.01044818368392301,
+                "cagr": 0.12800489545326021,
+                "annualized_volatility": 0.09510363849203432,
+                "sharpe": 1.3183323603079342,
+                "max_drawdown": -0.0475298452791697,
+                "var_10": -0.019512868462481646,
+                "expected_shortfall_10": -0.03056342277962809,
+                "worst_month": -0.047529845279169716,
+                "downside_mean": -0.01510533307767185
+              }
+            },
+            "low_downside_frequency": {
+              "10": {
+                "n": 33,
+                "mean_monthly": 0.024650855480075545,
+                "cagr": 0.32385511092308605,
+                "annualized_volatility": 0.15814271026544008,
+                "sharpe": 1.870527356363082,
+                "max_drawdown": -0.09554382072064804,
+                "var_10": -0.03530876806895493,
+                "expected_shortfall_10": -0.061032968510014024,
+                "worst_month": -0.07649193532367475,
+                "downside_mean": -0.0364390575091774
+              },
+              "25": {
+                "n": 33,
+                "mean_monthly": 0.024128128207348273,
+                "cagr": 0.3158047167637845,
+                "annualized_volatility": 0.15790196118988764,
+                "sharpe": 1.8336538463888428,
+                "max_drawdown": -0.09609792555945373,
+                "var_10": -0.036028768068954935,
+                "expected_shortfall_10": -0.06144546851001402,
+                "worst_month": -0.07649193532367475,
+                "downside_mean": -0.036945307509177405
+              }
+            }
+          }
+        },
+        "all": {
+          "n": 146,
+          "models": {
+            "momentum_126_skip21": {
+              "10": {
+                "n": 146,
+                "mean_monthly": 0.014503036138202448,
+                "cagr": 0.16359646849900678,
+                "annualized_volatility": 0.20741757591894094,
+                "sharpe": 0.8390630971718762,
+                "max_drawdown": -0.31018117515348254,
+                "var_10": -0.05727668832526768,
+                "expected_shortfall_10": -0.10251666980533389,
+                "worst_month": -0.19162863582753162,
+                "downside_mean": -0.048647197803431186
+              },
+              "25": {
+                "n": 146,
+                "mean_monthly": 0.013755090932722997,
+                "cagr": 0.15327209380641738,
+                "annualized_volatility": 0.2075614604938201,
+                "sharpe": 0.7952395921669209,
+                "max_drawdown": -0.31750397980677547,
+                "var_10": -0.05765168832526768,
+                "expected_shortfall_10": -0.1033666698053339,
+                "worst_month": -0.19282863582753162,
+                "downside_mean": -0.04942781004832915
+              }
+            },
+            "future_link_expected": {
+              "10": {
+                "n": 146,
+                "mean_monthly": 0.014993411395519402,
+                "cagr": 0.1776664992650263,
+                "annualized_volatility": 0.17649529706128544,
+                "sharpe": 1.01940924059726,
+                "max_drawdown": -0.22609081399565922,
+                "var_10": -0.04813587181681718,
+                "expected_shortfall_10": -0.07473664007606953,
+                "worst_month": -0.17093177019453745,
+                "downside_mean": -0.0389180784113693
+              },
+              "25": {
+                "n": 146,
+                "mean_monthly": 0.014143753861272826,
+                "cagr": 0.1658719420300534,
+                "annualized_volatility": 0.1764347785131087,
+                "sharpe": 0.9619704673059326,
+                "max_drawdown": -0.22783187752596934,
+                "var_10": -0.04866087181681718,
+                "expected_shortfall_10": -0.07546664007606951,
+                "worst_month": -0.17213177019453746,
+                "downside_mean": -0.03739910931918839
+              }
+            },
+            "low_volatility": {
+              "10": {
+                "n": 146,
+                "mean_monthly": 0.009531263908137997,
+                "cagr": 0.11249437567056919,
+                "annualized_volatility": 0.12103563435246152,
+                "sharpe": 0.9449710203904912,
+                "max_drawdown": -0.17140898426150852,
+                "var_10": -0.030330257096991123,
+                "expected_shortfall_10": -0.053360541747318926,
+                "worst_month": -0.12484672247395484,
+                "downside_mean": -0.022846530247586372
+              },
+              "25": {
+                "n": 146,
+                "mean_monthly": 0.009345305004028408,
+                "cagr": 0.11004251811170951,
+                "annualized_volatility": 0.12097345537998878,
+                "sharpe": 0.9270104726370533,
+                "max_drawdown": -0.17182425084512487,
+                "var_10": -0.03055525709699112,
+                "expected_shortfall_10": -0.05349054174731892,
+                "worst_month": -0.12514672247395484,
+                "downside_mean": -0.023011784484874502
+              }
+            },
+            "low_downside_frequency": {
+              "10": {
+                "n": 146,
+                "mean_monthly": 0.013545166887288403,
+                "cagr": 0.16012634329966846,
+                "annualized_volatility": 0.16244345348445147,
+                "sharpe": 1.0006066674950294,
+                "max_drawdown": -0.18686738788402124,
+                "var_10": -0.048887830465219675,
+                "expected_shortfall_10": -0.07875293286188892,
+                "worst_month": -0.13866421328235723,
+                "downside_mean": -0.03734103570692003
+              },
+              "25": {
+                "n": 146,
+                "mean_monthly": 0.012955440859891143,
+                "cagr": 0.1520458319472573,
+                "annualized_volatility": 0.162378896662942,
+                "sharpe": 0.9574229996241493,
+                "max_drawdown": -0.18795025138889077,
+                "var_10": -0.04933783046521968,
+                "expected_shortfall_10": -0.07935293286188891,
+                "worst_month": -0.13926421328235722,
+                "downside_mean": -0.03642534175131452
+              }
+            }
+          },
+          "paired_vs_momentum": {
+            "future_link_expected": {
+              "10": {
+                "n": 146,
+                "mean_monthly_difference": 0.0004903752573169533,
+                "mean_difference_ci95": [
+                  -0.005942435269074087,
+                  0.006469059773041122
+                ],
+                "expected_shortfall_10_difference": 0.027780029729264355,
+                "expected_shortfall_difference_ci95": [
+                  0.007935298032951512,
+                  0.04955985506025958
+                ]
+              },
+              "25": {
+                "n": 146,
+                "mean_monthly_difference": 0.00038866292854983046,
+                "mean_difference_ci95": [
+                  -0.005903735977855719,
+                  0.006285617085854013
+                ],
+                "expected_shortfall_10_difference": 0.02790002972926439,
+                "expected_shortfall_difference_ci95": [
+                  0.00794095941218031,
+                  0.049471993841168585
+                ]
+              }
+            },
+            "low_volatility": {
+              "10": {
+                "n": 146,
+                "mean_monthly_difference": -0.004971772230064455,
+                "mean_difference_ci95": [
+                  -0.013132087150546735,
+                  0.0027290018849635556
+                ],
+                "expected_shortfall_10_difference": 0.04915612805801496,
+                "expected_shortfall_difference_ci95": [
+                  0.02645336061796093,
+                  0.07259753558308456
+                ]
+              },
+              "25": {
+                "n": 146,
+                "mean_monthly_difference": -0.00440978592869459,
+                "mean_difference_ci95": [
+                  -0.01250369508139428,
+                  0.0030294344849448665
+                ],
+                "expected_shortfall_10_difference": 0.04987612805801499,
+                "expected_shortfall_difference_ci95": [
+                  0.02664680776974289,
+                  0.07368164115544451
+                ]
+              }
+            },
+            "low_downside_frequency": {
+              "10": {
+                "n": 146,
+                "mean_monthly_difference": -0.000957869250914048,
+                "mean_difference_ci95": [
+                  -0.00587394872749871,
+                  0.003709075773881403
+                ],
+                "expected_shortfall_10_difference": 0.02376373694344497,
+                "expected_shortfall_difference_ci95": [
+                  0.006814783613495942,
+                  0.04347116809678771
+                ]
+              },
+              "25": {
+                "n": 146,
+                "mean_monthly_difference": -0.0007996500728318565,
+                "mean_difference_ci95": [
+                  -0.005554317866986367,
+                  0.003868542614588899
+                ],
+                "expected_shortfall_10_difference": 0.024013736943444997,
+                "expected_shortfall_difference_ci95": [
+                  0.006741841109515524,
+                  0.04396087670348448
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "200 names": {
+      "folds": 146,
+      "start": "2014-08-01",
+      "end": "2026-09-11",
+      "splits": {
+        "development": {
+          "n": 89,
+          "models": {
+            "momentum_126_skip21": {
+              "10": {
+                "n": 89,
+                "mean_monthly": 0.015542353732956756,
+                "cagr": 0.1799014868286215,
+                "annualized_volatility": 0.20150417970931286,
+                "sharpe": 0.9255800304715032,
+                "max_drawdown": -0.21952533679043573,
+                "var_10": -0.055409884821192974,
+                "expected_shortfall_10": -0.0911173468300214,
+                "worst_month": -0.1698057814447741,
+                "downside_mean": -0.046553242976299224
+              },
+              "25": {
+                "n": 89,
+                "mean_monthly": 0.014197409912732037,
+                "cagr": 0.16113610018179259,
+                "annualized_volatility": 0.2018898161113332,
+                "sharpe": 0.8438707916739773,
+                "max_drawdown": -0.2220707728957938,
+                "var_10": -0.05696988482119297,
+                "expected_shortfall_10": -0.09268401349668806,
+                "worst_month": -0.1714557814447741,
+                "downside_mean": -0.04643387944687329
+              }
+            },
+            "future_link_expected": {
+              "10": {
+                "n": 89,
+                "mean_monthly": 0.013545371253024612,
+                "cagr": 0.15541311125579482,
+                "annualized_volatility": 0.1858213094263986,
+                "sharpe": 0.8747352794899828,
+                "max_drawdown": -0.26244638327789127,
+                "var_10": -0.03822022455175886,
+                "expected_shortfall_10": -0.08726528859393058,
+                "worst_month": -0.20232566388187728,
+                "downside_mean": -0.03801406911473473
+              },
+              "25": {
+                "n": 89,
+                "mean_monthly": 0.012224022938417869,
+                "cagr": 0.13741037460741246,
+                "annualized_volatility": 0.18582529300640419,
+                "sharpe": 0.7893881015215676,
+                "max_drawdown": -0.26453077432289007,
+                "var_10": -0.03915022455175886,
+                "expected_shortfall_10": -0.08854862192726391,
+                "worst_month": -0.20367566388187727,
+                "downside_mean": -0.03821114415523708
+              }
+            },
+            "low_volatility": {
+              "10": {
+                "n": 89,
+                "mean_monthly": 0.010415979742184186,
+                "cagr": 0.12326870342308616,
+                "annualized_volatility": 0.12781747150156234,
+                "sharpe": 0.9778925794560286,
+                "max_drawdown": -0.17349388298160617,
+                "var_10": -0.023879146461881787,
+                "expected_shortfall_10": -0.061908541713728935,
+                "worst_month": -0.14434317737244942,
+                "downside_mean": -0.02367866878066761
+              },
+              "25": {
+                "n": 89,
+                "mean_monthly": 0.009859799966903286,
+                "cagr": 0.11584405814643617,
+                "annualized_volatility": 0.12791073620103602,
+                "sharpe": 0.9250013182386883,
+                "max_drawdown": -0.1747644933964969,
+                "var_10": -0.024797620959598386,
+                "expected_shortfall_10": -0.06259187504706226,
+                "worst_month": -0.14539317737244942,
+                "downside_mean": -0.024287759689758524
+              }
+            },
+            "low_downside_frequency": {
+              "10": {
+                "n": 89,
+                "mean_monthly": 0.013547837090366253,
+                "cagr": 0.1588216658505912,
+                "annualized_volatility": 0.16954722520632595,
+                "sharpe": 0.958871753203598,
+                "max_drawdown": -0.1905987054511742,
+                "var_10": -0.042428288483599176,
+                "expected_shortfall_10": -0.08166797093940331,
+                "worst_month": -0.15944427628068739,
+                "downside_mean": -0.04194701682563365
+              },
+              "25": {
+                "n": 89,
+                "mean_monthly": 0.012366376416208948,
+                "cagr": 0.14268825042973132,
+                "annualized_volatility": 0.16947851025649396,
+                "sharpe": 0.8756066876556771,
+                "max_drawdown": -0.19330169290857635,
+                "var_10": -0.04320828848359917,
+                "expected_shortfall_10": -0.08295130427273663,
+                "worst_month": -0.1609442762806874,
+                "downside_mean": -0.04304701682563364
+              }
+            }
+          }
+        },
+        "validation": {
+          "n": 24,
+          "models": {
+            "momentum_126_skip21": {
+              "10": {
+                "n": 24,
+                "mean_monthly": 0.0037458040347666532,
+                "cagr": 0.019878900049280057,
+                "annualized_volatility": 0.22208225058973002,
+                "sharpe": 0.202400904610062,
+                "max_drawdown": -0.25115155644382403,
+                "var_10": -0.06220046114972897,
+                "expected_shortfall_10": -0.11869533234854446,
+                "worst_month": -0.20453991163406418,
+                "downside_mean": -0.0634202073242397
+              },
+              "25": {
+                "n": 24,
+                "mean_monthly": 0.0023833040347666537,
+                "cagr": 0.003449097715922722,
+                "annualized_volatility": 0.2215357252785984,
+                "sharpe": 0.12909722971874427,
+                "max_drawdown": -0.2566136123378562,
+                "var_10": -0.06334046114972897,
+                "expected_shortfall_10": -0.11979533234854445,
+                "worst_month": -0.20513991163406417,
+                "downside_mean": -0.0648264573242397
+              }
+            },
+            "future_link_expected": {
+              "10": {
+                "n": 24,
+                "mean_monthly": 0.0030885077280065685,
+                "cagr": 0.02021348929479494,
+                "annualized_volatility": 0.19038131598064828,
+                "sharpe": 0.19467295172939175,
+                "max_drawdown": -0.20157522508652626,
+                "var_10": -0.06071536549030675,
+                "expected_shortfall_10": -0.07879835073021076,
+                "worst_month": -0.08597382030516044,
+                "downside_mean": -0.03227936151976107
+              },
+              "25": {
+                "n": 24,
+                "mean_monthly": 0.0016447577280065656,
+                "cagr": 0.0026868889958615583,
+                "annualized_volatility": 0.19036340949549846,
+                "sharpe": 0.1036811264748098,
+                "max_drawdown": -0.20841135211231787,
+                "var_10": -0.062088613658343894,
+                "expected_shortfall_10": -0.08019835073021077,
+                "worst_month": -0.08762382030516044,
+                "downside_mean": -0.03149248156286993
+              }
+            },
+            "low_volatility": {
+              "10": {
+                "n": 24,
+                "mean_monthly": 0.0021947403379398156,
+                "cagr": 0.021450374107636616,
+                "annualized_volatility": 0.10350882373402408,
+                "sharpe": 0.2544409559029765,
+                "max_drawdown": -0.08012926074367555,
+                "var_10": -0.031491922401143374,
+                "expected_shortfall_10": -0.037918914466950136,
+                "worst_month": -0.04244715034998868,
+                "downside_mean": -0.023887084146836022
+              },
+              "25": {
+                "n": 24,
+                "mean_monthly": 0.0017197403379398165,
+                "cagr": 0.015650607979601272,
+                "annualized_volatility": 0.10351133271371445,
+                "sharpe": 0.1993683543071953,
+                "max_drawdown": -0.08402092471457223,
+                "var_10": -0.03228692240114337,
+                "expected_shortfall_10": -0.038368914466950135,
+                "worst_month": -0.04259715034998868,
+                "downside_mean": -0.024387084146836022
+              }
+            },
+            "low_downside_frequency": {
+              "10": {
+                "n": 24,
+                "mean_monthly": 0.0007444411879109254,
+                "cagr": -0.000677385167738187,
+                "annualized_volatility": 0.13953154642803867,
+                "sharpe": 0.06402347342676604,
+                "max_drawdown": -0.1335624468251716,
+                "var_10": -0.04854048655640904,
+                "expected_shortfall_10": -0.07596009001037618,
+                "worst_month": -0.11450671219305969,
+                "downside_mean": -0.04456892347797256
+              },
+              "25": {
+                "n": 24,
+                "mean_monthly": -0.00029930881208907527,
+                "cagr": -0.01312628534332505,
+                "annualized_volatility": 0.13950218665434494,
+                "sharpe": -0.02574659101199856,
+                "max_drawdown": -0.13833325905421523,
+                "var_10": -0.04965048655640904,
+                "expected_shortfall_10": -0.07691009001037617,
+                "worst_month": -0.11525671219305969,
+                "downside_mean": -0.045618923477972556
+              }
+            }
+          }
+        },
+        "holdout": {
+          "n": 33,
+          "models": {
+            "momentum_126_skip21": {
+              "10": {
+                "n": 33,
+                "mean_monthly": 0.02341633367243862,
+                "cagr": 0.2757779388443473,
+                "annualized_volatility": 0.2605119649001594,
+                "sharpe": 1.078629936160339,
+                "max_drawdown": -0.2897991927087581,
+                "var_10": -0.029574238698130854,
+                "expected_shortfall_10": -0.12244298277063285,
+                "worst_month": -0.233583025703302,
+                "downside_mean": -0.07172032348849916
+              },
+              "25": {
+                "n": 33,
+                "mean_monthly": 0.02218906094516589,
+                "cagr": 0.25736837727072914,
+                "annualized_volatility": 0.26069771948313597,
+                "sharpe": 1.0213696225264257,
+                "max_drawdown": -0.29895776057895207,
+                "var_10": -0.030564238698130856,
+                "expected_shortfall_10": -0.12379298277063286,
+                "worst_month": -0.235233025703302,
+                "downside_mean": -0.06486430118408523
+              }
+            },
+            "future_link_expected": {
+              "10": {
+                "n": 33,
+                "mean_monthly": 0.013813198889118678,
+                "cagr": 0.16682439250045444,
+                "annualized_volatility": 0.14663578071758818,
+                "sharpe": 1.1304088665007688,
+                "max_drawdown": -0.12519671479742112,
+                "var_10": -0.04864512240880235,
+                "expected_shortfall_10": -0.06655704997034528,
+                "worst_month": -0.0801599948529856,
+                "downside_mean": -0.03609958912273293
+              },
+              "25": {
+                "n": 33,
+                "mean_monthly": 0.012458653434573225,
+                "cagr": 0.14818648265465395,
+                "annualized_volatility": 0.14685716053405964,
+                "sharpe": 1.018022142544457,
+                "max_drawdown": -0.1304851687513614,
+                "var_10": -0.049965122408802354,
+                "expected_shortfall_10": -0.06801954997034529,
+                "worst_month": -0.0816599948529856,
+                "downside_mean": -0.03744958912273293
+              }
+            },
+            "low_volatility": {
+              "10": {
+                "n": 33,
+                "mean_monthly": 0.0069135870698834615,
+                "cagr": 0.08270835687081513,
+                "annualized_volatility": 0.08208630627758609,
+                "sharpe": 1.0106806920761013,
+                "max_drawdown": -0.052989789575104806,
+                "var_10": -0.01328599090082845,
+                "expected_shortfall_10": -0.027503680723166182,
+                "worst_month": -0.05298978957510488,
+                "downside_mean": -0.01319536977242729
+              },
+              "25": {
+                "n": 33,
+                "mean_monthly": 0.006359041615338007,
+                "cagr": 0.07556199342246739,
+                "annualized_volatility": 0.08219223048945819,
+                "sharpe": 0.9284149965226124,
+                "max_drawdown": -0.05358978957510485,
+                "var_10": -0.01388599090082845,
+                "expected_shortfall_10": -0.028066180723166183,
+                "worst_month": -0.053589789575104886,
+                "downside_mean": -0.013763226915284435
+              }
+            },
+            "low_downside_frequency": {
+              "10": {
+                "n": 33,
+                "mean_monthly": 0.01813780927667959,
+                "cagr": 0.2283640027873055,
+                "annualized_volatility": 0.14423992803600152,
+                "sharpe": 1.508969910646585,
+                "max_drawdown": -0.12221283006949413,
+                "var_10": -0.03590899766320908,
+                "expected_shortfall_10": -0.06489479946178281,
+                "worst_month": -0.09967095449293197,
+                "downside_mean": -0.0424178874046995
+              },
+              "25": {
+                "n": 33,
+                "mean_monthly": 0.01702871836758868,
+                "cagr": 0.21234299657131728,
+                "annualized_volatility": 0.14442830363864623,
+                "sharpe": 1.4148516271597713,
+                "max_drawdown": -0.12645185804012882,
+                "var_10": -0.03734899766320909,
+                "expected_shortfall_10": -0.06620729946178282,
+                "worst_month": -0.10087095449293197,
+                "downside_mean": -0.0436366374046995
+              }
+            }
+          }
+        },
+        "all": {
+          "n": 146,
+          "models": {
+            "momentum_126_skip21": {
+              "10": {
+                "n": 146,
+                "mean_monthly": 0.01538293007026045,
+                "cagr": 0.1724914896508385,
+                "annualized_volatility": 0.21883438521833448,
+                "sharpe": 0.8435381882922646,
+                "max_drawdown": -0.31536454623764276,
+                "var_10": -0.057267306862542236,
+                "expected_shortfall_10": -0.10943811422207038,
+                "worst_month": -0.233583025703302,
+                "downside_mean": -0.05402596206254641
+              },
+              "25": {
+                "n": 146,
+                "mean_monthly": 0.014061697193548118,
+                "cagr": 0.1541947953924543,
+                "annualized_volatility": 0.21902468980045323,
+                "sharpe": 0.770417099900069,
+                "max_drawdown": -0.3274614348959928,
+                "var_10": -0.05906730686254223,
+                "expected_shortfall_10": -0.11085811422207037,
+                "worst_month": -0.235233025703302,
+                "downside_mean": -0.053093760694827324
+              }
+            },
+            "future_link_expected": {
+              "10": {
+                "n": 146,
+                "mean_monthly": 0.011886971166659346,
+                "cagr": 0.1345345124848154,
+                "annualized_volatility": 0.17786093858545352,
+                "sharpe": 0.8019953967092038,
+                "max_drawdown": -0.26244638327789127,
+                "var_10": -0.04316387517220741,
+                "expected_shortfall_10": -0.08331568226632016,
+                "worst_month": -0.20232566388187728,
+                "downside_mean": -0.036204333646133825
+              },
+              "25": {
+                "n": 146,
+                "mean_monthly": 0.01053799856391962,
+                "cagr": 0.11645833094519542,
+                "annualized_volatility": 0.17791183727638535,
+                "sharpe": 0.7107789155737093,
+                "max_drawdown": -0.26453077432289007,
+                "var_10": -0.04473887517220741,
+                "expected_shortfall_10": -0.08468568226632014,
+                "worst_month": -0.20367566388187727,
+                "downside_mean": -0.03632912615104651
+              }
+            },
+            "low_volatility": {
+              "10": {
+                "n": 146,
+                "mean_monthly": 0.008272906427884263,
+                "cagr": 0.09670543337463644,
+                "annualized_volatility": 0.11495140042332,
+                "sharpe": 0.8636247733304815,
+                "max_drawdown": -0.17349388298160617,
+                "var_10": -0.024003452440507035,
+                "expected_shortfall_10": -0.05153760282233591,
+                "worst_month": -0.14434317737244942,
+                "downside_mean": -0.021233495870136367
+              },
+              "25": {
+                "n": 146,
+                "mean_monthly": 0.007730440674459604,
+                "cagr": 0.08962663421529116,
+                "annualized_volatility": 0.11502286913809895,
+                "sharpe": 0.8064942979481692,
+                "max_drawdown": -0.1747644933964969,
+                "var_10": -0.024303452440507037,
+                "expected_shortfall_10": -0.05216760282233591,
+                "worst_month": -0.14539317737244942,
+                "downside_mean": -0.021810614514204164
+              }
+            },
+            "low_downside_frequency": {
+              "10": {
+                "n": 146,
+                "mean_monthly": 0.01248062873755401,
+                "cagr": 0.1459503822308954,
+                "annualized_volatility": 0.15967170325909216,
+                "sharpe": 0.9379717369684908,
+                "max_drawdown": -0.1905987054511742,
+                "var_10": -0.044837347092717916,
+                "expected_shortfall_10": -0.07938827258388606,
+                "worst_month": -0.15944427628068739,
+                "downside_mean": -0.042522417240778716
+              },
+              "25": {
+                "n": 146,
+                "mean_monthly": 0.01133816298412935,
+                "cagr": 0.1304997823187164,
+                "annualized_volatility": 0.1596479416701891,
+                "sharpe": 0.8522374569077088,
+                "max_drawdown": -0.19330169290857635,
+                "var_10": -0.046037347092717916,
+                "expected_shortfall_10": -0.08059827258388604,
+                "worst_month": -0.1609442762806874,
+                "downside_mean": -0.04363520793845314
+              }
+            }
+          },
+          "paired_vs_momentum": {
+            "future_link_expected": {
+              "10": {
+                "n": 146,
+                "mean_monthly_difference": -0.003495958903601101,
+                "mean_difference_ci95": [
+                  -0.009539725642032672,
+                  0.0020405247819917155
+                ],
+                "expected_shortfall_10_difference": 0.026122431955750217,
+                "expected_shortfall_difference_ci95": [
+                  0.0008146722653028373,
+                  0.05545853627280703
+                ]
+              },
+              "25": {
+                "n": 146,
+                "mean_monthly_difference": -0.0035236986296284974,
+                "mean_difference_ci95": [
+                  -0.009533872476925116,
+                  0.0021005035037685135
+                ],
+                "expected_shortfall_10_difference": 0.026172431955750225,
+                "expected_shortfall_difference_ci95": [
+                  0.0014467488109772954,
+                  0.05510065060108328
+                ]
+              }
+            },
+            "low_volatility": {
+              "10": {
+                "n": 146,
+                "mean_monthly_difference": -0.007110023642376186,
+                "mean_difference_ci95": [
+                  -0.016281067834340232,
+                  0.0015531320539347452
+                ],
+                "expected_shortfall_10_difference": 0.05790051139973447,
+                "expected_shortfall_difference_ci95": [
+                  0.029310557518398707,
+                  0.09090122158959804
+                ]
+              },
+              "25": {
+                "n": 146,
+                "mean_monthly_difference": -0.006331256519088516,
+                "mean_difference_ci95": [
+                  -0.015305374803429852,
+                  0.0020915323988503496
+                ],
+                "expected_shortfall_10_difference": 0.05869051139973446,
+                "expected_shortfall_difference_ci95": [
+                  0.031089360950329145,
+                  0.09221588647825292
+                ]
+              }
+            },
+            "low_downside_frequency": {
+              "10": {
+                "n": 146,
+                "mean_monthly_difference": -0.00290230133270644,
+                "mean_difference_ci95": [
+                  -0.008653990159570213,
+                  0.0026766069463976874
+                ],
+                "expected_shortfall_10_difference": 0.03004984163818432,
+                "expected_shortfall_difference_ci95": [
+                  0.01081715986120073,
+                  0.054059465659034994
+                ]
+              },
+              "25": {
+                "n": 146,
+                "mean_monthly_difference": -0.0027235342094187685,
+                "mean_difference_ci95": [
+                  -0.008672204072487364,
+                  0.0027427713970081054
+                ],
+                "expected_shortfall_10_difference": 0.030259841638184334,
+                "expected_shortfall_difference_ci95": [
+                  0.010967953511517385,
+                  0.05440046323686066
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "prospective_ledger": {
+    "signals": 1,
+    "settled": 0,
+    "pending": 1
+  },
+  "sources": [
+    "data/demo/head_pit_eval.json",
+    "data/demo/sec_quality_v1.json",
+    "data/demo/regime_switch.json",
+    "data/demo/head_pit_eval.json",
+    "data/demo/head_pit_eval_buffer10.json",
+    "data/demo/head_pit_eval_200.json"
+  ]
+}

@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead-lag explorer — downside peer momentum</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b0f14'/><circle cx='9' cy='10' r='3' fill='%23ff7a59'/><circle cx='23' cy='16' r='3' fill='%238b9bb0'/><circle cx='10' cy='24' r='3' fill='%238b9bb0'/><path d='M12 11L20 15M12 22L19 17' stroke='%235eead4' stroke-width='2'/></svg>">
+<style>
+  :root {
+    --bg: #0b0f14;
+    --panel: #121821;
+    --panel2: #17202b;
+    --border: #243040;
+    --text: #e6edf3;
+    --muted: #8b9bb0;
+    --faint: #64748b;
+    --coral: #ff7a59;
+    --orange: #f59e0b;
+    --teal: #5eead4;
+    --slate: #8b9bb0;
+    --gold: #fbbf24;
+    --good: #4ade80;
+    --bad: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--text);
+    background: radial-gradient(1100px 600px at 15% -10%, #2a1713 0%, var(--bg) 55%);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.45;
+  }
+  main { max-width: 1320px; margin: 0 auto; padding: 30px 20px 56px; }
+  header { display: flex; justify-content: space-between; gap: 20px; align-items: start; margin-bottom: 18px; }
+  h1 { font-size: clamp(26px, 4vw, 40px); letter-spacing: -0.025em; margin: 0 0 6px; }
+  h2 { font-size: 15px; margin: 0; }
+  h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.10em; color: var(--muted); margin: 18px 0 8px; }
+  .sub { color: var(--muted); margin: 0; max-width: 780px; }
+  .back { color: var(--teal); text-decoration: none; border: 1px solid #21443f; background: #0f1d1b; border-radius: 9px; padding: 9px 12px; font-size: 12px; flex: none; }
+  .back:hover { color: #fff; border-color: var(--teal); }
+  .controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin: 16px 0; }
+  .control { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 260px; }
+  .control label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; }
+  input[type="range"] { width: 100%; accent-color: var(--coral); }
+  button { font-family: inherit; cursor: pointer; border: 1px solid var(--border); background: var(--panel2); color: var(--text); border-radius: 9px; padding: 8px 12px; font-size: 12px; }
+  button:hover { border-color: var(--coral); }
+  button:disabled { opacity: 0.5; cursor: default; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 11px; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 999px; margin-right: 5px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.75fr); gap: 16px; align-items: start; }
+  @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } header { flex-direction: column; } }
+  .panel { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; }
+  .panel-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-bottom: 6px; }
+  .meta { color: var(--muted); font-size: 11px; }
+  .network-wrap { position: relative; }
+  svg#network { width: 100%; height: min(68vh, 680px); display: block; touch-action: none; }
+  .hint { color: var(--faint); font-size: 11px; margin-top: 4px; }
+  .tooltip { position: fixed; pointer-events: none; background: #0a0e13; border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; font-size: 11px; color: var(--text); z-index: 50; display: none; box-shadow: 0 10px 30px #0008; }
+  .detail-empty { color: var(--muted); font-size: 12px; padding: 6px 0; }
+  .node-title { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+  .pill { display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; border: 1px solid var(--border); color: var(--muted); margin-left: 6px; vertical-align: middle; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .stat { background: #0f151d; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+  .stat .k { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .stat .v { font-size: 17px; font-weight: 650; margin-top: 2px; }
+  .connections { margin-top: 10px; font-size: 12px; color: var(--muted); }
+  .connections b { color: var(--text); font-weight: 600; }
+  .clist { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .clist button { padding: 3px 7px; font-size: 11px; border-radius: 999px; }
+  ol#picks { margin: 0; padding-left: 22px; font-size: 12px; }
+  ol#picks li { margin: 4px 0; cursor: pointer; }
+  ol#picks li:hover { color: var(--coral); }
+  ol#picks .score { color: var(--muted); font-size: 11px; margin-left: 6px; }
+  .formula { margin-top: 14px; color: var(--muted); font-size: 11px; border-top: 1px solid var(--border); padding-top: 12px; }
+  .formula code { color: var(--teal); font-size: 12px; }
+  .explain { margin-top: 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  @media (max-width: 900px) { .explain { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .explain { grid-template-columns: 1fr; } }
+  .card { background: #0f151d; border: 1px solid var(--border); border-radius: 11px; padding: 10px 11px; }
+  .card .k { color: var(--coral); font-size: 10px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; }
+  .card p { color: var(--muted); font-size: 11px; margin: 5px 0 0; }
+  .error { color: var(--bad); font-size: 12px; }
+  .node-label { font-size: 10px; fill: var(--text); font-weight: 600; }
+  .node-sub { font-size: 9px; fill: var(--muted); }
+  .edge { stroke: #6b7a8f; stroke-opacity: 0.45; }
+  .edge.hot { stroke: var(--teal); stroke-opacity: 0.95; }
+  .edge.picked { stroke: var(--gold); stroke-opacity: 0.9; }
+  .node { cursor: grab; }
+  .node:active { cursor: grabbing; }
+  .node.dim { opacity: 0.18; }
+  .node.hot circle { stroke: var(--teal); stroke-width: 2.5; }
+  .node.selected circle { stroke: var(--gold); stroke-width: 3; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Lead-lag explorer</h1>
+      <p class="sub">Downside-conditioned lead-lag graph → leader-weighted 21-session return → top-10 peer-momentum basket. Drag nodes, hover to isolate, click for details, and move the snapshot slider. The tertiary panel below compares the calm / low-dispersion momentum overlay.</p>
+    </div>
+    <a class="back" href="/">← Research dashboard</a>
+  </header>
+
+  <section class="controls">
+    <div class="control">
+      <label for="dateRange">Snapshot</label>
+      <input id="dateRange" type="range" min="0" max="0" value="0" step="1">
+      <strong id="dateLabel" style="min-width:96px;font-size:12px;color:var(--text)">—</strong>
+    </div>
+    <button id="playBtn" type="button">Play</button>
+    <div class="legend">
+      <span><i style="background:var(--coral)"></i>leader</span>
+      <span><i style="background:var(--slate)"></i>follower</span>
+      <span><i style="background:var(--teal)"></i>both</span>
+      <span><i style="background:var(--gold)"></i>picked</span>
+      <span><i style="background:var(--teal)"></i>hot edge</span>
+    </div>
+  </section>
+
+  <div id="error" class="error"></div>
+
+  <section class="grid">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Downside lead-lag graph</h2>
+        <div class="meta" id="netMeta">loading…</div>
+      </div>
+      <div class="network-wrap">
+        <svg id="network" viewBox="0 0 900 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Interactive lead-lag network"></svg>
+        <div id="tooltip" class="tooltip"></div>
+      </div>
+      <div class="hint">Node size = total lead/follow strength · edge width = down-day lead weight · arrows point leader → follower.</div>
+    </div>
+
+    <aside class="panel">
+      <div id="nodeDetail"><div class="detail-empty">Hover or click a node to inspect it.</div></div>
+      <h3>Top peer-momentum picks</h3>
+      <ol id="picks"></ol>
+      <div class="formula">
+        <div><code>score<sub>j</sub> = Σ<sub>i</sub> w<sub>ij</sub> · r<sup>21</sup><sub>i</sub> / Σ<sub>i</sub> w<sub>ij</sub></code></div>
+        <div style="margin-top:6px">w = down-day lead weight; r21 = leader's 21-session return. Isolated nodes excluded.</div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="panel" id="tertiary-panel" style="margin-top:16px;border-color:#3b2a1f;background:linear-gradient(135deg,#1b1410 0%,#121821 70%)">
+    <div class="panel-head">
+      <h2>Tertiary overlay</h2>
+      <div class="meta" id="tertiary-meta">loading…</div>
+    </div>
+    <div id="tertiary-content" class="detail-empty">loading…</div>
+  </section>
+
+  <section class="explain">
+    <div class="card"><div class="k">1 · Universe</div><p>Point-in-time top-200 S&amp;P names by trailing dollar volume, using 126 sessions of daily returns.</p></div>
+    <div class="card"><div class="k">2 · Graph</div><p>Edges are fitted on leader down days only: leader return → follower's next 1–3 session return. Residualized, t &gt; 2.5, top-3 edges.</p></div>
+    <div class="card"><div class="k">3 · Score</div><p>Each stock gets its leaders' weighted 21-session return. Leaders are identified by their out-edge strength.</p></div>
+    <div class="card"><div class="k">4 · Basket</div><p>Equal-weight top-10, rebalanced weekly, held 21 sessions. GSB-2 event windows use the rebound basket instead.</p></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("network");
+  const dateRange = document.getElementById("dateRange");
+  const dateLabel = document.getElementById("dateLabel");
+  const playBtn = document.getElementById("playBtn");
+  const netMeta = document.getElementById("netMeta");
+  const nodeDetail = document.getElementById("nodeDetail");
+  const picksEl = document.getElementById("picks");
+  const tooltip = document.getElementById("tooltip");
+  const errorEl = document.getElementById("error");
+  const tertiaryMeta = document.getElementById("tertiary-meta");
+  const tertiaryContent = document.getElementById("tertiary-content");
+
+  let data = null;
+  let snapshots = [];
+  let index = 0;
+  let selected = null;
+  let timer = null;
+  let nodes = [];
+  let edges = [];
+  let positions = new Map();
+
+  const colors = { leader: "#ff7a59", follower: "#8b9bb0", both: "#5eead4", pick: "#fbbf24" };
+  const W = 900, H = 640;
+
+  function el(name, attrs = {}) {
+    const node = document.createElementNS(SVG_NS, name);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    return node;
+  }
+
+  function fmtPct(x) {
+    if (x === null || x === undefined || Number.isNaN(x)) return "—";
+    return (x * 100).toFixed(2) + "%";
+  }
+
+  function snapshot() { return snapshots[index]; }
+
+  function nodeMap() {
+    return new Map(snapshot().nodes.map(n => [n.id, n]));
+  }
+
+  function neighbors(id) {
+    const out = new Set([id]);
+    for (const e of snapshot().edges) {
+      if (e.source === id) out.add(e.target);
+      if (e.target === id) out.add(e.source);
+    }
+    return out;
+  }
+
+  function layout() {
+    const snap = snapshot();
+    const map = nodeMap();
+    nodes = snap.nodes.map(n => ({ ...n }));
+    edges = snap.edges.filter(e => map.has(e.source) && map.has(e.target));
+    const n = nodes.length || 1;
+    const maxStrength = Math.max(1e-6, ...nodes.map(x => (x.in_strength || 0) + (x.out_strength || 0)));
+    nodes.forEach((node, i) => {
+      const angle = (2 * Math.PI * i) / n - Math.PI / 2;
+      const radius = 170 + (i % 4) * 24;
+      node.x = W / 2 + Math.cos(angle) * radius;
+      node.y = H / 2 + Math.sin(angle) * radius * 0.78;
+      node.vx = 0; node.vy = 0;
+      node.radius = 9 + 13 * Math.sqrt(((node.in_strength || 0) + (node.out_strength || 0)) / maxStrength);
+    });
+    // Small deterministic force layout.
+    const edgePairs = edges.map(e => [map.get(e.source), map.get(e.target)]).filter(p => p[0] && p[1]);
+    for (let step = 0; step < 180; step++) {
+      const alpha = 1 - step / 180;
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i], b = nodes[j];
+          let dx = b.x - a.x, dy = b.y - a.y;
+          let dist = Math.max(24, Math.hypot(dx, dy));
+          const force = (1800 / (dist * dist)) * alpha;
+          dx /= dist; dy /= dist;
+          a.vx -= dx * force; a.vy -= dy * force;
+          b.vx += dx * force; b.vy += dy * force;
+        }
+      }
+      for (const pair of edgePairs) {
+        const [a, b] = pair;
+        let dx = b.x - a.x, dy = b.y - a.y;
+        const dist = Math.max(20, Math.hypot(dx, dy));
+        const force = (dist - 155) * 0.004 * alpha;
+        dx /= dist; dy /= dist;
+        a.vx += dx * force; a.vy += dy * force;
+        b.vx -= dx * force; b.vy -= dy * force;
+      }
+      for (const node of nodes) {
+        node.vx += (W / 2 - node.x) * 0.0007 * alpha;
+        node.vy += (H / 2 - node.y) * 0.0007 * alpha;
+        node.x += Math.max(-9, Math.min(9, node.vx));
+        node.y += Math.max(-9, Math.min(9, node.vy));
+        node.vx *= 0.72; node.vy *= 0.72;
+        node.x = Math.max(44, Math.min(W - 44, node.x));
+        node.y = Math.max(32, Math.min(H - 38, node.y));
+      }
+    }
+  }
+
+  function draw() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const defs = el("defs");
+    defs.innerHTML = '<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7a8f"/></marker><marker id="arrowHot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5eead4"/></marker>';
+    svg.appendChild(defs);
+
+    const byId = new Map(nodes.map(n => [n.id, n]));
+    const edgeLayer = el("g");
+    const nodeLayer = el("g");
+    svg.appendChild(edgeLayer);
+    svg.appendChild(nodeLayer);
+
+    for (const edge of edges) {
+      const a = byId.get(edge.source), b = byId.get(edge.target);
+      if (!a || !b) continue;
+      const line = el("line", {
+        x1: a.x, y1: a.y, x2: b.x, y2: b.y,
+        class: "edge" + (a.picked && b.picked ? " picked" : ""),
+        "stroke-width": (1.0 + edge.weight * 2.6).toFixed(2),
+        "marker-end": "url(#arrow)",
+      });
+      line.dataset.source = edge.source;
+      line.dataset.target = edge.target;
+      edgeLayer.appendChild(line);
+      edge.el = line;
+    }
+
+    for (const node of nodes) {
+      const group = el("g", { class: "node", transform: `translate(${node.x},${node.y})` });
+      group.dataset.id = node.id;
+      const circle = el("circle", {
+        r: node.radius,
+        fill: colors[node.role] || colors.follower,
+        stroke: node.picked ? "#fbbf24" : "#0b0f14",
+        "stroke-width": node.picked ? 3 : 2,
+      });
+      group.appendChild(circle);
+      const label = el("text", { class: "node-label", y: node.radius + 12, "text-anchor": "middle" });
+      label.textContent = node.id;
+      group.appendChild(label);
+      const sub = el("text", { class: "node-sub", y: node.radius + 23, "text-anchor": "middle" });
+      sub.textContent = fmtPct(node.r21);
+      group.appendChild(sub);
+      group.addEventListener("pointerenter", (event) => {
+        highlight(node.id);
+        showTooltip(event, node);
+      });
+      group.addEventListener("pointerleave", () => {
+        if (!selected) highlight(null);
+        tooltip.style.display = "none";
+      });
+      group.addEventListener("pointerdown", (event) => startDrag(event, node, group));
+      group.addEventListener("click", (event) => {
+        event.stopPropagation();
+        selected = node.id;
+        updateSelection();
+        showDetails(node);
+      });
+      nodeLayer.appendChild(group);
+      node.el = group;
+    }
+
+    netMeta.textContent = `${snapshot().date} · ${snapshot().universe_size} names · ${snapshot().n_edges_total} edges`;
+    renderPicks();
+    if (selected) {
+      const node = nodes.find(n => n.id === selected);
+      if (node) showDetails(node);
+    }
+  }
+
+  function highlight(id) {
+    const near = id ? neighbors(id) : null;
+    for (const node of nodes) {
+      node.el.classList.toggle("dim", !!id && !near.has(node.id));
+      node.el.classList.toggle("hot", !!id && node.id === id);
+    }
+    for (const edge of edges) {
+      const hot = !!id && (edge.source === id || edge.target === id);
+      edge.el.classList.toggle("hot", hot);
+      edge.el.setAttribute("marker-end", hot ? "url(#arrowHot)" : "url(#arrow)");
+    }
+  }
+
+  function updateSelection() {
+    for (const node of nodes) node.el.classList.toggle("selected", node.id === selected);
+    if (selected) highlight(selected);
+  }
+
+  function showTooltip(event, node) {
+    tooltip.style.display = "block";
+    tooltip.style.left = `${event.clientX + 14}px`;
+    tooltip.style.top = `${event.clientY + 14}px`;
+    tooltip.innerHTML = `<strong>${node.id}</strong> · ${node.role}<br>r21 ${fmtPct(node.r21)} · score ${node.score === null ? "—" : node.score.toFixed(4)}<br>${node.picked ? "top-10 pick" : "not picked"}`;
+  }
+
+  function showDetails(node) {
+    const leaders = edges.filter(e => e.target === node.id).map(e => e.source);
+    const followers = edges.filter(e => e.source === node.id).map(e => e.target);
+    const map = nodeMap();
+    const chip = (id) => `<button type="button" data-id="${id}">${id}</button>`;
+    nodeDetail.innerHTML = `
+      <div><span class="node-title">${node.id}</span><span class="pill">${node.role}</span>${node.picked ? '<span class="pill" style="color:var(--gold);border-color:#6b5a1f">picked</span>' : ""}</div>
+      <div class="stats">
+        <div class="stat"><div class="k">21-session return</div><div class="v">${fmtPct(node.r21)}</div></div>
+        <div class="stat"><div class="k">Peer score</div><div class="v">${node.score === null ? "—" : node.score.toFixed(4)}</div></div>
+        <div class="stat"><div class="k">Out strength</div><div class="v">${node.out_strength.toFixed(2)}</div></div>
+        <div class="stat"><div class="k">In strength</div><div class="v">${node.in_strength.toFixed(2)}</div></div>
+      </div>
+      <div class="connections"><b>Leaders:</b> ${leaders.length ? leaders.join(", ") : "—"}</div>
+      <div class="clist">${leaders.slice(0, 12).map(chip).join("")}</div>
+      <div class="connections" style="margin-top:10px"><b>Followers:</b> ${followers.length ? followers.join(", ") : "—"}</div>
+      <div class="clist">${followers.slice(0, 12).map(chip).join("")}</div>
+      <div class="connections" style="margin-top:10px">Global peer rank: <b>${node.rank ?? "—"}</b></div>
+    `;
+    nodeDetail.querySelectorAll("button[data-id]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.id;
+        const target = nodes.find(n => n.id === id);
+        if (target) {
+          selected = id;
+          updateSelection();
+          showDetails(target);
+        }
+      });
+    });
+  }
+
+  function renderPicks() {
+    const map = nodeMap();
+    picksEl.innerHTML = "";
+    snapshot().picks.forEach((id, i) => {
+      const node = map.get(id);
+      const li = document.createElement("li");
+      li.innerHTML = `<b>${id}</b><span class="score">${node && node.score !== null ? node.score.toFixed(4) : ""}</span>`;
+      li.addEventListener("click", () => {
+        const target = nodes.find(n => n.id === id);
+        if (target) {
+          selected = id;
+          updateSelection();
+          showDetails(target);
+        }
+      });
+      picksEl.appendChild(li);
+    });
+  }
+
+  function startDrag(event, node, group) {
+    event.preventDefault();
+    event.stopPropagation();
+    const point = svg.createSVGPoint();
+    point.x = event.clientX; point.y = event.clientY;
+    const start = point.matrixTransform(svg.getScreenCTM().inverse());
+    const offsetX = node.x - start.x, offsetY = node.y - start.y;
+    const move = (moveEvent) => {
+      point.x = moveEvent.clientX; point.y = moveEvent.clientY;
+      const p = point.matrixTransform(svg.getScreenCTM().inverse());
+      node.x = Math.max(40, Math.min(W - 40, p.x + offsetX));
+      node.y = Math.max(30, Math.min(H - 34, p.y + offsetY));
+      group.setAttribute("transform", `translate(${node.x},${node.y})`);
+      for (const edge of edges) {
+        const a = nodes.find(n => n.id === edge.source);
+        const b = nodes.find(n => n.id === edge.target);
+        if (a && b) {
+          edge.el.setAttribute("x1", a.x); edge.el.setAttribute("y1", a.y);
+          edge.el.setAttribute("x2", b.x); edge.el.setAttribute("y2", b.y);
+        }
+      }
+    };
+    const up = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  }
+
+  function setIndex(i) {
+    index = Math.max(0, Math.min(snapshots.length - 1, i));
+    dateRange.value = index;
+    dateLabel.textContent = snapshot().date;
+    selected = null;
+    layout();
+    draw();
+  }
+
+  function load() {
+    fetch("/api/lead-lag").then(r => {
+      if (!r.ok) throw new Error("lead-lag data missing");
+      return r.json();
+    }).then(payload => {
+      data = payload;
+      snapshots = payload.snapshots || [];
+      if (!snapshots.length) throw new Error("no snapshots in lead-lag data");
+      dateRange.max = snapshots.length - 1;
+      dateRange.value = snapshots.length - 1;
+      setIndex(snapshots.length - 1);
+    }).catch(err => {
+      errorEl.textContent = err.message + " — run `make lead-lag-explorer`.";
+      netMeta.textContent = "unavailable";
+    });
+  }
+
+  dateRange.addEventListener("input", () => {
+    stopPlay();
+    setIndex(Number(dateRange.value));
+  });
+
+  function stopPlay() {
+    if (timer) { clearInterval(timer); timer = null; playBtn.textContent = "Play"; }
+  }
+  playBtn.addEventListener("click", () => {
+    if (timer) { stopPlay(); return; }
+    playBtn.textContent = "Pause";
+    timer = setInterval(() => {
+      if (index >= snapshots.length - 1) { stopPlay(); return; }
+      setIndex(index + 1);
+    }, 1100);
+  });
+
+  svg.addEventListener("click", () => {
+    selected = null;
+    updateSelection();
+    nodeDetail.innerHTML = '<div class="detail-empty">Hover or click a node to inspect it.</div>';
+  });
+
+  function loadTertiary() {
+    fetch("/api/peer-tertiary").then(r => {
+      if (!r.ok) throw new Error("tertiary data missing");
+      return r.json();
+    }).then(payload => {
+      const base = payload.results.peer_current;
+      const final = payload.results.calm_mom_risk_long_cap_current_disp;
+      const raw = payload.results.calm_mom_disp;
+      const rawRisk = payload.results.calm_mom_risk_disp;
+      tertiaryMeta.textContent = "risk-adjusted + sector-capped";
+      tertiaryContent.innerHTML = `
+        <div class="stats" style="grid-template-columns:repeat(4,1fr);margin-top:0">
+          <div class="stat"><div class="k">Base peer final</div><div class="v">$${base.mean_final.toLocaleString()}</div></div>
+          <div class="stat"><div class="k">Final gap sleeve</div><div class="v" style="color:var(--coral)">$${final.mean_final.toLocaleString()}</div></div>
+          <div class="stat"><div class="k">Sharpe</div><div class="v">${base.sharpe.toFixed(2)} → ${final.sharpe.toFixed(2)}</div></div>
+          <div class="stat"><div class="k">Avg maxDD</div><div class="v">${base.avg_max_dd_pct.toFixed(1)}% → ${final.avg_max_dd_pct.toFixed(1)}%</div></div>
+        </div>
+        <div class="connections" style="margin-top:10px">
+          Rule: in calm uptrends (SPY &gt; 200d, VIX &lt; 20) with peer-score dispersion below its
+          trailing 1-year median, use 126-21 momentum divided by 63-day volatility,
+          <b>252d history and max two names per sector</b>; otherwise peer. GSB-2 hold always uses rebound.
+          The raw plain momentum result was $${raw.mean_final.toLocaleString()} but concentrated in
+          memory/semiconductors in 2026; raw risk-adjusted was $${rawRisk.mean_final.toLocaleString()}.
+          The final keeps $${final.mean_final.toLocaleString()} with similar vol and a slightly better
+          drawdown than peer. Historical, exploratory, not a validated alpha.
+        </div>`;
+    }).catch(err => {
+      tertiaryMeta.textContent = "unavailable";
+      tertiaryContent.textContent = err.message + " — run `make peer-tertiary`.";
+    });
+  }
+
+  window.addEventListener("resize", () => { if (snapshots.length) { layout(); draw(); } });
+  load();
+  loadTertiary();
+})();
+</script>
+</body>
+</html>

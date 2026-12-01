@@ -1,0 +1,115 @@
+{
+  "protocol": "siamese-pairwise-comparator-v1",
+  "generated_at": "2026-11-11T01:32:04+00:00",
+  "architecture": "shared 7\u219212 tanh encoder; antisymmetrized comparator over [z_left-z_right, abs(diff), z_left*z_right]",
+  "synthetic_cycle": {
+    "rule": "class 0 beats 1, class 1 beats 2, class 2 beats 0; five nuisance features",
+    "split": "disjoint train/test items; test contains 150 items and all cross-class pairs",
+    "seeds": [
+      {
+        "seed": 20261201,
+        "heldout_items": 150,
+        "heldout_pairs": 7500,
+        "pair_comparator_accuracy": 1.0,
+        "pair_comparator_swap_error": 0.0,
+        "scalar_ranknet_accuracy": 0.5065333333333333
+      },
+      {
+        "seed": 20261202,
+        "heldout_items": 150,
+        "heldout_pairs": 7500,
+        "pair_comparator_accuracy": 1.0,
+        "pair_comparator_swap_error": 0.0,
+        "scalar_ranknet_accuracy": 0.49866666666666665
+      },
+      {
+        "seed": 20261203,
+        "heldout_items": 150,
+        "heldout_pairs": 7500,
+        "pair_comparator_accuracy": 1.0,
+        "pair_comparator_swap_error": 0.0,
+        "scalar_ranknet_accuracy": 0.5032
+      }
+    ],
+    "mean_pair_comparator_accuracy": 1.0,
+    "mean_scalar_ranknet_accuracy": 0.5028,
+    "scalar_ranknet_accuracy_upper_bound": 0.6666666666666666,
+    "max_swap_error": 0.0
+  },
+  "market": {
+    "split": "chronological validation (2022\u20132023); predict before each fold update",
+    "validation_folds": 24,
+    "training_schedule": {
+      "warmup_folds": 24,
+      "warmup_epochs": 8,
+      "online_epochs": 4,
+      "sampled_pairs_per_epoch": 1024,
+      "top_n": 20,
+      "cost_bps": 10,
+      "portfolio_score": "mean predicted pairwise win probability (Borda) across the universe"
+    },
+    "seeds": [
+      {
+        "seed": 20261201,
+        "folds": 24,
+        "direct_pairwise_accuracy": 0.508442760942761,
+        "scalar_ranknet_pair_accuracy": 0.49488215488215487,
+        "mean_rank_ic": 0.0008440844084408409,
+        "delta_vs_momentum": -0.008880985674967357,
+        "delta_ci95": [
+          -0.022404028987291817,
+          0.006027363768616998
+        ],
+        "delta_vs_scalar": -0.0007794250413278685,
+        "delta_vs_scalar_ci95": [
+          -0.004361860491353364,
+          0.0033617902607321454
+        ],
+        "p_one_sided": 0.8406132295933804
+      },
+      {
+        "seed": 20261202,
+        "folds": 24,
+        "direct_pairwise_accuracy": 0.5007912457912458,
+        "scalar_ranknet_pair_accuracy": 0.4921043771043771,
+        "mean_rank_ic": -0.006598159815981604,
+        "delta_vs_momentum": -0.011099700093860595,
+        "delta_ci95": [
+          -0.024041674657155763,
+          0.0012339368480231605
+        ],
+        "delta_vs_scalar": 0.0010377120500449208,
+        "delta_vs_scalar_ci95": [
+          -0.004164083440523519,
+          0.006933544480604496
+        ],
+        "p_one_sided": 0.9151858107058057
+      },
+      {
+        "seed": 20261203,
+        "folds": 24,
+        "direct_pairwise_accuracy": 0.5094276094276095,
+        "scalar_ranknet_pair_accuracy": 0.49536195286195284,
+        "mean_rank_ic": -0.006912691269126916,
+        "delta_vs_momentum": -0.013863621542119786,
+        "delta_ci95": [
+          -0.02858504096525558,
+          0.00027705368129893505
+        ],
+        "delta_vs_scalar": 0.00023428427877883115,
+        "delta_vs_scalar_ci95": [
+          -0.0076876951238110105,
+          0.009367576340539264
+        ],
+        "p_one_sided": 0.9382273386827034
+      }
+    ],
+    "mean_direct_pairwise_accuracy": 0.5062205387205387,
+    "mean_rank_ic": -0.004222255558889227,
+    "mean_delta_vs_momentum": -0.011281435770315913,
+    "mean_delta_vs_scalar_ranknet": 0.0001641904291652945,
+    "seeds_beating_scalar_ranknet": 2,
+    "seeds_beating_momentum": 0
+  },
+  "interpretation": "The comparator's capacity is demonstrated if it learns the held-out cyclic task, which a scalar ranker cannot represent. Market results separately test transfer to the available stock-return labels and are not inferred from the synthetic task."
+}

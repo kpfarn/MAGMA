@@ -23,8 +23,11 @@ Rebuild dependent demo inputs/reports (`make universe100`, `make demo-assets`,
 `make delisting`, etc.) after refreshing the panel; existing generated reports
 are snapshots and are not rewritten automatically.
 
-Open <http://127.0.0.1:8000>. The page starts with a validation warning, then
-shows the 100-name PageRank leaderboard, an SVG lead-lag network (top 30),
+Open <http://127.0.0.1:8000>. The new interactive downside lead-lag explorer is
+at <http://127.0.0.1:8000/lead-lag> (drag nodes, hover to isolate, click for
+scores, scrub/play the quarterly timeline). The main page starts with a
+validation warning, then shows the 100-name PageRank leaderboard, an SVG
+lead-lag network (top 30),
 monthly rank movers, graph+classic research candidates, the graph-feature
 ablation, a causal-resilience beta panel, a future-link beta panel, a
 diffusion beta panel, walk-forward baselines, and the architecture/roadmap
@@ -54,6 +57,22 @@ make sandbox-run  # score pre-registered momentum-residual variants (sandbox onl
 make sandbox-eval # apply the frozen split / factor-alpha / deflated-Sharpe gate
 make delisting   # total-loss-on-death overlay for unpriceable index members
 make graph-buy   # cross-asset graph stress -> medium-term buy signal; writes data/demo/market_graph_buy.*
+make buy-screener # timing state + balanced/barbell/risk-on stock lists; writes data/demo/buy_screener.*
+make timed-stock # GSB-2 timing + PageRank stock basket; writes data/demo/timed_stock_signal.*
+make timed-spread # training-free 126-session PageRank long-short spread + ledger
+make timed-spread-check # fast ledger/current-state check
+make novel-gap   # 25 stock + 8 timing novel candidates and GSB gap-filler pairings
+make coskew-compare # coskew gap filler vs the existing GSB-2 rebound method
+make coskew-forward # append-only prospective ledger for the combined method
+make lead-lag-redefine # corrected leader/lagger definitions after the tie artifact
+make lead-lag-peer-robust # config robustness for the surviving lead-lag signal
+make peer-compare # peer-momentum gap filler vs the existing GSB-2 method
+make peer-conditional # when peer wins, and tertiary allocation tests
+make peer-tertiary # $10k tests of dispersion, secondary-rebound, calm-momentum sleeves
+make peer-forward # append-only prospective ledger for the peer-momentum gap filler
+make peer-replay # walk-forward replay from 2026-10-09 (sanity check, not validation)
+make lead-lag-explorer # quarterly snapshots for the interactive /lead-lag page
+make forward-update # refresh prices/panel/GSB data and update both forward ledgers
 ```
 
 Canonical-v2 read: the 592-priceable-name top-20 portfolio still fails the
@@ -94,6 +113,67 @@ net CAGR (`1.03` Sharpe, p `0.022`), but it does not beat momentum head-to-head
 The buffer-10 variant is consistent with the 100-name base. Treat future link
 as a weak, cohort-sensitive return signal, not a durable edge.
 
+A paired timing/stock candidate is in `data/demo/timed_stock_signal.md`
+(`make timed-stock`): when GSB-2 fires, buy the top-20 PageRank names from the
+point-in-time 200-name universe and hold 21 sessions. It has 35 signals in six
+independent episodes: `+1.59%/mo` versus SPY at the event level (episode
+t `1.95`) and `+0.76%/mo` versus equal-weight. Development and validation are
+positive (`+1.78%`, `+2.38%`), but the five-signal 2025 holdout is `−0.39%`
+versus SPY, so it fails the frozen gate. Treat it as a forward-test candidate,
+not a validated stock signal; the append-only ledger is open.
+
+The integrated screener is `make buy-screener`
+(`data/demo/buy_screener.md`): it reports the GSB-2 timing state, then a
+point-in-time stock list. `rebound` is the tactical 21-session default: the
+top-10 most beaten-down liquid names that have reclaimed their 20-day average,
+selected by 84-session reversal and 84-session drawdown from the high. On the
+35 historical signals it was positive in all three splits, `+2.7%` per 21
+sessions versus equal-weight and `+3.6%` versus SPY; 63% of its individual
+names beat equal-weight and 66% beat SPY over the full sample. The 2024–2026
+holdout per-name hit is 56% versus equal-weight and 54% versus SPY, so the
+improvement is smaller but still above a coin flip. Its cross-sectional IC is
+`+0.15` on signal dates versus about `+0.02` unconditionally, so the reversal
+effect is event-conditional rather than a permanent factor. It survives every
+leave-one-episode-out check, every beta quintile, and is spread across about
+6–7 PIT sector exposures. A secondary, more active timing (VIX ≥ 25 instead of
+30) raises entries from 35 to 53 in 7 episodes and still earns `+2.76%` per 21
+sessions versus SPY (episode t `4.69`); with a 21-day de-dup it is 32
+independent entries at `+2.07%` (t `5.73`). It has its own ledger and is not
+pooled with the primary. Longer PageRank windows, leader-rebound graph
+propagation, sector ETF momentum, and residual/sector-neutral reversal were
+also tested; none beat the simple 84-session reversal. The other modes are
+deployment expressions:
+`balanced` (top-20 PageRank, beta ~1.0), `barbell` (50% PageRank + 50%
+high-beta, beta ~1.37), and `risk_on` (top-20 trailing beta, beta ~1.73). The
+barbell was positive versus SPY in all nine split×horizon cells at 252
+sessions, with a `−41%` worst drawdown, but it is a beta expression, not
+market-neutral alpha. The timing leg is the validated part; every stock list is
+a candidate, not a validated alpha. The screener writes an append-only forward
+ledger and the current state is `no_signal` (watchlists only). See
+[`backend/BUY_SCREENER_PROTOCOL.md`](backend/BUY_SCREENER_PROTOCOL.md).
+
+The training-free 126-session PageRank spread is `make timed-spread` (full run)
+or `make timed-spread-check` (fast ledger check). At a GSB-2 signal it longs the
+top 50 PageRank names and shorts the bottom 50 from the point-in-time 200-name
+universe, holding 126 sessions. It has 35 signals in six episodes: mean spread
+`+2.00%` (event t `3.30`; episode t `2.67`, 83% of episodes positive), beta
+`0.09`, and net `+1.60%` after 20 bps. Splits are `+2.09%`, `+2.29%`, `+1.19%`.
+The long leg alone returned `+10.14%` vs SPY `+8.87%`; much of the spread is
+short-leg underperformance. Episode-level inference gives a mean spread of
+`+1.40%` (95% interval `+0.45%` to `+2.29%`; one-sided t p `0.022`), but the
+sign test is `5/6` (p `0.109`) and the tail-spread placebo gives p `0.085`.
+Validation and holdout are one episode each. The **ranking information itself is
+statistically significant**: mean rank IC `+0.037` (placebo p `0.009`) and a
+within-event rank regression of `+0.24%` per 10 PageRank percentiles
+(episode-clustered t `3.46`, p `0.0003`). In the direct PageRank-vs-momentum
+horse race, PageRank is `+0.23%` per 10 percentiles (event t `3.35`, p `0.0004`)
+while momentum is `−0.26%` (t `−0.88`, p `0.811`). The defensible claim is that
+PageRank has cross-sectional return information incremental to momentum; the
+top/bottom-50 tail spread remains a candidate, not a validated long-only buy
+list. The short leg is not assumed implementable. The append-only ledger is
+`data/demo/timed_stock_spread_forward.json`; details in
+`backend/TIMED_SPREAD_PIPELINE.md` and `data/demo/timed_stock_spread.md`.
+
 The pre-registered sandbox (`make sandbox-run && make sandbox-eval`) makes that
 warning concrete: on the 2024–2026 holdout, both future-link variants trail
 momentum by `−0.55%` to `−0.61%/mo` and fail every promotion check. The
@@ -119,15 +199,29 @@ project so far. `make graph-buy` builds a 15-node cross-asset graph (SPY plus
 nine sector ETFs, high-yield and investment-grade credit, Treasuries, gold and
 the dollar), computes the absorption ratio of its trailing 126-session
 correlation matrix, and fires when graph stress is in the top decile (or VIX is
-at least 30) and SPY has reclaimed its 20-day moving average. On 2007-2026, 36
-signals produced a +23.0% mean 252-session return with a 100% gross hit rate
-(97.2% after 10 bps entry cost), versus +12.4% unconditional; the conservative
-non-overlapping sample is 8 signals,
-+16.5% mean, 100% hit, t 5.87. The 63-session horizon is weaker (+5.8% mean,
-+2.9% excess, interval includes zero). This is a retrospective deployment signal
-for cash, not a stand-alone in/out strategy, and the clean test is the
-append-only forward ledger. See `data/demo/market_graph_buy.md` and the frozen
-protocol in `backend/GRAPH_BUY_PROTOCOL.md`.
+at least 30) and SPY has reclaimed its 20-day moving average. On 2007-2026, the
+v2 protocol records 62 signals (36 after 21-session de-dup in v1) and a +22.0%
+mean 252-session return with a 100% gross hit rate (97.2% after 10 bps entry
+cost), versus +12.4% unconditional; the conservative non-overlapping sample is
+8 signals, +16.5% mean, 100% hit, t 5.87. The 63-session horizon is weaker
+(+5.8% mean, +2.9% excess, interval includes zero). This is a retrospective
+deployment signal for cash, not a stand-alone in/out strategy, and the clean
+test is the append-only forward ledger. See `data/demo/market_graph_buy_v2.md`
+and the frozen protocol in `backend/GRAPH_BUY_PROTOCOL_V2.md`.
+
+A long-history check and 15 pre-registered alternative stress definitions are
+in `data/demo/novelty_lab.md` (`make novelty-data && make novelty-lab`). The
+production 15-node edge does not carry over cleanly to the 1990–2006 proxy
+panels; the simple VIX-only rule is the durable per-signal core, and none of the
+15 novel definitions clears the pre-registered gate. The network-topology
+variants are largely re-expressions of the absorption ratio. A recent-tranche,
+benchmark, factor and capacity audit is in `data/demo/competitive_audit.md`
+(`make competitive-audit`). Independent OOS, canonical-factor, reality-check
+and improvement tests are in `data/demo/robustness_lab.md`
+(`make robustness-lab`). The risk-controlled switch report is in
+`data/demo/production_v2.md` (`make production-v2`). Formal multiple testing and
+the top-100 cohort replication are in `data/demo/v2_multiple_testing.md`
+(`make v2-multiple-testing`).
 
 The expanded run
 is separate: `make heads-eval-expanded` writes

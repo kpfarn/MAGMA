@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "name": "market_graph_v1",
+  "built_at": "2026-11-25T22:48:00+00:00",
+  "source": "Yahoo Finance via yfinance (auto_adjust=True)",
+  "price_field": "adjusted Close for ETFs; VIX index close",
+  "start": "2007-04-11",
+  "end": "2026-11-25",
+  "graph_nodes": [
+    "SPY",
+    "XLK",
+    "XLF",
+    "XLV",
+    "XLY",
+    "XLP",
+    "XLE",
+    "XLI",
+    "XLB",
+    "XLU",
+    "HYG",
+    "LQD",
+    "TLT",
+    "GLD",
+    "UUP"
+  ],
+  "validation_assets": [
+    "QQQ",
+    "IWM",
+    "DIA",
+    "SMH",
+    "XBI",
+    "KRE"
+  ],
+  "volatility": "VIX",
+  "rows": 4940,
+  "notes": "Cross-asset graph nodes plus validation assets for the graph-stress buy-signal research report. Cached to make the report reproducible; refresh with backend/market_graph.py --refresh."
+}

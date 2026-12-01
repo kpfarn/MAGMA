@@ -41,6 +41,8 @@ DEMO = os.path.join(DATA, "demo")
 DEMO_CLOSES = os.path.join(DEMO, "closes100.csv")
 DASHBOARD = os.path.join(ROOT, "dashboard.html")
 PORTFOLIO_PAGE = os.path.join(ROOT, "portfolio.html")
+LEAD_LAG_PAGE = os.path.join(ROOT, "lead_lag.html")
+FIGURES = os.path.join(ROOT, "..", "docs", "figures")
 
 
 def _demo_universe() -> tuple:
@@ -243,10 +245,36 @@ def portfolio_page(ticker: str | None = None):
     return FileResponse(PORTFOLIO_PAGE)
 
 
+@app.get("/lead-lag", include_in_schema=False)
+def lead_lag_page():
+    """Interactive downside lead-lag / peer-momentum explorer."""
+    if not os.path.exists(LEAD_LAG_PAGE):
+        raise HTTPException(status_code=500, detail="lead_lag.html is missing")
+    return FileResponse(LEAD_LAG_PAGE)
+
+
+@app.get("/api/lead-lag")
+def api_lead_lag() -> dict:
+    return _demo_json(
+        "lead_lag_explorer.json",
+        "lead_lag_explorer.json missing; run `make lead-lag-explorer`",
+    )
+
+
+@app.get("/api/peer-tertiary")
+def api_peer_tertiary() -> dict:
+    return _demo_json(
+        "peer_tertiary.json",
+        "peer_tertiary.json missing; run `make peer-tertiary`",
+    )
+
+
 @app.get("/api", include_in_schema=False)
 def api_index() -> dict:
     return {
         "dashboard": "/",
+        "lead_lag": "/lead-lag",
+        "peer_tertiary": "/api/peer-tertiary",
         "docs": "/docs",
         "health": "/api/health",
         "leaderboard": "/api/leaderboard",
@@ -260,6 +288,11 @@ def api_index() -> dict:
         "diffusion": "/api/diffusion",
         "delisting": "/api/delisting",
         "market_graph_buy": "/api/market-graph-buy",
+        "buy_screener": "/api/buy-screener",
+        "forward_tracker": "/api/forward-tracker",
+        "robustness_lab": "/api/robustness-lab",
+        "method_menu": "/api/method-menu",
+        "figures": "/figures/fig2_result.png",
         "architecture": "/api/architecture",
     }
 
@@ -289,7 +322,7 @@ ARCHITECTURE = {
         {
             "name": "Backtest",
             "status": "done",
-            "detail": "Costs, benchmarks, max drawdown",
+            "detail": "Costs, benchmarks, average and worst-offset drawdown",
         },
     ],
     "heads": [
@@ -322,6 +355,7 @@ ARCHITECTURE = {
         "Causal-resilience beta is live (see data/demo/resilience.md); validate it on a PIT panel",
         "First 100-name graph ablation done (see data/demo/ablation.md)",
         "Cross-asset graph buy signal is live (see data/demo/market_graph_buy.md); retrospective 252d hit rate 100%, forward ledger open",
+        "Timed buy screener is live (see data/demo/buy_screener.md); GSB-2 timing + balanced/barbell/risk-on baskets, forward ledger open",
         "Scale to a point-in-time 592-name panel or PIT top-100 per rebalance",
         "Paper-trade a candidate list before calling it a recommendation",
     ],
@@ -346,7 +380,8 @@ async def not_found(request: Request, _exc):
                 "endpoints": [
                     "/", "/api/health", "/api/leaderboard", "/api/backtest",
                     "/api/resilience", "/api/future-link", "/api/diffusion",
-                    "/api/delisting", "/api/architecture", "/docs",
+                    "/api/delisting", "/api/market-graph-buy", "/api/buy-screener",
+                    "/api/architecture", "/docs",
                 ],
             },
         )
@@ -379,6 +414,8 @@ def health() -> dict:
         "future_link": os.path.exists(os.path.join(DEMO, "future_link.json")),
         "diffusion": os.path.exists(os.path.join(DEMO, "diffusion.json")),
         "delisting": os.path.exists(os.path.join(DEMO, "delisting.json")),
+        "lead_lag_explorer": os.path.exists(os.path.join(DEMO, "lead_lag_explorer.json")),
+        "peer_tertiary": os.path.exists(os.path.join(DEMO, "peer_tertiary.json")),
     }
 
 
@@ -560,6 +597,49 @@ def api_market_graph_buy() -> dict:
         "market_graph_buy.json",
         "market_graph_buy.json missing; run `make graph-buy`",
     )
+
+
+@app.get("/api/buy-screener")
+def api_buy_screener() -> dict:
+    return _demo_json(
+        "buy_screener.json",
+        "buy_screener.json missing; run `make buy-screener`",
+    )
+
+
+@app.get("/api/forward-tracker")
+def api_forward_tracker() -> dict:
+    return _demo_json(
+        "forward_tracker.json",
+        "forward_tracker.json missing; run `make forward-tracker`",
+    )
+
+
+@app.get("/api/robustness-lab")
+def api_robustness_lab() -> dict:
+    return _demo_json(
+        "robustness_lab.json",
+        "robustness_lab.json missing; run `make robustness-lab`",
+    )
+
+
+@app.get("/api/method-menu")
+def api_method_menu() -> dict:
+    return _demo_json(
+        "method_menu.json",
+        "method_menu.json missing; run `make method-menu`",
+    )
+
+
+@app.get("/figures/{name}")
+def figure_file(name: str):
+    safe = os.path.basename(name)
+    if safe != name or not safe.lower().endswith(".png"):
+        raise HTTPException(status_code=404, detail="figure not found")
+    path = os.path.join(FIGURES, safe)
+    if not os.path.exists(path):
+        raise HTTPException(status_code=404, detail="figure not found")
+    return FileResponse(path)
 
 
 @app.get("/api/history")

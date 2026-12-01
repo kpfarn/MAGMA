@@ -1,0 +1,43 @@
+{
+  "protocol": "graph-complement-v1",
+  "universe_rank": [
+    200,
+    400
+  ],
+  "active_when": "GSB-2 raw_signal is false",
+  "selection_window": [
+    "2014-08-01",
+    "2023-12-31"
+  ],
+  "holdout_window": [
+    "2024-01-01",
+    "2026-12-31"
+  ],
+  "entries": 754,
+  "result": {
+    "selection": {
+      "n": 260,
+      "mean_pct": 0.155,
+      "ci95_pct": [
+        -0.257,
+        0.551
+      ],
+      "t_nonoverlap": 0.47
+    },
+    "holdout": {
+      "n": 117,
+      "mean_pct": 0.1,
+      "reporting_only": true
+    },
+    "minus_random_selection_pct": {
+      "mean_pct": 0.25,
+      "ci95_pct": [
+        -0.198,
+        0.708
+      ]
+    },
+    "V1_ci_lower_above_zero": false,
+    "V2_beats_random_ci_lower_above_zero": false,
+    "validated": false
+  }
+}

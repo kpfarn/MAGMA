@@ -1,0 +1,106 @@
+{
+  "protocol": "complement-methods-v1",
+  "active_when": "GSB-2 raw_signal is false (not-ready dates)",
+  "selection_window": [
+    "2014-08-01",
+    "2023-12-31"
+  ],
+  "holdout_window": [
+    "2024-01-01",
+    "2026-12-31"
+  ],
+  "methods": {
+    "lowvol": {
+      "selection": {
+        "n": 423,
+        "mean_pct": -0.462,
+        "ci_bonf_pct": [
+          -1.182,
+          0.231
+        ],
+        "t_nonoverlap": -1.15
+      },
+      "holdout": {
+        "n": 117,
+        "mean_pct": -0.456
+      },
+      "minus_random_selection_pct": {
+        "mean_pct": -0.283,
+        "ci_bonf_pct": [
+          -1.029,
+          0.477
+        ]
+      },
+      "validated": false
+    },
+    "resmom": {
+      "selection": {
+        "n": 423,
+        "mean_pct": -0.097,
+        "ci_bonf_pct": [
+          -0.783,
+          0.541
+        ],
+        "t_nonoverlap": -0.24
+      },
+      "holdout": {
+        "n": 117,
+        "mean_pct": 2.564
+      },
+      "minus_random_selection_pct": {
+        "mean_pct": 0.081,
+        "ci_bonf_pct": [
+          -0.613,
+          0.76
+        ]
+      },
+      "validated": false
+    },
+    "high52": {
+      "selection": {
+        "n": 423,
+        "mean_pct": -0.465,
+        "ci_bonf_pct": [
+          -1.042,
+          0.091
+        ],
+        "t_nonoverlap": -1.27
+      },
+      "holdout": {
+        "n": 117,
+        "mean_pct": -0.107
+      },
+      "minus_random_selection_pct": {
+        "mean_pct": -0.287,
+        "ci_bonf_pct": [
+          -0.917,
+          0.417
+        ]
+      },
+      "validated": false
+    },
+    "random10": {
+      "selection": {
+        "n": 423,
+        "mean_pct": -0.178,
+        "ci_bonf_pct": [
+          -0.446,
+          0.072
+        ],
+        "t_nonoverlap": -0.75
+      },
+      "holdout": {
+        "n": 117,
+        "mean_pct": -0.18
+      },
+      "minus_random_selection_pct": {
+        "mean_pct": 0.0,
+        "ci_bonf_pct": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "entries": 2160
+}

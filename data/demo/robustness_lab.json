@@ -1,0 +1,655 @@
+{
+  "protocol": "robustness-lab-v1",
+  "generated_at": "2026-11-29T23:14:06+00:00",
+  "data_end": "2026-10-02",
+  "etf": [
+    {
+      "name": "momentum vs value ETF: switch",
+      "final": 124082.55388505066,
+      "sharpe": 1.360967210488511,
+      "maxdd": -0.19452038139791442
+    },
+    {
+      "name": "momentum vs value ETF: MTUM",
+      "final": 40706.12524579873,
+      "sharpe": 0.7793470528736753,
+      "maxdd": -0.2830778118213078
+    },
+    {
+      "name": "momentum vs value ETF: VLUE",
+      "final": 33534.97925563614,
+      "sharpe": 0.680214104833625,
+      "maxdd": -0.25544672254525913
+    },
+    {
+      "name": "SPY",
+      "final": 37707.420595852425,
+      "sharpe": 0.8649065163437821,
+      "maxdd": -0.22974630779304914
+    },
+    {
+      "name": "momentum vs quality ETF: switch",
+      "final": 91179.93975306062,
+      "sharpe": 1.2725236016149561,
+      "maxdd": -0.22362377291265742
+    },
+    {
+      "name": "momentum vs quality ETF: MTUM",
+      "final": 40706.12524579873,
+      "sharpe": 0.7793470528736753,
+      "maxdd": -0.2830778118213078
+    },
+    {
+      "name": "momentum vs quality ETF: QUAL",
+      "final": 35773.61966895242,
+      "sharpe": 0.8315391495605813,
+      "maxdd": -0.24414972500762638
+    },
+    {
+      "name": "SPY",
+      "final": 37707.420595852425,
+      "sharpe": 0.8649065163437821,
+      "maxdd": -0.22974630779304914
+    },
+    {
+      "name": "momentum vs low-vol ETF: switch",
+      "final": 98668.73260244197,
+      "sharpe": 1.4129080479946932,
+      "maxdd": -0.20283221481330876
+    },
+    {
+      "name": "momentum vs low-vol ETF: MTUM",
+      "final": 40706.12524579873,
+      "sharpe": 0.7793470528736753,
+      "maxdd": -0.2830778118213078
+    },
+    {
+      "name": "momentum vs low-vol ETF: USMV",
+      "final": 28603.285323301876,
+      "sharpe": 0.8527715429380217,
+      "maxdd": -0.20102212904657177
+    },
+    {
+      "name": "SPY",
+      "final": 37707.420595852425,
+      "sharpe": 0.8649065163437821,
+      "maxdd": -0.22974630779304914
+    }
+  ],
+  "sector": [
+    {
+      "name": "sector proxy: switch",
+      "final": 67467.84858539981,
+      "sharpe": 0.6157503296479467,
+      "maxdd": -0.3478875945395905
+    },
+    {
+      "name": "sector proxy: momentum",
+      "final": 80009.95120438468,
+      "sharpe": 0.5954416078170714,
+      "maxdd": -0.4378860049901988
+    },
+    {
+      "name": "sector proxy: defensive",
+      "final": 82436.29965664819,
+      "sharpe": 0.7165030908173874,
+      "maxdd": -0.3279548978276491
+    },
+    {
+      "name": "sector proxy: SPY",
+      "final": 79113.71618847993,
+      "sharpe": 0.5651409726974773,
+      "maxdd": -0.5121551566700685
+    }
+  ],
+  "ff_attribution": {
+    "n": 608,
+    "r2": 0.6419876872594458,
+    "alpha_annual": 0.09293634645974191,
+    "terms": [
+      {
+        "name": "alpha",
+        "beta": 0.008855244611831648,
+        "t": 4.4100894209585
+      },
+      {
+        "name": "market",
+        "beta": 1.1030664368446748,
+        "t": 18.550398996037906
+      },
+      {
+        "name": "size",
+        "beta": -0.09339413927986051,
+        "t": -1.1068185487943902
+      },
+      {
+        "name": "value",
+        "beta": 0.3231105457546452,
+        "t": 3.2085503668417408
+      },
+      {
+        "name": "profitability",
+        "beta": -0.08333566016252278,
+        "t": -0.7622153358420919
+      },
+      {
+        "name": "investment",
+        "beta": -0.027088571793655883,
+        "t": -0.1918072992374709
+      },
+      {
+        "name": "momentum",
+        "beta": -0.11540505222374409,
+        "t": -1.1434234596681574
+      }
+    ]
+  },
+  "reality": {
+    "observed": 0.0034840111331778736,
+    "p": 0.552,
+    "p95": 0.005596646300451114,
+    "trials": 96
+  },
+  "bootstrap": {
+    "mean": 0.0034840111331778723,
+    "lo": 0.0013541787270233204,
+    "hi": 0.005781793597555989
+  },
+  "costs": {
+    "20bps": {
+      "final": 106475.17409348833,
+      "sharpe": 1.060403346049785,
+      "maxdd": -0.2633748762780357
+    },
+    "50bps": {
+      "final": 74118.44336503919,
+      "sharpe": 0.9113315742618221,
+      "maxdd": -0.267573625825713
+    },
+    "100bps": {
+      "final": 40427.937046995,
+      "sharpe": 0.6628786212818842,
+      "maxdd": -0.2829880008821496
+    }
+  },
+  "regime": {
+    "2014-2019": {
+      "switch": {
+        "final": 24361.626820644637,
+        "sharpe": 1.2274683707351302,
+        "maxdd": -0.14875290304554328
+      },
+      "final": {
+        "final": 19162.595429325,
+        "sharpe": 0.8972981203572081,
+        "maxdd": -0.16170052797114026
+      },
+      "spy": {
+        "final": 16674.3240806756,
+        "sharpe": 0.9350456414474815,
+        "maxdd": -0.1388286064278696
+      }
+    },
+    "2020": {
+      "switch": {
+        "final": 12617.106910310302,
+        "sharpe": 0.7662554130952899,
+        "maxdd": -0.23797703088511674
+      },
+      "final": {
+        "final": 12904.042349990665,
+        "sharpe": 0.8137509376861842,
+        "maxdd": -0.23797703088511674
+      },
+      "spy": {
+        "final": 11534.328626456967,
+        "sharpe": 0.8103231195700564,
+        "maxdd": -0.17919569133685545
+      }
+    },
+    "2021-2023": {
+      "switch": {
+        "final": 17524.761228332267,
+        "sharpe": 1.0310745947123734,
+        "maxdd": -0.15011952046107646
+      },
+      "final": {
+        "final": 14897.17737896963,
+        "sharpe": 0.7041946306048844,
+        "maxdd": -0.24002568060613844
+      },
+      "spy": {
+        "final": 12642.205130571669,
+        "sharpe": 0.6034623512817283,
+        "maxdd": -0.2033885992119946
+      }
+    },
+    "2024-2026": {
+      "switch": {
+        "final": 20451.888095316222,
+        "sharpe": 1.6071960747076404,
+        "maxdd": -0.09810384488059025
+      },
+      "final": {
+        "final": 19538.653413664088,
+        "sharpe": 1.4822147539485535,
+        "maxdd": -0.09371878320560315
+      },
+      "spy": {
+        "final": 15531.610978897425,
+        "sharpe": 1.4154766120435966,
+        "maxdd": -0.10706676007980118
+      }
+    }
+  },
+  "improvements": [
+    {
+      "name": "Return-max switch",
+      "final": 106475.17409348833,
+      "sharpe": 1.060403346049785,
+      "maxdd": -0.2633748762780357
+    },
+    {
+      "name": "3-sleeve: peer / momentum / low-vol",
+      "final": 174293.87793667155,
+      "sharpe": 1.3195844424524672,
+      "maxdd": -0.24257858882590339
+    },
+    {
+      "name": "4-sleeve: + quality",
+      "final": 257959.16062241181,
+      "sharpe": 1.4602882691455537,
+      "maxdd": -0.245125780016824
+    },
+    {
+      "name": "ensemble lookbacks 1-4",
+      "final": 97709.59572921552,
+      "sharpe": 1.029995850459601,
+      "maxdd": -0.2633748762780357
+    },
+    {
+      "name": "ensemble lookbacks 1-6",
+      "final": 87464.69064016873,
+      "sharpe": 0.9730682536576258,
+      "maxdd": -0.2633748762780358
+    },
+    {
+      "name": "continuous weights (2% scale)",
+      "final": 104823.7776544781,
+      "sharpe": 1.0568709474999975,
+      "maxdd": -0.26420268461281404
+    },
+    {
+      "name": "margin 0.5%",
+      "final": 105981.71569011333,
+      "sharpe": 1.0522582367583335,
+      "maxdd": -0.26819073201791943
+    },
+    {
+      "name": "margin 1.0%",
+      "final": 104639.63246896243,
+      "sharpe": 1.0470721625333033,
+      "maxdd": -0.26819073201791954
+    },
+    {
+      "name": "margin 2.0%",
+      "final": 97265.2583053798,
+      "sharpe": 1.0073963994992103,
+      "maxdd": -0.27338936543262954
+    },
+    {
+      "name": "vol target 18% cap 1.0",
+      "final": 79553.12990595595,
+      "sharpe": 1.1649946792179358,
+      "maxdd": -0.20253623734283668
+    },
+    {
+      "name": "vol target 18% cap 1.5",
+      "final": 136683.8625604632,
+      "sharpe": 1.1824590416218537,
+      "maxdd": -0.2529928120351702
+    },
+    {
+      "name": "vol target 21% cap 1.5",
+      "final": 158402.11909870728,
+      "sharpe": 1.1701410666705205,
+      "maxdd": -0.2737342760019458
+    },
+    {
+      "name": "beta hedge 50%",
+      "final": 51045.905394460846,
+      "sharpe": 0.944713028829127,
+      "maxdd": -0.20585233688850568
+    },
+    {
+      "name": "beta hedge 100%",
+      "final": 22913.038530052683,
+      "sharpe": 0.5507456101085945,
+      "maxdd": -0.2485711715052683
+    }
+  ],
+  "production": {
+    "switch": {
+      "final": 106475.17409348833,
+      "sharpe": 1.060403346049785,
+      "maxdd": -0.2633748762780357
+    },
+    "final": {
+      "final": 71155.84826794192,
+      "sharpe": 0.8650334942135867,
+      "maxdd": -0.2945168841849254
+    },
+    "spy": {
+      "final": 37830.95048875514,
+      "sharpe": 0.8512573019236814,
+      "maxdd": -0.23893498909500935
+    }
+  },
+  "cohort": {
+    "switch": {
+      "final": 74714.23006613707,
+      "sharpe": 0.9348154191597462,
+      "maxdd": -0.2547759540629633
+    },
+    "final": {
+      "final": 48298.62233378071,
+      "sharpe": 0.7215118890298473,
+      "maxdd": -0.2828468325627396
+    },
+    "spy": {
+      "final": 37830.95048875514,
+      "sharpe": 0.8512573019236814,
+      "maxdd": -0.23893498909500935
+    }
+  },
+  "ff_multi": [
+    {
+      "set": "3-sleeve MKT/HML/MOM",
+      "look": 1,
+      "cagr": 0.09002089312719508,
+      "sharpe": 0.7098591358240471,
+      "maxdd": -0.4165782583517993,
+      "equal_cagr": 0.06142186126551774,
+      "equal_sharpe": 0.9953289207635434,
+      "equal_maxdd": -0.24129922428363737
+    },
+    {
+      "set": "3-sleeve MKT/HML/MOM",
+      "look": 2,
+      "cagr": 0.05922586436516353,
+      "sharpe": 0.4803018809352461,
+      "maxdd": -0.42713315126731677,
+      "equal_cagr": 0.06142186126551774,
+      "equal_sharpe": 0.9953289207635434,
+      "equal_maxdd": -0.24129922428363737
+    },
+    {
+      "set": "3-sleeve MKT/HML/MOM",
+      "look": 3,
+      "cagr": 0.0954962740261478,
+      "sharpe": 0.7312114197278666,
+      "maxdd": -0.32554420843558185,
+      "equal_cagr": 0.06142186126551774,
+      "equal_sharpe": 0.9953289207635434,
+      "equal_maxdd": -0.24129922428363737
+    },
+    {
+      "set": "3-sleeve MKT/HML/MOM",
+      "look": 6,
+      "cagr": 0.06404215728610141,
+      "sharpe": 0.4990118496133267,
+      "maxdd": -0.5847437072312947,
+      "equal_cagr": 0.06142186126551774,
+      "equal_sharpe": 0.9953289207635434,
+      "equal_maxdd": -0.24129922428363737
+    },
+    {
+      "set": "3-sleeve MKT/HML/MOM",
+      "look": 12,
+      "cagr": 0.0683522060808619,
+      "sharpe": 0.5172379591487238,
+      "maxdd": -0.40491350772364276,
+      "equal_cagr": 0.06142186126551774,
+      "equal_sharpe": 0.9953289207635434,
+      "equal_maxdd": -0.24129922428363737
+    },
+    {
+      "set": "4-sleeve MKT/HML/RMW/MOM",
+      "look": 1,
+      "cagr": 0.08953656783461161,
+      "sharpe": 0.7194825262017822,
+      "maxdd": -0.3145000050823783,
+      "equal_cagr": 0.054160529486069864,
+      "equal_sharpe": 1.0916938953965412,
+      "equal_maxdd": -0.1678168027537572
+    },
+    {
+      "set": "4-sleeve MKT/HML/RMW/MOM",
+      "look": 2,
+      "cagr": 0.067715743458991,
+      "sharpe": 0.5673777754149189,
+      "maxdd": -0.3539373029723065,
+      "equal_cagr": 0.054160529486069864,
+      "equal_sharpe": 1.0916938953965412,
+      "equal_maxdd": -0.1678168027537572
+    },
+    {
+      "set": "4-sleeve MKT/HML/RMW/MOM",
+      "look": 3,
+      "cagr": 0.08340106482164478,
+      "sharpe": 0.6685465624557447,
+      "maxdd": -0.3451710277922949,
+      "equal_cagr": 0.054160529486069864,
+      "equal_sharpe": 1.0916938953965412,
+      "equal_maxdd": -0.1678168027537572
+    },
+    {
+      "set": "4-sleeve MKT/HML/RMW/MOM",
+      "look": 6,
+      "cagr": 0.07610154010820258,
+      "sharpe": 0.6082342838386785,
+      "maxdd": -0.5271944529926202,
+      "equal_cagr": 0.054160529486069864,
+      "equal_sharpe": 1.0916938953965412,
+      "equal_maxdd": -0.1678168027537572
+    },
+    {
+      "set": "4-sleeve MKT/HML/RMW/MOM",
+      "look": 12,
+      "cagr": 0.08042145751681895,
+      "sharpe": 0.6264479676317077,
+      "maxdd": -0.2659934633704685,
+      "equal_cagr": 0.054160529486069864,
+      "equal_sharpe": 1.0916938953965412,
+      "equal_maxdd": -0.1678168027537572
+    },
+    {
+      "set": "5-sleeve + CMA",
+      "look": 1,
+      "cagr": 0.08744550494947423,
+      "sharpe": 0.7316807714462722,
+      "maxdd": -0.3145000050823783,
+      "equal_cagr": 0.04954027466694466,
+      "equal_sharpe": 1.1369512803037491,
+      "equal_maxdd": -0.1371263203163806
+    },
+    {
+      "set": "5-sleeve + CMA",
+      "look": 2,
+      "cagr": 0.0706018268655193,
+      "sharpe": 0.6019810201279341,
+      "maxdd": -0.3390366871415881,
+      "equal_cagr": 0.04954027466694466,
+      "equal_sharpe": 1.1369512803037491,
+      "equal_maxdd": -0.1371263203163806
+    },
+    {
+      "set": "5-sleeve + CMA",
+      "look": 3,
+      "cagr": 0.0814848070847638,
+      "sharpe": 0.6584971441103097,
+      "maxdd": -0.3417446834005634,
+      "equal_cagr": 0.04954027466694466,
+      "equal_sharpe": 1.1369512803037491,
+      "equal_maxdd": -0.1371263203163806
+    },
+    {
+      "set": "5-sleeve + CMA",
+      "look": 6,
+      "cagr": 0.07554809140666996,
+      "sharpe": 0.6116846052201161,
+      "maxdd": -0.5417473711062153,
+      "equal_cagr": 0.04954027466694466,
+      "equal_sharpe": 1.1369512803037491,
+      "equal_maxdd": -0.1371263203163806
+    },
+    {
+      "set": "5-sleeve + CMA",
+      "look": 12,
+      "cagr": 0.07852801075395255,
+      "sharpe": 0.6216427101576033,
+      "maxdd": -0.2635860426077251,
+      "equal_cagr": 0.04954027466694466,
+      "equal_sharpe": 1.1369512803037491,
+      "equal_maxdd": -0.1371263203163806
+    }
+  ],
+  "etf_multi": [
+    {
+      "set": "2-sleeve MTUM/VLUE",
+      "look": 1,
+      "final": 150470.41911930725,
+      "sharpe": 1.4859235937958968,
+      "maxdd": -0.18812343965434022,
+      "equal_final": 37740.37880697249,
+      "equal_sharpe": 0.787257160326869
+    },
+    {
+      "set": "2-sleeve MTUM/VLUE",
+      "look": 2,
+      "final": 122988.19875464067,
+      "sharpe": 1.3574772783630604,
+      "maxdd": -0.19452038139791442,
+      "equal_final": 37740.37880697249,
+      "equal_sharpe": 0.787257160326869
+    },
+    {
+      "set": "2-sleeve MTUM/VLUE",
+      "look": 3,
+      "final": 99194.18566435666,
+      "sharpe": 1.2346001137890954,
+      "maxdd": -0.20546084559315353,
+      "equal_final": 37740.37880697249,
+      "equal_sharpe": 0.787257160326869
+    },
+    {
+      "set": "2-sleeve MTUM/VLUE",
+      "look": 4,
+      "final": 76113.59363285245,
+      "sharpe": 1.0739572094729726,
+      "maxdd": -0.20564452004860528,
+      "equal_final": 37740.37880697249,
+      "equal_sharpe": 0.787257160326869
+    },
+    {
+      "set": "2-sleeve MTUM/VLUE",
+      "look": 6,
+      "final": 60968.576176735005,
+      "sharpe": 0.9755049720521732,
+      "maxdd": -0.20564452004860517,
+      "equal_final": 37740.37880697249,
+      "equal_sharpe": 0.787257160326869
+    },
+    {
+      "set": "3-sleeve + QUAL",
+      "look": 1,
+      "final": 189188.62058666087,
+      "sharpe": 1.6304508944190796,
+      "maxdd": -0.186762594746623,
+      "equal_final": 37244.477309438946,
+      "equal_sharpe": 0.8193656334082821
+    },
+    {
+      "set": "3-sleeve + QUAL",
+      "look": 2,
+      "final": 161109.42007036117,
+      "sharpe": 1.535130922467373,
+      "maxdd": -0.19057601617800446,
+      "equal_final": 37244.477309438946,
+      "equal_sharpe": 0.8193656334082821
+    },
+    {
+      "set": "3-sleeve + QUAL",
+      "look": 3,
+      "final": 120954.51341676556,
+      "sharpe": 1.3744755067954437,
+      "maxdd": -0.19667200012792174,
+      "equal_final": 37244.477309438946,
+      "equal_sharpe": 0.8193656334082821
+    },
+    {
+      "set": "3-sleeve + QUAL",
+      "look": 4,
+      "final": 96780.91096773648,
+      "sharpe": 1.2494074111892972,
+      "maxdd": -0.19651195118393605,
+      "equal_final": 37244.477309438946,
+      "equal_sharpe": 0.8193656334082821
+    },
+    {
+      "set": "3-sleeve + QUAL",
+      "look": 6,
+      "final": 78762.11073234459,
+      "sharpe": 1.1226523784827482,
+      "maxdd": -0.20425256914706286,
+      "equal_final": 37244.477309438946,
+      "equal_sharpe": 0.8193656334082821
+    },
+    {
+      "set": "4-sleeve + USMV",
+      "look": 1,
+      "final": 253964.12683671276,
+      "sharpe": 1.8762587646257696,
+      "maxdd": -0.18388240849294987,
+      "equal_final": 35075.653625351246,
+      "equal_sharpe": 0.852368180304883
+    },
+    {
+      "set": "4-sleeve + USMV",
+      "look": 2,
+      "final": 207485.2171573718,
+      "sharpe": 1.7425581010971505,
+      "maxdd": -0.19515035989908008,
+      "equal_final": 35075.653625351246,
+      "equal_sharpe": 0.852368180304883
+    },
+    {
+      "set": "4-sleeve + USMV",
+      "look": 3,
+      "final": 156364.55021745036,
+      "sharpe": 1.576608288326188,
+      "maxdd": -0.2039243895504904,
+      "equal_final": 35075.653625351246,
+      "equal_sharpe": 0.852368180304883
+    },
+    {
+      "set": "4-sleeve + USMV",
+      "look": 4,
+      "final": 123360.52319138295,
+      "sharpe": 1.4438508472732234,
+      "maxdd": -0.20282892366607652,
+      "equal_final": 35075.653625351246,
+      "equal_sharpe": 0.852368180304883
+    },
+    {
+      "set": "4-sleeve + USMV",
+      "look": 6,
+      "final": 93565.81625896884,
+      "sharpe": 1.2608351513350162,
+      "maxdd": -0.20837727676015277,
+      "equal_final": 35075.653625351246,
+      "equal_sharpe": 0.852368180304883
+    }
+  ],
+  "read": "The ETF implementation is strongly positive ($124,083 on $10k); the top-100 cohort is $74,714 vs $48,299 for the method baseline; the long-history sector proxy is a negative control: $67,468 versus $80,010 for always-momentum and $82,436 for always-defensive. The effect is not universal. The canonical FF5+momentum alpha is +9.3%/yr (alpha t +4.41). The return-max switch's mean excess over the method baseline is +0.35% per 21d (95% CI +0.14% to +0.58%), but the max-statistic reality check across 96 variants has p=0.552; the best-of-search claim is fragile. Costs are decisive: 50 bps leaves $74,118, 100 bps leaves $40,428. The 3- and 4-sleeve stock improvements were initially inflated by a lookahead bug; corrected they are still large in-sample, but the 1963\u20132026 FF factor test shows the winner rule loses to equal-weight on Sharpe and drawdown. They are overfit tests, not promotions. The default method is unchanged."
+}

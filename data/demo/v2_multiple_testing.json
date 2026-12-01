@@ -1,0 +1,126 @@
+{
+  "protocol": "v2-multiple-testing-v1",
+  "generated_at": "2026-11-29T23:09:38+00:00",
+  "data_end": "2026-10-02",
+  "v2": {
+    "final": 78973.38460002406,
+    "total": 6.897338460002406,
+    "cagr": 0.18507782466791922,
+    "sharpe": 1.1597740152699312,
+    "maxdd": -0.2097712771220302,
+    "worst_maxdd": -0.26495182314416343,
+    "mean21": 0.017836055514465234
+  },
+  "final": {
+    "final": 71155.84826794192,
+    "total": 6.115584826794192,
+    "cagr": 0.17497054361535191,
+    "sharpe": 0.8650334942135867,
+    "maxdd": -0.2945168841849254,
+    "worst_maxdd": -0.5385889967997104,
+    "mean21": 0.017841372674089362
+  },
+  "trials": {
+    "v2_variants": 9,
+    "all_variants": 105
+  },
+  "reality": {
+    "observed_max": 0.0034840111331778736,
+    "p_max": 0.566,
+    "p95_max": 0.005393249703922357,
+    "observed_v2": -5.317159624124474e-06,
+    "p_v2": 0.51,
+    "boot_n": 2000
+  },
+  "dsr": {
+    "sharpe": 0.3639882427232304,
+    "sr0": 0.09361001005091357,
+    "dsr": 0.9999999988011178,
+    "psr": 0.9999999999999996,
+    "skew": -0.22453790121038728,
+    "kurtosis": 6.262179647431229,
+    "n": 613,
+    "trials": 105
+  },
+  "cohort": {
+    "method baseline": {
+      "final": 48298.62233378071,
+      "total": 3.829862233378071,
+      "cagr": 0.13815022127887389,
+      "sharpe": 0.7215118890298473,
+      "maxdd": -0.2828468325627396,
+      "worst_maxdd": -0.5385889967997104,
+      "mean21": 0.014515092676618827
+    },
+    "return-max switch": {
+      "final": 74714.23006613707,
+      "total": 6.471423006613707,
+      "cagr": 0.17969137984559458,
+      "sharpe": 0.9348154191597462,
+      "maxdd": -0.2547759540629633,
+      "worst_maxdd": -0.5385889967997104,
+      "mean21": 0.018239769307697287
+    },
+    "risk-controlled switch": {
+      "final": 56846.5969712298,
+      "total": 4.684659697122981,
+      "cagr": 0.15349257943824401,
+      "sharpe": 1.0069088573123293,
+      "maxdd": -0.2046608181731603,
+      "worst_maxdd": -0.2936043209286501,
+      "mean21": 0.015192028161935711
+    },
+    "SPY same-grid": {
+      "final": 37830.95048875514,
+      "total": 2.7830950488755137,
+      "cagr": 0.11553261995516362,
+      "sharpe": 0.8512573019236814,
+      "maxdd": -0.23893498909500935,
+      "worst_maxdd": -0.28914707805277473,
+      "mean21": 0.011711578608546838
+    }
+  },
+  "cohort_ff": {
+    "n": 608,
+    "r2": 0.593083152275081,
+    "alpha_annual": 0.05306008824691699,
+    "terms": [
+      {
+        "name": "alpha",
+        "beta": 0.005142173382734427,
+        "t": 3.062266787957641
+      },
+      {
+        "name": "market",
+        "beta": 0.8182550243873316,
+        "t": 12.302193690237052
+      },
+      {
+        "name": "size",
+        "beta": -0.09336539527737141,
+        "t": -1.5965148538929073
+      },
+      {
+        "name": "value",
+        "beta": 0.17102375645849643,
+        "t": 2.3056939855155925
+      },
+      {
+        "name": "profitability",
+        "beta": -0.07113401121412333,
+        "t": -0.9834063884530523
+      },
+      {
+        "name": "investment",
+        "beta": -0.12491952329203618,
+        "t": -1.2585479624706746
+      },
+      {
+        "name": "momentum",
+        "beta": -0.008112090265848304,
+        "t": -0.15019018516690835
+      }
+    ]
+  },
+  "read": "Formal multiple testing is mixed. Across 105 variants, the max excess is +0.35% per 21d with reality-check p 0.566. The risk-controlled switch's own excess over the method baseline is -0.00% per 21d with one-sided p 0.510; its deflated Sharpe is 1.000. On the independent top-100 cohort, the risk-controlled switch is $56,847 vs $48,299 for the method baseline and $37,831 for SPY same-grid; cohort FF5 alpha is +5.3%/yr (t +3.06). The cohort result supports the mechanism but is weaker; the formal max-statistic screen does not certify the best-of-search claim."
+}

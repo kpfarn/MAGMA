@@ -1,0 +1,466 @@
+{
+  "protocol": "sleeve-lab-v1",
+  "generated_at": "2026-11-29T23:14:09+00:00",
+  "data_end": "2026-10-02",
+  "portfolio": [
+    {
+      "final": 71155.84826794192,
+      "cagr": 0.1699374609740419,
+      "vol": 0.23003290021743633,
+      "sharpe": 0.9438289204537872,
+      "maxdd": -0.2945168841849254,
+      "name": "baseline",
+      "delta_final": 0.0,
+      "no2026": 69911.34858310218,
+      "no2025_26": 68399.3761793426,
+      "note": "method baseline"
+    },
+    {
+      "final": 70897.20187756306,
+      "cagr": 0.16996330081523708,
+      "vol": 0.22975338652104157,
+      "sharpe": 0.945387354080073,
+      "maxdd": -0.2945168841849254,
+      "name": "gap: risk-cap, disp<0.5",
+      "delta_final": -258.6463903788681,
+      "no2026": 69674.98443473848,
+      "no2025_26": 69345.04259646087,
+      "note": "more momentum when peer dispersion is below the threshold"
+    },
+    {
+      "final": 69030.00999029797,
+      "cagr": 0.1666361087723383,
+      "vol": 0.22782697968792545,
+      "sharpe": 0.9430939070664317,
+      "maxdd": -0.29261515287961126,
+      "name": "gap: risk-cap, disp<0.6",
+      "delta_final": -2125.838277643954,
+      "no2026": 68914.64958395029,
+      "no2025_26": 69211.54795596296,
+      "note": "more momentum when peer dispersion is below the threshold"
+    },
+    {
+      "final": 74848.35880295059,
+      "cagr": 0.17387022146615214,
+      "vol": 0.2267225536584708,
+      "sharpe": 0.9792407244928842,
+      "maxdd": -0.2926151528796114,
+      "name": "gap: risk-cap, disp<0.7",
+      "delta_final": 3692.510535008667,
+      "no2026": 72713.09364593758,
+      "no2025_26": 71727.16590316987,
+      "note": "more momentum when peer dispersion is below the threshold"
+    },
+    {
+      "final": 66818.58361251967,
+      "cagr": 0.1651860284491263,
+      "vol": 0.22768008896867062,
+      "sharpe": 0.931980488477741,
+      "maxdd": -0.2951625815425289,
+      "name": "gap: 70% final + 30% peer",
+      "delta_final": -4337.264655422259,
+      "no2026": 66017.5334422002,
+      "no2025_26": 65188.64676551862,
+      "note": "combine the method baseline with peer"
+    },
+    {
+      "final": 68235.56558646073,
+      "cagr": 0.166814479108514,
+      "vol": 0.22822774484070293,
+      "sharpe": 0.937017680048859,
+      "maxdd": -0.2949473490899944,
+      "name": "gap: 80% final + 20% peer",
+      "delta_final": -2920.2826814811997,
+      "no2026": 67293.9713050901,
+      "no2025_26": 66260.97608251279,
+      "note": "combine the method baseline with peer"
+    },
+    {
+      "final": 69681.189394945,
+      "cagr": 0.1683982731787625,
+      "vol": 0.22901288026934843,
+      "sharpe": 0.9409615266974163,
+      "maxdd": -0.2947321166374598,
+      "name": "gap: 90% final + 10% peer",
+      "delta_final": -1474.6588729969226,
+      "no2026": 68591.85445358732,
+      "no2025_26": 67331.36179478001,
+      "note": "combine the method baseline with peer"
+    },
+    {
+      "final": 53548.517293548524,
+      "cagr": 0.14402954886718403,
+      "vol": 0.17381296242483688,
+      "sharpe": 1.0125622446155558,
+      "maxdd": -0.23239983128295152,
+      "name": "size: vol target 18%, cap 1.0",
+      "delta_final": -17607.3309743934,
+      "no2026": 55415.433258313315,
+      "no2025_26": 56469.33015518725,
+      "note": "6-period trailing vol; leverage capped at 1.0"
+    },
+    {
+      "final": 75060.25721689235,
+      "cagr": 0.1744993077404135,
+      "vol": 0.21379223621300486,
+      "sharpe": 1.009513660720052,
+      "maxdd": -0.2960784222642531,
+      "name": "size: vol target 18%, cap 1.5",
+      "delta_final": 3904.408948950426,
+      "no2026": 76378.21646228533,
+      "no2025_26": 73189.43864998233,
+      "note": "6-period trailing vol; leverage capped at 1.5"
+    },
+    {
+      "final": 87013.53806661964,
+      "cagr": 0.18766109335341938,
+      "vol": 0.232783749388818,
+      "sharpe": 1.0022767405944992,
+      "maxdd": -0.31727302480750297,
+      "name": "size: vol target 21%, cap 1.5",
+      "delta_final": 15857.689798677718,
+      "no2026": 86513.36568335842,
+      "no2025_26": 81042.34032837096,
+      "note": "6-period trailing vol; leverage capped at 1.5"
+    },
+    {
+      "final": 63904.214706841434,
+      "cagr": 0.16095344275108828,
+      "vol": 0.20692155726243092,
+      "sharpe": 0.966839506722111,
+      "maxdd": -0.29110924499151425,
+      "name": "size: vol target 18%, cap 1.5",
+      "delta_final": -7251.633561100491,
+      "no2026": 67079.50019197645,
+      "no2025_26": 63163.31308682288,
+      "note": "12-period trailing vol; leverage capped at 1.5"
+    },
+    {
+      "final": 102483.68676634898,
+      "cagr": 0.20249369491459523,
+      "vol": 0.22024008919982346,
+      "sharpe": 1.1289137849273956,
+      "maxdd": -0.2696423609133881,
+      "name": "switch: trailing 1-period winner",
+      "delta_final": 31327.838498407058,
+      "no2026": 103166.56965866261,
+      "no2025_26": 95930.64711368177,
+      "note": "use the sleeve with the stronger trailing return"
+    },
+    {
+      "final": 106475.17409348833,
+      "cagr": 0.21241342201401597,
+      "vol": 0.22401515677481387,
+      "sharpe": 1.1569949048708554,
+      "maxdd": -0.2633748762780357,
+      "name": "switch: trailing 2-period winner",
+      "delta_final": 35319.3258255464,
+      "no2026": 102603.6321217067,
+      "no2025_26": 99637.05590201318,
+      "note": "use the sleeve with the stronger trailing return"
+    },
+    {
+      "final": 88889.84506668407,
+      "cagr": 0.19448928751696082,
+      "vol": 0.2263928154603687,
+      "sharpe": 1.0698863439813782,
+      "maxdd": -0.26406439554443073,
+      "name": "switch: trailing 3-period winner",
+      "delta_final": 17733.99679874214,
+      "no2026": 87701.65981360582,
+      "no2025_26": 86339.43974205766,
+      "note": "use the sleeve with the stronger trailing return"
+    },
+    {
+      "final": 83834.13592369117,
+      "cagr": 0.18832432772028937,
+      "vol": 0.22694694811040791,
+      "sharpe": 1.038923924192969,
+      "maxdd": -0.26642259150463105,
+      "name": "switch: trailing 4-period winner",
+      "delta_final": 12678.287655749242,
+      "no2026": 82498.03103262461,
+      "no2025_26": 80075.81224464945,
+      "note": "use the sleeve with the stronger trailing return"
+    },
+    {
+      "final": 79553.12990595595,
+      "cagr": 0.18399883202359718,
+      "vol": 0.1704007969271219,
+      "sharpe": 1.2711134051754738,
+      "maxdd": -0.20253623734283668,
+      "name": "switch L2 + vol target 18%, cap 1.0",
+      "delta_final": 8397.281638014028,
+      "no2026": 79846.71718588038,
+      "no2025_26": 80213.68730371135,
+      "note": "combined sleeve momentum and no-leverage vol scaling"
+    },
+    {
+      "final": 136683.8625604632,
+      "cagr": 0.23521518754451454,
+      "vol": 0.21404703059569083,
+      "sharpe": 1.290168586765972,
+      "maxdd": -0.2529928120351702,
+      "name": "switch L2 + vol target 18%, cap 1.5",
+      "delta_final": 65528.01429252127,
+      "no2026": 132937.94376865966,
+      "no2025_26": 121978.6926296651,
+      "note": "combined sleeve momentum and moderate leverage"
+    }
+  ],
+  "event": [
+    {
+      "name": "base",
+      "n": 35,
+      "return": 0.04742865505900583,
+      "excess_spy": 0.031819581557990716,
+      "hit": 0.7714285714285715,
+      "episode_t": 5.096081071735632,
+      "holdout": 0.009764980992562483,
+      "beta": 1.111951329377405
+    },
+    {
+      "name": "top5",
+      "n": 35,
+      "return": 0.05537549309928313,
+      "excess_spy": 0.039766419598268016,
+      "hit": 0.7714285714285715,
+      "episode_t": 5.453202782798439,
+      "holdout": 0.043733495873756835,
+      "beta": 1.1790890147011588
+    },
+    {
+      "name": "plus_52w",
+      "n": 35,
+      "return": 0.051916509252420105,
+      "excess_spy": 0.03630743575140499,
+      "hit": 0.8571428571428571,
+      "episode_t": 5.629372700393955,
+      "holdout": 0.02315237571685808,
+      "beta": 0.9862716055506616
+    },
+    {
+      "name": "no_above20",
+      "n": 35,
+      "return": 0.05609325997015117,
+      "excess_spy": 0.04048418646913606,
+      "hit": 0.7142857142857143,
+      "episode_t": 4.988221442584704,
+      "holdout": 0.020361808815469333,
+      "beta": 1.2088412051406594
+    }
+  ],
+  "gap_stock": [
+    {
+      "name": "momentum_top15_net",
+      "final": 69048.32115700966,
+      "delta": -2107.527110932264,
+      "sharpe": 0.9249750140479687,
+      "maxdd": -0.29786482349669774
+    },
+    {
+      "name": "momentum_risk_long_cap_ivol_net",
+      "final": 66416.07838882573,
+      "delta": -4739.7698791161965,
+      "sharpe": 0.9274959794557154,
+      "maxdd": -0.29491864920695876
+    },
+    {
+      "name": "momentum_lowbeta_net",
+      "final": 64312.214514535,
+      "delta": -6843.633753406924,
+      "sharpe": 0.915186354186228,
+      "maxdd": -0.2946577836528692
+    },
+    {
+      "name": "momentum_resid_cap_net",
+      "final": 64121.20734439035,
+      "delta": -7034.640923551575,
+      "sharpe": 0.8773389813815061,
+      "maxdd": -0.30979229381966306
+    },
+    {
+      "name": "momentum_top5_net",
+      "final": 64049.32385310476,
+      "delta": -7106.524414837164,
+      "sharpe": 0.8983674698358468,
+      "maxdd": -0.3007308101573779
+    },
+    {
+      "name": "peer_ivol_net",
+      "final": 59637.25981782487,
+      "delta": -11518.588450117051,
+      "sharpe": 0.8866745670839743,
+      "maxdd": -0.298127624074056
+    },
+    {
+      "name": "momentum_52w_cap_net",
+      "final": 59142.845297501364,
+      "delta": -12013.00297044056,
+      "sharpe": 0.8651368366616339,
+      "maxdd": -0.3029825022759294
+    },
+    {
+      "name": "peer_neutral_net",
+      "final": 57578.760162555016,
+      "delta": -13577.088105386909,
+      "sharpe": 0.8707187148473153,
+      "maxdd": -0.30530943245327713
+    },
+    {
+      "name": "peer_top5_net",
+      "final": 55957.30917593709,
+      "delta": -15198.539092004838,
+      "sharpe": 0.8304889949318106,
+      "maxdd": -0.3157338178488128
+    },
+    {
+      "name": "peer_top15_net",
+      "final": 55119.29472545923,
+      "delta": -16036.553542482696,
+      "sharpe": 0.8584449346688038,
+      "maxdd": -0.29862707843906783
+    }
+  ],
+  "switch_splits": {
+    "baseline": {
+      "dev": {
+        "final": 24361.53748391529,
+        "sharpe": 0.8140352202238386,
+        "maxdd": -0.27006221757696686
+      },
+      "val": {
+        "final": 14897.17737896963,
+        "sharpe": 0.7683393330305595,
+        "maxdd": -0.24002568060613844
+      },
+      "hold": {
+        "final": 19538.653413664088,
+        "sharpe": 1.6172288824165697,
+        "maxdd": -0.09371878320560315
+      }
+    },
+    "switch L2": {
+      "dev": {
+        "final": 30104.773970454546,
+        "sharpe": 0.9901512135691884,
+        "maxdd": -0.2633748762780357
+      },
+      "val": {
+        "final": 17524.761228332267,
+        "sharpe": 1.1249946136703248,
+        "maxdd": -0.15011952046107646
+      },
+      "hold": {
+        "final": 20451.888095316222,
+        "sharpe": 1.753594683091348,
+        "maxdd": -0.09810384488059025
+      }
+    },
+    "switch L2 + vol 18% cap 1.0": {
+      "dev": {
+        "final": 26437.7201243276,
+        "sharpe": 1.1656097463602548,
+        "maxdd": -0.19609151646008322
+      },
+      "val": {
+        "final": 16073.890529585882,
+        "sharpe": 1.1233806172063052,
+        "maxdd": -0.13987188401848014
+      },
+      "hold": {
+        "final": 18617.62506565752,
+        "sharpe": 1.7250833122368334,
+        "maxdd": -0.09907687922231627
+      }
+    }
+  },
+  "switch_cost": {
+    "none": 106475.17409348833,
+    "30bps/period": 74118.44336503919,
+    "switch 50bps": 93964.10413577482
+  },
+  "forward": {
+    "ledger": {
+      "created_at": "2026-11-25T22:52:41+00:00",
+      "snapshots": 1,
+      "settled": 0,
+      "pending": 1,
+      "state": "gap_peer",
+      "picks": [
+        "DIS",
+        "SCHW",
+        "SYK",
+        "TGT",
+        "APP",
+        "ADP",
+        "MCD",
+        "ORCL",
+        "LIN",
+        "AAPL"
+      ]
+    },
+    "replay": {
+      "start": "2025-07-01",
+      "settled": 67,
+      "pending": 4,
+      "summaries": {
+        "candidate": {
+          "n": 67,
+          "mean_net_pct": 2.943,
+          "hit": 0.687,
+          "min_pct": -9.477,
+          "max_pct": 20.652
+        },
+        "existing": {
+          "n": 67,
+          "mean_net_pct": 0.463,
+          "hit": 0.104,
+          "min_pct": -0.745,
+          "max_pct": 8.86
+        },
+        "coskew": {
+          "n": 67,
+          "mean_net_pct": 2.259,
+          "hit": 0.701,
+          "min_pct": -16.667,
+          "max_pct": 16.357
+        },
+        "random": {
+          "n": 67,
+          "mean_net_pct": 1.62,
+          "hit": 0.597,
+          "min_pct": -7.452,
+          "max_pct": 13.557
+        },
+        "shuffled": {
+          "n": 67,
+          "mean_net_pct": 1.173,
+          "hit": 0.627,
+          "min_pct": -11.437,
+          "max_pct": 9.185
+        },
+        "ownmom": {
+          "n": 67,
+          "mean_net_pct": 2.844,
+          "hit": 0.657,
+          "min_pct": -27.708,
+          "max_pct": 41.778
+        },
+        "peer_at_gsb": {
+          "n": 67,
+          "mean_net_pct": 0.405,
+          "hit": 0.104,
+          "min_pct": -2.046,
+          "max_pct": 10.217
+        }
+      },
+      "candidate_minus_existing": {
+        "n": 67,
+        "mean_pct": 2.48,
+        "positive": 39
+      }
+    }
+  },
+  "read": "The largest portfolio gain is `switch L2 + vol target 18%, cap 1.5` at $136,684 (+65,528 vs baseline), but the holdout and cost columns are the real test. The sleeve-momentum switch is the strongest in-sample candidate; it survives the 2026 and 2025\u201326 cuts, its verification battery passes the deflated-Sharpe and block-bootstrap checks (see switch_verify.md), but its holdout gain is small and a one-period delay collapses it. Volatility targeting improves Sharpe without needing a new signal, but it lowers the absolute final value unless modest leverage is allowed. The gap-sleeve stock variants (inverse vol, 52-week high, residual momentum, low beta, sector-neutral, top-N) all underperform the current risk-adjusted, sector-capped momentum sleeve. The event sleeve's best candidates are top-5 and 52-week-high proximity, but both are based on 35 events. No forward-ledger observation has settled; the 2025-07 replay is strong versus cash/random but only matches plain own momentum, so the peer graph's recent incremental value is small."
+}

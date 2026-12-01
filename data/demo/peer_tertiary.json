@@ -1,0 +1,212 @@
+{
+  "protocol": "peer-tertiary-v1",
+  "generated_at": "2026-11-27T15:39:34.338313+00:00",
+  "data_end": "2026-10-02",
+  "gap_dates": 517,
+  "gsb_dates": 96,
+  "secondary_hold_dates": 140,
+  "calm_dates": 423,
+  "quality_coverage_mean": 10.0,
+  "results": {
+    "peer": {
+      "mean_final": 57306.0,
+      "min_final": 35748.0,
+      "max_final": 81286.0,
+      "cagr_pct": 15.43,
+      "mean_21d_pct": 1.628,
+      "vol_pct": 21.05,
+      "sharpe": 0.79,
+      "avg_max_dd_pct": -29.72
+    },
+    "peer_disp_spy": {
+      "mean_final": 50879.0,
+      "min_final": 33325.0,
+      "max_final": 83219.0,
+      "cagr_pct": 14.3,
+      "mean_21d_pct": 1.499,
+      "vol_pct": 19.85,
+      "sharpe": 0.77,
+      "avg_max_dd_pct": -30.21
+    },
+    "peer_disp_cash": {
+      "mean_final": 33865.0,
+      "min_final": 23509.0,
+      "max_final": 48082.0,
+      "cagr_pct": 10.54,
+      "mean_21d_pct": 1.165,
+      "vol_pct": 18.99,
+      "sharpe": 0.63,
+      "avg_max_dd_pct": -32.17
+    },
+    "peer_disp_momentum": {
+      "mean_final": 67625.0,
+      "min_final": 44226.0,
+      "max_final": 98627.0,
+      "cagr_pct": 17.01,
+      "mean_21d_pct": 1.823,
+      "vol_pct": 23.86,
+      "sharpe": 0.77,
+      "avg_max_dd_pct": -35.63
+    },
+    "peer_current": {
+      "mean_final": 57664.0,
+      "min_final": 37710.0,
+      "max_final": 80089.0,
+      "cagr_pct": 15.48,
+      "mean_21d_pct": 1.636,
+      "vol_pct": 21.13,
+      "sharpe": 0.79,
+      "avg_max_dd_pct": -30.22
+    },
+    "secondary_rebound": {
+      "mean_final": 49441.0,
+      "min_final": 29708.0,
+      "max_final": 63999.0,
+      "cagr_pct": 14.03,
+      "mean_21d_pct": 1.505,
+      "vol_pct": 21.11,
+      "sharpe": 0.73,
+      "avg_max_dd_pct": -31.33
+    },
+    "calm_momentum": {
+      "mean_final": 70004.0,
+      "min_final": 47238.0,
+      "max_final": 139179.0,
+      "cagr_pct": 17.34,
+      "mean_21d_pct": 1.865,
+      "vol_pct": 25.99,
+      "sharpe": 0.73,
+      "avg_max_dd_pct": -36.46
+    },
+    "calm_mom_disp": {
+      "mean_final": 70908.0,
+      "min_final": 47046.0,
+      "max_final": 122554.0,
+      "cagr_pct": 17.46,
+      "mean_21d_pct": 1.827,
+      "vol_pct": 23.0,
+      "sharpe": 0.81,
+      "avg_max_dd_pct": -32.71
+    },
+    "calm_mom_cap_disp": {
+      "mean_final": 58089.0,
+      "min_final": 42760.0,
+      "max_final": 99173.0,
+      "cagr_pct": 15.55,
+      "mean_21d_pct": 1.644,
+      "vol_pct": 21.71,
+      "sharpe": 0.77,
+      "avg_max_dd_pct": -31.1
+    },
+    "calm_mom_long_disp": {
+      "mean_final": 68293.0,
+      "min_final": 45531.0,
+      "max_final": 120325.0,
+      "cagr_pct": 17.1,
+      "mean_21d_pct": 1.79,
+      "vol_pct": 22.82,
+      "sharpe": 0.8,
+      "avg_max_dd_pct": -32.89
+    },
+    "calm_mom_risk_disp": {
+      "mean_final": 73008.0,
+      "min_final": 47441.0,
+      "max_final": 135410.0,
+      "cagr_pct": 17.75,
+      "mean_21d_pct": 1.8,
+      "vol_pct": 21.22,
+      "sharpe": 0.87,
+      "avg_max_dd_pct": -30.4
+    },
+    "calm_mom_risk_cap_disp": {
+      "mean_final": 69899.0,
+      "min_final": 48660.0,
+      "max_final": 122271.0,
+      "cagr_pct": 17.33,
+      "mean_21d_pct": 1.773,
+      "vol_pct": 20.97,
+      "sharpe": 0.87,
+      "avg_max_dd_pct": -29.29
+    },
+    "calm_mom_risk_long_cap_disp": {
+      "mean_final": 70155.0,
+      "min_final": 48237.0,
+      "max_final": 124598.0,
+      "cagr_pct": 17.36,
+      "mean_21d_pct": 1.773,
+      "vol_pct": 21.0,
+      "sharpe": 0.86,
+      "avg_max_dd_pct": -29.29
+    },
+    "calm_mom_risk_long_cap_current_disp": {
+      "mean_final": 71156.0,
+      "min_final": 50121.0,
+      "max_final": 129186.0,
+      "cagr_pct": 17.5,
+      "mean_21d_pct": 1.784,
+      "vol_pct": 21.08,
+      "sharpe": 0.87,
+      "avg_max_dd_pct": -29.45
+    },
+    "calm_mom_risk_cap_50": {
+      "mean_final": 63453.0,
+      "min_final": 41878.0,
+      "max_final": 100382.0,
+      "cagr_pct": 16.4,
+      "mean_21d_pct": 1.701,
+      "vol_pct": 20.74,
+      "sharpe": 0.84,
+      "avg_max_dd_pct": -29.36
+    },
+    "calm_mom_50": {
+      "mean_final": 65014.0,
+      "min_final": 43954.0,
+      "max_final": 108957.0,
+      "cagr_pct": 16.63,
+      "mean_21d_pct": 1.747,
+      "vol_pct": 22.17,
+      "sharpe": 0.8,
+      "avg_max_dd_pct": -30.81
+    },
+    "disp_mom_50": {
+      "mean_final": 62874.0,
+      "min_final": 46081.0,
+      "max_final": 90531.0,
+      "cagr_pct": 16.31,
+      "mean_21d_pct": 1.724,
+      "vol_pct": 21.69,
+      "sharpe": 0.81,
+      "avg_max_dd_pct": -31.86
+    },
+    "calm_lowvol": {
+      "mean_final": 53567.0,
+      "min_final": 27526.0,
+      "max_final": 89532.0,
+      "cagr_pct": 14.79,
+      "mean_21d_pct": 1.508,
+      "vol_pct": 19.54,
+      "sharpe": 0.79,
+      "avg_max_dd_pct": -27.44
+    },
+    "calm_quality": {
+      "mean_final": 43743.0,
+      "min_final": 26048.0,
+      "max_final": 72618.0,
+      "cagr_pct": 12.89,
+      "mean_21d_pct": 1.412,
+      "vol_pct": 21.95,
+      "sharpe": 0.66,
+      "avg_max_dd_pct": -32.58
+    },
+    "always_spy": {
+      "mean_final": 37168.0,
+      "min_final": 18148.0,
+      "max_final": 60948.0,
+      "cagr_pct": 11.39,
+      "mean_21d_pct": 1.174,
+      "vol_pct": 17.21,
+      "sharpe": 0.71,
+      "avg_max_dd_pct": -27.74
+    }
+  }
+}

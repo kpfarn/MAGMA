@@ -24,11 +24,10 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_BASE_PATH: basePath,
   },
   experimental: {
-    appNewScrollHandler: true,
     cachedNavigations: true,
     inlineCss: true,
     prefetchInlining: true,
-    turbopackFileSystemCacheForDev: true,
+    turbopackMemoryEviction: "full",
   },
   images: {
     remotePatterns: [
@@ -47,6 +46,8 @@ const nextConfig: NextConfig = {
     },
     incomingRequests: false,
   },
+  // Keep the pre-16.3 prefetch behavior; enables cacheComponents without a warning.
+  partialPrefetching: false,
   poweredByHeader: false,
   reactCompiler: true,
 };

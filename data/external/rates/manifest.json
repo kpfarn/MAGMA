@@ -1,0 +1,8 @@
+{
+  "series": "DTB3",
+  "description": "3-month Treasury bill secondary market rate, percent, daily",
+  "source": "FRED (Federal Reserve Bank of St. Louis), https://fred.stlouisfed.org/series/DTB3",
+  "downloaded": "2026-11-24",
+  "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3",
+  "used_for": "cash return in backend/poster_figures.py (fig2 line graph)"
+}

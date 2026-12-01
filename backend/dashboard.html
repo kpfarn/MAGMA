@@ -304,6 +304,45 @@
   .badge.beta { color: var(--accent); border-color: #1f5b5a; background: #0d2a2a; }
   .badge.next { color: var(--warn); border-color: #5b4a1f; background: #2a220d; }
   .badge.planned { color: var(--muted); }
+  .buy-screener {
+    display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
+    gap: 16px; align-items: start;
+  }
+  @media (max-width: 900px) { .buy-screener { grid-template-columns: 1fr; } }
+  .buy-status {
+    border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  }
+  .buy-status .state { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
+  .buy-status.open .state { color: var(--good); }
+  .buy-status.waiting .state { color: var(--warn); }
+  .buy-status.closed .state { color: var(--muted); }
+  .buy-status .sub { font-size: 11px; margin-top: 2px; }
+  .buy-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .buy-metric { border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; background: #0f151d; }
+  .buy-metric .label {
+    color: var(--muted); font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .buy-metric .value { font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .buy-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  @media (max-width: 760px) { .buy-lists { grid-template-columns: 1fr; } }
+  .buy-list {
+    border: 1px solid var(--border); border-radius: 12px; padding: 10px; background: #0f151d;
+  }
+  .buy-list h3 {
+    color: var(--text); font-size: 12px; margin: 0 0 2px; text-transform: none; letter-spacing: 0;
+  }
+  .buy-list .buy-list-meta { color: var(--muted); font-size: 10px; margin-bottom: 8px; }
+  .buy-list .tickers { display: flex; flex-wrap: wrap; gap: 4px; }
+  .buy-list .ticker-chip {
+    font-size: 10px; border: 1px solid var(--border); background: var(--panel-2);
+    border-radius: 999px; padding: 2px 6px; font-variant-numeric: tabular-nums;
+  }
+  .buy-list .ticker-chip.more { color: var(--muted); }
+  .buy-list .warning { color: var(--warn); font-size: 10px; margin-top: 8px; line-height: 1.4; }
+  .buy-validation { margin-top: 16px; }
+  .buy-validation table { font-size: 12px; }
+  .buy-validation td, .buy-validation th { padding: 6px 8px; }
   .panel {
     background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
     padding: 18px; margin-bottom: 16px; overflow: hidden;
@@ -406,6 +445,82 @@
     .banner-metrics span { display: block; border-left: 0; padding-left: 0; margin-top: 5px; }
     .banner-metrics span:first-child { margin-top: 0; }
   }
+
+
+  .method-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+  @media (max-width: 860px) { .method-grid { grid-template-columns: 1fr; } }
+  .method-default-row { background: #2a1214; }
+  .method-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .method-table th, .method-table td { padding: 6px 5px; border-bottom: 1px solid #1b2431; text-align: right; font-variant-numeric: tabular-nums; }
+  .method-table th:first-child, .method-table td:first-child { text-align: left; }
+  .method-table th { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .method-table td.role { text-align: left; color: #ffb3b0; font-size: 10px; white-space: nowrap; }
+  .method-badge { display: inline-block; border: 1px solid #f05245; color: #ffb3b0; border-radius: 999px; padding: 1px 6px; font-size: 9px; margin-left: 6px; }
+  .method-note { color: var(--muted); font-size: 10px; line-height: 1.5; margin-top: 6px; }
+
+  /* Forward tracker + validation lab */
+  .tracker-kpis, .capacity-kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px; margin: 12px 0;
+  }
+  .tracker-kpi, .capacity-kpi {
+    background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px 12px;
+  }
+  .tracker-kpi .k, .capacity-kpi .k {
+    color: var(--muted); font-size: 10px; text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .tracker-kpi .v, .capacity-kpi .v {
+    font-size: 20px; font-weight: 700; margin-top: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .tracker-kpi .v.up, .tracker-kpi .v.down { font-size: 18px; }
+  .tracker-kpi .v.up { color: #f05245; }
+  .tracker-kpi .v.down { color: #8b9bb0; }
+  .tracker-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 16px; }
+  @media (max-width: 860px) { .tracker-grid { grid-template-columns: 1fr; } }
+  .tracker-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .holdings { display: flex; flex-wrap: wrap; gap: 6px; }
+  .holding {
+    background: #2a1214; border: 1px solid #6b2a2c; color: #ffb3b0;
+    border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 650;
+    letter-spacing: 0.02em;
+  }
+  .test-row {
+    display: flex; justify-content: space-between; gap: 10px; align-items: baseline;
+    border-bottom: 1px solid #1b2431; padding: 7px 0; font-size: 11px;
+  }
+  .test-row:last-child { border-bottom: 0; }
+  .test-row .name { font-weight: 650; }
+  .test-row .status { color: #ffb3b0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .chart-svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .chart-legend { display: flex; flex-wrap: wrap; gap: 10px 16px; font-size: 10px; color: var(--muted); margin-top: 6px; }
+  .chart-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .chart-legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+  .lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 860px) { .lab-grid { grid-template-columns: 1fr; } }
+  .lab-card {
+    background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 12px 14px; min-width: 0;
+  }
+  .lab-card.wide { grid-column: 1 / -1; }
+  .lab-card h3 { margin: 0 0 8px; font-size: 12px; }
+  .lab-card .meta { margin-bottom: 6px; }
+  .factor-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .factor-table td, .factor-table th { padding: 5px 4px; border-bottom: 1px solid #1b2431; text-align: right; }
+  .factor-table th:first-child, .factor-table td:first-child { text-align: left; }
+  .factor-table th { color: var(--muted); font-weight: 600; font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .factor-bar { height: 6px; border-radius: 3px; background: #f05245; display: inline-block; vertical-align: middle; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .gallery a {
+    display: block; text-decoration: none; color: inherit; border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden; background: #0f151d;
+  }
+  .gallery img { width: 100%; height: 140px; object-fit: cover; object-position: top; display: block; }
+  .gallery span { display: block; padding: 6px 8px; font-size: 10px; color: var(--muted); }
+  .gallery a:hover { border-color: #f05245; }
+
 </style>
 </head>
 <body>
@@ -419,7 +534,10 @@
         explaining a ranking, not a buy list.
       </p>
     </div>
-    <a class="portfolio-link" href="/portfolio">Open portfolio workspace →</a>
+    <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+      <a class="portfolio-link" href="/lead-lag" style="color:var(--accent);border-color:#21443f;background:#0f1d1b">Lead-lag explorer →</a>
+      <a class="portfolio-link" href="/portfolio">Open portfolio workspace →</a>
+    </div>
   </header>
 
   <div id="error"></div>
@@ -434,12 +552,165 @@
     <div class="banner-foot" id="validation-foot"></div>
   </section>
 
+  <section class="panel" id="lead-lag-cta" style="margin-top:16px;border-color:#21443f;background:linear-gradient(135deg,#0f1d1b 0%,#121821 70%)">
+    <div class="panel-head">
+      <h2>New · downside lead-lag explorer</h2>
+      <div class="meta">interactive</div>
+    </div>
+    <p class="sub" style="margin:6px 0 10px;max-width:760px">
+      The new peer-momentum sleeve is built on a downside-conditioned lead-lag graph.
+      The explorer also shows the tertiary calm / low-dispersion momentum overlay.
+      Drag the quarterly network, hover to isolate a stock's leaders and followers,
+      click for scores and ranks, and scrub or play the timeline.
+    </p>
+    <a class="portfolio-link" href="/lead-lag" style="display:inline-block;color:var(--accent);border-color:#21443f;background:#0f1d1b;margin:0">Open the lead-lag explorer →</a>
+  </section>
+
   <section class="cards" id="summary">
     <div class="card"><div class="label">As of</div><div class="value">—</div></div>
     <div class="card"><div class="label">Universe</div><div class="value">—</div></div>
     <div class="card"><div class="label">Graph edges</div><div class="value">—</div></div>
     <div class="card"><div class="label">Top PageRank</div><div class="value">—</div></div>
     <div class="card"><div class="label">Model as of</div><div class="value">—</div></div>
+  </section>
+
+  <section class="panel" id="buy-screener-panel">
+    <div class="panel-head">
+      <h2>Buy window + stock screener</h2>
+      <div class="meta" id="buy-screener-meta">loading…</div>
+    </div>
+    <div class="buy-screener">
+      <div class="buy-status closed" id="buy-timing"></div>
+      <div class="buy-lists" id="buy-lists"></div>
+    </div>
+    <div class="buy-validation" id="buy-validation"></div>
+    <p class="note" id="buy-screener-note"></p>
+  </section>
+
+  <section class="panel" id="forward-tracker-panel">
+    <div class="panel-head">
+      <h2>Forward test tracker</h2>
+      <div class="meta" id="tracker-meta">loading…</div>
+    </div>
+    <div class="tracker-kpis" id="tracker-kpis"></div>
+    <div class="tracker-grid">
+      <div>
+        <div id="tracker-chart"><div class="loading">Loading tracker…</div></div>
+        <div class="chart-legend">
+          <span><i style="background:#f05245"></i>Current basket</span>
+          <span><i style="background:#8b9bb0"></i>SPY</span>
+        </div>
+      </div>
+      <div class="tracker-side">
+        <div class="lab-card">
+          <h3>Currently held</h3>
+          <div class="holdings" id="tracker-holdings"><span class="meta">loading…</span></div>
+          <p class="note" id="tracker-note"></p>
+        </div>
+        <div class="lab-card">
+          <h3>Open tests</h3>
+          <div id="tracker-tests"><span class="meta">loading…</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="method-menu-panel">
+    <div class="panel-head">
+      <h2>Method menu</h2>
+      <div class="meta" id="method-menu-meta">loading…</div>
+    </div>
+    <div class="method-grid">
+      <div class="lab-card wide">
+        <h3>Growth of $10,000 — same timing engine, different gap allocation</h3>
+        <div id="method-curves"><div class="loading">Loading methods…</div></div>
+        <div class="chart-legend" id="method-legend"></div>
+      </div>
+      <div class="lab-card">
+        <h3>Risk / return map — average max drawdown</h3>
+        <div id="method-scatter"></div>
+      </div>
+      <div class="lab-card">
+        <h3>Choose by objective</h3>
+        <p class="method-note" id="method-note"></p>
+      </div>
+    </div>
+    <div class="lab-card wide" style="margin-top:16px">
+      <h3>All methods</h3>
+      <div id="method-table"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="validation-lab-panel">
+    <div class="panel-head">
+      <h2>Validation lab</h2>
+      <div class="meta" id="validation-lab-meta">loading…</div>
+    </div>
+    <div class="lab-grid">
+      <div class="lab-card wide">
+        <h3>Rolling 252-session windows — return-max switch vs SPY vs method baseline</h3>
+        <div id="rolling-chart"><div class="loading">Loading windows…</div></div>
+        <div class="chart-legend">
+          <span><i style="background:#f05245"></i>Return-max switch</span>
+          <span><i style="background:#f46468"></i>Method baseline</span>
+          <span><i style="background:#8b9bb0"></i>SPY</span>
+        </div>
+        <div class="meta" id="rolling-summary" style="margin-top:6px"></div>
+      </div>
+      <div class="lab-card wide">
+        <h3>Full history — risk-controlled switch vs method baseline vs SPY</h3>
+        <div id="curve-chart"><div class="loading">Loading curve…</div></div>
+        <div class="chart-legend">
+          <span><i style="background:#f05245"></i>Risk-controlled switch</span>
+          <span><i style="background:#f46468"></i>Method baseline</span>
+          <span><i style="background:#8b9bb0"></i>SPY</span>
+        </div>
+      </div>
+      <div class="lab-card">
+        <h3>Same-grid benchmarks</h3>
+        <div id="benchmark-chart"><div class="loading">Loading benchmarks…</div></div>
+      </div>
+      <div class="lab-card">
+        <h3>Factor attribution</h3>
+        <div id="factor-chart"><div class="loading">Loading factors…</div></div>
+      </div>
+      <div class="lab-card">
+        <h3>Capacity and turnover</h3>
+        <div class="capacity-kpis" id="capacity-kpis"></div>
+        <p class="note" id="capacity-note"></p>
+      </div>
+      <div class="lab-card">
+        <h3>Poster figures</h3>
+        <div class="gallery" id="figure-gallery"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="robustness-lab-panel">
+    <div class="panel-head">
+      <h2>Robustness lab</h2>
+      <div class="meta" id="robustness-lab-meta">loading…</div>
+    </div>
+    <div class="lab-grid">
+      <div class="lab-card wide">
+        <h3>Independent implementations</h3>
+        <div id="robust-etf"></div>
+        <div id="robust-sector" style="margin-top:8px"></div>
+      </div>
+      <div class="lab-card">
+        <h3>Canonical FF5 + momentum</h3>
+        <div id="robust-ff"></div>
+      </div>
+      <div class="lab-card">
+        <h3>Reality check, costs and bootstrap</h3>
+        <div id="robust-stats"></div>
+        <div id="robust-cost" style="margin-top:10px"></div>
+      </div>
+      <div class="lab-card wide">
+        <h3>Improvement candidates — tests only, production unchanged</h3>
+        <div id="robust-improvements"></div>
+      </div>
+    </div>
   </section>
 
   <section class="panel">
@@ -839,6 +1110,10 @@ const state = {
   resilience: null,
   futureLink: null,
   diffusion: null,
+  buyScreener: null,
+  forwardTracker: null,
+  robustnessLab: null,
+  methodMenu: null,
   sectors: {},
   colorBy: "role",
   showAllLabels: false,
@@ -858,6 +1133,9 @@ const signedPct = (value) =>
   value == null || Number.isNaN(Number(value)) ? "—" : `${Number(value) >= 0 ? "+" : ""}${fmtPct(value)}`;
 const fmtNum = (value, digits = 2) =>
   value == null || Number.isNaN(Number(value)) ? "—" : Number(value).toFixed(digits);
+const fmtMoneyM = (value) =>
+  value == null || Number.isNaN(Number(value)) ? "—" :
+    Number(value) >= 1000 ? `$${(Number(value) / 1000).toFixed(1)}B` : `$${Math.round(Number(value))}M`;
 
 function el(tag, attrs = {}, children = []) {
   const node = document.createElement(tag);
@@ -1379,6 +1657,214 @@ function renderDiffusion() {
   note.textContent =
     `${data.caveat} Direct/diffused SNR correlation ${fmtNum(data.direct_confidence_corr)}; ` +
     `mean positive scenario rate ${fmtPct(data.mean_positive_rate)}.`;
+}
+
+const BUY_MODE_LABELS = {
+  rebound: "Rebound · tactical default",
+  barbell: "Barbell · deployment",
+  balanced: "Balanced · graph",
+  risk_on: "Risk-on · high beta",
+};
+
+function renderBuyScreener() {
+  const meta = document.getElementById("buy-screener-meta");
+  const timingBox = document.getElementById("buy-timing");
+  const lists = document.getElementById("buy-lists");
+  const validation = document.getElementById("buy-validation");
+  const note = document.getElementById("buy-screener-note");
+  const data = state.buyScreener;
+  if (!data || !data.current) {
+    meta.textContent = "unavailable";
+    timingBox.replaceChildren(
+      el("div", { class: "error" }, "Buy screener unavailable; run `make buy-screener`.")
+    );
+    lists.replaceChildren();
+    validation.replaceChildren();
+    note.textContent = "";
+    return;
+  }
+
+  const current = data.current;
+  const open = Boolean(current.buy_window_open);
+  meta.textContent =
+    `${data.as_of} · ${data.n_events} signals / ${data.n_episodes} episodes · ` +
+    `${data.primary_horizon}d tactical · ${data.deploy_horizon}d deployment`;
+
+  const waitState = current.state === "stress_waiting_for_trigger";
+  const stateLabel = open
+    ? current.state === "new_signal"
+      ? "Buy window: new signal"
+      : "Buy window: open"
+    : waitState
+      ? "Stress: waiting for the trigger"
+      : "Wait for a new signal";
+  timingBox.className = `buy-status ${open ? "open" : waitState ? "waiting" : "closed"}`;
+
+  const sub = open
+    ? waitState
+      ? `An earlier signal (${current.last_signal}) is still inside its 252-session window, but stress is elevated and SPY is below its 20-day average. Treat new entries cautiously.`
+      : current.state === "new_signal"
+        ? `Entry signal ${current.last_signal}. The lists below are active buy lists.`
+        : `Entry signal ${current.last_signal}; ${current.sessions_since_signal} sessions ago. The lists below are active buy lists.`
+    : waitState
+      ? "Stress is elevated but SPY has not reclaimed its 20-day average. The lists are watchlists, not buy lists."
+      : `No active window. The last signal was ${current.last_signal || "—"}; the lists are watchlists for the next signal.`;
+
+  const metric = (label, value) =>
+    el("div", { class: "buy-metric" }, [
+      el("div", { class: "label" }, label),
+      el("div", { class: "value" }, value),
+    ]);
+  const timingChildren = [
+    el("div", { class: "state" }, stateLabel),
+    el("div", { class: "sub" }, `${current.timing_as_of} · ${sub}`),
+    el("div", { class: "buy-metrics" }, [
+      metric("Stress", current.stress == null ? "—" : current.stress ? "on" : "off"),
+      metric("SPY > 20d MA", current.above_ma == null ? "—" : current.above_ma ? "yes" : "no"),
+      metric("Absorption pct", fmtPct(current.absorption_pct)),
+      metric("VIX", fmtNum(current.vix, 1)),
+    ]),
+  ];
+  const lastSignal = current.last_signal_detail;
+  if (lastSignal && lastSignal.picks && lastSignal.picks.length) {
+    const names = lastSignal.top_picks || lastSignal.picks;
+    const extra = (lastSignal.n_names || names.length) > names.length
+      ? ` · top ${names.length} of ${lastSignal.n_names}`
+      : "";
+    timingChildren.push(
+      el("div", { class: "sub", style: "margin-top:10px" }, [
+        el("b", {}, `At the last signal (${lastSignal.date}${extra})`),
+        ` the rebound basket returned ${signedPct(lastSignal.return)} over ${lastSignal.horizon} sessions ` +
+          `vs SPY ${signedPct(lastSignal.spy_return)} (excess ${signedPct(lastSignal.excess_spy)}).`,
+      ]),
+      el(
+        "div",
+        { class: "tickers", style: "margin-top:6px" },
+        names.map((ticker) => el("span", { class: "ticker-chip" }, ticker))
+      )
+    );
+  }
+  const secondary = data.secondary_timing;
+  if (secondary?.summary?.["21"]) {
+    const s = secondary.summary["21"];
+    const dedup = secondary.dedup;
+    timingChildren.push(
+      el(
+        "div",
+        { class: "sub", style: "margin-top:10px" },
+        `Secondary VIX-25 timing: ${secondary.n_signals} entries / ${secondary.n_episodes} episodes · ` +
+          `${signedPct(s.mean_excess_spy)} vs SPY at 21d (episode t ${fmtNum(s.episode_t_spy)}) · ` +
+          `state ${secondary.current.state}` +
+          (secondary.current.last_signal ? ` (last ${secondary.current.last_signal})` : "") +
+          (dedup ? ` · ${dedup.n_signals} entries with ${dedup.days}d de-dup` : "")
+      )
+    );
+  }
+  timingBox.replaceChildren(...timingChildren);
+
+  const modes = ["rebound", "barbell", "balanced", "risk_on"];
+  const blocks = modes.map((mode) => {
+    const block = current.baskets[mode] || {};
+    const picks = block.top_picks || block.picks || [];
+    const beta = block.avg_beta == null ? "—" : fmtNum(block.avg_beta);
+    const historical = block.historical_avg_beta == null ? "" : ` · event avg ${fmtNum(block.historical_avg_beta)}`;
+    const more = block.n_names > picks.length ? ` · top ${picks.length}/${block.n_names}` : "";
+    const children = [
+      el("h3", {}, BUY_MODE_LABELS[mode]),
+      el("div", { class: "buy-list-meta" }, `beta ${beta}${historical}${more}`),
+      el(
+        "div",
+        { class: "tickers" },
+        picks.map((ticker) => el("span", { class: "ticker-chip" }, ticker))
+      ),
+    ];
+    const row21 = data.summary?.[mode]?.["21"];
+    if (row21 && row21.mean_name_beat_ew != null) {
+      children.push(
+        el(
+          "div",
+          { class: "buy-list-meta", style: "margin-top:8px" },
+          `names beating EW ${fmtPct(row21.mean_name_beat_ew)} · beating SPY ${fmtPct(row21.mean_name_beat_spy)} (21d avg)`
+        )
+      );
+    }
+    const betaWarning = current.beta_warnings?.[mode];
+    const warning = mode === "risk_on" && current.risk_note ? current.risk_note : betaWarning;
+    if (warning) {
+      children.push(el("div", { class: "warning" }, warning));
+    }
+    return el("div", { class: "buy-list" }, children);
+  });
+  lists.replaceChildren(...blocks);
+
+  const headers = ["Mode", "Hold", "Excess SPY", "Excess EW", "Hit SPY", "Episode t", "Beta", "Worst DD"];
+  const rows = [];
+  modes.forEach((mode) => {
+    const summary = data.summary?.[mode] || {};
+    ["21", "63", "252"].forEach((horizon) => {
+      const row = summary[horizon];
+      if (!row) return;
+      rows.push(
+        el("tr", {}, [
+          el("td", {}, BUY_MODE_LABELS[mode]),
+          el("td", { class: "num" }, `${horizon}d`),
+          el("td", { class: `num ${row.mean_excess_spy >= 0 ? "good" : "bad"}` }, signedPct(row.mean_excess_spy)),
+          el("td", { class: `num ${row.mean_excess_ew >= 0 ? "good" : "bad"}` }, signedPct(row.mean_excess_ew)),
+          el("td", { class: "num" }, fmtPct(row.hit_spy)),
+          el("td", { class: "num" }, row.episode_t_spy == null ? "—" : fmtNum(row.episode_t_spy)),
+          el("td", { class: "num" }, fmtNum(row.avg_beta)),
+          el("td", { class: "num bad" }, fmtPct(row.worst_max_drawdown)),
+        ])
+      );
+    });
+  });
+  const recent = (data.records || [])
+    .filter((row) => row.mode === "barbell" && row.horizon === 21)
+    .sort((a, b) => (a.date < b.date ? 1 : -1))
+    .slice(0, 6);
+  const recentRows = recent.map((row) =>
+    el("tr", {}, [
+      el("td", {}, row.date),
+      el("td", { class: "num" }, signedPct(row.return)),
+      el("td", { class: "num" }, signedPct(row.spy_return)),
+      el("td", { class: `num ${row.excess_spy >= 0 ? "good" : "bad"}` }, signedPct(row.excess_spy)),
+      el("td", { class: "num" }, `${row.beta.toFixed(2)}`),
+    ])
+  );
+
+  validation.replaceChildren(
+    el("h3", {}, `Historical event study · GSB-2 signals since ${data.start}`),
+    el("div", { class: "table-scroll" }, [
+      el("table", {}, [
+        el("thead", {}, el("tr", {}, headers.map((header) => el("th", {}, header)))),
+        el("tbody", {}, rows),
+      ]),
+    ]),
+    el("h3", { style: "margin-top:14px" }, "Most recent signals · barbell, 21 sessions"),
+    el("div", { class: "table-scroll" }, [
+      el("table", {}, [
+        el(
+          "thead",
+          {},
+          el("tr", {}, ["Signal", "Barbell", "SPY", "Excess", "Beta"].map((header) => el("th", {}, header)))
+        ),
+        el("tbody", {}, recentRows),
+      ]),
+    ])
+  );
+
+  const check = data.verification;
+  const checkText = check
+    ? ` Retrospective checklist: rebound positive in ${check.rebound_positive_cells}/${check.rebound_total_cells} ` +
+      `splits; barbell positive in ${check.barbell_positive_cells}/${check.barbell_total_cells} ` +
+      `split×horizon cells; risk-on beta ${fmtNum(check.risk_on_beta)} (beta bet); ` +
+      `promotion: ${String(check.promotion).replaceAll("_", " ")}.`
+    : "";
+  note.textContent =
+    "Research screener, not a validated buy list. The timing rule is the validated leg; the baskets are " +
+    "candidate expressions. Excess is over SPY and the point-in-time equal-weight universe; costs are a " +
+    "20 bps round trip. The historical holdout has been inspected, so the append-only forward ledger is the " +
+    "clean test. See data/demo/buy_screener.md." + checkText;
 }
 
 function renderMovers() {
@@ -2322,6 +2808,466 @@ async function loadLeaderboard(minT, ticker = null) {
   }
 }
 
+
+/* ------------------------------------------------------------------ */
+/* Forward tracker + validation lab                                    */
+/* ------------------------------------------------------------------ */
+
+const MAGMA = {
+  red: "#f05245",
+  coral: "#f46468",
+  rose: "#ffb3b0",
+  muted: "#8b9bb0",
+  grid: "#243040",
+  text: "#e6edf3",
+  good: "#4ade80",
+  bad: "#f87171",
+};
+
+function lineChart(container, dates, seriesList, options = {}) {
+  const width = 760;
+  const height = options.height || 250;
+  const pad = { left: 58, right: 14, top: 14, bottom: 30 };
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+  const all = seriesList.flatMap((series) => series.values).filter((v) => Number.isFinite(v));
+  if (!all.length) {
+    container.replaceChildren(el("div", { class: "meta" }, "No series yet."));
+    return;
+  }
+  let min = Math.min(...all);
+  let max = Math.max(...all);
+  if (options.includeZero) { min = Math.min(min, 0); max = Math.max(max, 0); }
+  const span = max - min || 1;
+  const xAt = (i) => pad.left + (dates.length <= 1 ? plotW / 2 : (i / (dates.length - 1)) * plotW);
+  const yAt = (v) => pad.top + (1 - (v - min) / span) * plotH;
+  const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}`, class: "chart-svg", role: "img" });
+  for (let i = 0; i <= 3; i += 1) {
+    const y = pad.top + (plotH * i) / 3;
+    svg.append(svgEl("line", { x1: pad.left, y1: y, x2: width - pad.right, y2: y,
+      stroke: MAGMA.grid, "stroke-width": 1 }));
+    const value = max - (span * i) / 3;
+    const label = options.money ? `$${Math.round(value / 1000)}k` : `${value.toFixed(1)}%`;
+    const text = svgEl("text", { x: pad.left - 8, y: y + 4, fill: MAGMA.muted,
+      "font-size": 10, "text-anchor": "end" });
+    text.textContent = label;
+    svg.append(text);
+  }
+  const xLabels = [0, Math.floor((dates.length - 1) / 2), dates.length - 1];
+  xLabels.forEach((index) => {
+    if (index < 0 || !dates[index]) return;
+    const text = svgEl("text", { x: xAt(index), y: height - 8, fill: MAGMA.muted,
+      "font-size": 10, "text-anchor": index === 0 ? "start" : index === dates.length - 1 ? "end" : "middle" });
+    text.textContent = dates[index];
+    svg.append(text);
+  });
+  seriesList.forEach((series) => {
+    const path = series.values.map((value, index) => {
+      if (!Number.isFinite(value)) return null;
+      return `${index === 0 || !Number.isFinite(series.values[index - 1]) ? "M" : "L"}${xAt(index)},${yAt(value)}`;
+    }).filter(Boolean).join(" ");
+    if (path) {
+      svg.append(svgEl("path", { d: path, fill: "none", stroke: series.color,
+        "stroke-width": series.width || 2.4, "stroke-linejoin": "round",
+        "stroke-linecap": "round", "stroke-dasharray": series.dash || "none" }));
+    }
+    series.values.forEach((value, index) => {
+      if (!Number.isFinite(value)) return;
+      if (series.values.length > 20 && index % 6 !== 0 && index !== series.values.length - 1) return;
+      const dot = svgEl("circle", { cx: xAt(index), cy: yAt(value),
+        r: series.values.length <= 8 ? 4 : 2.2, fill: series.color, stroke: MAGMA.red, "stroke-width": 0 });
+      const title = svgEl("title");
+      title.textContent = `${dates[index]} · ${series.name} ${options.money ? `$${Math.round(value).toLocaleString()}` : `${value.toFixed(2)}%`}`;
+      dot.append(title);
+      svg.append(dot);
+    });
+  });
+  container.replaceChildren(svg);
+}
+
+function groupedBarChart(container, rows, keys, colors, options = {}) {
+  const width = 760;
+  const height = options.height || 250;
+  const pad = { left: 52, right: 12, top: 16, bottom: 34 };
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+  const values = rows.flatMap((row) => keys.map((key) => row[key])).filter((v) => Number.isFinite(v));
+  if (!values.length) { container.replaceChildren(el("div", { class: "meta" }, "No bars.")); return; }
+  const min = Math.min(0, ...values);
+  const max = Math.max(0, ...values);
+  const span = max - min || 1;
+  const groupW = plotW / rows.length;
+  const barW = Math.max(2, (groupW * 0.72) / keys.length);
+  const yAt = (v) => pad.top + (1 - (v - min) / span) * plotH;
+  const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}`, class: "chart-svg", role: "img" });
+  for (let i = 0; i <= 3; i += 1) {
+    const y = pad.top + (plotH * i) / 3;
+    svg.append(svgEl("line", { x1: pad.left, y1: y, x2: width - pad.right, y2: y,
+      stroke: MAGMA.grid, "stroke-width": 1 }));
+    const value = max - (span * i) / 3;
+    const text = svgEl("text", { x: pad.left - 8, y: y + 4, fill: MAGMA.muted,
+      "font-size": 10, "text-anchor": "end" });
+    text.textContent = `${value.toFixed(0)}%`;
+    svg.append(text);
+  }
+  const zeroY = yAt(0);
+  svg.append(svgEl("line", { x1: pad.left, y1: zeroY, x2: width - pad.right, y2: zeroY,
+    stroke: MAGMA.muted, "stroke-width": 1 }));
+  rows.forEach((row, rowIndex) => {
+    const x0 = pad.left + rowIndex * groupW + (groupW - barW * keys.length) / 2;
+    keys.forEach((key, keyIndex) => {
+      const value = row[key];
+      if (!Number.isFinite(value)) return;
+      const x = x0 + keyIndex * barW;
+      const top = Math.min(yAt(value), zeroY);
+      const h = Math.abs(yAt(value) - zeroY);
+      const rect = svgEl("rect", { x, y: top, width: Math.max(1, barW - 1), height: Math.max(1, h),
+        fill: colors[key], rx: 1 });
+      const title = svgEl("title");
+      title.textContent = `${row.end} · ${key} ${value.toFixed(1)}%`;
+      rect.append(title);
+      svg.append(rect);
+    });
+    if (rowIndex % 4 === 0 || rowIndex === rows.length - 1) {
+      const text = svgEl("text", { x: pad.left + rowIndex * groupW + groupW / 2,
+        y: height - 8, fill: MAGMA.muted, "font-size": 9, "text-anchor": "middle" });
+      text.textContent = row.end.slice(0, 7);
+      svg.append(text);
+    }
+  });
+  container.replaceChildren(svg);
+}
+
+function benchmarkBars(container, rows) {
+  const usable = rows.filter((row) => Number.isFinite(row.final));
+  if (!usable.length) { container.replaceChildren(el("div", { class: "meta" }, "No benchmarks.")); return; }
+  const max = Math.max(...usable.map((row) => row.final));
+  const wrap = el("div", {});
+  usable.forEach((row) => {
+    const pct = Math.max(2, (row.final / max) * 100);
+    const color = row.name === "Sleeve switch" ? MAGMA.red : MAGMA.muted;
+    const line = el("div", { style: "display:grid;grid-template-columns:130px 1fr 78px;gap:8px;align-items:center;margin:5px 0" }, [
+      el("span", { style: "font-size:10px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap" }, row.name),
+      el("div", { style: "background:#0f151d;border-radius:3px;height:10px;position:relative" }, [
+        el("div", { style: `width:${pct}%;height:100%;border-radius:3px;background:${color}` }),
+      ]),
+      el("span", { style: "font-size:10px;text-align:right;font-variant-numeric:tabular-nums" }, `$${Math.round(row.final).toLocaleString()}`),
+    ]);
+    wrap.append(line);
+  });
+  container.replaceChildren(wrap);
+}
+
+function factorTable(container, attribution) {
+  const terms = attribution?.terms || [];
+  if (!terms.length) { container.replaceChildren(el("div", { class: "meta" }, "No attribution.")); return; }
+  const table = el("table", { class: "factor-table" }, [
+    el("thead", {}, [el("tr", {}, [
+      el("th", {}, "Term"), el("th", {}, "Beta"), el("th", {}, "t"), el("th", {}, "strength"),
+    ])]),
+  ]);
+  const maxT = Math.max(...terms.map((term) => Math.abs(term.t)));
+  const body = el("tbody", {});
+  terms.forEach((term) => {
+    const width = Math.max(2, (Math.abs(term.t) / maxT) * 100);
+    body.append(el("tr", {}, [
+      el("td", {}, term.name),
+      el("td", {}, `${term.beta >= 0 ? "+" : ""}${term.beta.toFixed(3)}`),
+      el("td", {}, `${term.t >= 0 ? "+" : ""}${term.t.toFixed(2)}`),
+      el("td", {}, [el("span", { class: "factor-bar", style: `width:${width}%;opacity:${term.t >= 0 ? 1 : 0.35}` })]),
+    ]));
+  });
+  table.append(body);
+  container.replaceChildren(table);
+}
+
+function renderForwardTracker(payload) {
+  const meta = document.getElementById("tracker-meta");
+  const kpis = document.getElementById("tracker-kpis");
+  const holdings = document.getElementById("tracker-holdings");
+  const note = document.getElementById("tracker-note");
+  const tests = document.getElementById("tracker-tests");
+  if (payload.error) {
+    meta.textContent = "unavailable";
+    document.getElementById("tracker-chart").replaceChildren(el("div", { class: "error" }, payload.error));
+    return;
+  }
+  const forward = payload.forward || {};
+  const live = forward.live || {};
+  const ret = live.return;
+  const excess = live.excess;
+  meta.textContent = `${forward.status || "pending"} · as of ${live.as_of || "—"} · ${live.sessions ?? 0} sessions live`;
+  kpis.replaceChildren(
+    el("div", { class: "tracker-kpi" }, [el("div", { class: "k" }, "Start"), el("div", { class: "v" }, forward.start || "—")]),
+    el("div", { class: "tracker-kpi" }, [el("div", { class: "k" }, "Sessions live"), el("div", { class: "v" }, String(live.sessions ?? 0))]),
+    el("div", { class: "tracker-kpi" }, [el("div", { class: "k" }, "Basket"), el("div", { class: `v ${ret >= 0 ? "up" : "down"}` }, `${ret >= 0 ? "+" : ""}${fmtNum(ret, 2)}%`)]),
+    el("div", { class: "tracker-kpi" }, [el("div", { class: "k" }, "vs SPY"), el("div", { class: `v ${excess >= 0 ? "up" : "down"}` }, `${excess >= 0 ? "+" : ""}${fmtNum(excess, 2)}%`)]),
+  );
+  const picks = forward.picks || [];
+  holdings.replaceChildren(...(picks.length ? picks.map((ticker) => el("span", { class: "holding" }, ticker)) : [el("span", { class: "meta" }, "No holdings yet.")]));
+  note.textContent = forward.note || "";
+  tests.replaceChildren(...(payload.tests || []).map((test) => el("div", { class: "test-row" }, [
+    el("div", {}, [el("div", { class: "name" }, test.name), el("div", { class: "meta" }, test.detail || "")]),
+    el("div", { class: "status" }, `${test.status} · ${test.settled ?? 0} settled`),
+  ])));
+  if ((live.dates || []).length) {
+    lineChart(document.getElementById("tracker-chart"), live.dates, [
+      { name: "Basket", values: live.basket, color: MAGMA.red, width: 2.8 },
+      { name: "SPY", values: live.spy, color: MAGMA.muted, width: 2.0 },
+    ], { includeZero: true, height: 230 });
+  } else {
+    document.getElementById("tracker-chart").replaceChildren(el("div", { class: "meta" }, "Awaiting the next close."));
+  }
+}
+
+function renderValidationLab(payload) {
+  const meta = document.getElementById("validation-lab-meta");
+  if (payload.error) {
+    meta.textContent = "unavailable";
+    return;
+  }
+  const rows = payload.backward || [];
+  const summary = payload.backward_summary || {};
+  meta.textContent = `${summary.n || rows.length} quarterly windows · ${summary.beat_spy || 0} beat SPY · ${summary.beat_final || 0} beat final`;
+  document.getElementById("rolling-summary").textContent =
+    `${summary.positive || 0}/${summary.n || rows.length} positive · ` +
+    `${summary.beat_spy || 0}/${summary.n || rows.length} beat SPY · ` +
+    `${summary.beat_final || 0}/${summary.n || rows.length} beat final · ` +
+    `mean ${((summary.mean || 0) * 100).toFixed(1)}% · median ${((summary.median || 0) * 100).toFixed(1)}%`;
+  if (rows.length) {
+    const clean = rows.map((row) => ({ end: row.end, switch: row.switch * 100, final: row.final * 100, spy: row.spy * 100 }));
+    groupedBarChart(document.getElementById("rolling-chart"), clean, ["switch", "final", "spy"], {
+      switch: MAGMA.red, final: MAGMA.coral, spy: MAGMA.muted,
+    }, { height: 250 });
+  } else {
+    document.getElementById("rolling-chart").replaceChildren(el("div", { class: "meta" }, "No windows."));
+  }
+  const curve = payload.curve || {};
+  if ((curve.dates || []).length) {
+    lineChart(document.getElementById("curve-chart"), curve.dates, [
+      { name: "Risk-controlled switch", values: curve.v2 || curve.switch, color: MAGMA.red, width: 2.6 },
+      { name: "Method baseline", values: curve.final, color: MAGMA.coral, width: 2.0 },
+      { name: "SPY", values: curve.spy, color: MAGMA.muted, width: 1.6 },
+    ], { money: true, height: 260 });
+  }
+  benchmarkBars(document.getElementById("benchmark-chart"), payload.benchmarks || []);
+  factorTable(document.getElementById("factor-chart"), payload.attribution || {});
+  const cap = payload.capacity || {};
+  document.getElementById("capacity-kpis").replaceChildren(
+    el("div", { class: "capacity-kpi" }, [el("div", { class: "k" }, "10-name ADV"), el("div", { class: "v" }, fmtMoneyM(cap.total_adv_musd))]),
+    el("div", { class: "capacity-kpi" }, [el("div", { class: "k" }, "1% one-day"), el("div", { class: "v" }, fmtMoneyM(cap.capacity_1pct_musd))]),
+    el("div", { class: "capacity-kpi" }, [el("div", { class: "k" }, "5% one-day"), el("div", { class: "v" }, fmtMoneyM(cap.capacity_5pct_musd))]),
+    el("div", { class: "capacity-kpi" }, [el("div", { class: "k" }, "$50M trade"), el("div", { class: "v" }, `${fmtNum(cap.days_50m_at_10pct, 3)}d`)]),
+  );
+  document.getElementById("capacity-note").textContent =
+    `${payload.turnover?.switches ?? 0} sleeve switches over ${payload.turnover?.gap_dates ?? 0} gap dates · ` +
+    `${payload.turnover?.switches_per_year?.toFixed(1) ?? "—"}/year. Ample for a $10–100M book; ` +
+    "the 10-name concentration and weekly turnover bind at $500M+.";
+  const gallery = document.getElementById("figure-gallery");
+  gallery.replaceChildren(...(payload.figures || []).map((figure) => el("a", { href: figure.url, target: "_blank", rel: "noopener" }, [
+    el("img", { src: figure.url, alt: figure.title }),
+    el("span", {}, figure.title),
+  ])));
+}
+
+
+function simpleTable(container, headers, rows) {
+  const table = el("table", { class: "factor-table" }, [
+    el("thead", {}, [el("tr", {}, headers.map((head) => el("th", {}, head)))]),
+  ]);
+  const body = el("tbody", {});
+  rows.forEach((row) => body.append(el("tr", {}, row.map((cell) => el("td", {}, String(cell))))));
+  table.append(body);
+  container.replaceChildren(table);
+}
+
+function renderRobustnessLab(payload) {
+  const meta = document.getElementById("robustness-lab-meta");
+  if (payload.error) {
+    meta.textContent = "unavailable";
+    return;
+  }
+  const ff = payload.ff_attribution || {};
+  meta.textContent = `FF5+MOM alpha ${((ff.alpha_annual || 0) * 100).toFixed(1)}%/yr · ` +
+    `reality check p ${(payload.reality?.p ?? 0).toFixed(3)} · ` +
+    `ETF switch $${Math.round(payload.etf?.[0]?.final || 0).toLocaleString()}`;
+  simpleTable(document.getElementById("robust-etf"),
+    ["Independent implementation", "Final $10k", "Sharpe", "MaxDD"],
+    (payload.etf || []).map((row) => [row.name, `$${Math.round(row.final).toLocaleString()}`,
+      row.sharpe.toFixed(2), `${(row.maxdd * 100).toFixed(1)}%`]));
+  simpleTable(document.getElementById("robust-sector"),
+    ["Long-history sector proxy", "Final $10k", "Sharpe", "MaxDD"],
+    (payload.sector || []).map((row) => [row.name, `$${Math.round(row.final).toLocaleString()}`,
+      row.sharpe.toFixed(2), `${(row.maxdd * 100).toFixed(1)}%`]));
+  factorTable(document.getElementById("robust-ff"), ff);
+  const stats = [
+    ["Reality check p", (payload.reality?.p ?? 0).toFixed(3)],
+    ["Observed max", `${((payload.reality?.observed || 0) * 100).toFixed(2)}%`],
+    ["Bootstrap CI", `${((payload.bootstrap?.lo || 0) * 100).toFixed(2)}% to ${((payload.bootstrap?.hi || 0) * 100).toFixed(2)}%`],
+    ["Top-100 cohort", `$${Math.round(payload.cohort?.switch?.final || 0).toLocaleString()} vs $${Math.round(payload.cohort?.final?.final || 0).toLocaleString()} final`],
+  ];
+  document.getElementById("robust-stats").replaceChildren(...stats.map(([k, v]) =>
+    el("div", { class: "test-row" }, [el("span", { class: "name" }, k), el("span", { class: "status" }, v)])));
+  benchmarkBars(document.getElementById("robust-cost"),
+    Object.entries(payload.costs || {}).map(([name, row]) => ({ name: `${name} cost`, final: row.final })));
+  const improvements = (payload.improvements || []).slice(0, 7);
+  simpleTable(document.getElementById("robust-improvements"),
+    ["Candidate", "Final $10k", "Sharpe", "MaxDD", "Status"],
+    improvements.map((row) => [row.name, `$${Math.round(row.final).toLocaleString()}`,
+      row.sharpe.toFixed(2), `${(row.maxdd * 100).toFixed(1)}%`,
+      row.name === "production switch" ? "production" : "test only"]));
+}
+
+
+const METHOD_COLORS = {
+  final: "#a8a29e",
+  v2: "#c53030",
+  full: "#f05245",
+  spy_grid: "#64748b",
+};
+
+const METHOD_SHORT = {
+  final: "Baseline",
+  v2: "Risk-controlled",
+  full: "Return-max",
+  spy_grid: "SPY same-grid",
+  spy_daily: "SPY daily",
+};
+
+function scatterChart(container, rows) {
+  const width = 760;
+  const height = 290;
+  const pad = { left: 52, right: 18, top: 18, bottom: 38 };
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+  const xs = rows.map((row) => row.maxdd * 100);
+  const ys = rows.map((row) => row.cagr * 100);
+  const xMin = Math.min(...xs) - 1.2;
+  const xMax = Math.max(...xs) + 1.2;
+  const yMin = Math.min(...ys) - 1.2;
+  const yMax = Math.max(...ys) + 1.2;
+  const xAt = (v) => pad.left + ((v - xMin) / (xMax - xMin)) * plotW;
+  const yAt = (v) => pad.top + (1 - (v - yMin) / (yMax - yMin)) * plotH;
+  const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}`, class: "chart-svg", role: "img" });
+  for (let i = 0; i <= 3; i += 1) {
+    const y = pad.top + (plotH * i) / 3;
+    svg.append(svgEl("line", { x1: pad.left, y1: y, x2: width - pad.right, y2: y,
+      stroke: MAGMA.grid, "stroke-width": 1 }));
+    const value = yMax - ((yMax - yMin) * i) / 3;
+    const text = svgEl("text", { x: pad.left - 8, y: y + 4, fill: MAGMA.muted,
+      "font-size": 10, "text-anchor": "end" });
+    text.textContent = `${value.toFixed(0)}%`;
+    svg.append(text);
+  }
+  [xMin, (xMin + xMax) / 2, xMax].forEach((value, index) => {
+    const x = xAt(value);
+    const text = svgEl("text", { x, y: height - 12, fill: MAGMA.muted,
+      "font-size": 10, "text-anchor": index === 0 ? "start" : index === 2 ? "end" : "middle" });
+    text.textContent = `${value.toFixed(0)}%`;
+    svg.append(text);
+  });
+  rows.forEach((row) => {
+    const x = xAt(row.maxdd * 100);
+    const y = yAt(row.cagr * 100);
+    const color = METHOD_COLORS[row.key] || MAGMA.coral;
+    const radius = 8 + Math.min(5, row.sharpe * 2);
+    if (row.key === "v2") {
+      svg.append(svgEl("circle", { cx: x, cy: y, r: radius + 5, fill: "none",
+        stroke: color, "stroke-width": 2, "stroke-dasharray": "3 3" }));
+    }
+    const dot = svgEl("circle", { cx: x, cy: y, r: radius, fill: color,
+      stroke: MAGMA.text, "stroke-width": 1 });
+    const title = svgEl("title");
+    title.textContent = `${row.name}: CAGR ${(row.cagr * 100).toFixed(1)}% · avg maxDD ${(row.maxdd * 100).toFixed(1)}% · worst DD ${((row.worst_maxdd ?? row.maxdd) * 100).toFixed(1)}% · Sharpe ${row.sharpe.toFixed(2)}`;
+    dot.append(title);
+    svg.append(dot);
+    const placeLeft = x > pad.left + plotW * 0.68;
+    const label = svgEl("text", {
+      x: placeLeft ? x - radius - 5 : x + radius + 5,
+      y: y + 3, fill: color, "font-size": 9.5,
+      "text-anchor": placeLeft ? "end" : "start",
+      "font-weight": row.key === "v2" ? "700" : "500",
+    });
+    label.textContent = METHOD_SHORT[row.key] || row.name;
+    svg.append(label);
+  });
+  const xLabel = svgEl("text", { x: pad.left + plotW / 2, y: height - 1, fill: MAGMA.muted,
+    "font-size": 10, "text-anchor": "middle" });
+  xLabel.textContent = "average max drawdown (%) → less negative is better";
+  svg.append(xLabel);
+  const yLabel = svgEl("text", { x: 10, y: pad.top + plotH / 2, fill: MAGMA.muted,
+    "font-size": 10, "text-anchor": "middle", transform: `rotate(-90 10 ${pad.top + plotH / 2})` });
+  yLabel.textContent = "CAGR";
+  svg.append(yLabel);
+  container.replaceChildren(svg);
+}
+
+function renderMethodMenu(payload) {
+  const meta = document.getElementById("method-menu-meta");
+  if (payload.error) {
+    meta.textContent = "unavailable";
+    return;
+  }
+  const methods = payload.methods || [];
+  const benchmarks = payload.benchmarks || [];
+  const spy = benchmarks.find((row) => row.key === "spy_grid");
+  const plotted = methods.filter((row) => row.key !== "final");
+  meta.textContent = `${plotted.length} switch methods · baseline in table · default: risk-controlled switch · no leverage`;
+  document.getElementById("method-note").textContent = payload.read || "";
+  const series = plotted.map((row) => ({
+    name: METHOD_SHORT[row.key] || row.name,
+    values: row.curve,
+    color: METHOD_COLORS[row.key],
+    width: row.key === "v2" ? 2.8 : row.key === "full" ? 2.2 : 1.8,
+  }));
+  if (spy) {
+    series.push({ name: "SPY same-grid", values: spy.curve, color: METHOD_COLORS.spy_grid,
+      width: 1.5, dash: "4 3" });
+  }
+  lineChart(document.getElementById("method-curves"), payload.dates || [], series, { money: true, height: 270 });
+  const legend = document.getElementById("method-legend");
+  legend.replaceChildren(...series.map((row) => el("span", {}, [
+    el("i", { style: `background:${row.color}` }), row.name,
+  ])));
+  scatterChart(document.getElementById("method-scatter"), plotted);
+  const head = ["Method", "Role", "Final $10k", "Total", "CAGR", "Sharpe", "Avg maxDD", "Worst DD", "Holdout", "50 bps"];
+  const table = el("table", { class: "method-table" }, [
+    el("thead", {}, [el("tr", {}, head.map((h) => el("th", {}, h)))]),
+  ]);
+  const body = el("tbody", {});
+  methods.forEach((row) => {
+    const isDefault = row.key === payload.default;
+    body.append(el("tr", { class: isDefault ? "method-default-row" : "" }, [
+      el("td", {}, [row.name, isDefault ? el("span", {}, " ") : "", isDefault ? el("span", { class: "method-badge" }, "default") : ""]),
+      el("td", { class: "role" }, row.role),
+      el("td", {}, `$${Math.round(row.final).toLocaleString()}`),
+      el("td", {}, `${(row.total * 100).toFixed(1)}%`),
+      el("td", {}, `${(row.cagr * 100).toFixed(1)}%`),
+      el("td", {}, row.sharpe.toFixed(2)),
+      el("td", {}, `${(row.maxdd * 100).toFixed(1)}%`),
+      el("td", {}, `${((row.worst_maxdd ?? row.maxdd) * 100).toFixed(1)}%`),
+      el("td", {}, `$${Math.round(row.holdout).toLocaleString()}`),
+      el("td", {}, `$${Math.round(row.cost50).toLocaleString()}`),
+    ]));
+  });
+  benchmarks.forEach((row) => {
+    body.append(el("tr", {}, [
+      el("td", {}, row.name),
+      el("td", { class: "role" }, "Benchmark"),
+      el("td", {}, `$${Math.round(row.final).toLocaleString()}`),
+      el("td", {}, `${(row.total * 100).toFixed(1)}%`),
+      el("td", {}, `${(row.cagr * 100).toFixed(1)}%`),
+      el("td", {}, "—"),
+      el("td", {}, row.maxdd != null ? `${(row.maxdd * 100).toFixed(1)}%` : "—"),
+      el("td", {}, row.worst_maxdd != null && row.dd_basis !== "daily" ? `${(row.worst_maxdd * 100).toFixed(1)}%` : "—"),
+      el("td", {}, "—"),
+      el("td", {}, "—"),
+    ]));
+  });
+  table.append(body);
+  document.getElementById("method-table").replaceChildren(table);
+}
+
 async function main() {
   const params = new URLSearchParams(location.search);
   const minT = Number(params.get("min_t")) === 2.5 ? 2.5 : 1.5;
@@ -2337,6 +3283,10 @@ async function main() {
     resilience,
     futureLink,
     diffusion,
+    buyScreener,
+    forwardTracker,
+    robustnessLab,
+    methodMenu,
   ] = await Promise.all([
     getJSON("/api/backtest").catch((error) => ({ error: error.message })),
     getJSON("/api/architecture").catch((error) => ({ error: error.message })),
@@ -2346,12 +3296,20 @@ async function main() {
     getJSON("/api/resilience").catch((error) => ({ error: error.message })),
     getJSON("/api/future-link").catch((error) => ({ error: error.message })),
     getJSON("/api/diffusion").catch((error) => ({ error: error.message })),
+    getJSON("/api/buy-screener").catch((error) => ({ error: error.message })),
+    getJSON("/api/forward-tracker").catch((error) => ({ error: error.message })),
+    getJSON("/api/robustness-lab").catch((error) => ({ error: error.message })),
+    getJSON("/api/method-menu").catch((error) => ({ error: error.message })),
   ]);
   state.ablation = ablation.error ? null : ablation;
   state.recommendations = recommendations.error ? null : recommendations;
   state.resilience = resilience.error ? null : resilience;
   state.futureLink = futureLink.error ? null : futureLink;
   state.diffusion = diffusion.error ? null : diffusion;
+  state.buyScreener = buyScreener.error ? null : buyScreener;
+  state.forwardTracker = forwardTracker.error ? { error: forwardTracker.error } : forwardTracker;
+  state.robustnessLab = robustnessLab.error ? { error: robustnessLab.error } : robustnessLab;
+  state.methodMenu = methodMenu.error ? { error: methodMenu.error } : methodMenu;
   state.backtest = backtest.error ? null : backtest;
   state.sectors = sectors.error ? {} : sectors;
   buildModelMaps();
@@ -2361,6 +3319,11 @@ async function main() {
   renderResilience();
   renderFutureLink();
   renderDiffusion();
+  renderBuyScreener();
+  renderForwardTracker(state.forwardTracker || { error: "tracker unavailable" });
+  renderValidationLab(state.forwardTracker || { error: "tracker unavailable" });
+  renderRobustnessLab(state.robustnessLab || { error: "robustness lab unavailable" });
+  renderMethodMenu(state.methodMenu || { error: "method menu unavailable" });
   if (architecture.error) {
     document.getElementById("pipeline").replaceChildren(
       el("div", { class: "error" }, `Architecture unavailable: ${architecture.error}`)

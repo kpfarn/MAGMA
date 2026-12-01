@@ -1,0 +1,63 @@
+{
+  "n_events": 35,
+  "n_episodes": 6,
+  "episode_means": [
+    0.022138631568098355,
+    -0.002559583563312408,
+    0.0006529897608619547,
+    0.02891162849937354,
+    0.022880659468339302,
+    0.011902784621903306
+  ],
+  "mean_episode_spread": 0.01398785172587734,
+  "episode_t": 2.6686404734479074,
+  "episode_p_one_sided": 0.022210442113094735,
+  "bootstrap_ci95": [
+    0.0045026092101543985,
+    0.02293766535423789
+  ],
+  "bootstrap_p_one_sided": 0.001799910004499775,
+  "sign_test_positive": 5,
+  "sign_test_p_one_sided": 0.109375,
+  "placebo_p_one_sided": 0.08518296340731854,
+  "rank_ic_mean": 0.03672349759199312,
+  "rank_ic_t": 2.9706822788019913,
+  "rank_ic_p_one_sided": 0.015566288342006478,
+  "rank_ic_placebo_p_one_sided": 0.008798240351929614,
+  "rank_slope_per_10pct": 0.0024352718106288185,
+  "rank_slope_event_t": 3.469582899578432,
+  "rank_slope_episode_t": 3.462099098103769,
+  "rank_slope_event_p_one_sided": 0.0002606335876839133,
+  "rank_slope_episode_p_one_sided": 0.0002679898826931151,
+  "pr_joint_per_10pct": 0.002261555921272959,
+  "pr_joint_event_t": 3.346148026146806,
+  "pr_joint_episode_t": 4.421400833857758,
+  "pr_joint_event_p_one_sided": 0.0004097131912564498,
+  "pr_joint_episode_p_one_sided": 4.90315338368038e-06,
+  "momentum_joint_per_10pct": -0.002591743821039761,
+  "momentum_joint_event_t": -0.8826037515818677,
+  "momentum_joint_episode_t": -0.7644209639602864,
+  "momentum_joint_event_p_one_sided": 0.8112747995550975,
+  "momentum_joint_episode_p_one_sided": 0.7776917901413277,
+  "bonferroni_8_long_short_cells": 0.0143992800359982,
+  "leave_one_episode_out_min": 0.011003096371178103,
+  "leave_one_episode_out_max": 0.017297338783715293,
+  "development": {
+    "events": 23,
+    "episodes": 4,
+    "event_mean": 0.020861900299182955,
+    "episode_mean": 0.01228591656625536
+  },
+  "validation": {
+    "events": 7,
+    "episodes": 1,
+    "event_mean": 0.022880659468339306,
+    "episode_mean": 0.022880659468339302
+  },
+  "holdout": {
+    "events": 5,
+    "episodes": 1,
+    "event_mean": 0.011902784621903306,
+    "episode_mean": 0.011902784621903306
+  }
+}

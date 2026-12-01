@@ -1,0 +1,181 @@
+{
+  "protocol": "siamese-pairwise-ranker-seed-robustness-v1",
+  "generated_at": "2026-11-11T01:24:49+00:00",
+  "source_protocol": "siamese-pairwise-ranker-v1",
+  "split": "validation",
+  "validation_dates": "2022-01-01 through 2023-12-31",
+  "cost_bps": 10,
+  "seeds": [
+    20261110,
+    20261111,
+    20261112,
+    20261113,
+    20261114,
+    20261115,
+    20261116,
+    20261117,
+    20261118,
+    20261119
+  ],
+  "rows": [
+    {
+      "seed": 20261110,
+      "folds": 24,
+      "mean_rank_ic": -0.03720572057205721,
+      "mean_pairwise_accuracy": 0.48615319865319867,
+      "siamese_cagr": -0.15848755813221826,
+      "delta_vs_momentum": -0.01921301346980228,
+      "delta_ci95": [
+        -0.02842275477915742,
+        -0.012005063554332283
+      ],
+      "p_one_sided": 0.9912749478787711
+    },
+    {
+      "seed": 20261111,
+      "folds": 24,
+      "mean_rank_ic": -0.01239073907390739,
+      "mean_pairwise_accuracy": 0.49446969696969695,
+      "siamese_cagr": -0.03344030400586051,
+      "delta_vs_momentum": -0.007376549595966887,
+      "delta_ci95": [
+        -0.020340544962928787,
+        0.004524467034068312
+      ],
+      "p_one_sided": 0.7797478588393566
+    },
+    {
+      "seed": 20261112,
+      "folds": 24,
+      "mean_rank_ic": -0.012892789278927896,
+      "mean_pairwise_accuracy": 0.4948400673400673,
+      "siamese_cagr": -0.07152430049331215,
+      "delta_vs_momentum": -0.011062880605287963,
+      "delta_ci95": [
+        -0.025309550924579764,
+        0.0019144095872576238
+      ],
+      "p_one_sided": 0.8734879587751718
+    },
+    {
+      "seed": 20261113,
+      "folds": 24,
+      "mean_rank_ic": -0.02572157215721572,
+      "mean_pairwise_accuracy": 0.4906144781144781,
+      "siamese_cagr": -0.055399328350394406,
+      "delta_vs_momentum": -0.009702646552623163,
+      "delta_ci95": [
+        -0.022757575753192046,
+        0.001670196351147933
+      ],
+      "p_one_sided": 0.8677989113825849
+    },
+    {
+      "seed": 20261114,
+      "folds": 24,
+      "mean_rank_ic": -0.02807580758075808,
+      "mean_pairwise_accuracy": 0.48941077441077435,
+      "siamese_cagr": -0.0472905090322584,
+      "delta_vs_momentum": -0.009050890742462332,
+      "delta_ci95": [
+        -0.024526428622360538,
+        0.004527830841156654
+      ],
+      "p_one_sided": 0.8435603995748517
+    },
+    {
+      "seed": 20261115,
+      "folds": 24,
+      "mean_rank_ic": -0.02377887788778878,
+      "mean_pairwise_accuracy": 0.49060606060606055,
+      "siamese_cagr": -0.06705801622906049,
+      "delta_vs_momentum": -0.010243652286710387,
+      "delta_ci95": [
+        -0.027269445411477744,
+        0.0035046579058589994
+      ],
+      "p_one_sided": 0.8298240109625337
+    },
+    {
+      "seed": 20261116,
+      "folds": 24,
+      "mean_rank_ic": -0.006752675267526744,
+      "mean_pairwise_accuracy": 0.49657407407407406,
+      "siamese_cagr": -0.07747913854080002,
+      "delta_vs_momentum": -0.011700202144799957,
+      "delta_ci95": [
+        -0.02574835901621828,
+        -0.0008476670103024343
+      ],
+      "p_one_sided": 0.9072003210350451
+    },
+    {
+      "seed": 20261117,
+      "folds": 24,
+      "mean_rank_ic": -0.023253325332533253,
+      "mean_pairwise_accuracy": 0.49139730639730644,
+      "siamese_cagr": -0.10964193915473186,
+      "delta_vs_momentum": -0.014296703272904061,
+      "delta_ci95": [
+        -0.02505609853446511,
+        -0.0037339595516014345
+      ],
+      "p_one_sided": 0.9473014207558648
+    },
+    {
+      "seed": 20261118,
+      "folds": 24,
+      "mean_rank_ic": -0.003929392939293931,
+      "mean_pairwise_accuracy": 0.49698653198653203,
+      "siamese_cagr": -0.0806431692823707,
+      "delta_vs_momentum": -0.011993379538626217,
+      "delta_ci95": [
+        -0.021022628658039555,
+        -0.004712392870359219
+      ],
+      "p_one_sided": 0.9303083174653104
+    },
+    {
+      "seed": 20261119,
+      "folds": 24,
+      "mean_rank_ic": -0.0458050805080508,
+      "mean_pairwise_accuracy": 0.48394781144781146,
+      "siamese_cagr": -0.15682382838284614,
+      "delta_vs_momentum": -0.01908621857378442,
+      "delta_ci95": [
+        -0.0332695667099856,
+        -0.006790019405194401
+      ],
+      "p_one_sided": 0.9842065383557814
+    }
+  ],
+  "summary": {
+    "mean_rank_ic": {
+      "mean": -0.021980598059805977,
+      "median": -0.023516101610161017,
+      "min": -0.0458050805080508,
+      "max": -0.003929392939293931
+    },
+    "mean_pairwise_accuracy": {
+      "mean": 0.4915000000000001,
+      "median": 0.4910058922558923,
+      "min": 0.48394781144781146,
+      "max": 0.49698653198653203
+    },
+    "siamese_cagr": {
+      "mean": -0.0857788091603853,
+      "median": -0.07450171951705609,
+      "min": -0.15848755813221826,
+      "max": -0.03344030400586051
+    },
+    "delta_vs_momentum": {
+      "mean": -0.012372613678296767,
+      "median": -0.01138154137504396,
+      "min": -0.01921301346980228,
+      "max": -0.007376549595966887
+    },
+    "seeds_beating_momentum": 0,
+    "seeds_with_positive_pairwise_edge": 0
+  },
+  "interpretation": "The tested configuration did not validate: all stochastic seeds trailed the momentum comparator and none achieved above-chance pairwise accuracy. This rejects the current configuration for this task, not the general Siamese architecture class."
+}

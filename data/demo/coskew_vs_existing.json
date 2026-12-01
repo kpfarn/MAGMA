@@ -1,0 +1,367 @@
+{
+  "protocol": "coskew-vs-existing-v1",
+  "generated_at": "2026-11-25T16:44:34.676356+00:00",
+  "data_end": "2026-10-02",
+  "rules": {
+    "step_sessions": 5,
+    "horizon_sessions": 21,
+    "round_trip_cost": 0.002,
+    "selection_window": [
+      "2014-08-01",
+      "2023-12-31"
+    ],
+    "holdout_window": [
+      "2024-01-01",
+      "2026-12-31"
+    ]
+  },
+  "series": {
+    "existing_gsb_hold": {
+      "excess": {
+        "grid_dates": 613,
+        "coverage": 0.157,
+        "mean_excess_pct": 0.145,
+        "t_nonoverlap": 0.69,
+        "hit_rate_active": 0.615,
+        "splits": {
+          "development": {
+            "mean_excess_pct": 0.083,
+            "coverage": 0.174
+          },
+          "validation": {
+            "mean_excess_pct": 0.452,
+            "coverage": 0.19
+          },
+          "holdout": {
+            "mean_excess_pct": 0.094,
+            "coverage": 0.086
+          }
+        }
+      },
+      "absolute": {
+        "annual_return_pct": 3.31,
+        "annual_vol_pct": 12.64,
+        "sharpe": 0.36,
+        "max_drawdown_pct": -25.77,
+        "worst_drawdown_pct": -60.81,
+        "hit_rate": 0.697,
+        "period_return_pct": 56.0
+      }
+    },
+    "existing_gsb_raw": {
+      "excess": {
+        "grid_dates": 613,
+        "coverage": 0.119,
+        "mean_excess_pct": 0.127,
+        "t_nonoverlap": 0.74,
+        "hit_rate_active": 0.589,
+        "splits": {
+          "development": {
+            "mean_excess_pct": 0.156,
+            "coverage": 0.107
+          },
+          "validation": {
+            "mean_excess_pct": 0.15,
+            "coverage": 0.11
+          },
+          "holdout": {
+            "mean_excess_pct": 0.034,
+            "coverage": 0.158
+          }
+        }
+      },
+      "absolute": {
+        "annual_return_pct": 3.58,
+        "annual_vol_pct": 9.28,
+        "sharpe": 0.4,
+        "max_drawdown_pct": -11.88,
+        "worst_drawdown_pct": -16.82,
+        "hit_rate": 0.64,
+        "period_return_pct": 56.47
+      }
+    },
+    "always_rebound": {
+      "excess": {
+        "grid_dates": 613,
+        "coverage": 0.998,
+        "mean_excess_pct": -0.434,
+        "t_nonoverlap": -1.01,
+        "hit_rate_active": 0.459,
+        "splits": {
+          "development": {
+            "mean_excess_pct": -0.325,
+            "coverage": 0.997
+          },
+          "validation": {
+            "mean_excess_pct": 0.136,
+            "coverage": 1.0
+          },
+          "holdout": {
+            "mean_excess_pct": -1.14,
+            "coverage": 1.0
+          }
+        }
+      },
+      "absolute": {
+        "annual_return_pct": 4.81,
+        "annual_vol_pct": 22.93,
+        "sharpe": 0.34,
+        "max_drawdown_pct": -35.37,
+        "worst_drawdown_pct": -59.8,
+        "hit_rate": 0.547,
+        "period_return_pct": 101.16
+      }
+    },
+    "coskew_only": {
+      "excess": {
+        "grid_dates": 613,
+        "coverage": 1.0,
+        "mean_excess_pct": 0.005,
+        "t_nonoverlap": 0.02,
+        "hit_rate_active": 0.519,
+        "splits": {
+          "development": {
+            "mean_excess_pct": 0.254,
+            "coverage": 1.0
+          },
+          "validation": {
+            "mean_excess_pct": -0.841,
+            "coverage": 1.0
+          },
+          "holdout": {
+            "mean_excess_pct": -0.056,
+            "coverage": 1.0
+          }
+        }
+      },
+      "absolute": {
+        "annual_return_pct": 10.57,
+        "annual_vol_pct": 18.72,
+        "sharpe": 0.65,
+        "max_drawdown_pct": -31.31,
+        "worst_drawdown_pct": -38.47,
+        "hit_rate": 0.625,
+        "period_return_pct": 248.93
+      }
+    },
+    "coskew_at_gsb_hold": {
+      "excess": {
+        "grid_dates": 613,
+        "coverage": 0.157,
+        "mean_excess_pct": -0.184,
+        "t_nonoverlap": -1.39,
+        "hit_rate_active": 0.385,
+        "splits": {
+          "development": {
+            "mean_excess_pct": -0.099,
+            "coverage": 0.174
+          },
+          "validation": {
+            "mean_excess_pct": -0.471,
+            "coverage": 0.19
+          },
+          "holdout": {
+            "mean_excess_pct": -0.206,
+            "coverage": 0.086
+          }
+        }
+      },
+      "absolute": {
+        "annual_return_pct": 0.21,
+        "annual_vol_pct": 10.6,
+        "sharpe": 0.12,
+        "max_drawdown_pct": -29.81,
+        "worst_drawdown_pct": -39.91,
+        "hit_rate": 0.648,
+        "period_return_pct": 4.75
+      }
+    },
+    "coskew_gap_hold": {
+      "excess": {
+        "grid_dates": 613,
+        "coverage": 1.0,
+        "mean_excess_pct": 0.335,
+        "t_nonoverlap": 0.94,
+        "hit_rate_active": 0.555,
+        "splits": {
+          "development": {
+            "mean_excess_pct": 0.436,
+            "coverage": 1.0
+          },
+          "validation": {
+            "mean_excess_pct": 0.082,
+            "coverage": 1.0
+          },
+          "holdout": {
+            "mean_excess_pct": 0.244,
+            "coverage": 1.0
+          }
+        }
+      },
+      "absolute": {
+        "annual_return_pct": 14.02,
+        "annual_vol_pct": 19.89,
+        "sharpe": 0.78,
+        "max_drawdown_pct": -28.73,
+        "worst_drawdown_pct": -54.25,
+        "hit_rate": 0.633,
+        "period_return_pct": 448.75
+      }
+    },
+    "coskew_gap_raw": {
+      "excess": {
+        "grid_dates": 613,
+        "coverage": 1.0,
+        "mean_excess_pct": 0.204,
+        "t_nonoverlap": 0.6,
+        "hit_rate_active": 0.546,
+        "splits": {
+          "development": {
+            "mean_excess_pct": 0.361,
+            "coverage": 1.0
+          },
+          "validation": {
+            "mean_excess_pct": -0.635,
+            "coverage": 1.0
+          },
+          "holdout": {
+            "mean_excess_pct": 0.386,
+            "coverage": 1.0
+          }
+        }
+      },
+      "absolute": {
+        "annual_return_pct": 12.55,
+        "annual_vol_pct": 19.87,
+        "sharpe": 0.71,
+        "max_drawdown_pct": -31.31,
+        "worst_drawdown_pct": -38.47,
+        "hit_rate": 0.631,
+        "period_return_pct": 328.62
+      }
+    },
+    "random_gap_hold": {
+      "excess": {
+        "grid_dates": 613,
+        "coverage": 1.0,
+        "mean_excess_pct": -0.017,
+        "t_nonoverlap": -0.02,
+        "hit_rate_active": 0.509,
+        "splits": {
+          "development": {
+            "mean_excess_pct": -0.103,
+            "coverage": 1.0
+          },
+          "validation": {
+            "mean_excess_pct": 0.228,
+            "coverage": 1.0
+          },
+          "holdout": {
+            "mean_excess_pct": 0.037,
+            "coverage": 1.0
+          }
+        }
+      },
+      "absolute": {
+        "annual_return_pct": 10.36,
+        "annual_vol_pct": 18.4,
+        "sharpe": 0.66,
+        "max_drawdown_pct": -30.74,
+        "worst_drawdown_pct": -63.41,
+        "hit_rate": 0.6,
+        "period_return_pct": 256.82
+      }
+    },
+    "ew_gap_hold": {
+      "excess": {
+        "grid_dates": 613,
+        "coverage": 1.0,
+        "mean_excess_pct": -0.023,
+        "t_nonoverlap": -0.14,
+        "hit_rate_active": 0.096,
+        "splits": {
+          "development": {
+            "mean_excess_pct": -0.083,
+            "coverage": 1.0
+          },
+          "validation": {
+            "mean_excess_pct": 0.29,
+            "coverage": 1.0
+          },
+          "holdout": {
+            "mean_excess_pct": -0.089,
+            "coverage": 1.0
+          }
+        }
+      },
+      "absolute": {
+        "annual_return_pct": 10.44,
+        "annual_vol_pct": 17.49,
+        "sharpe": 0.68,
+        "max_drawdown_pct": -26.54,
+        "worst_drawdown_pct": -55.07,
+        "hit_rate": 0.63,
+        "period_return_pct": 248.91
+      }
+    }
+  },
+  "paired": {
+    "coskew_gap_hold \u2212 existing_gsb_hold": {
+      "n": 613,
+      "mean_pct": 0.189,
+      "ci95_pct": [
+        -0.232,
+        0.552
+      ]
+    },
+    "coskew_gap_hold \u2212 existing_gsb_raw": {
+      "n": 613,
+      "mean_pct": 0.207,
+      "ci95_pct": [
+        -0.234,
+        0.58
+      ]
+    },
+    "coskew_gap_hold \u2212 always_rebound": {
+      "n": 613,
+      "mean_pct": 0.769,
+      "ci95_pct": [
+        0.07,
+        1.367
+      ]
+    },
+    "coskew_only \u2212 existing_gsb_hold": {
+      "n": 613,
+      "mean_pct": -0.14,
+      "ci95_pct": [
+        -0.673,
+        0.316
+      ]
+    },
+    "coskew_at_gsb_hold \u2212 existing_gsb_hold": {
+      "n": 613,
+      "mean_pct": -0.33,
+      "ci95_pct": [
+        -0.617,
+        -0.064
+      ]
+    },
+    "coskew_gap_hold \u2212 random_gap_hold": {
+      "n": 613,
+      "mean_pct": 0.352,
+      "ci95_pct": [
+        -0.13,
+        0.794
+      ]
+    },
+    "coskew_gap_hold \u2212 ew_gap_hold": {
+      "n": 613,
+      "mean_pct": 0.358,
+      "ci95_pct": [
+        -0.063,
+        0.721
+      ]
+    }
+  },
+  "read": "The existing GSB-hold rebound method earns **0.14%/mo** net excess over equal-weight (t 0.69). Replacing its cash sleeve with low-coskew raises the mean to **0.34%/mo** (t 0.94), a paired difference of **0.19%** (95% CI -0.23 to 0.55). The improvement is not statistically distinguishable at 95%. Coskew is also worse than rebound when used *at* the GSB events (`coskew_at_gsb_hold` minus existing = -0.33%). So coskew is a candidate gap-filler only, not an event-selector replacement."
+}

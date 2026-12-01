@@ -1,0 +1,36 @@
+{
+  "source": "Yahoo Finance via yfinance",
+  "downloaded_at": "2026-11-10T18:43:20+00:00",
+  "price_field": "Close with auto_adjust=True",
+  "requested_start": "2013-01-02",
+  "requested_end_exclusive": "2026-11-07",
+  "last_observation": "2026-11-06",
+  "tickers": [
+    "SPY",
+    "XLB",
+    "XLC",
+    "XLE",
+    "XLF",
+    "XLI",
+    "XLK",
+    "XLP",
+    "XLRE",
+    "XLU",
+    "XLV",
+    "XLY"
+  ],
+  "missing_observations_by_ticker": {
+    "SPY": 0,
+    "XLB": 0,
+    "XLC": 1375,
+    "XLE": 0,
+    "XLF": 0,
+    "XLI": 0,
+    "XLK": 0,
+    "XLP": 0,
+    "XLRE": 697,
+    "XLU": 0,
+    "XLV": 0,
+    "XLY": 0
+  }
+}

@@ -19,6 +19,7 @@
       // Next.js/React lint rules do not apply to it.
       "!backend/dashboard.html",
       "!backend/portfolio.html",
+      "!backend/lead_lag.html",
       "!components/ai-elements",
       "!components/elements",
       "!components/ui",

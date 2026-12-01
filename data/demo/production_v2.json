@@ -1,0 +1,282 @@
+{
+  "protocol": "production-v2",
+  "generated_at": "2026-11-29T23:15:28+00:00",
+  "data_end": "2026-10-02",
+  "rows": [
+    {
+      "name": "Method baseline",
+      "final": 71155.84826794192,
+      "total": 6.115584826794192,
+      "cagr": 0.17497054361535191,
+      "sharpe": 0.8650334942135867,
+      "maxdd": -0.2945168841849254,
+      "worst_maxdd": -0.5385889967997104,
+      "holdout": 19538.653413664088,
+      "cost50": 49475.4315570368
+    },
+    {
+      "name": "Return-max switch",
+      "final": 106475.17409348833,
+      "total": 9.647517409348833,
+      "cagr": 0.2145349113151811,
+      "sharpe": 1.060403346049785,
+      "maxdd": -0.2633748762780357,
+      "worst_maxdd": -0.5385889967997104,
+      "holdout": 20451.888095316222,
+      "cost50": 74118.44336503919
+    },
+    {
+      "name": "Risk-controlled switch (no leverage)",
+      "final": 78973.38460002406,
+      "total": 6.897338460002406,
+      "cagr": 0.18507782466791922,
+      "sharpe": 1.1597740152699312,
+      "maxdd": -0.2097712771220302,
+      "worst_maxdd": -0.26495182314416343,
+      "holdout": 19322.548183830255,
+      "cost50": 54957.76673090855
+    }
+  ],
+  "cut_2026": {
+    "final": 78636.37010168121,
+    "total": 6.863637010168121,
+    "cagr": 0.1846614491610259,
+    "sharpe": 1.1399688198771631,
+    "maxdd": -0.2097712771220302,
+    "worst_maxdd": -0.26495182314416343
+  },
+  "cut_2025_26": {
+    "final": 78010.62554219541,
+    "total": 6.801062554219541,
+    "cagr": 0.18388399017600277,
+    "sharpe": 1.1372881415628129,
+    "maxdd": -0.2097712771220302,
+    "worst_maxdd": -0.26495182314416343
+  },
+  "holdout": {
+    "final": 19322.548183830255,
+    "total": 0.9322548183830255,
+    "cagr": 0.0556165527326844,
+    "sharpe": 1.6896308111906837,
+    "maxdd": -0.09156168738311157,
+    "worst_maxdd": -0.13873530186928362
+  },
+  "cost_50bps": {
+    "final": 54957.76673090855,
+    "total": 4.495776673090855,
+    "cagr": 0.15029415607636532,
+    "sharpe": 0.9643041494572578,
+    "maxdd": -0.21991489248690624,
+    "worst_maxdd": -0.2745166463011316
+  },
+  "cost_100bps": {
+    "final": 29961.964081936392,
+    "total": 1.9961964081936392,
+    "cagr": 0.09436008936694695,
+    "sharpe": 0.6385210397694683,
+    "maxdd": -0.23996806101081763,
+    "worst_maxdd": -0.2965215449521498
+  },
+  "delay_one_period": {
+    "final": 59054.03225027083,
+    "total": 4.905403225027083,
+    "cagr": 0.15710915802796555,
+    "sharpe": 1.0150139307517636,
+    "maxdd": -0.20681942905177442,
+    "worst_maxdd": -0.2613986926709373
+  },
+  "neighborhood": [
+    {
+      "margin": 0.0,
+      "target": 0.15,
+      "cap": 1.0,
+      "final": 70251.49025083682,
+      "total": 6.0251490250836826,
+      "cagr": 0.17373624117552033,
+      "sharpe": 1.170799009295592,
+      "maxdd": -0.18924909222749786,
+      "worst_maxdd": -0.23084109264136876
+    },
+    {
+      "margin": 0.0,
+      "target": 0.18,
+      "cap": 1.0,
+      "final": 79553.12990595595,
+      "total": 6.955312990595595,
+      "cagr": 0.18579028896858052,
+      "sharpe": 1.1649946792179358,
+      "maxdd": -0.20253623734283668,
+      "worst_maxdd": -0.26495182314416355
+    },
+    {
+      "margin": 0.0,
+      "target": 0.21,
+      "cap": 1.0,
+      "final": 86382.81543344076,
+      "total": 7.6382815433440765,
+      "cagr": 0.1938428208623888,
+      "sharpe": 1.1574089312512177,
+      "maxdd": -0.21278753196440076,
+      "worst_maxdd": -0.30884194486407746
+    },
+    {
+      "margin": 0.005,
+      "target": 0.15,
+      "cap": 1.0,
+      "final": 69549.38511992306,
+      "total": 5.954938511992306,
+      "cagr": 0.1727678838015081,
+      "sharpe": 1.1637677406239946,
+      "maxdd": -0.19622016937587441,
+      "worst_maxdd": -0.23084109264136865
+    },
+    {
+      "margin": 0.005,
+      "target": 0.18,
+      "cap": 1.0,
+      "final": 78973.38460002406,
+      "total": 6.897338460002406,
+      "cagr": 0.18507782466791922,
+      "sharpe": 1.1597740152699312,
+      "maxdd": -0.2097712771220302,
+      "worst_maxdd": -0.26495182314416343
+    },
+    {
+      "margin": 0.005,
+      "target": 0.21,
+      "cap": 1.0,
+      "final": 86082.86947257967,
+      "total": 7.608286947257966,
+      "cagr": 0.19350164813880077,
+      "sharpe": 1.1494913587670408,
+      "maxdd": -0.22030091151791087,
+      "worst_maxdd": -0.30884194486407757
+    },
+    {
+      "margin": 0.01,
+      "target": 0.15,
+      "cap": 1.0,
+      "final": 69417.7243892295,
+      "total": 5.941772438922949,
+      "cagr": 0.17258529628725583,
+      "sharpe": 1.1577217734422045,
+      "maxdd": -0.19622016937587433,
+      "worst_maxdd": -0.23084109264136876
+    },
+    {
+      "margin": 0.01,
+      "target": 0.18,
+      "cap": 1.0,
+      "final": 78069.0874131541,
+      "total": 6.806908741315411,
+      "cagr": 0.1839568683096373,
+      "sharpe": 1.150731737838005,
+      "maxdd": -0.20977127712203023,
+      "worst_maxdd": -0.26495182314416355
+    },
+    {
+      "margin": 0.01,
+      "target": 0.21,
+      "cap": 1.0,
+      "final": 84749.45636766564,
+      "total": 7.474945636766565,
+      "cagr": 0.19197163048772636,
+      "sharpe": 1.1412264103116132,
+      "maxdd": -0.22030091151791095,
+      "worst_maxdd": -0.3088419448640777
+    }
+  ],
+  "ff_attribution": {
+    "n": 608,
+    "r2": 0.5889010378939115,
+    "alpha_annual": 0.08519833929470111,
+    "terms": [
+      {
+        "name": "alpha",
+        "beta": 0.008144372479596342,
+        "t": 4.4316136672694775
+      },
+      {
+        "name": "market",
+        "beta": 0.8249270591330286,
+        "t": 11.779897738670096
+      },
+      {
+        "name": "size",
+        "beta": -0.11953002815092828,
+        "t": -1.7250634881759905
+      },
+      {
+        "name": "value",
+        "beta": 0.195077626004189,
+        "t": 2.5482835543864883
+      },
+      {
+        "name": "profitability",
+        "beta": -0.19194546730617068,
+        "t": -2.2800047765995237
+      },
+      {
+        "name": "investment",
+        "beta": 0.07651647375666643,
+        "t": 0.7263146570769432
+      },
+      {
+        "name": "momentum",
+        "beta": -0.05275996829718141,
+        "t": -0.9248026374511458
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "name": "50% Return-max switch / 50% Method baseline",
+      "weight": 0.5,
+      "final": 87494.96966106837,
+      "total": 7.749496966106838,
+      "cagr": 0.19509841918628879,
+      "sharpe": 0.9759011163444589,
+      "maxdd": -0.2767050729491145,
+      "worst_maxdd": -0.5385889967997104,
+      "holdout": 19992.32360482375,
+      "cost50": 60873.07440178075
+    },
+    {
+      "name": "60% Return-max switch / 40% Method baseline",
+      "weight": 0.6,
+      "final": 91073.82604089435,
+      "total": 8.107382604089434,
+      "cagr": 0.19904176170634824,
+      "sharpe": 0.995260569359327,
+      "maxdd": -0.2735401636334381,
+      "worst_maxdd": -0.5385889967997104,
+      "holdout": 20083.738912015462,
+      "cost50": 63370.19569983244
+    },
+    {
+      "name": "75% Return-max switch / 25% Method baseline",
+      "weight": 0.75,
+      "final": 96643.58643327863,
+      "total": 8.664358643327862,
+      "cagr": 0.20490451750279903,
+      "sharpe": 1.0220949605744443,
+      "maxdd": -0.26873629342906175,
+      "worst_maxdd": -0.5385889967997104,
+      "holdout": 20221.320503411738,
+      "cost50": 67256.83732927714
+    },
+    {
+      "name": "inverse-vol risk parity (Return-max switch / Method baseline)",
+      "weight": 0.5124216355045682,
+      "final": 89320.82115588414,
+      "total": 7.932082115588415,
+      "cagr": 0.19712834675248425,
+      "sharpe": 0.9808811105273257,
+      "maxdd": -0.27496012644296497,
+      "worst_maxdd": -0.5385889967997104,
+      "holdout": 19995.402075217404,
+      "cost50": 62148.148035095815
+    }
+  ],
+  "read": "The risk-controlled switch is the 0.5%-margin switch with an 18% 6-period volatility target with no leverage. It is $78,973 on $10k, +689.7% total, 18.5%/yr, Sharpe 1.16, avg maxDD -21.0%, worst-offset maxDD -26.5%. This is a risk-controlled version of the return-max switch, not a new sleeve. The return-max switch remains the research upper bound. The risk-controlled switch also holds up in the same Fama-French 5 + momentum regression: alpha +8.5%/yr, t +4.43, market beta 0.82, value beta 0.20. It is the recommended default because it improves Sharpe, both drawdown reads and delay robustness at a small return cost. For a no-leverage alternative with more upside, the 75/25 return-max/momentum-peer blend is a partial-exposure compromise: higher return and holdout than the risk-controlled switch, but lower Sharpe and it does not beat the return-max switch in-sample."
+}

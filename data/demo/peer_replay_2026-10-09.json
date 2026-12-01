@@ -1,0 +1,712 @@
+{
+  "protocol": "peer-replay-v1",
+  "generated_at": "2026-11-25T23:26:57.280431+00:00",
+  "start": "2026-10-09",
+  "data_end": "2026-11-24",
+  "grid_dates": 7,
+  "settled": 3,
+  "pending": 4,
+  "summaries": {
+    "candidate": {
+      "n": 3,
+      "mean_net_pct": -0.35,
+      "hit": 0.667,
+      "min_pct": -4.08,
+      "max_pct": 1.58
+    },
+    "existing": {
+      "n": 3,
+      "mean_net_pct": 0.0,
+      "hit": 0.0,
+      "min_pct": 0.0,
+      "max_pct": 0.0
+    },
+    "coskew": {
+      "n": 3,
+      "mean_net_pct": -10.714,
+      "hit": 0.0,
+      "min_pct": -16.667,
+      "max_pct": -6.045
+    },
+    "random": {
+      "n": 3,
+      "mean_net_pct": -1.047,
+      "hit": 0.0,
+      "min_pct": -2.833,
+      "max_pct": -0.127
+    },
+    "shuffled": {
+      "n": 3,
+      "mean_net_pct": -2.901,
+      "hit": 0.333,
+      "min_pct": -5.262,
+      "max_pct": 0.673
+    },
+    "ownmom": {
+      "n": 3,
+      "mean_net_pct": -9.209,
+      "hit": 0.333,
+      "min_pct": -20.371,
+      "max_pct": 3.423
+    },
+    "peer_at_gsb": {
+      "n": 3,
+      "mean_net_pct": 0.0,
+      "hit": 0.0,
+      "min_pct": 0.0,
+      "max_pct": 0.0
+    }
+  },
+  "candidate_minus_existing": {
+    "n": 3,
+    "mean_pct": -0.35,
+    "positive": 2
+  },
+  "ic_mean": 0.134,
+  "snapshots": [
+    {
+      "asof": "2026-10-09",
+      "asof_i": 3463,
+      "entry_date": "2026-10-12",
+      "status": "settled",
+      "state": "gap_peer",
+      "picks": {
+        "candidate": [
+          "WELL",
+          "ABNB",
+          "DASH",
+          "SBUX",
+          "ORLY",
+          "PLTR",
+          "HON",
+          "MDT",
+          "ADBE",
+          "NOW"
+        ],
+        "existing": [],
+        "coskew": [
+          "MPC",
+          "OXY",
+          "COP",
+          "CVX",
+          "DVN",
+          "SLB",
+          "PSX",
+          "XOM",
+          "CDNS",
+          "SNPS"
+        ],
+        "random": [
+          "BNY",
+          "AEP",
+          "AMGN",
+          "BKR",
+          "DASH",
+          "APH",
+          "PLTR",
+          "PYPL",
+          "COST",
+          "AMD"
+        ],
+        "shuffled": [
+          "DAL",
+          "LIN",
+          "MS",
+          "HON",
+          "DASH",
+          "HCA",
+          "DELL",
+          "BKR",
+          "FSLR",
+          "FIX"
+        ],
+        "ownmom": [
+          "MRNA",
+          "CIEN",
+          "HPE",
+          "DDOG",
+          "CRWD",
+          "SNPS",
+          "PLTR",
+          "CDNS",
+          "PANW",
+          "FTNT"
+        ],
+        "peer_at_gsb": []
+      },
+      "returns": {
+        "candidate": 0.017804712842671256,
+        "existing": 0.0,
+        "coskew": -0.058448692688962765,
+        "random": -0.026326627295419947,
+        "shuffled": -0.050623233386166144,
+        "ownmom": -0.2017117003557765,
+        "peer_at_gsb": 0.0
+      },
+      "net": {
+        "candidate": 0.015804712842671258,
+        "existing": 0.0,
+        "coskew": -0.06044869268896277,
+        "random": -0.028326627295419946,
+        "shuffled": -0.052623233386166146,
+        "ownmom": -0.20371170035577651,
+        "peer_at_gsb": 0.0
+      },
+      "ew_return": -0.018563285962224958,
+      "spy_return": -0.03621641674488363,
+      "ic": 0.26391223477542025
+    },
+    {
+      "asof": "2026-10-16",
+      "asof_i": 3468,
+      "entry_date": "2026-10-19",
+      "status": "settled",
+      "state": "gap_peer",
+      "picks": {
+        "candidate": [
+          "DASH",
+          "DIS",
+          "UNH",
+          "JNJ",
+          "MDT",
+          "BLK",
+          "EQIX",
+          "PEP",
+          "ROST",
+          "MU"
+        ],
+        "existing": [],
+        "coskew": [
+          "MPC",
+          "CVX",
+          "NTAP",
+          "COP",
+          "OXY",
+          "DVN",
+          "PSX",
+          "SLB",
+          "XOM",
+          "VLO"
+        ],
+        "random": [
+          "LIN",
+          "CVNA",
+          "VRTX",
+          "MCHP",
+          "JCI",
+          "APH",
+          "ELV",
+          "WELL",
+          "WDC",
+          "NEE"
+        ],
+        "shuffled": [
+          "CMG",
+          "PGR",
+          "ORLY",
+          "CME",
+          "SPGI",
+          "HLT",
+          "COIN",
+          "GM",
+          "AXON",
+          "DE"
+        ],
+        "ownmom": [
+          "MRNA",
+          "ACN",
+          "SNPS",
+          "CCL",
+          "TJX",
+          "MAR",
+          "MCK",
+          "HLT",
+          "AMGN",
+          "CDNS"
+        ],
+        "peer_at_gsb": []
+      },
+      "returns": {
+        "candidate": 0.016500310708014443,
+        "existing": 0.0,
+        "coskew": -0.09230716329619468,
+        "random": 0.0007282962314885788,
+        "shuffled": 0.008734166940399002,
+        "ownmom": 0.03623005715065271,
+        "peer_at_gsb": 0.0
+      },
+      "net": {
+        "candidate": 0.014500310708014443,
+        "existing": 0.0,
+        "coskew": -0.09430716329619468,
+        "random": -0.0012717037685114213,
+        "shuffled": 0.0067341669403990015,
+        "ownmom": 0.03423005715065271,
+        "peer_at_gsb": 0.0
+      },
+      "ew_return": -0.020286495565227165,
+      "spy_return": -0.04441078552371314,
+      "ic": 0.1710777817143207
+    },
+    {
+      "asof": "2026-10-23",
+      "asof_i": 3473,
+      "entry_date": "2026-10-26",
+      "status": "settled",
+      "state": "gap_peer",
+      "picks": {
+        "candidate": [
+          "MU",
+          "ANET",
+          "FCX",
+          "BLK",
+          "TTWO",
+          "BSX",
+          "EQIX",
+          "TJX",
+          "BX",
+          "PEP"
+        ],
+        "existing": [],
+        "coskew": [
+          "CVX",
+          "MPC",
+          "NTAP",
+          "VEEV",
+          "COP",
+          "OXY",
+          "SLB",
+          "DVN",
+          "PSX",
+          "XOM"
+        ],
+        "random": [
+          "DAL",
+          "MCHP",
+          "PEP",
+          "BRK-B",
+          "FLEX",
+          "ISRG",
+          "MPWR",
+          "SPGI",
+          "GOOG",
+          "MCK"
+        ],
+        "shuffled": [
+          "MMM",
+          "BRK-B",
+          "AVGO",
+          "MA",
+          "WMB",
+          "BAC",
+          "STX",
+          "TMUS",
+          "TER",
+          "PM"
+        ],
+        "ownmom": [
+          "ACN",
+          "INTU",
+          "CCL",
+          "ADSK",
+          "VEEV",
+          "MPC",
+          "COP",
+          "RCL",
+          "ADP",
+          "NOW"
+        ],
+        "peer_at_gsb": []
+      },
+      "returns": {
+        "candidate": -0.038804912111489086,
+        "existing": 0.0,
+        "coskew": -0.16467057760293252,
+        "random": 0.0001970304171362458,
+        "shuffled": -0.03914354928816245,
+        "ownmom": -0.10479274710871123,
+        "peer_at_gsb": 0.0
+      },
+      "net": {
+        "candidate": -0.04080491211148909,
+        "existing": 0.0,
+        "coskew": -0.16667057760293252,
+        "random": -0.0018029695828637542,
+        "shuffled": -0.041143549288162454,
+        "ownmom": -0.10679274710871123,
+        "peer_at_gsb": 0.0
+      },
+      "ew_return": -0.04888759091343942,
+      "spy_return": -0.060872475148441074,
+      "ic": -0.033135850096445305
+    },
+    {
+      "asof": "2026-10-30",
+      "asof_i": 3478,
+      "entry_date": "2026-11-02",
+      "status": "pending",
+      "state": "gap_peer",
+      "picks": {
+        "candidate": [
+          "TJX",
+          "MU",
+          "INTU",
+          "EQIX",
+          "NKE",
+          "FCX",
+          "BLK",
+          "SHW",
+          "UNP",
+          "BSX"
+        ],
+        "existing": [],
+        "coskew": [
+          "NTAP",
+          "CVX",
+          "MPC",
+          "OXY",
+          "DVN",
+          "COP",
+          "SLB",
+          "XOM",
+          "QCOM",
+          "WMB"
+        ],
+        "random": [
+          "CCL",
+          "ABNB",
+          "GS",
+          "TGT",
+          "PEP",
+          "DIS",
+          "CVNA",
+          "MCHP",
+          "DVN",
+          "SNPS"
+        ],
+        "shuffled": [
+          "ADI",
+          "BNY",
+          "WDC",
+          "CB",
+          "JPM",
+          "DIS",
+          "MRNA",
+          "KO",
+          "HLT",
+          "MRVL"
+        ],
+        "ownmom": [
+          "REGN",
+          "LMT",
+          "LLY",
+          "ACN",
+          "COP",
+          "INTU",
+          "SPGI",
+          "WMT",
+          "ADSK",
+          "MRNA"
+        ],
+        "peer_at_gsb": []
+      },
+      "returns": {
+        "candidate": null,
+        "existing": 0.0,
+        "coskew": null,
+        "random": null,
+        "shuffled": null,
+        "ownmom": null,
+        "peer_at_gsb": 0.0
+      },
+      "net": {
+        "candidate": null,
+        "existing": 0.0,
+        "coskew": null,
+        "random": null,
+        "shuffled": null,
+        "ownmom": null,
+        "peer_at_gsb": 0.0
+      },
+      "ew_return": null,
+      "spy_return": null,
+      "ic": null
+    },
+    {
+      "asof": "2026-11-06",
+      "asof_i": 3483,
+      "entry_date": "2026-11-09",
+      "status": "pending",
+      "state": "gap_peer",
+      "picks": {
+        "candidate": [
+          "MU",
+          "FCX",
+          "COHR",
+          "LOW",
+          "MCD",
+          "SLB",
+          "BX",
+          "NXPI",
+          "EQIX",
+          "INTU"
+        ],
+        "existing": [],
+        "coskew": [
+          "ADI",
+          "NTAP",
+          "TXN",
+          "MCHP",
+          "WMB",
+          "NVDA",
+          "CSCO",
+          "TSLA",
+          "HPE",
+          "DELL"
+        ],
+        "random": [
+          "MS",
+          "TTWO",
+          "FCX",
+          "ORLY",
+          "JNJ",
+          "GILD",
+          "UPS",
+          "FSLR",
+          "HLT",
+          "MDT"
+        ],
+        "shuffled": [
+          "PYPL",
+          "CMCSA",
+          "NOC",
+          "LIN",
+          "PG",
+          "FLEX",
+          "FIX",
+          "RTX",
+          "AMZN",
+          "BNY"
+        ],
+        "ownmom": [
+          "APP",
+          "MRNA",
+          "ACN",
+          "REGN",
+          "AON",
+          "LOW",
+          "SYK",
+          "MCD",
+          "CVNA",
+          "ABNB"
+        ],
+        "peer_at_gsb": []
+      },
+      "returns": {
+        "candidate": null,
+        "existing": 0.0,
+        "coskew": null,
+        "random": null,
+        "shuffled": null,
+        "ownmom": null,
+        "peer_at_gsb": 0.0
+      },
+      "net": {
+        "candidate": null,
+        "existing": 0.0,
+        "coskew": null,
+        "random": null,
+        "shuffled": null,
+        "ownmom": null,
+        "peer_at_gsb": 0.0
+      },
+      "ew_return": null,
+      "spy_return": null,
+      "ic": null
+    },
+    {
+      "asof": "2026-11-13",
+      "asof_i": 3488,
+      "entry_date": "2026-11-16",
+      "status": "pending",
+      "state": "gap_peer",
+      "picks": {
+        "candidate": [
+          "DAL",
+          "ACN",
+          "INTU",
+          "CVNA",
+          "ICE",
+          "NXPI",
+          "MU",
+          "PLD",
+          "NKE",
+          "SLB"
+        ],
+        "existing": [],
+        "coskew": [
+          "NTAP",
+          "NVDA",
+          "ADI",
+          "SNDK",
+          "MCHP",
+          "TXN",
+          "WMB",
+          "TSLA",
+          "HPE",
+          "DELL"
+        ],
+        "random": [
+          "DDOG",
+          "MAR",
+          "COST",
+          "FLEX",
+          "SCHW",
+          "NTAP",
+          "PM",
+          "MSFT",
+          "AMGN",
+          "MU"
+        ],
+        "shuffled": [
+          "NXPI",
+          "SPGI",
+          "GOOGL",
+          "NKE",
+          "CB",
+          "MDLZ",
+          "MSFT",
+          "CCL",
+          "MAR",
+          "FICO"
+        ],
+        "ownmom": [
+          "APP",
+          "REGN",
+          "CVNA",
+          "AON",
+          "LOW",
+          "CMCSA",
+          "RCL",
+          "CMG",
+          "LLY",
+          "ECHO"
+        ],
+        "peer_at_gsb": []
+      },
+      "returns": {
+        "candidate": null,
+        "existing": 0.0,
+        "coskew": null,
+        "random": null,
+        "shuffled": null,
+        "ownmom": null,
+        "peer_at_gsb": 0.0
+      },
+      "net": {
+        "candidate": null,
+        "existing": 0.0,
+        "coskew": null,
+        "random": null,
+        "shuffled": null,
+        "ownmom": null,
+        "peer_at_gsb": 0.0
+      },
+      "ew_return": null,
+      "spy_return": null,
+      "ic": null
+    },
+    {
+      "asof": "2026-11-20",
+      "asof_i": 3493,
+      "entry_date": "2026-11-23",
+      "status": "pending",
+      "state": "gap_peer",
+      "picks": {
+        "candidate": [
+          "CIEN",
+          "DUK",
+          "BSX",
+          "HCA",
+          "APP",
+          "DDOG",
+          "SYK",
+          "MCK",
+          "TTWO",
+          "MRNA"
+        ],
+        "existing": [],
+        "coskew": [
+          "NVDA",
+          "ADI",
+          "NTAP",
+          "TXN",
+          "HPE",
+          "TSLA",
+          "MCHP",
+          "MU",
+          "WMB",
+          "AMD"
+        ],
+        "random": [
+          "MAR",
+          "QCOM",
+          "UBER",
+          "V",
+          "SYK",
+          "HLT",
+          "UNP",
+          "TXN",
+          "RTX",
+          "INTU"
+        ],
+        "shuffled": [
+          "QCOM",
+          "ILMN",
+          "C",
+          "ADSK",
+          "APH",
+          "VZ",
+          "T",
+          "FIX",
+          "SNPS",
+          "NFLX"
+        ],
+        "ownmom": [
+          "APP",
+          "CMG",
+          "REGN",
+          "CMCSA",
+          "AON",
+          "CVNA",
+          "HWM",
+          "MCD",
+          "LOW",
+          "GILD"
+        ],
+        "peer_at_gsb": []
+      },
+      "returns": {
+        "candidate": null,
+        "existing": 0.0,
+        "coskew": null,
+        "random": null,
+        "shuffled": null,
+        "ownmom": null,
+        "peer_at_gsb": 0.0
+      },
+      "net": {
+        "candidate": null,
+        "existing": 0.0,
+        "coskew": null,
+        "random": null,
+        "shuffled": null,
+        "ownmom": null,
+        "peer_at_gsb": 0.0
+      },
+      "ew_return": null,
+      "spy_return": null,
+      "ic": null
+    }
+  ]
+}
