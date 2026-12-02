@@ -159,18 +159,19 @@
     .holding-row:focus-visible { outline: 2px solid var(--text); outline-offset: -3px; }
     .holding-ticker { font-size: 24px; font-weight: 400; line-height: 1.15; }
     .holding-sub { display: flex; align-items: center; gap: 4px; margin-top: 4px; color: var(--text); font-size: 12px; line-height: 1.1; }
-    .holding-total { white-space: nowrap; }
+    .holding-total { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
     .holding-total.positive { color: var(--green); }
     .holding-total.negative { color: var(--red); }
-    .holding-total::before { content: ""; display: inline-block; width: 0; height: 0; margin: 0 4px 1px 0; border-left: 4px solid transparent; border-right: 4px solid transparent; }
+    .holding-total::before { content: ""; display: inline-block; flex: 0 0 auto; width: 0; height: 0; margin: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; }
     .holding-total.positive::before { border-bottom: 7px solid var(--green); }
     .holding-total.negative::before { border-top: 7px solid var(--red); }
     .holding-val { font-size: 12px; line-height: 1.2; }
-    .holding-pct { font-size: 24px; line-height: 1; margin-top: 0; white-space: nowrap; }
+    .holding-pct { display: flex; align-items: center; justify-content: flex-end; gap: 7px; font-size: 24px; line-height: 1; margin-top: 0; white-space: nowrap; }
     .holding-pct.money-view { font-size: 16px; }
-    .holding-pct::before { content: ""; display: inline-block; width: 0; height: 0; margin: 0 7px 2px 0; border-left: 8px solid transparent; border-right: 8px solid transparent; }
+    .holding-pct::before { content: ""; display: inline-block; flex: 0 0 auto; width: 0; height: 0; margin: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; }
     .holding-pct.positive::before { border-bottom: 15px solid var(--green); }
     .holding-pct.negative::before { border-top: 15px solid var(--red); }
+    .holding-pct-value { width: 88px; text-align: right; }
     .holding-list .holding-row > div:first-child { align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
     .holding-list .holding-row > div:last-child { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; }
     .side-foot { position: absolute; left: 15px; bottom: 8px; margin: 0; padding: 0; border: 0; }
@@ -477,7 +478,7 @@
     </aside>
     <main>
       <a class="home-link" href="/portfolio" aria-label="Back to portfolio home">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 22.4 24 3l21 19.4h-5v21H27V30h-6v13.4H8v-21H3z"/><path d="M20 43h8v-9h-8z" fill="#0f0101"/></svg>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 22.4 24 3l21 19.4h-5v21H28V30h-8v13.4H8v-21H3z"/><path d="M20 30h8v13.4h-8z" fill="#0f0101"/></svg>
       </a>
       <a class="profile-link" href="/portfolio/profile" aria-label="Open profile and risk settings" onclick="event.preventDefault(); showProfile();">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19Zm0 23.5c9.7 0 17.5 5.2 17.5 11.6V44h-35v-3.9C6.5 33.7 14.3 28.5 24 28.5Z"/></svg>
@@ -918,7 +919,7 @@
             <div class="holding-sub"><span>${lowerLabel}</span><span class="holding-total ${lowerValue !== "—" ? signedClass(holdingView === "total-change" ? today : total) : "muted"}">${lowerValue}</span></div>
           </div>
           <div>
-            <div class="holding-pct ${holdingView === "total-gain" ? "money-view" : ""} ${highlight != null ? signedClass(highlight) : "muted"}">${highlight == null ? "—" : holdingView === "total-gain" ? money(highlight) : pct(highlight)}</div>
+            <div class="holding-pct ${holdingView === "total-gain" ? "money-view" : ""} ${highlight != null ? signedClass(highlight) : "muted"}"><span class="holding-pct-value">${highlight == null ? "—" : holdingView === "total-gain" ? money(highlight) : pct(highlight)}</span></div>
             <div class="holding-val">${shownValue}</div>
           </div>
         </div>`;
