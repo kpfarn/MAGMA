@@ -336,6 +336,7 @@ def portfolio_asset(asset_name: str):
 
 
 @app.get("/portfolio", include_in_schema=False)
+@app.get("/portfolio/profile", include_in_schema=False)
 @app.get("/portfolio/stock/{ticker}", include_in_schema=False)
 def portfolio_page(ticker: str | None = None):
     """Figma-inspired portfolio UI; the original research dashboard stays at /."""

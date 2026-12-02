@@ -182,7 +182,49 @@
     .main-inner { min-height: 100vh; padding: 0; }
     .home-link { position: absolute; z-index: 2; top: 15px; left: 22px; width: 48px; height: 56px; color: var(--text); }
     .home-link svg { display: block; width: 48px; height: 48px; fill: currentColor; }
-    .kpi-card { position: absolute; z-index: 2; top: 26px; right: 26px; float: none; width: 311px; min-height: 101px; margin: 0; padding: 14px 14px 12px; border-radius: 12px; background: #000; font-size: 24px; line-height: 1.4; }
+    .home-link:hover, .profile-link:hover { color: var(--red); }
+    .profile-link { position: absolute; z-index: 2; top: 15px; left: 80px; width: 48px; height: 56px; color: var(--text); }
+    .profile-link svg { display: block; width: 48px; height: 48px; fill: currentColor; }
+    .home-link:focus-visible, .profile-link:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+    #profile-view { position: relative; min-height: 100vh; padding-top: 1px; }
+    #profile-view > .view-title { margin: 84px 0 0; text-align: center; }
+    .profile-layout { display: grid; grid-template-columns: minmax(0, 680px) minmax(260px, 360px); gap: 24px; align-items: stretch; justify-content: center; margin: 32px clamp(16px, 4vw, 48px) 40px; }
+    .profile-card, .profile-notes { border: 1px solid var(--line); border-radius: 20px; background: #000; padding: clamp(22px, 2.6vw, 30px); }
+    .profile-notes { display: block; height: auto; min-height: 0; }
+    .profile-eyebrow { margin: 0 0 10px; color: var(--red); font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+    .profile-heading { margin: 0 0 10px; color: var(--text); font-size: 28px; font-weight: 400; line-height: 1.2; }
+    .profile-copy { margin: 0 0 30px; max-width: 58ch; color: var(--muted); font-size: 15px; line-height: 1.6; }
+    .profile-scale { display: flex; justify-content: space-between; margin-bottom: 12px; color: var(--muted); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+    .profile-scale span:last-child { color: var(--text); }
+    .profile-slider { width: 100%; height: 6px; margin: 0; appearance: none; -webkit-appearance: none; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--red)); outline: none; cursor: pointer; }
+    .profile-slider::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 26px; height: 26px; border: 3px solid #000; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 1px var(--red); cursor: grab; }
+    .profile-slider::-moz-range-thumb { width: 22px; height: 22px; border: 3px solid #000; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 1px var(--red); cursor: grab; }
+    .profile-slider:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; }
+    .profile-marks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 14px; }
+    .profile-mark { padding: 8px 2px; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--muted); font-size: 11px; line-height: 1.2; text-align: center; }
+    .profile-mark:hover { color: var(--text); border-color: var(--line); }
+    .profile-mark.active { color: var(--text); border-color: var(--red); background: #160707; }
+    .profile-mark:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+    .profile-current { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .profile-level { display: block; color: var(--text); font-size: 28px; font-weight: 400; line-height: 1.2; }
+    .profile-description { margin: 8px 0 0; max-width: 58ch; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .profile-notes h3 { margin: 0 0 12px; color: var(--red); font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+    .profile-notes p { margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .profile-notes ul { margin: 0 0 18px; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .profile-notes li { margin-bottom: 8px; }
+    .profile-notes strong { color: var(--text); font-weight: 500; }
+    .profile-footnote { margin: 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11px; }
+    @media (max-width: 1250px) and (min-width: 901px) {
+      .profile-layout { grid-template-columns: minmax(0, 1.5fr) minmax(230px, 1fr); }
+    }
+    @media (max-width: 1100px) and (min-width: 901px) {
+      .profile-layout { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 1250px) {
+      #profile-view > .view-title { position: relative; left: -91px; }
+    }
+    .kpi-card { position: absolute; z-index: 2; top: 10px; right: 26px; float: none; width: 311px; min-height: 101px; margin: 0; padding: 14px 14px 12px; border-radius: 12px; background: #000; font-size: 24px; line-height: 1.4; }
     button.kpi-card { display: block; color: var(--text); text-align: left; }
     .kpi-card strong { display: inline; margin: 0; font-size: 24px; font-weight: 400; white-space: nowrap; }
     .kpi-card .kpi-label, .kpi-card .kpi-return { display: block; margin-left: 0; color: var(--text); white-space: nowrap; }
@@ -194,11 +236,13 @@
     .kpi-card #home-day.negative::before { border-top: 13px solid currentColor; }
     #home-view { position: relative; min-height: max(910px, 100vh); }
     .home-body { position: static; }
-    .graph-wrap { position: absolute; top: 163px; left: calc(50% - 228px); display: block; width: 412px; }
+    .graph-wrap { position: absolute; top: 163px; left: calc(50% - 206px); display: block; width: 412px; }
     .graph-box { display: block; width: 412px; height: 412px; margin: 0; border: 0; background: transparent; }
     .graph-art { display: block; width: 100%; height: 100%; object-fit: contain; }
-    .action-grid { position: absolute; top: 669px; left: calc(50% - 604px); display: grid; grid-template-columns: repeat(3, 311px); gap: 117px; width: max-content; margin: 0; }
-    .action-button, .option-button { min-height: 101px; border-radius: 11px; background: #000; color: var(--accent); font-size: 24px; font-weight: 600; }
+    /* The emblem artwork carries ~3px more glow on its right side; nudge it so the visible mark is centred. */
+    #home-graph .graph-art { transform: translateX(-3px); }
+    .action-grid { position: absolute; top: 669px; left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: repeat(3, minmax(0, 311px)); gap: clamp(24px, 7.3vw, 117px); width: min(1167px, calc(100% - 48px)); margin: 0; }
+    .action-button, .option-button { min-height: 101px; border-radius: 11px; background: #000; color: var(--accent); font-size: clamp(16px, 1.6vw, 24px); font-weight: 600; }
     .action-button:hover, .option-button:hover { background: #100505; border-color: var(--red); color: var(--red); }
     .option-button.selected { background: #160707; border-color: var(--red); color: var(--red); }
     .home-body.selection { display: block; }
@@ -206,8 +250,8 @@
     .home-body.selection .graph-box { width: 412px; height: 412px; margin: 0 auto; }
     .home-body.selection .graph-box.small { width: 383px; height: 253px; }
     .home-body.selection .graph-box.small + .query-options { margin-top: 109px; }
-    .query-options { display: grid; grid-template-columns: 311px; gap: 26px; justify-content: center; margin: 21px 0 0; }
-    .query-options .option-button { width: 311px; }
+    .query-options { display: grid; grid-template-columns: minmax(0, 412px); gap: 26px; justify-content: center; margin: 21px 0 0; }
+    .query-options .option-button { width: 100%; }
     .llm-panel { position: absolute; top: 154px; right: 26px; left: max(485px, calc(50% - 303px)); min-height: 705px; margin: 0; padding: 66px 16px 20px; border-radius: 20px; background: #000; font-size: 18px; line-height: 1.55; }
     .llm-panel p { margin: 11px 0 24px; }
     .llm-panel ol { margin: 0 0 26px; padding-left: 42px; }
@@ -297,7 +341,7 @@
     .research-copy p:first-child { margin-top: 0; }
     .research-copy ol { margin: 24px 0; padding-left: 60px; }
     @media (max-width: 1250px) and (min-width: 901px) {
-      .action-grid { left: 50%; transform: translateX(-50%); grid-template-columns: repeat(3, minmax(210px, 1fr)); gap: 24px; width: calc(100% - 60px); }
+      .action-grid { left: 50%; transform: translateX(-50%); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: calc(100% - 60px); }
       .action-button { font-size: clamp(16px, 1.6vw, 24px); }
       .home-body.selection .graph-wrap { left: 24px; }
       .llm-panel { left: 470px; }
@@ -317,7 +361,8 @@
       .order-label { position: static; width: max-content; max-width: 100%; margin: 8px 0 0 auto; }
       main, .main-inner { min-height: 910px; }
       .home-link { top: 8px; left: 10px; transform: scale(.75); transform-origin: top left; }
-      .kpi-card { top: 10px; right: 10px; transform: scale(.78); transform-origin: top right; }
+      .profile-link { top: 8px; left: 62px; transform: scale(.75); transform-origin: top left; }
+      .kpi-card { top: 10px; right: 12px; transform: scale(.78); transform-origin: top right; }
       button.kpi-card { width: 311px; }
       #home-view { min-height: 850px; }
       .graph-wrap { top: 125px; left: 50%; transform: translateX(-50%); width: min(412px, calc(100vw - 32px)); }
@@ -338,7 +383,10 @@
       #home-view.selection-state .llm-panel { position: relative; top: auto; left: auto; right: auto; width: auto; height: auto; min-height: 380px; margin: 24px 12px 0; }
       #portfolio-view, #stock-view { padding-top: 1px; }
       .view-title { margin-top: 70px; font-size: 30px; }
-      #portfolio-view > .view-title, #stock-view > div:first-child { left: 0; }
+      #portfolio-view > .view-title, #profile-view > .view-title, #stock-view > div:first-child { left: 0; }
+      .profile-layout { grid-template-columns: 1fr; margin: 24px 12px 32px; }
+      .profile-mark { font-size: 9px; }
+      .profile-heading { font-size: 24px; }
       .portfolio-top { height: 340px; }
       .portfolio-graph { top: 12px; left: 50%; transform: translateX(-50%); width: min(552px, calc(100vw - 32px)); height: auto; aspect-ratio: 552 / 364; }
       .range-stack { top: 20px; left: 12px; gap: 6px; }
@@ -365,9 +413,12 @@
       html, body { height: 100%; overflow: hidden; }
       .shell, aside, main, .main-inner { height: 100vh; min-height: 0; }
       #home-view, #portfolio-view, #stock-view { height: 100vh; min-height: 0; overflow: hidden; }
+      #profile-view { height: 100vh; min-height: 0; overflow-y: auto; }
+      #profile-view > .view-title { margin-top: 7vh; font-size: min(36px, 4vh); }
+      .profile-layout { margin-top: 3vh; }
 
       #home-view { --home-graph: min(412px, 45.3vh); }
-      .graph-wrap { top: 17.9vh; left: calc(50% - min(228px, 25.1vh)); width: var(--home-graph); }
+      .graph-wrap { top: 17.9vh; left: calc(50% - min(206px, 22.65vh)); width: var(--home-graph); }
       .graph-box { width: var(--home-graph); height: var(--home-graph); }
       .action-grid { top: max(calc(100vh - 241px), calc(63.2vh + 24px)); }
       .action-button { min-height: clamp(62px, 11.1vh, 101px); }
@@ -377,7 +428,7 @@
       .home-body.selection .graph-box.small { width: min(383px, 42.1vh); height: min(253px, 27.8vh); }
       .home-body.selection .graph-box.small + .query-options { margin-top: 12vh; }
       .query-options { gap: min(26px, 2.85vh); margin-top: 2.3vh; }
-      .query-options .option-button { width: min(311px, 34.2vh); min-height: clamp(60px, 11.1vh, 101px); }
+      .query-options .option-button { width: min(412px, 45.3vh); min-height: clamp(60px, 11.1vh, 101px); }
       .llm-panel { top: 16.9vh; min-height: 0; height: calc(83.1vh - 51px); }
 
       #portfolio-view > .view-title { margin-top: 9.2vh; font-size: min(36px, 4vh); }
@@ -427,6 +478,9 @@
     <main>
       <a class="home-link" href="/portfolio" aria-label="Back to portfolio home">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 22.4 24 3l21 19.4h-5v21H27V30h-6v13.4H8v-21H3z"/><path d="M20 43h8v-9h-8z" fill="#0f0101"/></svg>
+      </a>
+      <a class="profile-link" href="/portfolio/profile" aria-label="Open profile and risk settings" onclick="event.preventDefault(); showProfile();">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19Zm0 23.5c9.7 0 17.5 5.2 17.5 11.6V44h-35v-3.9C6.5 33.7 14.3 28.5 24 28.5Z"/></svg>
       </a>
       <div class="main-inner">
         <button class="kpi-card" onclick="showPortfolio()" aria-label="Open portfolio details"><span class="kpi-label">Portfolio Value: <strong id="home-value">—</strong></span><span class="kpi-return">Today’s Return: <span id="home-day">—</span></span></button>
@@ -531,6 +585,41 @@
             </div>
           </div>
         </section>
+
+        <section id="profile-view" class="hidden">
+          <h1 class="view-title">Profile</h1>
+          <div class="profile-layout">
+            <div class="profile-card">
+              <p class="profile-eyebrow">Investment profile</p>
+              <h2 class="profile-heading">Return max or risk control</h2>
+              <p class="profile-copy">Set how this workspace should balance upside potential against drawdown control. Your profile is saved in this browser and attached to the research you request here.</p>
+              <div class="profile-control">
+                <div class="profile-scale"><span>Risk control</span><span>Return max</span></div>
+                <input class="profile-slider" id="profile-slider" type="range" min="0" max="4" step="1" value="2" aria-label="Balance between risk control and return max" aria-valuetext="Balanced">
+                <div class="profile-marks" id="profile-marks" role="group" aria-label="Profile presets">
+                  <button class="profile-mark" type="button" data-level="0" aria-pressed="false">Risk control</button>
+                  <button class="profile-mark" type="button" data-level="1" aria-pressed="false">Defensive</button>
+                  <button class="profile-mark active" type="button" data-level="2" aria-pressed="true">Balanced</button>
+                  <button class="profile-mark" type="button" data-level="3" aria-pressed="false">Growth</button>
+                  <button class="profile-mark" type="button" data-level="4" aria-pressed="false">Return max</button>
+                </div>
+              </div>
+              <div class="profile-current" aria-live="polite">
+                <span class="profile-level" id="profile-level">Balanced</span>
+                <p class="profile-description" id="profile-description">Weight return potential and risk control evenly across the workspace.</p>
+              </div>
+            </div>
+            <aside class="profile-notes">
+              <h3>How it is used</h3>
+              <p>This profile is a preference, not a trade instruction. It travels with each research request so the workspace can frame model output for the balance you choose.</p>
+              <ul>
+                <li><strong>Risk control</strong> — capital preservation and drawdown awareness lead.</li>
+                <li><strong>Return max</strong> — the model’s strongest scores lead, with more volatility accepted.</li>
+              </ul>
+              <p class="profile-footnote">Saved in this browser only. This demo never places trades and does not connect to a brokerage.</p>
+            </aside>
+          </div>
+        </section>
       </div>
     </main>
   </div>
@@ -607,6 +696,45 @@
     let portfolioChartRequest = 0;
     let chartRenderId = 0;
     let researchRequest = 0;
+    const PROFILE_LEVELS = [
+      { key: "risk", label: "Risk control", description: "Prioritize capital preservation: drawdown awareness and lower-volatility names lead the read.", note: "drawdown and volatility lead the read." },
+      { key: "defensive", label: "Defensive", description: "Lean toward steadier names while keeping the model’s ranking in view.", note: "steadier names carry more weight." },
+      { key: "balanced", label: "Balanced", description: "Weight return potential and risk control evenly across the workspace.", note: "score and risk are weighed evenly." },
+      { key: "growth", label: "Growth", description: "Favor the model’s strongest scores and accept a wider range of outcomes.", note: "strong scores lead; wider swings accepted." },
+      { key: "return", label: "Return max", description: "Chase the highest-ranked candidates and treat volatility as secondary.", note: "the strongest scores lead; volatility is secondary." },
+    ];
+    let profileLevel = (() => {
+      const raw = localStorage.getItem("magma-profile-level");
+      const parsed = Number(raw);
+      return raw !== null && Number.isInteger(parsed) ? Math.min(4, Math.max(0, parsed)) : 2;
+    })();
+    let researchTopic = "buy";
+    function currentProfileLevel() { return PROFILE_LEVELS[profileLevel]; }
+    function renderProfile() {
+      const level = currentProfileLevel();
+      const slider = document.getElementById("profile-slider");
+      if (slider) { slider.value = String(profileLevel); slider.setAttribute("aria-valuetext", level.label); }
+      const levelLabel = document.getElementById("profile-level");
+      if (levelLabel) levelLabel.textContent = level.label;
+      const description = document.getElementById("profile-description");
+      if (description) description.textContent = level.description;
+      document.querySelectorAll("#profile-marks .profile-mark").forEach(mark => {
+        const active = Number(mark.dataset.level) === profileLevel;
+        mark.classList.toggle("active", active);
+        mark.setAttribute("aria-pressed", String(active));
+      });
+    }
+    function setProfileLevel(value) {
+      const parsed = Number(value);
+      profileLevel = Number.isInteger(parsed) ? Math.min(4, Math.max(0, parsed)) : 2;
+      localStorage.setItem("magma-profile-level", String(profileLevel));
+      renderProfile();
+    }
+    function refreshOpenResearch() {
+      const panel = document.getElementById("llm-panel");
+      const home = document.getElementById("home-view");
+      if (panel && home && !panel.classList.contains("hidden") && !home.classList.contains("hidden")) loadResearch(researchTopic);
+    }
 
     const money = value => Number.isFinite(value) ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(value) : "—";
     const compactMoney = value => Number.isFinite(value) ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 1 }).format(value) : "—";
@@ -1037,6 +1165,7 @@
       document.getElementById("home-view").classList.remove("hidden");
       document.getElementById("portfolio-view").classList.add("hidden");
       document.getElementById("stock-view").classList.add("hidden");
+      document.getElementById("profile-view").classList.add("hidden");
       document.getElementById("home-body").classList.remove("selection");
       document.getElementById("home-view").classList.remove("selection-state");
       document.getElementById("action-grid").classList.remove("hidden");
@@ -1051,8 +1180,17 @@
       document.getElementById("home-view").classList.add("hidden");
       document.getElementById("portfolio-view").classList.remove("hidden");
       document.getElementById("stock-view").classList.add("hidden");
+      document.getElementById("profile-view").classList.add("hidden");
       if (push) history.pushState({ view: "portfolio" }, "", "/portfolio");
       refreshPortfolioChart();
+    }
+    function showProfile(push = true) {
+      document.getElementById("home-view").classList.add("hidden");
+      document.getElementById("portfolio-view").classList.add("hidden");
+      document.getElementById("stock-view").classList.add("hidden");
+      document.getElementById("profile-view").classList.remove("hidden");
+      renderProfile();
+      if (push) history.pushState({ view: "profile" }, "", "/portfolio/profile");
     }
     function openStock(ticker, push = true) {
       currentTicker = ticker;
@@ -1061,6 +1199,7 @@
       document.getElementById("home-view").classList.add("hidden");
       document.getElementById("portfolio-view").classList.add("hidden");
       document.getElementById("stock-view").classList.remove("hidden");
+      document.getElementById("profile-view").classList.add("hidden");
       if (push) history.pushState({ view: "stock", ticker }, "", `/portfolio/stock/${encodeURIComponent(ticker)}`);
       loadStock(ticker);
     }
@@ -1084,12 +1223,16 @@
     }
     async function loadResearch(topic) {
       const body = document.getElementById("llm-body");
+      researchTopic = topic;
       const requestId = ++researchRequest;
       body.innerHTML = `<p class="research-loading">Reading the latest model outputs…</p>`;
       try {
         const tickers = [...new Set(holdings.map(holding => holding.ticker))];
-        const query = topic === "sell" && tickers.length ? `?tickers=${encodeURIComponent(tickers.join(","))}` : "";
-        const data = await getJSON(`/api/research/${encodeURIComponent(topic)}${query}`);
+        const params = new URLSearchParams();
+        if (topic === "sell" && tickers.length) params.set("tickers", tickers.join(","));
+        if (topic === "buy" || topic === "sell") params.set("risk", currentProfileLevel().key);
+        const query = params.toString();
+        const data = await getJSON(`/api/research/${encodeURIComponent(topic)}${query ? `?${query}` : ""}`);
         if (requestId !== researchRequest) return;
         renderResearch(data);
       } catch (error) {
@@ -1122,6 +1265,7 @@
         ${notes ? `<div class="research-notes">${notes}</div>` : ""}
         ${data.caveat ? `<p class="research-caveat">${escapeHtml(data.caveat)}</p>` : ""}
         ${sources ? `<p class="research-sources">Sources: ${sources}</p>` : ""}
+        <p class="research-sources">Profile: ${escapeHtml(currentProfileLevel().label)} — ${escapeHtml(currentProfileLevel().note)}</p>
       `;
     }
     function selectOption(button) {
@@ -1469,17 +1613,29 @@
     window.addEventListener("popstate", event => {
       const match = location.pathname.match(/\/portfolio\/stock\/([^/]+)/);
       if (match) openStock(decodeURIComponent(match[1]), false);
+      else if (/\/portfolio\/profile\/?$/.test(location.pathname) || event.state?.view === "profile") showProfile(false);
       else if (event.state?.view === "portfolio") showPortfolio(false);
       else showHome(false);
     });
     document.getElementById("stock-editor").addEventListener("click", event => {
       if (event.target === event.currentTarget) closeStockEditor();
     });
+    document.getElementById("profile-slider").addEventListener("input", event => setProfileLevel(event.target.value));
+    document.getElementById("profile-slider").addEventListener("change", refreshOpenResearch);
+    document.getElementById("profile-marks").addEventListener("click", event => {
+      const mark = event.target.closest(".profile-mark");
+      if (!mark) return;
+      setProfileLevel(mark.dataset.level);
+      refreshOpenResearch();
+    });
+    renderProfile();
     setInterval(updateRefreshLabel, 30_000);
     loadTickerUniverse();
     loadQuotes();
     const initial = location.pathname.match(/\/portfolio\/stock\/([^/]+)/);
-    if (initial) openStock(decodeURIComponent(initial[1]), false); else showHome(false);
+    if (initial) openStock(decodeURIComponent(initial[1]), false);
+    else if (/\/portfolio\/profile\/?$/.test(location.pathname)) showProfile(false);
+    else showHome(false);
   </script>
 </body>
 </html>
