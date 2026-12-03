@@ -624,7 +624,7 @@
             <div class="portfolio-graph" id="portfolio-chart" role="img" aria-label="Selected portfolio value history chart"><div class="loading">Select a holding to chart your portfolio.</div></div>
             <div class="portfolio-chart-caption" id="portfolio-chart-caption">
               <span class="chart-caption-kicker">Chart shows</span>
-              <strong id="portfolio-chart-caption-title">Selected holdings · YTD gain/loss</strong>
+              <strong id="portfolio-chart-caption-title">Selected holdings · YTD value</strong>
               <span id="portfolio-chart-caption-tickers">AAPL, NVDA, MSFT, AMZN, GOOGL</span>
             </div>
           </div>
@@ -1872,7 +1872,7 @@
       const labels = { today: "Today", "1w": "1 week", "3m": "3 months", ytd: "YTD", "5y": "5 years" };
       const names = selected.map(holding => holding.ticker);
       const shown = names.length > 8 ? `${names.slice(0, 8).join(", ")} +${names.length - 8} more` : names.join(", ");
-      title.textContent = `Selected holdings · ${labels[range] || range} gain/loss`;
+      title.textContent = `Selected holdings · ${labels[range] || range} value`;
       tickers.textContent = shown;
     }
     function fitPortfolioTable() {
@@ -1901,46 +1901,58 @@
       try {
         const histories = await Promise.all(selected.map(async holding => ({ holding, prices: await getHistory(holding.ticker) })));
         if (requestId !== portfolioChartRequest) return;
-        const positions = histories.map(({ holding, prices }) => {
-          const entry = prices.find(point => Number.isFinite(point.close) && (!holding.buyDate || point.date >= holding.buyDate));
-          const cost = Number(holding.cost);
-          return {
-            holding,
-            series: new Map(prices.map(point => [point.date, point.close])),
-            // Subtract cost basis so adding a position never looks like instant profit.
-            basis: cost > 0 ? cost : entry?.close,
-          };
-        });
-        const dates = [...new Set(histories.flatMap(({ prices }) => prices.map(point => point.date)))].sort();
-        const values = [];
-        for (const date of dates) {
-          const active = positions.filter(({ holding }) => !holding.buyDate || date >= holding.buyDate);
-          if (!active.length) continue;
-          // Chart profit/loss against cost basis so buying a position never reads as earnings.
-          let value = 0;
-          let marketValue = 0;
-          let complete = true;
-          for (const position of active) {
-            const close = position.series.get(date);
-            if (!Number.isFinite(close) || !Number.isFinite(position.basis)) { complete = false; break; }
-            const shares = Number(position.holding.shares || 0);
-            value += (close - position.basis) * shares;
-            marketValue += close * shares;
-          }
-          if (complete) values.push({ date, value, marketValue });
+        const positions = histories.map(({ holding, prices }) => ({
+          holding,
+          shares: Number(holding.shares || 0),
+          series: new Map(prices.map(point => [point.date, point.close])),
+          buyDate: holding.buyDate || holding.dateBought || holding.purchaseDate || null,
+        }));
+        const dateSets = histories.map(({ prices }) => new Set(
+          prices.filter(point => Number.isFinite(point.close)).map(point => point.date),
+        ));
+        const dates = dateSets.length
+          ? [...dateSets[0]].filter(date => dateSets.every(set => set.has(date))).sort()
+          : [];
+        const firstDate = dates[0];
+        for (const position of positions) {
+          position.activation = position.buyDate
+            ? dates.find(date => date >= position.buyDate)
+            : firstDate;
         }
+        const activeDates = dates.filter(date => positions.some(
+          position => position.activation && date >= position.activation,
+        ));
+        const firstActiveDate = activeDates[0];
+        // Cash added by positions purchased inside the window is subtracted so
+        // the line measures portfolio performance instead of jumping upward on
+        // the purchase date.
+        const contributions = new Map();
+        for (const position of positions) {
+          if (!position.activation || position.activation === firstActiveDate) continue;
+          const amount = position.series.get(position.activation) * position.shares;
+          contributions.set(position.activation, (contributions.get(position.activation) || 0) + amount);
+        }
+        let cumulativeContributions = 0;
+        const values = activeDates.map(date => {
+          cumulativeContributions += contributions.get(date) || 0;
+          let marketValue = 0;
+          for (const position of positions) {
+            if (position.activation && date >= position.activation) {
+              marketValue += position.series.get(date) * position.shares;
+            }
+          }
+          return { date, value: marketValue - cumulativeContributions };
+        });
         const visible = slicePortfolioRange(values, range);
-        // Rebase to the first point in the selected range so the chart and hover
-        // gain describe that range rather than lifetime profit and loss.
-        const baseline = visible[0]?.value ?? 0;
-        const startingValue = visible[0]?.marketValue ?? 0;
-        const ranged = visible.map(point => ({ date: point.date, value: point.value - baseline }));
+        // Plot the actual market value of the selected holdings so the line
+        // starts at the portfolio value, not a rebased $0 gain/loss line.
+        const startingValue = visible[0]?.value ?? 0;
         renderLineChart(root, {
-          points: ranged,
-          ariaLabel: `Portfolio gain history (${range}) for ${selected.map(holding => holding.ticker).join(", ")}`,
+          points: visible,
+          ariaLabel: `Portfolio value history (${range}) for ${selected.map(holding => holding.ticker).join(", ")}`,
           empty: "No price history for the selected holdings.",
-          formatValue: value => `${value < 0 ? "Loss" : "Gain"} ${money(Math.abs(value))}`,
-          percentOf: startingValue > 0 ? point => point.value / startingValue : null,
+          formatValue: value => money(value),
+          percentOf: startingValue > 0 ? point => point.value / startingValue - 1 : null,
         });
       } catch (error) {
         if (requestId !== portfolioChartRequest) return;
