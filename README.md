@@ -63,6 +63,9 @@ bought. Hovering shows the dollar value and percent change from the start of
 the range. The Today range uses one-minute intraday bars, and the 1w range uses
 15-minute intraday bars, so neither is limited to a handful of daily closes.
 Individual stock charts use the same range selector and hover formatting.
+The holdings editor suggests and validates against the current S&P 500
+membership that has cached prices, so every listed ticker is inside the traded
+universe.
 
 For the long-only recommendation gate:
 

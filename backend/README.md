@@ -126,6 +126,7 @@ brokerage or server-side user-account integration.
 | `GET /api/health` | Data/artifact availability |
 | `GET /api/market/quotes?tickers=AAPL,NVDA` | Cached adjusted close + 1d/5d/21d changes |
 | `GET /api/market/history?ticker=AAPL&days=126` | Adjusted close series for the stock detail chart |
+| `GET /api/market/universe` | Current S&P 500 members with cached prices (portfolio suggestions/validation) |
 | `GET /api/market/intraday?ticker=AAPL&period=5d&interval=15m` | Intraday bars for the Today (`1d`/`1m`) or 1w (`5d`/`15m`) chart range |
 | `GET /figures/{name}.png` | Precomputed research figures |
 

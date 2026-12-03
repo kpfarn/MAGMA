@@ -287,6 +287,8 @@
       z-index: 40;
       box-shadow: 0 14px 34px rgba(0, 0, 0, .72);
     }
+    .option-search { width: 100%; margin: 0 0 8px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: #000; color: var(--text); font: inherit; font-size: 14px; }
+    .option-search:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
     .option-select { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #000; color: var(--text); font: inherit; font-size: 15px; }
     .option-select:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
     .option-caret { margin-left: 6px; color: var(--red); font-size: .8em; }
@@ -542,6 +544,13 @@
       .stock-stats { width: 100%; min-height: min(347px, 34vh); font-size: min(24px, 2.65vh); }
       .stock-research { height: calc(82.85vh - 49px); min-height: 0; }
     }
+    @media (min-width: 901px) {
+      .stock-layout { bottom: 12px; align-items: stretch; }
+      .stock-left { height: 100%; min-height: 0; gap: 18px; }
+      .stock-range { flex: 0 0 auto; margin: 0; }
+      .stock-graph { flex: 1 1 0; height: auto; min-height: 120px; max-height: 420px; }
+      .stock-stats { flex: 0 0 auto; min-height: 0; }
+    }
   </style>
 </head>
 <body>
@@ -594,7 +603,13 @@
                     </div>
                   </div>
                   <button class="option-button" type="button" onclick="runCompareCandidates()">Compare candidates</button>
-                  <button class="option-button" type="button" onclick="runSizing()">Risk &amp; sizing</button>
+                  <div class="option-item">
+                    <button class="option-button" type="button" aria-expanded="false" onclick="toggleOptionMenu('any-stock')">View LLM output for a stock <span class="option-caret">▾</span></button>
+                    <div class="option-menu hidden" id="option-menu-any-stock">
+                      <input class="option-search" id="any-stock-search" type="search" placeholder="Search ticker or company" autocomplete="off" oninput="populateAnyStockMenu(this.value)">
+                      <select class="option-select" id="any-stock-select" aria-label="Choose any stock in the S&P 500 universe" onchange="const value = this.value; this.value = ''; runAnyStockAnalysis(value);" disabled></select>
+                    </div>
+                  </div>
                 </div>
                 <div class="option-group hidden" data-intent="sell">
                   <button class="option-button" type="button" onclick="runSellReview()">Review holdings</button>
@@ -763,7 +778,7 @@
         </div>
         <div class="editor-fields">
           <label class="editor-field">Ticker
-            <input id="editor-ticker" name="ticker" type="text" maxlength="12" autocomplete="off" placeholder="AAPL" list="ticker-suggestions" required>
+            <input id="editor-ticker" name="ticker" type="text" maxlength="120" autocomplete="off" placeholder="Ticker or company" list="ticker-suggestions" required>
           </label>
           <label class="editor-field" id="editor-shares-field">Shares
             <input id="editor-shares" name="shares" type="number" min="0.01" step="any" placeholder="1" required>
@@ -780,6 +795,7 @@
         </div>
         <datalist id="ticker-suggestions"></datalist>
         <p class="editor-hint" id="editor-hint">Enter the share count and the average cost per share.</p>
+        <p class="editor-hint">Only current S&amp;P 500 constituents with cached prices are listed.</p>
         <p class="editor-message" id="editor-message" role="status"></p>
         <div class="editor-actions">
           <button class="chip danger hidden" type="button" id="editor-remove" onclick="removeEditingHolding()">Remove stock</button>
@@ -807,6 +823,8 @@
     let holdingSort = localStorage.getItem("magma-holding-sort") || "buy-date";
     let holdingView = localStorage.getItem("magma-holding-view") || "current-value";
     let selectedTickers = new Set(JSON.parse(localStorage.getItem("magma-selected-holdings") || "null") || holdings.map(holding => holding.ticker));
+    let universeList = [];
+    let universeTickers = new Set();
     let currentTicker = "";
     let currentFundamentals = null;
     let editingTicker = null;
@@ -1310,11 +1328,14 @@
       if (!list || list.options.length) return;
       try {
         const data = await getJSON("/api/market/universe");
-        const tickers = Array.isArray(data.tickers) ? data.tickers : [];
-        list.innerHTML = tickers.map(ticker => {
+        universeList = Array.isArray(data.tickers) ? data.tickers.slice() : [];
+        universeTickers = new Set(universeList);
+        Object.assign(names, data.names || {});
+        list.innerHTML = universeList.map(ticker => {
           const company = names[ticker];
-          return `<option value="${escapeHtml(ticker)}"${company ? ` label="${escapeHtml(company)}"` : ""}></option>`;
+          return `<option value="${escapeHtml(`${ticker} — ${company || ticker}`)}"></option>`;
         }).join("");
+        populateAnyStockMenu();
       } catch (error) {
         // Suggestions are optional; quote lookup still validates the ticker on save.
       }
@@ -1405,7 +1426,11 @@
       event.preventDefault();
       const message = document.getElementById("editor-message");
       const submit = document.getElementById("editor-submit");
-      const ticker = document.getElementById("editor-ticker").value.trim().toUpperCase();
+      const ticker = document.getElementById("editor-ticker").value
+        .trim()
+        .split(" — ")[0]
+        .trim()
+        .toUpperCase();
       const buyDate = document.getElementById("editor-buy-date").value;
       const sharesInput = document.getElementById("editor-shares");
       const amountInput = document.getElementById("editor-amount");
@@ -1416,6 +1441,10 @@
       const costValue = enteredCost === "" ? null : Number(enteredCost);
       if (!ticker) {
         message.textContent = "Enter a ticker symbol.";
+        return;
+      }
+      if (universeTickers.size && !universeTickers.has(ticker)) {
+        message.textContent = `${ticker} is not in the current S&P 500 universe.`;
         return;
       }
       if (costValue !== null && (!Number.isFinite(costValue) || costValue < 0)) {
@@ -1753,6 +1782,19 @@
         : `<option value="">Run a market analysis first</option>`;
       select.disabled = !marketSectors.length;
     }
+    function populateAnyStockMenu(query = "") {
+      const select = document.getElementById("any-stock-select");
+      if (!select) return;
+      const term = String(query || "").trim().toLowerCase();
+      const options = (universeList.length ? universeList : [...universeTickers].sort())
+        .filter((ticker) => !term
+          || ticker.toLowerCase().includes(term)
+          || String(names[ticker] || "").toLowerCase().includes(term));
+      select.innerHTML = options.length
+        ? options.map(ticker => `<option value="${escapeHtml(ticker)}">${escapeHtml(ticker)} — ${escapeHtml(names[ticker] || ticker)}</option>`).join("")
+        : `<option value="">No matching ticker</option>`;
+      select.disabled = !options.length;
+    }
     function closeOptionMenus() {
       document.querySelectorAll(".option-menu").forEach(menu => menu.classList.add("hidden"));
       document.querySelectorAll("#query-options .option-button").forEach(button => button.setAttribute("aria-expanded", "false"));
@@ -1766,6 +1808,14 @@
         menu.classList.remove("hidden");
         menu.closest(".option-item")?.querySelector(".option-button")?.setAttribute("aria-expanded", "true");
         if (kind === "buy-stock") populateBuyStockMenu();
+        if (kind === "any-stock") {
+          const search = document.getElementById("any-stock-search");
+          if (search) {
+            search.value = "";
+            populateAnyStockMenu();
+            search.focus();
+          }
+        }
         if (kind === "sell-impact") populateSellImpactMenu();
         if (kind === "sector") populateSectorMenu();
       }
@@ -1779,6 +1829,15 @@
         `Further analysis for ${ticker}`,
       );
     }
+    async function runAnyStockAnalysis(ticker) {
+      closeOptionMenus();
+      if (!ticker) return;
+      const risk = currentProfileLevel().key;
+      await runFollowUp(
+        `/api/research/stock?ticker=${encodeURIComponent(ticker)}&risk=${encodeURIComponent(risk)}`,
+        `Please explain ${ticker} in plain English`,
+      );
+    }
     async function runCompareCandidates() {
       closeOptionMenus();
       const names = buyCandidates.length ? buyCandidates : researchCandidates;
@@ -1787,17 +1846,6 @@
       await runFollowUp(
         `/api/research/compare?tickers=${encodeURIComponent(names.join(","))}&risk=${encodeURIComponent(risk)}`,
         "Compare the buy candidates",
-      );
-    }
-    async function runSizing() {
-      closeOptionMenus();
-      const names = buyCandidates.length ? buyCandidates : researchCandidates;
-      if (!names.length) return;
-      const risk = currentProfileLevel().key;
-      const value = Math.round(portfolioSnapshot().total);
-      await runFollowUp(
-        `/api/research/sizing?tickers=${encodeURIComponent(names.join(","))}&risk=${encodeURIComponent(risk)}${value ? `&value=${value}` : ""}`,
-        "Risk and sizing for this list",
       );
     }
     async function runSellReview() {
