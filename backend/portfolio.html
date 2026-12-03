@@ -33,6 +33,11 @@
     .brand-title { font-size: 36px; font-weight: 400; letter-spacing: .02em; margin: 0 0 4px; color: var(--text); }
     .brand-caption { color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 14px; }
     .last-refreshed { color: var(--text); font-size: 12px; margin-bottom: 14px; }
+    .refresh-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+    .refresh-row .last-refreshed { margin: 0; min-width: 0; }
+    .refresh-button { flex: none; border: 1px solid var(--line); background: transparent; color: var(--text); padding: 3px 9px; border-radius: 999px; font: inherit; font-size: 11px; line-height: 1.35; white-space: nowrap; cursor: pointer; }
+    .refresh-button:hover:not(:disabled) { background: var(--panel); border-color: var(--red); }
+    .refresh-button:disabled { opacity: .55; cursor: wait; }
     .control-row { display: flex; gap: 6px; margin-bottom: 6px; }
     .chip { border: 1px solid var(--line); background: transparent; color: var(--text); padding: 6px 10px; font-size: 11px; border-radius: 3px; }
     .chip:hover { background: var(--panel); border-color: var(--red); }
@@ -162,7 +167,8 @@
     .sidebar-controls { height: 29px; display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
     .brand-title { display: block; width: 100%; margin: 5px 0 0; padding: 0; border: 0; background: transparent; color: var(--text); text-align: center; font-size: 36px; line-height: 1.1; letter-spacing: 0; }
     .brand-caption { display: none; }
-    .last-refreshed { margin: 7px 15px 0; font-size: 16px; line-height: 1.4; white-space: nowrap; }
+    .refresh-row { margin: 7px 15px 0; }
+    .refresh-row .last-refreshed { font-size: 16px; line-height: 1.4; white-space: nowrap; }
     .control-row { display: contents; }
     .chip { border-radius: 999px; padding: 3px 9px; font-size: 11px; line-height: 1.35; white-space: nowrap; }
     .sidebar-controls .chip { height: 25px; }
@@ -319,6 +325,10 @@
     .llm-panel .research-notes strong { color: var(--text); font-weight: 600; }
     .llm-panel .research-caveat { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 1.5; }
     .llm-panel .research-sources { margin: 10px 0 0; color: var(--muted); font-size: 10px; line-height: 1.4; }
+    .glossary-hint { margin: 0 0 14px; color: var(--muted); font-size: 11px; line-height: 1.4; }
+    .glossary-term { color: var(--red); border-bottom: 1px dotted currentColor; cursor: help; font-weight: 500; }
+    .glossary-term:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+    .glossary-tooltip { position: fixed; z-index: 1000; max-width: 280px; padding: 9px 11px; border: 1px solid var(--red); border-radius: 8px; background: #170303; color: var(--text); font-size: 12px; line-height: 1.45; box-shadow: 0 8px 20px rgba(0, 0, 0, .75); pointer-events: none; }
     .llm-panel .research-table-wrap { margin: 0 0 22px; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
     .llm-panel .research-table { width: 100%; min-width: 0; border-collapse: collapse; }
     .llm-panel .research-table th { padding: 8px 9px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-align: left; }
@@ -437,7 +447,8 @@
       aside { min-height: 0; height: auto; padding: 0 10px 10px; border-right: 0; }
       .sidebar-controls { height: 29px; }
       .brand-title { font-size: 28px; }
-      .last-refreshed { margin: 3px 0 7px; text-align: center; }
+      .refresh-row { margin: 3px 0 7px; justify-content: space-between; }
+      .refresh-row .last-refreshed { text-align: left; }
       .holding-list { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
       .holding-row { padding-left: 7px; padding-right: 7px; }
       .side-foot { display: none; }
@@ -547,7 +558,10 @@
       </div>
       <button class="brand-title" onclick="showPortfolio()">Portfolio</button>
       <div class="brand-caption">Personal workspace</div>
-      <div class="last-refreshed" id="last-refreshed" aria-live="polite" title="No successful quote refresh yet">Last Refreshed: —</div>
+      <div class="refresh-row">
+        <div class="last-refreshed" id="last-refreshed" aria-live="polite" title="No successful quote refresh yet">Last Refreshed: —</div>
+        <button class="refresh-button" id="refresh-button" type="button" onclick="manualRefresh()" aria-label="Refresh market data">Refresh</button>
+      </div>
       <div class="holding-list" id="sidebar-holdings"><div class="loading">Loading holdings…</div></div>
       <div class="side-foot"><img class="brand-wordmark" src="/portfolio/assets/magma-wordmark.png" alt="Magma"></div>
       <select class="order-label" id="holding-sort" aria-label="Order holdings" onchange="setHoldingSort(this.value)">
@@ -882,6 +896,171 @@
     const pct = value => Number.isFinite(value) ? `${(value * 100).toFixed(2)}%` : "—";
     const signedClass = value => Number(value) >= 0 ? "positive" : "negative";
     const escapeHtml = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+
+    const GLOSSARY = [
+      { term: "risk-controlled switch", definition: "The default method: a 0.5% margin plus an 18% volatility target, with no leverage." },
+      { term: "method baseline", definition: "The original comparison portfolio before the switch and volatility-target changes." },
+      { term: "relative momentum", definition: "How strongly a stock has performed recently compared with other stocks." },
+      { term: "peer-leadership", definition: "A stock's position among related names based on recent relative strength." },
+      { term: "20-day average", definition: "The average closing price over the last 20 trading days; a short-term trend line." },
+      { term: "market-stress", definition: "Signs that many assets are moving together or risk is elevated across markets." },
+      { term: "drawdown risk", definition: "The risk of a large decline from a prior high." },
+      { term: "concentration", definition: "How much of a portfolio sits in a small number of names or sectors." },
+      { term: "position size", definition: "How much money is allocated to one holding." },
+      { term: "excess return", definition: "Return above or below a benchmark." },
+      { term: "rebalance", definition: "Changing the holdings back to the target basket." },
+      { term: "methods", definition: "The specific rules being tested: market-stress timing, a rebound sleeve, and a gap-date peer/momentum choice." },
+      { term: "method", definition: "The specific rules being tested: market-stress timing, a rebound sleeve, and a gap-date peer/momentum choice." },
+      { term: "signals", definition: "Rule conditions that trigger a trade or research action." },
+      { term: "sectors", definition: "Groups of companies in the same broad industry area." },
+      { term: "factors", definition: "Common drivers of returns, such as market, value, momentum, or quality." },
+      { term: "drawdowns", definition: "Declines from a previous high to a later low." },
+      { term: "tranches", definition: "Slices of a portfolio entered or rebalanced on a staggered schedule." },
+      { term: "baselines", definition: "Simple comparison portfolios used as references." },
+      { term: "baseline", definition: "A simple comparison portfolio used as a reference." },
+      { term: "benchmarks", definition: "Reference investments used for comparison." },
+      { term: "benchmark", definition: "A reference investment, such as SPY, used for comparison." },
+      { term: "return-max switch", definition: "The aggressive method: no margin and no volatility target." },
+      { term: "risk-adjusted momentum", definition: "Momentum divided by volatility, so smoother recent gains rank higher." },
+      { term: "worst-offset drawdown", definition: "The deepest drawdown among the staggered entry schedules." },
+      { term: "realized volatility", definition: "Volatility measured from actual recent daily price moves." },
+      { term: "peer momentum", definition: "Recent relative performance among related or peer stocks." },
+      { term: "peer leadership", definition: "A stock's position among related names based on recent relative strength." },
+      { term: "absorption ratio", definition: "A measure of how much one common market factor explains price moves. Higher means more shared or systemic risk." },
+      { term: "max drawdown", definition: "The largest peak-to-trough loss over the period." },
+      { term: "risk control", definition: "A preference for smaller positions and lower drawdowns." },
+      { term: "return max", definition: "A preference for higher growth potential with larger swings." },
+      { term: "gap dates", definition: "Dates when the stress signal is off and the method chooses between peer and momentum." },
+      { term: "gap sleeve", definition: "The part of the method used when the stress signal is off." },
+      { term: "rebound sleeve", definition: "The part of the method that buys beaten-down stocks after a stress signal." },
+      { term: "forward test", definition: "A paper test that records a basket and follows it forward without changing the rules." },
+      { term: "focus list", definition: "The current shortlist of stocks the method would consider." },
+      { term: "method menu", definition: "The dashboard section comparing the two method variants against SPY." },
+      { term: "52-week high", definition: "The highest price over the past year." },
+      { term: "sector-capped", definition: "Limits how much can be held in any one sector." },
+      { term: "P/E ratio", definition: "Price divided by earnings per share; a common valuation multiple." },
+      { term: "buy-list gate", definition: "A pre-set test a candidate must pass before being called a recommendation." },
+      { term: "cross-sectional", definition: "Comparing stocks against each other at the same point in time." },
+      { term: "equal-weight", definition: "Giving each holding the same dollar weight." },
+      { term: "market cap", definition: "The total market value of a company's shares." },
+      { term: "net income", definition: "Profit after expenses and taxes." },
+      { term: "Sharpe ratio", definition: "Return per unit of volatility; higher means smoother risk-adjusted returns." },
+      { term: "drawdown", definition: "The decline from a previous high to a later low." },
+      { term: "volatility", definition: "How much a price swings; higher volatility means larger up-and-down moves." },
+      { term: "momentum", definition: "The tendency of recent winners or losers to keep moving in the same direction." },
+      { term: "PageRank", definition: "A ranking score for a stock based on how important its links are in the lead-lag network." },
+      { term: "lead-lag", definition: "A pattern where one stock's move tends to come before another stock's move." },
+      { term: "long-only", definition: "A strategy that only buys, rather than shorting." },
+      { term: "GSB-2", definition: "A market-stress timing signal. It looks for cross-asset stress or high VIX, then waits for SPY to recover above its 20-day average." },
+      { term: "signal", definition: "A rule condition that triggers a trade or research action." },
+      { term: "tranche", definition: "One slice of a portfolio entered or rebalanced on a staggered schedule." },
+      { term: "factor", definition: "A common driver of returns, such as market, value, momentum, or quality." },
+      { term: "sector", definition: "A group of companies in the same broad industry area." },
+      { term: "alpha", definition: "Return not explained by the market or other common factors." },
+      { term: "beta", definition: "How much a stock tends to move with the overall market. 1.0 is roughly market-like." },
+      { term: "CAGR", definition: "Compound annual growth rate; the yearly growth rate that compounds to the total return." },
+      { term: "revenue", definition: "Sales before expenses." },
+      { term: "VIX", definition: "A market fear gauge based on expected S&P 500 volatility." },
+      { term: "SPY", definition: "An exchange-traded fund that tracks the S&P 500." },
+      { term: "P/E", definition: "Price divided by earnings per share." },
+    ];
+    const escapeRegExp = value => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const GLOSSARY_TERMS = [...GLOSSARY].sort((a, b) => b.term.length - a.term.length);
+    const GLOSSARY_PATTERN = new RegExp(`(${GLOSSARY_TERMS.map(item => escapeRegExp(item.term)).join("|")})`, "gi");
+    const GLOSSARY_LOOKUP = new Map(GLOSSARY_TERMS.map(item => [item.term.toLowerCase(), item.definition]));
+    function applyGlossary(root) {
+      if (!root) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          const parent = node.parentElement;
+          if (!parent || parent.closest(".chat-meta, .research-score, .research-ticker, .research-tags, .glossary-term, a, button, code, pre")) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        },
+      });
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach((node) => {
+        const text = node.nodeValue;
+        GLOSSARY_PATTERN.lastIndex = 0;
+        if (!GLOSSARY_PATTERN.test(text)) return;
+        const fragment = document.createDocumentFragment();
+        let last = 0;
+        GLOSSARY_PATTERN.lastIndex = 0;
+        text.replace(GLOSSARY_PATTERN, (...args) => {
+          const match = args[0];
+          const offset = args[args.length - 2];
+          if (offset > last) fragment.append(document.createTextNode(text.slice(last, offset)));
+          const definition = GLOSSARY_LOOKUP.get(match.toLowerCase());
+          if (definition) {
+            const span = document.createElement("span");
+            span.className = "glossary-term";
+            span.tabIndex = 0;
+            span.dataset.definition = definition;
+            span.setAttribute("aria-label", `${match}: ${definition}`);
+            span.textContent = match;
+            fragment.append(span);
+          } else {
+            fragment.append(document.createTextNode(match));
+          }
+          last = offset + match.length;
+          return match;
+        });
+        if (last < text.length) fragment.append(document.createTextNode(text.slice(last)));
+        node.parentNode.replaceChild(fragment, node);
+      });
+    }
+    function glossaryTooltip() {
+      let tip = document.getElementById("glossary-tooltip");
+      if (!tip) {
+        tip = document.createElement("div");
+        tip.id = "glossary-tooltip";
+        tip.className = "glossary-tooltip";
+        tip.setAttribute("role", "tooltip");
+        tip.hidden = true;
+        document.body.append(tip);
+      }
+      return tip;
+    }
+    function showGlossaryTooltip(target) {
+      const definition = target.dataset.definition;
+      if (!definition) return;
+      const tip = glossaryTooltip();
+      tip.textContent = definition;
+      tip.hidden = false;
+      const rect = target.getBoundingClientRect();
+      const tipRect = tip.getBoundingClientRect();
+      const gap = 8;
+      let left = rect.left + rect.width / 2 - tipRect.width / 2;
+      left = Math.max(12, Math.min(window.innerWidth - tipRect.width - 12, left));
+      let top = rect.top - tipRect.height - gap;
+      if (top < 12) top = rect.bottom + gap;
+      tip.style.left = `${left}px`;
+      tip.style.top = `${top}px`;
+    }
+    function hideGlossaryTooltip() {
+      const tip = document.getElementById("glossary-tooltip");
+      if (tip) tip.hidden = true;
+    }
+    document.addEventListener("pointerover", (event) => {
+      const term = event.target.closest?.(".glossary-term");
+      if (term) showGlossaryTooltip(term);
+    });
+    document.addEventListener("pointerout", (event) => {
+      const term = event.target.closest?.(".glossary-term");
+      if (!term) return;
+      const next = event.relatedTarget;
+      if (!(next instanceof Element) || !next.closest(".glossary-term")) hideGlossaryTooltip();
+    });
+    document.addEventListener("focusin", (event) => {
+      const term = event.target.closest?.(".glossary-term");
+      if (term) showGlossaryTooltip(term);
+    });
+    document.addEventListener("focusout", hideGlossaryTooltip);
+    window.addEventListener("scroll", hideGlossaryTooltip, true);
+    window.addEventListener("resize", hideGlossaryTooltip);
     const holdingValue = holding => (quotes[holding.ticker]?.close || 0) * Number(holding.shares || 0);
     const holdingReturn = holding => {
       const quote = quotes[holding.ticker];
@@ -1008,7 +1187,7 @@
         sectorMap = {};
         renderSidebarHoldings(); updateTotals(); renderPortfolioTable();
         refreshPortfolioChart();
-        return;
+        return true;
       }
       try {
         const encoded = encodeURIComponent(tickers.join(","));
@@ -1026,7 +1205,32 @@
         renderSidebarHoldings(); updateTotals();
         renderPortfolioTable();
         refreshPortfolioChart();
-      } catch (error) { toast(error.message); }
+        return true;
+      } catch (error) {
+        toast(error.message);
+        return false;
+      }
+    }
+    async function manualRefresh() {
+      const button = document.getElementById("refresh-button");
+      if (!button || button.disabled) return;
+      const label = button.textContent;
+      button.disabled = true;
+      button.textContent = "Refreshing…";
+      historyCache.clear();
+      intradayCache.clear();
+      try {
+        const refreshed = await loadQuotes();
+        if (refreshed) {
+          if (currentTicker && !document.getElementById("stock-view").classList.contains("hidden")) {
+            await loadStockHistory(currentTicker);
+          }
+          toast("Market data refreshed.");
+        }
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
     }
     function renderSidebarHoldings() {
       const root = document.getElementById("sidebar-holdings");
@@ -1402,6 +1606,7 @@
         const data = await getJSON(`/api/research/${encodeURIComponent(topic)}${query ? `?${query}` : ""}`);
         if (requestId !== researchRequest) return;
         assistant.innerHTML = `<div class="chat-meta">Magma research</div>${researchHtml(data)}`;
+        applyGlossary(assistant);
         applyResearchPayload(topic, data);
       } catch (error) {
         if (requestId !== researchRequest) return;
@@ -1479,6 +1684,7 @@
            </div>`
         : "";
       return `
+        <p class="glossary-hint">Underlined terms have plain-English definitions — hover or focus them.</p>
         <p class="research-headline">${escapeHtml(data.headline || "")}</p>
         ${metrics}
         ${pick}
@@ -1659,6 +1865,7 @@
         const data = await getJSON(url);
         if (streamId !== researchStreamId) return;
         assistant.innerHTML = `<div class="chat-meta">Magma research</div>${researchHtml(data)}`;
+        applyGlossary(assistant);
         streamResearchText(assistant, streamId);
       } catch (error) {
         assistant.innerHTML = `<div class="chat-meta">Magma research</div><p class="research-loading">${escapeHtml(error.message)}</p>`;
@@ -2072,7 +2279,10 @@
           insightEl.innerHTML = insight
             ? `<div class="chat-meta">Magma research</div>${researchHtml(insight)}`
             : `<div class="chat-meta">Magma research</div><p class="research-loading">No research snapshot is available for ${escapeHtml(ticker)}.</p>`;
-          if (insight) streamResearchText(insightEl, streamId);
+          if (insight) {
+            applyGlossary(insightEl);
+            streamResearchText(insightEl, streamId);
+          }
         }
         await loadStockHistory(ticker); updateTotals();
       } catch (error) {
