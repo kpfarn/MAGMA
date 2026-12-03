@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PageRank Lead-Lag — Research Demo</title>
+<meta name="theme-color" content="#0b0f14">
+<meta name="color-scheme" content="dark">
+<title>GSB-2 + Momentum/Peer — Research Demo Dashboard</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b0f14'/><circle cx='16' cy='8' r='3' fill='%235eead4'/><circle cx='9' cy='22' r='3' fill='%2393c5fd'/><circle cx='23' cy='22' r='3' fill='%2393c5fd'/><path d='M16 11L9 19M16 11L23 19' stroke='%23243040' stroke-width='2'/></svg>">
 <style>
   :root {
@@ -20,12 +22,18 @@
     --warn: #fbbf24;
   }
   * { box-sizing: border-box; }
+  html {
+    background: var(--bg);
+    color-scheme: dark;
+  }
   body {
     margin: 0;
+    min-height: 100vh;
     background: radial-gradient(1200px 600px at 20% -10%, #12303a 0%, var(--bg) 55%);
     color: var(--text);
     font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     line-height: 1.45;
+    overscroll-behavior-y: none;
   }
   main { max-width: 1180px; margin: 0 auto; padding: 36px 20px 64px; }
   header { margin-bottom: 22px; display: flex; justify-content: space-between; align-items: start; gap: 18px; }
@@ -385,7 +393,6 @@
   }
   .badge.leader { color: var(--accent); border-color: #1f5b55; background: #0d2a28; }
   .badge.follower { color: var(--accent-2); border-color: #27446b; background: #0e1c2e; }
-  .badge.balanced { color: var(--muted); }
   .badge.sector-badge { color: var(--muted); font-size: 9px; }
   .num { font-variant-numeric: tabular-nums; }
   .good { color: var(--good); }
@@ -457,6 +464,54 @@
   .method-table td.role { text-align: left; color: #ffb3b0; font-size: 10px; white-space: nowrap; }
   .method-badge { display: inline-block; border: 1px solid #f05245; color: #ffb3b0; border-radius: 999px; padding: 1px 6px; font-size: 9px; margin-left: 6px; }
   .method-note { color: var(--muted); font-size: 10px; line-height: 1.5; margin-top: 6px; }
+  .method-usage { display: grid; gap: 9px; margin: 10px 0 2px; }
+  .method-usage-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 10px; align-items: center; }
+  .method-usage-label { color: var(--muted); font-size: 10px; font-weight: 650; }
+  .method-usage-track { display: flex; min-height: 28px; border-radius: 7px; overflow: hidden; background: #16202c; }
+  .method-usage-seg { display: flex; align-items: center; justify-content: center; min-width: 0; color: #081018; font-size: 10px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .method-usage-seg + .method-usage-seg { border-left: 1px solid #08101855; }
+  @media (max-width: 560px) {
+    .method-usage-row { grid-template-columns: 86px minmax(0, 1fr); }
+  }
+  .routing { display: grid; gap: 14px; }
+  .route-card {
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px 16px; min-width: 0; position: relative;
+  }
+  .route-card.active { border-color: #f05245; background: #1d1010; box-shadow: 0 0 0 1px #f0524540 inset; }
+  .route-top { border-top: 3px solid #f05245; }
+  .route-kicker { color: #ffb3b0; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .route-title { margin: 7px 0 5px; font-size: 18px; line-height: 1.25; font-weight: 600; color: var(--text); }
+  .route-copy { color: var(--muted); font-size: 12px; line-height: 1.55; }
+  .route-conditions, .route-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .route-condition, .route-tags span {
+    border: 1px solid var(--border); border-radius: 999px; padding: 3px 8px;
+    color: var(--muted); font-size: 10px; line-height: 1.3; background: #0f151d;
+  }
+  .route-condition.on { border-color: #2f6f4f; color: #8ff0bc; }
+  .route-condition.off { opacity: 0.72; }
+  .route-branches { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 860px) { .route-branches { grid-template-columns: 1fr; } }
+  .route-column { display: grid; gap: 9px; min-width: 0; }
+  .route-branch-head {
+    display: flex; align-items: center; gap: 8px; color: #ffb3b0;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .route-branch-head::before { content: "↓"; color: #f05245; font-size: 15px; line-height: 1; }
+  .route-leaves { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 11px; }
+  @media (max-width: 640px) { .route-leaves { grid-template-columns: 1fr; } }
+  .route-leaf { padding: 11px 12px; }
+  .route-leaf .route-title { font-size: 15px; margin-top: 4px; }
+  .route-leaf .route-copy { font-size: 11px; }
+  .route-risk { display: grid; gap: 6px; padding: 10px 2px 0; }
+  .route-risk-title { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .route-risk-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .route-chip { border: 1px solid #5a2520; border-radius: 999px; padding: 4px 10px; color: #ffb3b0; font-size: 10px; background: #1a0e0e; }
+  .route-rule { color: var(--muted); font-size: 11px; line-height: 1.55; border-top: 1px solid var(--border); padding-top: 10px; }
+  .route-rule b { color: var(--text); }
+  .method-current-group { margin-bottom: 10px; }
+  .method-current-group:last-child { margin-bottom: 0; }
+  .method-current-group .holdings { margin-top: 4px; }
 
   /* Forward tracker + validation lab */
   .tracker-kpis, .capacity-kpis {
@@ -498,6 +553,19 @@
   .chart-legend { display: flex; flex-wrap: wrap; gap: 10px 16px; font-size: 10px; color: var(--muted); margin-top: 6px; }
   .chart-legend span { display: inline-flex; align-items: center; gap: 5px; }
   .chart-legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+  .chart-legend .legend-group { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .chart-legend .legend-group-label { color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
+  .chart-legend .legend-toggle {
+    display: inline-flex; align-items: center; gap: 5px; padding: 2px 0;
+    border: 0; background: none; color: var(--muted); font: inherit; font-size: 10px;
+    cursor: pointer; opacity: 0.55;
+  }
+  .chart-legend .legend-toggle.active { color: var(--text); opacity: 1; }
+  .chart-legend .legend-toggle:not(.active) i { opacity: 0.35; }
+  .chart-legend .legend-toggle:hover,
+  .chart-legend .legend-toggle:focus-visible { color: var(--text); opacity: 1; outline: none; }
+  .method-chart-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 9px; }
+  .method-chart-tools .meta { margin-left: 3px; }
   .lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   @media (max-width: 860px) { .lab-grid { grid-template-columns: 1fr; } }
   .lab-card {
@@ -527,15 +595,13 @@
 <main>
   <header>
     <div>
-      <h1>PageRank lead-lag</h1>
+      <h1>GSB-2 + Momentum/Peer Dashboard</h1>
       <p class="sub">
-        Directed cross-correlation graph of daily returns, scored with PageRank.
-        High score = the market follows this name. A research prototype for
-        explaining a ranking, not a buy list.
+        GSB-2 cross-asset stress timing, a rebound event sleeve, and a
+        momentum/peer gap switch. Research prototype, not a buy list.
       </p>
     </div>
     <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
-      <a class="portfolio-link" href="/lead-lag" style="color:var(--accent);border-color:#21443f;background:#0f1d1b">Lead-lag explorer →</a>
       <a class="portfolio-link" href="/portfolio">Open portfolio workspace →</a>
     </div>
   </header>
@@ -544,39 +610,45 @@
 
   <section class="banner" id="validation-banner" aria-label="Validation status">
     <div class="banner-head">
-      <span class="banner-kicker">Research prototype</span>
-      <strong>Not a buy list.</strong>
-      <span class="banner-text">The 592-name buy-list gate fails; the 100-name graph screen trails equal-weight on Sharpe despite positive raw excess. The graph is an explanation layer.</span>
+      <span class="banner-kicker">Research method</span>
+      <strong>Not investment advice.</strong>
+      <span class="banner-text">GSB-2 timing is retrospective and episode-limited. The momentum/peer switch and rebound sleeve are candidate expressions. Current state, legs, and picks are below.</span>
     </div>
-    <div class="banner-metrics" id="validation-metrics"></div>
-    <div class="banner-foot" id="validation-foot"></div>
   </section>
 
-  <section class="panel" id="lead-lag-cta" style="margin-top:16px;border-color:#21443f;background:linear-gradient(135deg,#0f1d1b 0%,#121821 70%)">
+  <section class="panel" id="method-routing-panel">
     <div class="panel-head">
-      <h2>New · downside lead-lag explorer</h2>
-      <div class="meta">interactive</div>
+      <h2>Method routing</h2>
+      <div class="meta" id="method-routing-meta">loading…</div>
     </div>
-    <p class="sub" style="margin:6px 0 10px;max-width:760px">
-      The new peer-momentum sleeve is built on a downside-conditioned lead-lag graph.
-      The explorer also shows the tertiary calm / low-dispersion momentum overlay.
-      Drag the quarterly network, hover to isolate a stock's leaders and followers,
-      click for scores and ranks, and scrub or play the timeline.
-    </p>
-    <a class="portfolio-link" href="/lead-lag" style="display:inline-block;color:var(--accent);border-color:#21443f;background:#0f1d1b;margin:0">Open the lead-lag explorer →</a>
+    <div class="routing" id="method-routing"></div>
   </section>
 
-  <section class="cards" id="summary">
-    <div class="card"><div class="label">As of</div><div class="value">—</div></div>
-    <div class="card"><div class="label">Universe</div><div class="value">—</div></div>
-    <div class="card"><div class="label">Graph edges</div><div class="value">—</div></div>
-    <div class="card"><div class="label">Top PageRank</div><div class="value">—</div></div>
-    <div class="card"><div class="label">Model as of</div><div class="value">—</div></div>
+  <section class="panel" id="method-current-panel">
+    <div class="panel-head">
+      <h2>Current method</h2>
+      <div class="meta" id="method-current-meta">loading…</div>
+    </div>
+    <div class="lab-grid">
+      <div class="lab-card">
+        <h3>GSB-2 timing</h3>
+        <div id="method-current-timing"></div>
+      </div>
+      <div class="lab-card">
+        <h3>Method legs</h3>
+        <div id="method-current-legs"></div>
+      </div>
+      <div class="lab-card wide">
+        <h3>Current picks</h3>
+        <div id="method-current-picks"></div>
+      </div>
+    </div>
+    <p class="note" id="method-current-note"></p>
   </section>
 
   <section class="panel" id="buy-screener-panel">
     <div class="panel-head">
-      <h2>Buy window + stock screener</h2>
+      <h2>GSB-2 buy window + rebound sleeve</h2>
       <div class="meta" id="buy-screener-meta">loading…</div>
     </div>
     <div class="buy-screener">
@@ -624,7 +696,18 @@
       <div class="lab-card wide">
         <h3>Growth of $10,000 — same timing engine, different gap allocation</h3>
         <div id="method-curves"><div class="loading">Loading methods…</div></div>
+        <div class="method-chart-tools">
+          <button class="chip" type="button" id="method-default-view">Default view</button>
+          <button class="chip" type="button" id="method-show-all">Show all methods</button>
+          <span class="meta">Click a legend item to add or remove it.</span>
+        </div>
         <div class="chart-legend" id="method-legend"></div>
+      </div>
+      <div class="lab-card wide">
+        <h3>Time in each leg — share of 21-session periods</h3>
+        <div class="method-usage" id="method-usage"><div class="loading">Loading usage…</div></div>
+        <div class="chart-legend" id="method-usage-legend"></div>
+        <div class="meta" id="method-usage-note"></div>
       </div>
       <div class="lab-card">
         <h3>Risk / return map — average max drawdown</h3>
@@ -648,21 +731,19 @@
     </div>
     <div class="lab-grid">
       <div class="lab-card wide">
-        <h3>Rolling 252-session windows — return-max switch vs SPY vs method baseline</h3>
+        <h3>Rolling 252-session windows — risk-controlled switch vs SPY</h3>
         <div id="rolling-chart"><div class="loading">Loading windows…</div></div>
         <div class="chart-legend">
           <span><i style="background:#f05245"></i>Return-max switch</span>
-          <span><i style="background:#f46468"></i>Method baseline</span>
           <span><i style="background:#8b9bb0"></i>SPY</span>
         </div>
         <div class="meta" id="rolling-summary" style="margin-top:6px"></div>
       </div>
       <div class="lab-card wide">
-        <h3>Full history — risk-controlled switch vs method baseline vs SPY</h3>
+        <h3>Full history — risk-controlled switch vs SPY</h3>
         <div id="curve-chart"><div class="loading">Loading curve…</div></div>
         <div class="chart-legend">
           <span><i style="background:#f05245"></i>Risk-controlled switch</span>
-          <span><i style="background:#f46468"></i>Method baseline</span>
           <span><i style="background:#8b9bb0"></i>SPY</span>
         </div>
       </div>
@@ -713,370 +794,26 @@
     </div>
   </section>
 
-  <section class="panel">
-    <div class="panel-head">
-      <h2>Lead-lag network</h2>
-      <div class="controls" aria-label="Network display controls">
-        <div class="segmented" id="min-t-control" aria-label="Graph threshold">
-          <button type="button" data-min-t="1.5" aria-pressed="true">Dense 1.5</button>
-          <button type="button" data-min-t="2.5" aria-pressed="false">Research 2.5</button>
-        </div>
-        <div class="segmented" id="color-control" aria-label="Node color">
-          <button type="button" data-color="role" aria-pressed="true">Role</button>
-          <button type="button" data-color="sector" aria-pressed="false">Sector</button>
-        </div>
-        <div class="segmented" id="label-control" aria-label="Node labels">
-          <button type="button" data-labels="top" aria-pressed="true">Top 12</button>
-          <button type="button" data-labels="all" aria-pressed="false">All labels</button>
-        </div>
-      </div>
-    </div>
-    <div class="meta" id="network-meta">top 30 · arrow = follower → leader · node size = PageRank · click to focus</div>
-    <div class="network-grid">
-      <div class="graph-wrap">
-        <svg id="network" role="group" aria-label="Lead-lag network graph"></svg>
-      </div>
-      <div class="network-side">
-        <div id="network-legend"></div>
-        <div class="network-focus" id="network-focus" aria-live="polite"></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="grid">
-    <section class="panel">
-      <div class="panel-head">
-        <h2>Leaderboard</h2>
-        <div class="meta" id="leaderboard-meta">loading…</div>
-      </div>
-      <div class="table-controls">
-        <input id="ticker-search" type="search" placeholder="Search ticker…" aria-label="Search ticker">
-        <select id="role-filter" aria-label="Filter by role">
-          <option value="all">All roles</option>
-          <option value="leader">Leaders</option>
-          <option value="follower">Followers</option>
-          <option value="balanced">Balanced</option>
-        </select>
-        <select id="sector-filter" aria-label="Filter by sector">
-          <option value="all">All sectors</option>
-        </select>
-        <select id="sort-select" aria-label="Sort leaderboard">
-          <option value="rank">Sort: PageRank</option>
-          <option value="score">Sort: normalized score</option>
-          <option value="raw">Sort: raw PageRank</option>
-          <option value="lead">Sort: lead strength</option>
-          <option value="follow">Sort: follow strength</option>
-          <option value="net">Sort: net</option>
-          <option value="delta">Sort: 1-month change</option>
-        </select>
-        <button class="btn" id="download-csv" type="button">Download CSV</button>
-      </div>
-      <div id="leaderboard"><div class="loading">Loading graph…</div></div>
-    </section>
-
-    <section class="panel">
-      <div class="panel-head">
-        <h2>Lead-lag edges</h2>
-        <div class="meta">top 18 · follower → leader · click to focus</div>
-      </div>
-      <div id="edges"><div class="loading">Loading graph…</div></div>
-    </section>
-  </div>
-
-  <section class="panel">
-    <div class="panel-head">
-      <h2>Rank movers</h2>
-      <div class="meta" id="movers-meta">loading…</div>
-    </div>
-    <div class="movers-grid" id="movers"><div class="loading">Loading history…</div></div>
-  </section>
-
-  <div class="grid">
-    <section class="panel">
-      <div class="panel-head">
-        <h2>Research candidates</h2>
-        <div class="meta" id="candidates-meta">loading…</div>
-      </div>
-      <div id="candidates"><div class="loading">Loading candidates…</div></div>
-      <p class="note candidate-note">
-        Graph + classic walk-forward model. Model scores and the PageRank
-        snapshot are labeled; they can differ. This is a research screen, not a
-        buy list.
-      </p>
-    </section>
-
-    <section class="panel">
-      <div class="panel-head">
-        <h2>Graph-feature ablation</h2>
-        <div class="meta" id="ablation-meta">loading…</div>
-      </div>
-      <div id="ablation"><div class="loading">Loading ablation…</div></div>
-      <p class="note candidate-note" id="ablation-note"></p>
-    </section>
-  </div>
-
-  <section class="panel" id="resilience-panel">
-    <div class="panel-head">
-      <h2>Causal resilience <span class="badge beta">beta</span></h2>
-      <div class="meta" id="resilience-meta">loading…</div>
-    </div>
-    <div class="resilience-grid">
-      <div class="resilience-method">
-        <p>
-          A beta-weighted market-shock node seeds a personalized PageRank walk
-          over the reverse lead-lag graph. The mass that reaches a stock is its
-          <b>shock exposure</b>; lower exposure ranks as more resilient.
-        </p>
-        <div class="resilience-steps">
-          <span>1 · Beta-weighted market seed</span>
-          <span>2 · Reverse graph walk</span>
-          <span>3 · Exposure rank</span>
-        </div>
-        <p class="note" id="resilience-note"></p>
-      </div>
-      <div class="resilience-lists" id="resilience-lists">
-        <div class="loading">Loading resilience…</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="panel" id="future-link-panel">
-    <div class="panel-head">
-      <h2>Future link <span class="badge beta">beta</span></h2>
-      <div class="meta" id="future-link-meta">loading…</div>
-    </div>
-    <div class="resilience-grid">
-      <div class="resilience-method">
-        <p>
-          Walk-forward <b>retention</b> and <b>formation</b> models forecast the
-          next monthly lead-lag graph. Names whose centrality rises as links
-          form, and names that lose centrality as links break, are scored by
-          <b>Δ PageRank</b> between the current and predicted topologies.
-        </p>
-        <div class="resilience-steps">
-          <span>1 · Retention model</span>
-          <span>2 · Formation model</span>
-          <span>3 · Predicted graph</span>
-          <span>4 · Δ PageRank</span>
-        </div>
-        <div class="future-validation" id="future-link-validation"></div>
-        <p class="note" id="future-link-note"></p>
-      </div>
-      <div class="resilience-lists" id="future-link-lists">
-        <div class="loading">Loading future link…</div>
-      </div>
-    </div>
-    <div class="future-tables" id="future-link-tables"></div>
-  </section>
-
-  <section class="panel" id="diffusion-panel">
-    <div class="panel-head">
-      <h2>Diffusion <span class="badge beta">beta</span></h2>
-      <div class="meta" id="diffusion-meta">loading…</div>
-    </div>
-    <div class="resilience-grid">
-      <div class="resilience-method">
-        <p>
-          The 20 largest cross-sectional shock days in the trailing window
-          propagate across the reverse lead-lag graph (leader → follower) over
-          multi-hop lags. Each stock's 20-scenario return distribution is
-          summarized into a <b>diffusion confidence</b> score.
-        </p>
-        <div class="resilience-steps">
-          <span>1 · 20 shock scenarios</span>
-          <span>2 · Graph diffusion</span>
-          <span>3 · Return distribution</span>
-          <span>4 · Confidence score</span>
-        </div>
-        <p class="note" id="diffusion-note"></p>
-      </div>
-      <div class="resilience-lists" id="diffusion-lists">
-        <div class="loading">Loading diffusion…</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="panel">
-    <div class="panel-head">
-      <h2>592-name walk-forward baselines</h2>
-      <div class="meta" id="backtest-meta">loading…</div>
-    </div>
-    <div id="backtest"><div class="loading">Loading backtest…</div></div>
-    <p class="note candidate-note">
-      Long-short baselines on the point-in-time 592-name panel. The buy-list
-      gate is the separate top-20 long-only test in the banner; these rows are
-      context, not a recommendation.
-    </p>
-  </section>
-
-  <section class="panel">
-    <div class="panel-head">
-      <h2>Architecture</h2>
-      <div class="meta">shared backbone → three heads → one ranker</div>
-    </div>
-    <div class="pipeline" id="pipeline"></div>
-    <div class="sources" id="sources"></div>
-    <div class="method-map">
-      <div class="method-map-head">
-        <span class="method-map-kicker">Research road map</span>
-        <span class="method-map-title">Shared backbone → three method heads</span>
-        <span class="method-map-warning">All three research heads in beta · ensemble next</span>
-      </div>
-      <div class="method-map-scroll">
-        <svg aria-labelledby="method-map-title method-map-desc" role="img" viewBox="0 0 1120 460">
-          <title id="method-map-title">Causal resilience, future link, and diffusion beta heads</title>
-          <desc id="method-map-desc">The implemented shared backbone feeds three beta research heads: causal resilience, future link, and diffusion. They feed a target ensemble that is not implemented.</desc>
-
-          <rect class="mm-built" height="92" rx="12" width="1096" x="12" y="8"></rect>
-          <text class="mm-kicker" x="30" y="27">SHARED BACKBONE · IMPLEMENTED</text>
-          <text class="mm-detail" x="30" y="45">Point-in-time universe → lead-lag graph → classic + graph features → walk-forward ranker</text>
-
-          <rect class="mm-chip" height="30" rx="8" width="190" x="30" y="56"></rect>
-          <circle class="mm-chip-dot" cx="43" cy="71" r="3"></circle>
-          <text class="mm-chip-text" x="54" y="75">Data + PIT universe</text>
-          <text class="mm-gap" x="220" y="76">›</text>
-
-          <rect class="mm-chip" height="30" rx="8" width="190" x="242" y="56"></rect>
-          <circle class="mm-chip-dot" cx="255" cy="71" r="3"></circle>
-          <text class="mm-chip-text" x="266" y="75">Lead-lag graph</text>
-          <text class="mm-gap" x="432" y="76">›</text>
-
-          <rect class="mm-chip" height="30" rx="8" width="190" x="454" y="56"></rect>
-          <circle class="mm-chip-dot" cx="467" cy="71" r="3"></circle>
-          <text class="mm-chip-text" x="478" y="75">Classic + graph features</text>
-          <text class="mm-gap" x="644" y="76">›</text>
-
-          <rect class="mm-chip" height="30" rx="8" width="190" x="666" y="56"></rect>
-          <circle class="mm-chip-dot" cx="679" cy="71" r="3"></circle>
-          <text class="mm-chip-text" x="690" y="75">LambdaRank</text>
-          <text class="mm-gap" x="856" y="76">›</text>
-
-          <rect class="mm-chip" height="30" rx="8" width="190" x="878" y="56"></rect>
-          <circle class="mm-chip-dot" cx="891" cy="71" r="3"></circle>
-          <text class="mm-chip-text" x="902" y="75">Walk-forward backtest</text>
-
-          <path class="mm-arrow" d="M188 100 V124"></path>
-          <path class="mm-arrow-head" d="M184 122 L188 130 L192 122 Z"></path>
-          <path class="mm-arrow" d="M560 100 V124"></path>
-          <path class="mm-arrow-head" d="M556 122 L560 130 L564 122 Z"></path>
-          <path class="mm-arrow" d="M932 100 V124"></path>
-          <path class="mm-arrow-head" d="M928 122 L932 130 L936 122 Z"></path>
-
-          <rect class="mm-beta" height="220" rx="12" width="352" x="12" y="130"></rect>
-          <rect fill="#5eead4" height="220" rx="2" width="4" x="12" y="130"></rect>
-          <text class="mm-title" x="32" y="158">Causal resilience</text>
-          <rect class="mm-badge-beta" height="20" rx="10" width="44" x="300" y="142"></rect>
-          <text class="mm-badge-text" fill="#5eead4" text-anchor="middle" x="322" y="156">BETA</text>
-          <text class="mm-detail" x="32" y="178">Market-shock seed → reverse lead-lag PageRank</text>
-
-          <rect class="mm-pill" height="28" rx="7" width="312" x="32" y="195"></rect>
-          <text class="mm-pill-text" text-anchor="middle" x="188" y="213">Beta-weighted market seed</text>
-          <path class="mm-arrow" d="M188 223 V228"></path>
-          <path class="mm-arrow-head" d="M185 227 L188 232 L191 227 Z"></path>
-          <rect class="mm-pill" height="28" rx="7" width="312" x="32" y="233"></rect>
-          <text class="mm-pill-text" text-anchor="middle" x="188" y="251">Personalized PageRank</text>
-          <path class="mm-arrow" d="M188 261 V266"></path>
-          <path class="mm-arrow-head" d="M185 265 L188 270 L191 265 Z"></path>
-          <rect class="mm-pill" height="28" rx="7" width="312" x="32" y="271"></rect>
-          <text class="mm-pill-text" text-anchor="middle" x="188" y="289">Shock exposure</text>
-          <path class="mm-arrow" d="M188 299 V304"></path>
-          <path class="mm-arrow-head" d="M185 303 L188 308 L191 303 Z"></path>
-          <rect class="mm-pill" height="28" rx="7" width="312" x="32" y="309"></rect>
-          <text class="mm-pill-text" text-anchor="middle" x="188" y="327">Resilience score</text>
-
-          <rect class="mm-future" height="220" rx="12" width="352" x="384" y="130"></rect>
-          <rect fill="#93c5fd" height="220" rx="2" width="4" x="384" y="130"></rect>
-          <text class="mm-title" x="404" y="158">Future link</text>
-          <rect class="mm-badge-future" height="20" rx="10" width="44" x="672" y="142"></rect>
-          <text class="mm-badge-text" fill="#93c5fd" text-anchor="middle" x="694" y="156">BETA</text>
-          <text class="mm-detail" x="404" y="178">Retention + formation link models</text>
-
-          <rect class="mm-pill" height="28" rx="7" width="312" x="404" y="195"></rect>
-          <text class="mm-pill-text" text-anchor="middle" x="560" y="213">Current graph</text>
-          <path class="mm-arrow" d="M560 223 V228"></path>
-          <path class="mm-arrow-head" d="M557 227 L560 232 L563 227 Z"></path>
-          <rect class="mm-pill" height="28" rx="7" width="312" x="404" y="233"></rect>
-          <text class="mm-pill-text" text-anchor="middle" x="560" y="251">Retention + formation</text>
-          <path class="mm-arrow" d="M560 261 V266"></path>
-          <path class="mm-arrow-head" d="M557 265 L560 270 L563 265 Z"></path>
-          <rect class="mm-pill" height="28" rx="7" width="312" x="404" y="271"></rect>
-          <text class="mm-pill-text" text-anchor="middle" x="560" y="289">Future graph</text>
-          <path class="mm-arrow" d="M560 299 V304"></path>
-          <path class="mm-arrow-head" d="M557 303 L560 308 L563 303 Z"></path>
-          <rect class="mm-pill" height="28" rx="7" width="312" x="404" y="309"></rect>
-          <text class="mm-pill-text" text-anchor="middle" x="560" y="327">Δ PageRank</text>
-
-          <rect class="mm-beta" height="220" rx="12" width="352" x="756" y="130"></rect>
-          <rect fill="#5eead4" height="220" rx="2" width="4" x="756" y="130"></rect>
-          <text class="mm-title" x="776" y="158">Diffusion</text>
-          <rect class="mm-badge-beta" height="20" rx="10" width="44" x="1044" y="142"></rect>
-          <text class="mm-badge-text" fill="#5eead4" text-anchor="middle" x="1066" y="156">BETA</text>
-          <text class="mm-detail" x="776" y="178">Directed cascade on the graph</text>
-
-          <rect class="mm-pill" height="28" rx="7" width="312" x="776" y="195"></rect>
-          <text class="mm-pill-text" text-anchor="middle" x="932" y="213">20 shock scenarios</text>
-          <path class="mm-arrow" d="M932 223 V228"></path>
-          <path class="mm-arrow-head" d="M929 227 L932 232 L935 227 Z"></path>
-          <rect class="mm-pill" height="28" rx="7" width="312" x="776" y="233"></rect>
-          <text class="mm-pill-text" text-anchor="middle" x="932" y="251">Graph diffusion</text>
-          <path class="mm-arrow" d="M932 261 V266"></path>
-          <path class="mm-arrow-head" d="M929 265 L932 270 L935 265 Z"></path>
-          <rect class="mm-pill" height="28" rx="7" width="312" x="776" y="271"></rect>
-          <text class="mm-pill-text" text-anchor="middle" x="932" y="289">Return distribution</text>
-          <path class="mm-arrow" d="M932 299 V304"></path>
-          <path class="mm-arrow-head" d="M929 303 L932 308 L935 303 Z"></path>
-          <rect class="mm-pill" height="28" rx="7" width="312" x="776" y="309"></rect>
-          <text class="mm-pill-text" text-anchor="middle" x="932" y="327">Confidence score</text>
-
-          <path class="mm-arrow-dashed" d="M188 350 V382"></path>
-          <path class="mm-arrow-head" d="M184 380 L188 388 L192 380 Z"></path>
-          <path class="mm-arrow-dashed" d="M560 350 V382"></path>
-          <path class="mm-arrow-head" d="M556 380 L560 388 L564 380 Z"></path>
-          <path class="mm-arrow-dashed" d="M932 350 V382"></path>
-          <path class="mm-arrow-head" d="M928 380 L932 388 L936 380 Z"></path>
-
-          <rect class="mm-ensemble" height="58" rx="12" width="1096" x="12" y="390"></rect>
-          <text class="mm-ensemble-kicker" x="30" y="413">TARGET ENSEMBLE · NOT IMPLEMENTED</text>
-          <text class="mm-ensemble-text" x="30" y="433">0.5 × resilience + 0.3 × future + 0.2 × diffusion confidence</text>
-          <text class="mm-gap" x="875" y="426">→</text>
-          <rect class="mm-out" height="28" rx="8" width="180" x="900" y="405"></rect>
-          <text class="mm-out-text" text-anchor="middle" x="990" y="423">ranked candidates</text>
-        </svg>
-      </div>
-      <p class="method-map-note">
-        Causal resilience, future link, and diffusion are beta graph proxies
-        with their own panels. The target ensemble is not implemented yet — the
-        demo ranks with the built backbone plus the three beta heads.
-      </p>
-    </div>
-    <div class="next-up">
-      <div class="label">Next up</div>
-      <ul id="next-list"></ul>
-    </div>
-  </section>
-
-  <section class="panel">
+  <section class="panel" id="method-notes-panel">
     <div class="panel-head">
       <h2>Method &amp; limitations</h2>
-      <div class="meta">what this demo is, and is not</div>
+      <div class="meta">GSB-2 + momentum/peer</div>
     </div>
     <div class="limitations">
       <div>
-        <h3>How to read it</h3>
+        <h3>How it works</h3>
         <ul class="method-list">
-          <li><b>Graph.</b> Daily log returns are residualized, correlated at lags 1–3, and pruned to each follower's top leaders. PageRank runs on follower → leader edges.</li>
-          <li><b>Score.</b> High PageRank means many, or highly ranked, followers point at the name. Node size is PageRank; the graph shows the top 30 and the table has all 100.</li>
-          <li><b>Explain.</b> Click a node, table row, mover, or candidate to pin its one-hop explanation: rank contributors, top followers, the names it follows, model score, and monthly rank history.</li>
-          <li><b>Thresholds.</b> Dense 1.5 is the demo view; 2.5 is the research default. Search, role/sector filters, sorting, and CSV use the current view.</li>
+          <li><b>Timing.</b> GSB-2 fires when the 15-node cross-asset absorption ratio is in its trailing top decile (or VIX ≥ 30) and SPY closes above its 20-day average. No calendar de-duplication.</li>
+          <li><b>Event sleeve.</b> GSB-2 dates use the rebound sleeve: 84-session reversal plus drawdown from the high, restricted to names above their 20-day average, top 10.</li>
+          <li><b>Gap allocation.</b> Outside GSB events the method switches between risk-adjusted momentum and peer (lead-lag) based on trailing two-period returns and a margin. v2 is 0.5% margin plus an 18% volatility target; full is no margin or target.</li>
         </ul>
       </div>
       <div>
         <h3>Limitations</h3>
         <ul class="method-list">
-          <li><b>Selection bias.</b> The 100-name universe is the current liquidity snapshot, not point-in-time. The 592 panel has point-in-time membership; 235 unpriceable member names are included as a total-loss-on-death overlay in the benchmark, and the strategy carries a benchmark-equivalent drag. The strategy still cannot hold unpriceable names, so its excess is an upper bound.</li>
-          <li><b>No gate pass.</b> The 592 top-20 book fails the buy-list gate. The 100-name graph+classic screen has positive raw excess but trails equal-weight on Sharpe, vol, drawdown, and hit rate. Do not treat candidates as advice.</li>
-          <li><b>Sample.</b> The graph ablation is a 3.5-year bull-market screen; graph features are monthly; the model is walk-forward. Do not tune on this sample and call it out of sample.</li>
-          <li><b>Data and launch.</b> yfinance is not commercial-grade; commercial licensing, legal/compliance review, and personalized-advice rules remain blockers. Sector labels are current GICS, not point-in-time.</li>
+          <li><b>Timing evidence.</b> GSB-2 vs SPY is the strongest retrospective claim (episode t about 1.95), but only 6–7 independent stress episodes exist.</li>
+          <li><b>Momentum/peer.</b> The peer leg's edge over a plain momentum basket is not established (episode t about 0.46). The gap allocation is a candidate expression.</li>
+          <li><b>Research only.</b> Not investment advice, no brokerage, no taxes or implementation modeling. The method is long/cash, not a short book.</li>
         </ul>
       </div>
     </div>
@@ -1084,47 +821,12 @@
 </main>
 
 <script>
-const COLORS = ["#8b9bb0", "#5eead4", "#fbbf24", "#93c5fd", "#f472b6"];
-
-const SECTOR_COLORS = {
-  "Information Technology": "#93c5fd",
-  "Communication Services": "#c4b5fd",
-  "Consumer Discretionary": "#fca5a5",
-  "Consumer Staples": "#86efac",
-  "Financials": "#fbbf24",
-  "Health Care": "#f9a8d4",
-  "Industrials": "#fdba74",
-  "Energy": "#fde68a",
-  "Materials": "#a7f3d0",
-  "Utilities": "#bae6fd",
-  "Other": "#94a3b8",
-};
-
 const state = {
-  minT: 1.5,
-  leaderboard: null,
-  history: null,
-  backtest: null,
-  ablation: null,
-  recommendations: null,
-  resilience: null,
-  futureLink: null,
-  diffusion: null,
   buyScreener: null,
   forwardTracker: null,
   robustnessLab: null,
   methodMenu: null,
-  sectors: {},
-  colorBy: "role",
-  showAllLabels: false,
-  tableQuery: "",
-  tableRole: "all",
-  tableSector: "all",
-  tableSort: "rank",
-  pinned: null,
-  visibleRows: [],
-  modelRanks: new Map(),
-  candidateMap: new Map(),
+  methodCurrent: null,
 };
 
 const fmtPct = (value) =>
@@ -1136,6 +838,12 @@ const fmtNum = (value, digits = 2) =>
 const fmtMoneyM = (value) =>
   value == null || Number.isNaN(Number(value)) ? "—" :
     Number(value) >= 1000 ? `$${(Number(value) / 1000).toFixed(1)}B` : `$${Math.round(Number(value))}M`;
+
+function svgEl(tag, attrs = {}) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  return node;
+}
 
 function el(tag, attrs = {}, children = []) {
   const node = document.createElement(tag);
@@ -1151,12 +859,6 @@ function el(tag, attrs = {}, children = []) {
   return node;
 }
 
-function svgEl(tag, attrs = {}) {
-  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
-  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
-  return node;
-}
-
 async function getJSON(url) {
   const response = await fetch(url);
   if (!response.ok) {
@@ -1166,504 +868,8 @@ async function getJSON(url) {
   return response.json();
 }
 
-function sectorOf(ticker) {
-  return state.sectors[ticker] || "Other";
-}
-
-function sectorColor(ticker) {
-  return SECTOR_COLORS[sectorOf(ticker)] || SECTOR_COLORS.Other;
-}
-
-function roleOf(row) {
-  const net = row.lead_strength - row.follow_strength;
-  if (net > 0.02) return "leader";
-  if (net < -0.02) return "follower";
-  return "balanced";
-}
-
-function roleLabel(row) {
-  return roleOf(row) === "leader" ? "net leader" : roleOf(row) === "follower" ? "net follower" : "balanced";
-}
-
-function currentRanks() {
-  return new Map((state.leaderboard?.scores || []).map((row, index) => [row.ticker, index + 1]));
-}
-
-function lastHistory(ticker) {
-  const { history } = state;
-  if (!history || !history.ranks || !history.ranks[ticker]) return null;
-  const values = history.ranks[ticker];
-  for (let index = values.length - 1; index >= 0; index -= 1) {
-    if (values[index] != null) return { rank: values[index], date: history.dates[index] };
-  }
-  return null;
-}
-
-function buildModelMaps() {
-  state.modelRanks = new Map();
-  state.candidateMap = new Map();
-  const latest = state.ablation?.latest;
-  if (!latest) return;
-  const entries = Object.entries(latest.scores || {}).sort((a, b) => b[1] - a[1]);
-  entries.forEach(([ticker, score], index) => {
-    state.modelRanks.set(ticker, { rank: index + 1, score });
-  });
-  (latest.candidates || []).forEach((candidate) => {
-    state.candidateMap.set(candidate.ticker, candidate);
-  });
-}
-
-function renderBanner() {
-  const metricsBox = document.getElementById("validation-metrics");
-  const foot = document.getElementById("validation-foot");
-  const metrics = [];
-  const { recommendations: rec } = state;
-  if (rec && rec.backtest && rec.backtest.strategy) {
-    const { strategy, benchmark } = rec.backtest;
-    metrics.push(
-      `592-name top-${rec.top_n} gate: Sharpe ${fmtNum(strategy.sharpe)} vs EW ${fmtNum(
-        benchmark.sharpe
-      )} · excess ${signedPct(rec.backtest.excess_ann)}`
-    );
-  }
-  const { ablation } = state;
-  if (ablation && ablation.models && ablation.models.graph_augmented) {
-    const { graph_augmented: graph } = ablation.models;
-    const { benchmark } = ablation;
-    metrics.push(
-      `100-name graph+classic: Sharpe ${fmtNum(graph.strategy.sharpe)} vs EW ${fmtNum(
-        benchmark.sharpe
-      )} · excess ${signedPct(graph.excess_ann)}`
-    );
-  }
-  if (state.resilience?.most_resilient?.length) {
-    metrics.push(
-      `resilience beta: ${state.resilience.most_resilient[0].ticker} most resilient · ${state.resilience.most_fragile[0].ticker} most fragile`
-    );
-  }
-  if (state.futureLink?.most_rising?.length) {
-    metrics.push(
-      `future link beta: ${state.futureLink.most_rising[0].ticker} rising · ${state.futureLink.most_falling[0].ticker} falling`
-    );
-  }
-  if (state.diffusion?.highest_confidence?.length) {
-    metrics.push(
-      `diffusion beta: ${state.diffusion.highest_confidence[0].ticker} highest confidence · ${state.diffusion.lowest_confidence[0].ticker} lowest`
-    );
-  }
-  if (state.backtest?.delisting) {
-    const delisting = state.backtest.delisting;
-    metrics.push(
-      `delisting: ${delisting.death_events} total-loss exits · drag ${signedPct(delisting.drag_ann)} ann`
-    );
-  }
-  if (!metrics.length) {
-    metrics.push("Validation reports unavailable; run `make recommend`, `make ablation`, `make resilience`, `make future-link`, `make diffusion`, and `make delisting`.");
-  }
-  metricsBox.replaceChildren(...metrics.map((metric) => el("span", {}, metric)));
-  const bits = [];
-  if (state.leaderboard) bits.push(`graph ${state.leaderboard.as_of}`);
-  if (ablation?.latest) bits.push(`model ${ablation.latest.as_of}`);
-  if (state.resilience) bits.push(`resilience ${state.resilience.as_of}`);
-  if (state.futureLink) bits.push(`future link ${state.futureLink.as_of}`);
-  if (state.diffusion) bits.push(`diffusion ${state.diffusion.as_of}`);
-  if (rec?.as_of) bits.push(`long-only ${rec.as_of}`);
-  if (state.backtest?.delisting) {
-    bits.push(`${state.backtest.delisting.death_events} unpriceable exits charged as total losses`);
-  } else {
-    bits.push("delisting adjustment unavailable");
-  }
-  foot.textContent = bits.join(" · ");
-}
-
-function renderAblation() {
-  const box = document.getElementById("ablation");
-  const meta = document.getElementById("ablation-meta");
-  const note = document.getElementById("ablation-note");
-  const data = state.ablation;
-  if (!data || !data.models) {
-    meta.textContent = "unavailable";
-    box.replaceChildren(
-      el("div", { class: "error" }, "Ablation unavailable; run `make ablation` from the repo root.")
-    );
-    note.textContent = "";
-    return;
-  }
-  meta.textContent = `${data.universe} names · ${data.start} → ${data.end} · top ${data.top_n} · ${data.rebalance_days}d · ${data.cost_bps} bps`;
-  const labels = {
-    baseline: "Baseline (classic)",
-    graph_augmented: "Classic + graph",
-    graph_only: "Graph only",
-  };
-  const rows = [];
-  for (const key of ["baseline", "graph_augmented", "graph_only"]) {
-    const model = data.models[key];
-    if (!model) continue;
-    const { strategy } = model;
-    rows.push(
-      el("tr", { class: key === "graph_augmented" ? "highlight" : "" }, [
-        el("td", { class: "ticker" }, labels[key]),
-        el("td", { class: "num" }, fmtPct(strategy.ann)),
-        el("td", { class: "num" }, fmtPct(strategy.vol)),
-        el("td", { class: "num" }, fmtNum(strategy.sharpe)),
-        el("td", { class: "num bad" }, fmtPct(strategy.maxdd)),
-        el("td", { class: "num" }, fmtPct(model.hit_rate)),
-        el("td", { class: `num ${model.excess_ann >= 0 ? "good" : "bad"}` }, signedPct(model.excess_ann)),
-        el("td", { class: "num" }, fmtNum(model.ic_mean, 4)),
-      ])
-    );
-  }
-  const { benchmark } = data;
-  if (benchmark) {
-    rows.push(
-      el("tr", {}, [
-        el("td", { class: "ticker" }, benchmark.name),
-        el("td", { class: "num" }, fmtPct(benchmark.ann)),
-        el("td", { class: "num" }, fmtPct(benchmark.vol)),
-        el("td", { class: "num" }, fmtNum(benchmark.sharpe)),
-        el("td", { class: "num bad" }, fmtPct(benchmark.maxdd)),
-        el("td", { class: "num" }, "—"),
-        el("td", { class: "num" }, "—"),
-        el("td", { class: "num" }, "—"),
-      ])
-    );
-  }
-  const table = el("table", { style: "min-width:680px" }, [
-    el("thead", {}, [
-      el("tr", {}, ["Model", "Ann.", "Vol", "Sharpe", "Max DD", "Hit", "Excess", "IC"]
-        .map((label) => el("th", {}, label))),
-    ]),
-    el("tbody", {}, rows),
-  ]);
-  box.replaceChildren(el("div", { class: "table-scroll" }, [table]));
-  note.textContent = data.caveat || "";
-}
-
-function renderCandidates() {
-  const box = document.getElementById("candidates");
-  const meta = document.getElementById("candidates-meta");
-  const latest = state.ablation?.latest;
-  if (!latest) {
-    meta.textContent = "unavailable";
-    box.replaceChildren(
-      el("div", { class: "error" }, "Candidates unavailable; run `make ablation`.")
-    );
-    return;
-  }
-  if (!state.leaderboard) {
-    meta.textContent = "waiting for graph…";
-    box.replaceChildren(el("div", { class: "loading" }, "Waiting for graph…"));
-    return;
-  }
-  const candidates =
-    latest.candidates && latest.candidates.length
-      ? latest.candidates
-      : Object.entries(latest.scores || {})
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 20)
-          .map(([ticker, score], index) => ({ rank: index + 1, ticker, score }));
-  meta.textContent = `${latest.model} · scores ${latest.as_of} · top ${candidates.length}`;
-  const ranks = currentRanks();
-  const rows = candidates.map((candidate) => {
-    const pageRank = ranks.get(candidate.ticker) ?? "—";
-    const sector = sectorOf(candidate.ticker);
-    const row = el(
-      "tr",
-      {
-        class: "row",
-        tabindex: "0",
-        "aria-label": `${candidate.ticker}, model rank ${candidate.rank}, PageRank ${pageRank}`,
-      },
-      [
-        el("td", { class: "num" }, String(candidate.rank)),
-        el("td", { class: "ticker" }, [
-          el("span", { class: "sector-dot", style: `background:${sectorColor(candidate.ticker)}`, title: sector }),
-          candidate.ticker,
-        ]),
-        el("td", { class: "num" }, fmtNum(candidate.score, 3)),
-        el("td", { class: "num" }, String(pageRank)),
-        el("td", {}, [el("button", { class: "link-btn", type: "button" }, "Why →")]),
-      ]
-    );
-    row.addEventListener("click", () => focusTicker(candidate.ticker));
-    row.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        focusTicker(candidate.ticker);
-      }
-    });
-    row.querySelector("button").addEventListener("click", (event) => {
-      event.stopPropagation();
-      focusTicker(candidate.ticker);
-    });
-    return row;
-  });
-  const table = el("table", { style: "min-width:480px" }, [
-    el("thead", {}, [
-      el("tr", {}, ["#", "Ticker", "Model", "PageRank", ""].map((label) => el("th", {}, label))),
-    ]),
-    el("tbody", {}, rows),
-  ]);
-  box.replaceChildren(el("div", { class: "table-scroll" }, [table]));
-}
-
-function renderResilience() {
-  const box = document.getElementById("resilience-lists");
-  const meta = document.getElementById("resilience-meta");
-  const note = document.getElementById("resilience-note");
-  const data = state.resilience;
-  if (!data || !data.scores) {
-    meta.textContent = "unavailable";
-    box.replaceChildren(
-      el("div", { class: "error" }, "Resilience unavailable; run `make resilience`.")
-    );
-    note.textContent = "";
-    return;
-  }
-  meta.textContent = `${data.universe} names · ${data.as_of} · ${data.graph_edges} edges · beta ${data.window}d · min t ${data.min_t}`;
-  const maxExposure = Math.max(...data.scores.map((row) => row.exposure), 1e-9);
-  const list = (title, rows, className, rankKey) => {
-    const items = rows.map((row) => {
-      const width = Math.max(2, (row.exposure / maxExposure) * 100);
-      const button = el(
-        "button",
-        {
-          class: `resilience-row ${className}`,
-          type: "button",
-          "aria-label": `${row.ticker}, shock exposure ${fmtPct(row.exposure)}, beta ${fmtNum(row.beta)}`,
-        },
-        [
-          el("span", { class: "rank" }, String(row[rankKey])),
-          el("span", { class: "res-ticker" }, [
-            el("span", {
-              class: "sector-dot",
-              style: `background:${sectorColor(row.ticker)}`,
-              title: sectorOf(row.ticker),
-            }),
-            row.ticker,
-          ]),
-          el("span", { class: "bar" }, el("span", { style: `width:${width.toFixed(1)}%` })),
-          el("span", { class: "num" }, fmtPct(row.exposure)),
-          el("span", { class: "beta" }, `β ${fmtNum(row.beta)}`),
-        ]
-      );
-      button.addEventListener("click", () => focusTicker(row.ticker));
-      return button;
-    });
-    return el("div", { class: "resilience-list" }, [el("h3", {}, title), ...items]);
-  };
-  box.replaceChildren(
-    list("Most resilient", data.most_resilient, "resilient", "rank"),
-    list("Most fragile", data.most_fragile, "fragile", "fragile_rank")
-  );
-  note.textContent = `${data.caveat} Beta/exposure correlation ${fmtNum(data.beta_exposure_corr)}.`;
-}
-
-function renderFutureLink() {
-  const box = document.getElementById("future-link-lists");
-  const meta = document.getElementById("future-link-meta");
-  const note = document.getElementById("future-link-note");
-  const validationBox = document.getElementById("future-link-validation");
-  const tables = document.getElementById("future-link-tables");
-  const data = state.futureLink;
-  if (!data || !data.scores) {
-    meta.textContent = "unavailable";
-    box.replaceChildren(
-      el("div", { class: "error" }, "Future link unavailable; run `make future-link`.")
-    );
-    note.textContent = "";
-    validationBox.replaceChildren();
-    tables.replaceChildren();
-    return;
-  }
-
-  const { validation } = data;
-  meta.textContent =
-    `${data.universe} names · ${data.as_of} · ${data.current_edges} → ${data.predicted_edges} edges · ` +
-    `retention AUC ${fmtNum(validation.retention_auc_mean)} / formation ${fmtNum(validation.formation_auc_mean)}`;
-
-  const metric = (label, value, baseline) =>
-    el("div", { class: "future-metric" }, [
-      el("div", { class: "label" }, label),
-      el("div", { class: "value" }, value),
-      el("div", { class: "base" }, baseline),
-    ]);
-  validationBox.replaceChildren(
-    metric(
-      "Retention AUC",
-      fmtNum(validation.retention_auc_mean),
-      `persistence ${fmtNum(validation.retention_baseline_auc_mean)}`
-    ),
-    metric(
-      "Formation AUC",
-      fmtNum(validation.formation_auc_mean),
-      `Adamic-Adar ${fmtNum(validation.formation_baseline_auc_mean)}`
-    ),
-    metric(
-      "Formation precision@E",
-      fmtPct(validation.formation_precision_at_e_mean),
-      `Adamic-Adar ${fmtPct(validation.formation_baseline_precision_at_e_mean)}`
-    ),
-    metric(
-      "Graph edges",
-      `${data.current_edges} → ${data.predicted_edges}`,
-      `${data.kept_edges} kept · ${data.predicted_new_edges} new · ${data.predicted_lost_edges} dropped`
-    )
-  );
-
-  const maxDelta = Math.max(...data.scores.map((row) => Math.abs(row.delta)), 1e-9);
-  const list = (title, rows, className, rankKey) => {
-    const items = rows.map((row) => {
-      const width = Math.max(2, (Math.abs(row.delta) / maxDelta) * 100);
-      const button = el(
-        "button",
-        {
-          class: `resilience-row ${className}`,
-          type: "button",
-          title: `Rank ${row.rank_now} → ${row.rank_future}; Δ ${fmtNum(row.delta_pp, 3)} pp`,
-          "aria-label": `${row.ticker}, delta PageRank ${fmtNum(row.delta_pp, 3)} points`,
-        },
-        [
-          el("span", { class: "rank" }, String(row[rankKey])),
-          el("span", { class: "res-ticker" }, [
-            el("span", {
-              class: "sector-dot",
-              style: `background:${sectorColor(row.ticker)}`,
-              title: sectorOf(row.ticker),
-            }),
-            row.ticker,
-          ]),
-          el("span", { class: "bar" }, el("span", { style: `width:${width.toFixed(1)}%` })),
-          el("span", { class: "num" }, `${row.delta_pp >= 0 ? "+" : ""}${fmtNum(row.delta_pp, 2)} pp`),
-          el("span", { class: "beta" }, `${row.rank_change >= 0 ? "+" : ""}${row.rank_change}`),
-        ]
-      );
-      button.addEventListener("click", () => focusTicker(row.ticker));
-      return button;
-    });
-    return el("div", { class: "resilience-list" }, [el("h3", {}, title), ...items]);
-  };
-  box.replaceChildren(
-    list("Rising Δ PageRank", data.most_rising, "rising", "rise_rank"),
-    list("Falling Δ PageRank", data.most_falling, "falling", "fall_rank")
-  );
-
-  note.textContent =
-    `${data.caveat} Retention AUC ${fmtNum(validation.retention_auc_mean)} vs ` +
-    `persistence ${fmtNum(validation.retention_baseline_auc_mean)}; formation AUC ` +
-    `${fmtNum(validation.formation_auc_mean)} vs Adamic-Adar ` +
-    `${fmtNum(validation.formation_baseline_auc_mean)}.`;
-
-  const scoreMap = new Map(data.scores.map((row) => [row.ticker, row]));
-  const emptyRow = (width, text) =>
-    el("tr", {}, [el("td", { colspan: String(width), class: "meta" }, text)]);
-  const table = (title, headers, rows, emptyText) =>
-    el("div", { class: "future-table" }, [
-      el("h3", {}, title),
-      el("div", { class: "table-scroll" }, [
-        el("table", {}, [
-          el("thead", {}, [el("tr", {}, headers.map((header) => el("th", {}, header)))]),
-          el("tbody", {}, rows.length ? rows : [emptyRow(headers.length, emptyText)]),
-        ]),
-      ]),
-    ]);
-
-  const newLinkRows = (data.top_new_links || []).map((row) =>
-    el("tr", {}, [
-      el("td", {}, el("span", { class: "ticker" }, row.follower)),
-      el("td", {}, el("span", { class: "ticker" }, row.leader)),
-      el("td", { class: "num" }, fmtPct(row.probability)),
-      el("td", { class: "num" }, String(row.leader_rank ?? scoreMap.get(row.leader)?.rank_now ?? "—")),
-    ])
-  );
-  const riskRows = (data.links_at_risk || []).map((row) =>
-    el("tr", {}, [
-      el("td", {}, el("span", { class: "ticker" }, row.follower)),
-      el("td", {}, el("span", { class: "ticker" }, row.leader)),
-      el("td", { class: "num" }, fmtPct(row.probability)),
-      el("td", { class: "num" }, fmtNum(row.weight, 3)),
-    ])
-  );
-  tables.replaceChildren(
-    table(
-      "Top predicted new links",
-      ["Follower", "Leader", "Formation p", "Leader rank"],
-      newLinkRows,
-      "No new links in the forecast."
-    ),
-    table(
-      "Current links most at risk",
-      ["Follower", "Leader", "Retention p", "Weight"],
-      riskRows,
-      "No current links were dropped."
-    )
-  );
-}
-
-function renderDiffusion() {
-  const box = document.getElementById("diffusion-lists");
-  const meta = document.getElementById("diffusion-meta");
-  const note = document.getElementById("diffusion-note");
-  const { diffusion: data } = state;
-  if (!data || !data.scores) {
-    meta.textContent = "unavailable";
-    box.replaceChildren(
-      el("div", { class: "error" }, "Diffusion unavailable; run `make diffusion`.")
-    );
-    note.textContent = "";
-    return;
-  }
-
-  meta.textContent =
-    `${data.universe} names · ${data.as_of} · ${data.graph_edges} edges · ` +
-    `${data.scenarios} shock scenarios · ${data.max_lag} hops · min t ${data.min_t}`;
-
-  const list = (title, rows, className, rankKey) => {
-    const items = rows.map((row) => {
-      const width = Math.max(2, row.confidence * 100);
-      const button = el(
-        "button",
-        {
-          class: `resilience-row ${className}`,
-          type: "button",
-          title: `Mean diffused ${signedPct(row.mean_return)} · cascade ${signedPct(row.cascade_return)} · positive ${fmtPct(row.positive_rate)}`,
-          "aria-label": `${row.ticker}, diffusion confidence ${fmtNum(row.confidence)}, mean diffused return ${signedPct(row.mean_return)}`,
-        },
-        [
-          el("span", { class: "rank" }, String(row[rankKey])),
-          el("span", { class: "res-ticker" }, [
-            el("span", {
-              class: "sector-dot",
-              style: `background:${sectorColor(row.ticker)}`,
-              title: sectorOf(row.ticker),
-            }),
-            row.ticker,
-          ]),
-          el("span", { class: "bar" }, el("span", { style: `width:${width.toFixed(1)}%` })),
-          el("span", { class: "num" }, fmtNum(row.confidence)),
-          el("span", { class: "beta" }, signedPct(row.mean_return)),
-        ]
-      );
-      button.addEventListener("click", () => focusTicker(row.ticker));
-      return button;
-    });
-    return el("div", { class: "resilience-list" }, [el("h3", {}, title), ...items]);
-  };
-
-  box.replaceChildren(
-    list("Highest confidence", data.highest_confidence, "resilient", "rank"),
-    list("Lowest confidence", data.lowest_confidence, "fragile", "low_rank")
-  );
-  note.textContent =
-    `${data.caveat} Direct/diffused SNR correlation ${fmtNum(data.direct_confidence_corr)}; ` +
-    `mean positive scenario rate ${fmtPct(data.mean_positive_rate)}.`;
-}
-
 const BUY_MODE_LABELS = {
-  rebound: "Rebound · tactical default",
-  barbell: "Barbell · deployment",
-  balanced: "Balanced · graph",
-  risk_on: "Risk-on · high beta",
+  rebound: "Rebound · GSB-2 event sleeve",
 };
 
 function renderBuyScreener() {
@@ -1744,25 +950,9 @@ function renderBuyScreener() {
       )
     );
   }
-  const secondary = data.secondary_timing;
-  if (secondary?.summary?.["21"]) {
-    const s = secondary.summary["21"];
-    const dedup = secondary.dedup;
-    timingChildren.push(
-      el(
-        "div",
-        { class: "sub", style: "margin-top:10px" },
-        `Secondary VIX-25 timing: ${secondary.n_signals} entries / ${secondary.n_episodes} episodes · ` +
-          `${signedPct(s.mean_excess_spy)} vs SPY at 21d (episode t ${fmtNum(s.episode_t_spy)}) · ` +
-          `state ${secondary.current.state}` +
-          (secondary.current.last_signal ? ` (last ${secondary.current.last_signal})` : "") +
-          (dedup ? ` · ${dedup.n_signals} entries with ${dedup.days}d de-dup` : "")
-      )
-    );
-  }
   timingBox.replaceChildren(...timingChildren);
 
-  const modes = ["rebound", "barbell", "balanced", "risk_on"];
+  const modes = ["rebound"];
   const blocks = modes.map((mode) => {
     const block = current.baskets[mode] || {};
     const picks = block.top_picks || block.picks || [];
@@ -1789,7 +979,7 @@ function renderBuyScreener() {
       );
     }
     const betaWarning = current.beta_warnings?.[mode];
-    const warning = mode === "risk_on" && current.risk_note ? current.risk_note : betaWarning;
+    const warning = betaWarning;
     if (warning) {
       children.push(el("div", { class: "warning" }, warning));
     }
@@ -1819,7 +1009,7 @@ function renderBuyScreener() {
     });
   });
   const recent = (data.records || [])
-    .filter((row) => row.mode === "barbell" && row.horizon === 21)
+    .filter((row) => row.mode === "rebound" && row.horizon === 21)
     .sort((a, b) => (a.date < b.date ? 1 : -1))
     .slice(0, 6);
   const recentRows = recent.map((row) =>
@@ -1840,13 +1030,13 @@ function renderBuyScreener() {
         el("tbody", {}, rows),
       ]),
     ]),
-    el("h3", { style: "margin-top:14px" }, "Most recent signals · barbell, 21 sessions"),
+    el("h3", { style: "margin-top:14px" }, "Most recent signals · rebound, 21 sessions"),
     el("div", { class: "table-scroll" }, [
       el("table", {}, [
         el(
           "thead",
           {},
-          el("tr", {}, ["Signal", "Barbell", "SPY", "Excess", "Beta"].map((header) => el("th", {}, header)))
+          el("tr", {}, ["Signal", "Rebound", "SPY", "Excess", "Beta"].map((header) => el("th", {}, header)))
         ),
         el("tbody", {}, recentRows),
       ]),
@@ -1856,962 +1046,14 @@ function renderBuyScreener() {
   const check = data.verification;
   const checkText = check
     ? ` Retrospective checklist: rebound positive in ${check.rebound_positive_cells}/${check.rebound_total_cells} ` +
-      `splits; barbell positive in ${check.barbell_positive_cells}/${check.barbell_total_cells} ` +
-      `split×horizon cells; risk-on beta ${fmtNum(check.risk_on_beta)} (beta bet); ` +
-      `promotion: ${String(check.promotion).replaceAll("_", " ")}.`
+      `splits; promotion: ${String(check.promotion).replaceAll("_", " ")}.`
     : "";
   note.textContent =
-    "Research screener, not a validated buy list. The timing rule is the validated leg; the baskets are " +
-    "candidate expressions. Excess is over SPY and the point-in-time equal-weight universe; costs are a " +
-    "20 bps round trip. The historical holdout has been inspected, so the append-only forward ledger is the " +
-    "clean test. See data/demo/buy_screener.md." + checkText;
+    "Research method, not a validated buy list. GSB-2 is the timing leg; the rebound sleeve is the " +
+    "event expression. Excess is over SPY and the point-in-time equal-weight universe; costs are a " +
+    "20 bps round trip. The historical holdout has been inspected, so the append-only forward ledger is " +
+    "the clean test. See data/demo/buy_screener.md." + checkText;
 }
-
-function renderMovers() {
-  const box = document.getElementById("movers");
-  const meta = document.getElementById("movers-meta");
-  if (!state.history || !state.leaderboard) {
-    meta.textContent = "unavailable";
-    box.replaceChildren(
-      el("div", { class: "error" }, "Rank history unavailable; run `make demo-assets`.")
-    );
-    return;
-  }
-  const current = currentRanks();
-  const moves = [];
-  for (const ticker of Object.keys(state.history.ranks || {})) {
-    const last = lastHistory(ticker);
-    const now = current.get(ticker);
-    if (!last || !now) continue;
-    const delta = last.rank - now;
-    if (delta !== 0) moves.push({ ticker, delta, from: last.rank, to: now });
-  }
-  moves.sort((a, b) => b.delta - a.delta || a.ticker.localeCompare(b.ticker));
-  const risers = moves.filter((move) => move.delta > 0).slice(0, 5);
-  const fallers = moves.filter((move) => move.delta < 0).slice(-5).reverse();
-  const lastDate = state.history.dates[state.history.dates.length - 1];
-  meta.textContent = `current snapshot vs ${lastDate} · monthly history`;
-  const moverRow = (move) => {
-    const deltaClass = move.delta > 0 ? "up" : "down";
-    const row = el(
-      "div",
-      { class: "mover-row", tabindex: "0", "aria-label": `${move.ticker}, rank change ${move.delta}` },
-      [
-        el("span", { class: "mover-ticker" }, move.ticker),
-        el("span", { class: `mover-delta ${deltaClass}` },
-          `${move.delta > 0 ? "+" : ""}${move.delta} (${move.from}→${move.to})`),
-      ]
-    );
-    row.addEventListener("click", () => focusTicker(move.ticker));
-    row.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        focusTicker(move.ticker);
-      }
-    });
-    return row;
-  };
-  const column = (title, items) =>
-    el("div", {}, [
-      el("div", { class: "mover-title" }, title),
-      ...(items.length ? items.map(moverRow) : [el("div", { class: "loading" }, "No changes.")]),
-    ]);
-  box.replaceChildren(column("Risers", risers), column("Fallers", fallers));
-}
-
-function renderLeaderboard(data) {
-  const [top] = data.scores;
-  const cards = [
-    ["As of", data.as_of],
-    ["Universe", `${data.universe.length} names`],
-    ["Graph edges", `${data.edges.length}`],
-    ["Top PageRank", top ? top.ticker : "—"],
-    ["Model as of", state.ablation?.latest?.as_of || "—"],
-  ];
-  const summary = document.getElementById("summary");
-  summary.replaceChildren(
-    ...cards.map(([label, value]) =>
-      el("div", { class: "card" }, [
-        el("div", { class: "label" }, label),
-        el("div", { class: "value" }, value),
-      ])
-    )
-  );
-  document.getElementById("leaderboard-meta").textContent =
-    `${data.universe.length} names · window ${data.window}d · max lag ${data.max_lag}d · min t ${data.min_t} · ${data.edges.length} edges`;
-  renderTable();
-}
-
-function renderTable() {
-  const data = state.leaderboard;
-  const box = document.getElementById("leaderboard");
-  if (!data) {
-    box.replaceChildren(el("div", { class: "loading" }, "Loading graph…"));
-    return;
-  }
-  let rows = data.scores.map((row, index) => {
-    const rank = index + 1;
-    const last = lastHistory(row.ticker);
-    return {
-      ...row,
-      rank,
-      role: roleOf(row),
-      sector: sectorOf(row.ticker),
-      last,
-      delta: last ? last.rank - rank : null,
-    };
-  });
-  const query = state.tableQuery.trim().toUpperCase();
-  if (query) rows = rows.filter((row) => row.ticker.includes(query));
-  if (state.tableRole !== "all") rows = rows.filter((row) => row.role === state.tableRole);
-  if (state.tableSector !== "all") rows = rows.filter((row) => row.sector === state.tableSector);
-  const sorters = {
-    rank: (a, b) => a.rank - b.rank,
-    score: (a, b) => b.score - a.score,
-    raw: (a, b) => b.raw - a.raw,
-    lead: (a, b) => b.lead_strength - a.lead_strength,
-    follow: (a, b) => b.follow_strength - a.follow_strength,
-    net: (a, b) =>
-      b.lead_strength - b.follow_strength - (a.lead_strength - a.follow_strength),
-    delta: (a, b) => (b.delta ?? -999) - (a.delta ?? -999),
-  };
-  rows.sort(sorters[state.tableSort] || sorters.rank);
-  state.visibleRows = rows;
-  const trs = rows.map((row) => {
-    const net = row.lead_strength - row.follow_strength;
-    const score = el("div", { class: "bar" }, [
-      el("span", { class: "track" }, [
-        el("span", {
-          class: "fill",
-          style: `width:${Math.max(0, Math.min(1, row.score)) * 100}%`,
-        }),
-      ]),
-      el("b", {}, fmtNum(row.score)),
-    ]);
-    const deltaClass = row.delta == null ? "flat" : row.delta > 0 ? "up" : row.delta < 0 ? "down" : "flat";
-    const deltaText = row.delta == null ? "—" : `${row.delta > 0 ? "+" : ""}${row.delta}`;
-    const tr = el(
-      "tr",
-      {
-        class: "row",
-        tabindex: "0",
-        "aria-label": `${row.ticker}, PageRank rank ${row.rank}, ${row.role}`,
-      },
-      [
-        el("td", { class: "num" }, String(row.rank)),
-        el("td", { class: "ticker" }, [
-          el("span", { class: "sector-dot", style: `background:${sectorColor(row.ticker)}`, title: row.sector }),
-          row.ticker,
-        ]),
-        el("td", {}, [el("span", { class: `badge ${row.role}` }, row.role)]),
-        el("td", {}, [score]),
-        el("td", { class: "num" }, fmtNum(row.raw, 4)),
-        el("td", { class: "num" }, fmtNum(row.lead_strength, 3)),
-        el("td", { class: "num" }, fmtNum(row.follow_strength, 3)),
-        el("td", { class: `num ${net >= 0 ? "good" : "bad"}` },
-          `${net >= 0 ? "+" : ""}${fmtNum(net, 3)}`),
-        el("td", { class: `num ${deltaClass}`, title: row.last ? `vs ${row.last.date}` : "" }, deltaText),
-      ]
-    );
-    tr.addEventListener("click", () => focusTicker(row.ticker));
-    tr.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        focusTicker(row.ticker);
-      }
-    });
-    return tr;
-  });
-  if (!trs.length) {
-    trs.push(el("tr", {}, [el("td", { colspan: "9", class: "loading" }, "No matches.")]));
-  }
-  const table = el("table", {}, [
-    el("thead", {}, [
-      el("tr", {}, ["#", "Ticker", "Role", "Score", "PageRank", "Lead", "Follow", "Net", "Δ 1m"]
-        .map((label) => el("th", {}, label))),
-    ]),
-    el("tbody", {}, trs),
-  ]);
-  box.replaceChildren(table);
-}
-
-function populateSectorFilter() {
-  const select = document.getElementById("sector-filter");
-  const sectors = [...new Set(Object.values(state.sectors))].sort();
-  if (!sectors.length) {
-    select.replaceChildren(el("option", { value: "all" }, "All sectors"));
-    select.value = "all";
-    select.disabled = true;
-    return;
-  }
-  select.disabled = false;
-  select.replaceChildren(
-    el("option", { value: "all" }, "All sectors"),
-    ...sectors.map((sector) => el("option", { value: sector }, sector))
-  );
-  if (state.tableSector !== "all" && !sectors.includes(state.tableSector)) state.tableSector = "all";
-  select.value = state.tableSector;
-}
-
-function downloadCSV() {
-  const rows = state.visibleRows;
-  if (!rows.length) return;
-  const cell = (value) => {
-    const text = String(value ?? "");
-    return /[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
-  };
-  const header = ["rank", "ticker", "sector", "role", "score", "pagerank", "lead", "follow", "net", "rank_change_1m"];
-  const lines = [header.join(",")];
-  for (const row of rows) {
-    const net = row.lead_strength - row.follow_strength;
-    lines.push([
-      row.rank,
-      row.ticker,
-      row.sector,
-      row.role,
-      row.score,
-      row.raw,
-      row.lead_strength,
-      row.follow_strength,
-      net,
-      row.delta ?? "",
-    ].map(cell).join(","));
-  }
-  const blob = new Blob([lines.join("\n")], { type: "text/csv" });
-  const url = URL.createObjectURL(blob);
-  const link = el("a", { href: url, download: `pagerank_leaderboard_${state.minT}.csv` });
-  document.body.append(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
-}
-
-function renderEdges(data) {
-  const box = document.getElementById("edges");
-  if (!data.edges.length) {
-    box.replaceChildren(
-      el("div", { class: "loading" }, "No edges survived the thresholds. Lower min_t or margin.")
-    );
-    return;
-  }
-  const rows = data.edges.slice(0, 18).map((edge) => {
-    const row = el(
-      "tr",
-      {
-        class: "row",
-        tabindex: "0",
-        "aria-label": `${edge.follower} follows ${edge.leader}`,
-      },
-      [
-        el("td", { class: "ticker" }, edge.follower),
-        el("td", { class: "num" }, "→"),
-        el("td", { class: "ticker" }, edge.leader),
-        el("td", { class: "num" }, fmtNum(edge.weight, 3)),
-      ]
-    );
-    row.addEventListener("click", () => focusTicker(edge.follower));
-    row.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        focusTicker(edge.follower);
-      }
-    });
-    return row;
-  });
-  const table = el("table", {}, [
-    el("thead", {}, [
-      el("tr", {}, ["Follower", "", "Leader", "Weight"].map((label) => el("th", {}, label))),
-    ]),
-    el("tbody", {}, rows),
-  ]);
-  box.replaceChildren(table);
-}
-function layoutNetwork(nodes, edges, width, height) {
-  const n = nodes.length;
-  const index = new Map(nodes.map((node, i) => [node.ticker, i]));
-  const positions = nodes.map((node, i) => {
-    const angle = (i / Math.max(1, n)) * Math.PI * 2 - Math.PI / 2;
-    return {
-      x: width / 2 + Math.cos(angle) * width * 0.26,
-      y: height / 2 + Math.sin(angle) * height * 0.28,
-      vx: 0,
-      vy: 0,
-    };
-  });
-  const links = edges
-    .map((edge) => ({ s: index.get(edge.follower), t: index.get(edge.leader) }))
-    .filter((link) => link.s !== undefined && link.t !== undefined);
-
-  for (let step = 0; step < 420; step += 1) {
-    for (let i = 0; i < n; i += 1) {
-      for (let j = i + 1; j < n; j += 1) {
-        let dx = positions[i].x - positions[j].x;
-        let dy = positions[i].y - positions[j].y;
-        let dist2 = dx * dx + dy * dy;
-        if (dist2 < 1) {
-          dx = 0.1 * (i - j) || 0.1;
-          dy = 0.1 * (j - i) || 0.1;
-          dist2 = dx * dx + dy * dy;
-        }
-        const dist = Math.sqrt(dist2);
-        const force = 5200 / dist2;
-        const fx = (dx / dist) * force;
-        const fy = (dy / dist) * force;
-        positions[i].vx += fx;
-        positions[i].vy += fy;
-        positions[j].vx -= fx;
-        positions[j].vy -= fy;
-      }
-    }
-    for (const link of links) {
-      const a = positions[link.s];
-      const b = positions[link.t];
-      const dx = b.x - a.x;
-      const dy = b.y - a.y;
-      const dist = Math.hypot(dx, dy) || 1;
-      const force = (dist - 135) * 0.018;
-      const fx = (dx / dist) * force;
-      const fy = (dy / dist) * force;
-      a.vx += fx;
-      a.vy += fy;
-      b.vx -= fx;
-      b.vy -= fy;
-    }
-    for (const p of positions) {
-      p.vx += (width / 2 - p.x) * 0.002;
-      p.vy += (height / 2 - p.y) * 0.002;
-      p.vx *= 0.86;
-      p.vy *= 0.86;
-      p.x = Math.max(54, Math.min(width - 54, p.x + p.vx));
-      p.y = Math.max(44, Math.min(height - 54, p.y + p.vy));
-    }
-  }
-  return positions;
-}
-
-function rankSparkline(ticker, currentRank) {
-  const { history } = state;
-  const values = history?.ranks?.[ticker];
-  if (!values) return el("div", { class: "focus-line" }, "No monthly rank history.");
-  const clean = values.filter((value) => value != null);
-  if (!clean.length) return el("div", { class: "focus-line" }, "No monthly rank history.");
-  const all = clean.concat([currentRank]);
-  const lo = Math.min(...all);
-  const hi = Math.max(...all);
-  const span = hi - lo || 1;
-  const width = 180;
-  const height = 30;
-  const n = values.length + 1;
-  const yFor = (value) => 2 + ((value - lo) / span) * (height - 4);
-  const points = [];
-  values.forEach((value, index) => {
-    if (value == null) return;
-    points.push(`${((index / (n - 1)) * width).toFixed(1)},${yFor(value).toFixed(1)}`);
-  });
-  const currentY = yFor(currentRank);
-  points.push(`${width},${currentY.toFixed(1)}`);
-  const svg = svgEl("svg", {
-    viewBox: `0 0 ${width} ${height}`,
-    preserveAspectRatio: "none",
-    role: "img",
-    "aria-label": `${ticker} monthly PageRank rank history`,
-  });
-  svg.append(
-    svgEl("polyline", {
-      points: points.join(" "),
-      fill: "none",
-      stroke: "#5eead4",
-      "stroke-width": "1.5",
-      "stroke-linejoin": "round",
-    })
-  );
-  svg.append(svgEl("circle", { cx: width, cy: currentY.toFixed(1), r: "2.5", fill: "#fbbf24" }));
-  const start = history.dates[0] || "";
-  const end = history.dates[history.dates.length - 1] || "";
-  return el("div", { class: "sparkline" }, [
-    svg,
-    el("div", { class: "sparkline-label" }, [start, `${end} → now`]),
-  ]);
-}
-
-function renderNetwork(data) {
-  const svg = document.getElementById("network");
-  const focusBox = document.getElementById("network-focus");
-  const legendBox = document.getElementById("network-legend");
-  if (!svg || !focusBox || !data.scores || !data.scores.length) return;
-  const width = 760;
-  const height = 420;
-  const totalNodes = data.scores.length;
-  const graphLimit = Math.min(30, totalNodes);
-  const labelLimit = state.showAllLabels ? graphLimit : Math.min(12, graphLimit);
-  svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-  svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
-  svg.setAttribute("aria-label", `Lead-lag network graph, top ${graphLimit} by PageRank`);
-  svg.replaceChildren();
-
-  let pinned = state.pinned && data.scores.some((row) => row.ticker === state.pinned) ? state.pinned : null;
-  let hovered = null;
-  const groups = new Map();
-  const edgeElements = [];
-
-  function showDefaultFocus() {
-    focusBox.replaceChildren(
-      el("div", { class: "focus-hint" }, "Hover or click a node"),
-      el("p", { class: "network-note" },
-        `Graph shows the top ${graphLimit} by PageRank; the table has all ${totalNodes}. ` +
-        `Hover or click any node to focus its one-hop neighborhood.`)
-    );
-  }
-
-  function showFocus(row) {
-    const rank = data.scores.indexOf(row) + 1;
-    const role = roleOf(row);
-    const net = row.lead_strength - row.follow_strength;
-    const model = state.modelRanks.get(row.ticker);
-    const isCandidate = state.candidateMap.has(row.ticker);
-    const sector = sectorOf(row.ticker);
-    let contributors = row.contributors || [];
-    if (!contributors.length && data.edges.length) {
-      const rawByTicker = new Map(data.scores.map((node) => [node.ticker, node.raw]));
-      const incoming = data.edges
-        .filter((edge) => edge.leader === row.ticker)
-        .map((edge) => ({
-          ticker: edge.follower,
-          value: (rawByTicker.get(edge.follower) || 0) * edge.weight,
-        }));
-      const total = incoming.reduce((sum, item) => sum + item.value, 0);
-      contributors = incoming
-        .sort((a, b) => b.value - a.value)
-        .slice(0, 5)
-        .map((item) => ({ ticker: item.ticker, share: total ? item.value / total : 0 }));
-    }
-    const focusKind = state.pinned === row.ticker ? "Pinned focus" : pinned === row.ticker ? "Auto focus" : "Hover focus";
-    const nodes = [
-      el("div", { class: "focus-hint" }, focusKind),
-      el("div", { class: "focus-name" }, [
-        el("span", {}, row.ticker),
-        el("span", { class: `badge ${role}` }, roleLabel(row)),
-        el("span", { class: "badge sector-badge" }, sector),
-      ]),
-      el("div", { class: "focus-line" },
-        `PageRank #${rank} · ${fmtNum(row.raw, 4)} · lead ${fmtNum(row.lead_strength, 3)} · follow ${fmtNum(row.follow_strength, 3)} · net ${net >= 0 ? "+" : ""}${fmtNum(net, 3)}`),
-    ];
-    if (contributors.length) {
-      nodes.push(
-        el("div", { class: "focus-line" }, [
-          el("b", {}, "Rank contributors: "),
-          contributors
-            .slice(0, 3)
-            .map((item) => `${item.ticker} ${Math.round((item.share || 0) * 100)}%`)
-            .join(", "),
-        ])
-      );
-    }
-    nodes.push(
-      el("div", { class: "focus-line" }, [
-        el("b", {}, "Top followers: "),
-        row.followers.length
-          ? `${row.followers.slice(0, 6).join(", ")}${row.followers.length > 6 ? ` +${row.followers.length - 6}` : ""}`
-          : "none",
-      ])
-    );
-    nodes.push(
-      el("div", { class: "focus-line" }, [
-        el("b", {}, "Follows: "),
-        row.leaders.length
-          ? `${row.leaders.slice(0, 6).join(", ")}${row.leaders.length > 6 ? ` +${row.leaders.length - 6}` : ""}`
-          : "none",
-      ])
-    );
-    if (model) {
-      const modelLine = [el("b", {}, "Model: "), `#${model.rank} (${fmtNum(model.score, 3)})`];
-      if (isCandidate) {
-        modelLine.push(el("span", { class: "badge next", style: "margin-left:6px" }, "research candidate"));
-      }
-      nodes.push(el("div", { class: "focus-model" }, modelLine));
-    }
-    if (state.history?.ranks?.[row.ticker]) {
-      nodes.push(rankSparkline(row.ticker, rank));
-    }
-    if (!visible.has(row.ticker)) {
-      nodes.push(el("div", { class: "focus-line" }, "Not in the top-30 graph; showing the full-universe row."));
-    }
-    nodes.push(
-      el("div", { class: "focus-hint" },
-        state.pinned === row.ticker ? "Click again to clear" : "Click node to pin")
-    );
-    focusBox.replaceChildren(...nodes);
-  }
-
-  function clearFocus() {
-    svg.classList.remove("focused");
-    groups.forEach((group) => group.classList.remove("active"));
-    edgeElements.forEach((edge) => edge.el.classList.remove("active"));
-    showDefaultFocus();
-  }
-
-  function applyFocus() {
-    const ticker = hovered || pinned;
-    if (!ticker) {
-      clearFocus();
-      return;
-    }
-    const row = data.scores.find((node) => node.ticker === ticker);
-    if (!row) {
-      clearFocus();
-      return;
-    }
-    const neighborhood = new Set([ticker, ...row.leaders, ...row.followers]);
-    svg.classList.add("focused");
-    groups.forEach((group, name) => group.classList.toggle("active", neighborhood.has(name)));
-    edgeElements.forEach((edge) => {
-      edge.el.classList.toggle("active", edge.follower === ticker || edge.leader === ticker);
-    });
-    showFocus(row);
-  }
-
-  const defs = svgEl("defs");
-  defs.innerHTML = `
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
-      markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5eead4"></path>
-    </marker>
-    <filter id="node-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="4" result="blur"></feGaussianBlur>
-      <feMerge>
-        <feMergeNode in="blur"></feMergeNode>
-        <feMergeNode in="SourceGraphic"></feMergeNode>
-      </feMerge>
-    </filter>`;
-  svg.append(defs);
-
-  const nodes = data.scores.slice(0, graphLimit);
-  const visible = new Set(nodes.map((node) => node.ticker));
-  const graphEdges = data.edges.filter(
-    (edge) => visible.has(edge.follower) && visible.has(edge.leader)
-  );
-  const positions = layoutNetwork(nodes, graphEdges, width, height);
-  const index = new Map(nodes.map((node, i) => [node.ticker, i]));
-  const radius = nodes.map((node) => 13 + node.score * 15);
-  const colorFor = (node) => {
-    if (state.colorBy === "sector") return sectorColor(node.ticker);
-    const net = node.lead_strength - node.follow_strength;
-    return net > 0.02 ? "#5eead4" : net < -0.02 ? "#93c5fd" : "#64748b";
-  };
-
-  graphEdges.forEach((edge) => {
-    const s = index.get(edge.follower);
-    const t = index.get(edge.leader);
-    if (s === undefined || t === undefined) return;
-    const a = positions[s];
-    const b = positions[t];
-    const dx = b.x - a.x;
-    const dy = b.y - a.y;
-    const dist = Math.hypot(dx, dy) || 1;
-    const ux = dx / dist;
-    const uy = dy / dist;
-    const line = svgEl("line", {
-      x1: a.x + ux * (radius[s] + 1),
-      y1: a.y + uy * (radius[s] + 1),
-      x2: b.x - ux * (radius[t] + 5),
-      y2: b.y - uy * (radius[t] + 5),
-      stroke: "#5eead4",
-      "stroke-opacity": 0.42,
-      "stroke-width": 1.2 + edge.weight * 4.5,
-      "marker-end": "url(#arrow)",
-    });
-    const title = svgEl("title");
-    title.textContent = `${edge.follower} → ${edge.leader} · ${edge.weight.toFixed(3)}`;
-    line.append(title);
-    svg.append(line);
-    edgeElements.push({ el: line, follower: edge.follower, leader: edge.leader });
-  });
-
-  nodes.forEach((node, i) => {
-    const p = positions[i];
-    const group = svgEl("g", {
-      class: "node",
-      tabindex: "0",
-      role: "button",
-      "aria-label": `${node.ticker}, PageRank rank ${i + 1}, ${roleLabel(node)}`,
-      transform: `translate(${p.x.toFixed(2)},${p.y.toFixed(2)})`,
-    });
-    group.dataset.ticker = node.ticker;
-    group.addEventListener("mouseenter", () => {
-      hovered = node.ticker;
-      applyFocus();
-    });
-    group.addEventListener("mouseleave", () => {
-      hovered = null;
-      applyFocus();
-    });
-    group.addEventListener("focus", () => {
-      hovered = node.ticker;
-      applyFocus();
-    });
-    group.addEventListener("blur", () => {
-      hovered = null;
-      applyFocus();
-    });
-    group.addEventListener("click", (event) => {
-      event.stopPropagation();
-      const next = pinned === node.ticker ? null : node.ticker;
-      pinned = next;
-      state.pinned = next;
-      hovered = null;
-      applyFocus();
-      updateURL();
-    });
-    group.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        const next = pinned === node.ticker ? null : node.ticker;
-        pinned = next;
-        state.pinned = next;
-        hovered = null;
-        applyFocus();
-        updateURL();
-      }
-    });
-    groups.set(node.ticker, group);
-
-    if (i === 0) {
-      group.append(
-        svgEl("circle", {
-          r: radius[i] + 5,
-          fill: "none",
-          stroke: "#5eead4",
-          "stroke-opacity": 0.5,
-          "stroke-width": 1.2,
-          "stroke-dasharray": "3 4",
-        })
-      );
-    }
-    const attrs = {
-      r: radius[i],
-      fill: colorFor(node),
-      stroke: "#0b0f14",
-      "stroke-width": 2,
-    };
-    if (i === 0) attrs.filter = "url(#node-glow)";
-    const circle = svgEl("circle", attrs);
-    const title = svgEl("title");
-    title.textContent = `${node.ticker}\nPageRank ${node.raw.toFixed(4)}\n${sectorOf(node.ticker)}\nLead ${node.lead_strength.toFixed(3)} · Follow ${node.follow_strength.toFixed(3)}`;
-    circle.append(title);
-    group.append(circle);
-
-    const label = svgEl("text", {
-      class: i < labelLimit ? "node-label always" : "node-label",
-      y: 0,
-      dy: "0.35em",
-      "text-anchor": "middle",
-      fill: "#071016",
-      "font-size": Math.max(8, Math.min(11, radius[i] * 0.42)).toFixed(1),
-      "font-weight": 700,
-      "font-family": "ui-sans-serif, system-ui, sans-serif",
-    });
-    label.textContent = node.ticker;
-    group.append(label);
-    svg.append(group);
-  });
-
-  function renderLegend(nodesForLegend) {
-    if (state.colorBy === "sector") {
-      const counts = new Map();
-      nodesForLegend.forEach((node) => {
-        const sector = sectorOf(node.ticker);
-        counts.set(sector, (counts.get(sector) || 0) + 1);
-      });
-      const rows = [...counts.entries()]
-        .sort((a, b) => b[1] - a[1])
-        .map(([sector, count]) =>
-          el("div", { class: "legend-row" }, [
-            el("span", { class: "dot", style: `background:${SECTOR_COLORS[sector] || SECTOR_COLORS.Other}` }),
-            `${sector} (${count})`,
-          ])
-        );
-      legendBox.replaceChildren(el("div", { class: "legend-title" }, "Sector color"), ...rows);
-      return;
-    }
-    legendBox.replaceChildren(
-      el("div", { class: "legend-title" }, "Role"),
-      el("div", { class: "legend-row" }, [el("span", { class: "dot leader" }), "net leader"]),
-      el("div", { class: "legend-row" }, [el("span", { class: "dot follower" }), "net follower"]),
-      el("div", { class: "legend-row" }, [el("span", { class: "dot isolated" }), "balanced"])
-    );
-  }
-
-  svg.addEventListener("mouseleave", () => {
-    hovered = null;
-    applyFocus();
-  });
-  svg.addEventListener("click", () => {
-    pinned = null;
-    state.pinned = null;
-    hovered = null;
-    applyFocus();
-    updateURL();
-  });
-
-  document.getElementById("network-meta").textContent =
-    `top ${graphLimit} · arrow = follower → leader · node size = PageRank · min t ${data.min_t} · click to focus`;
-  renderLegend(nodes);
-  if (!pinned && nodes.length) pinned = nodes[0].ticker;
-  applyFocus();
-
-  window.__focusTicker = (ticker) => {
-    if (!data.scores.some((row) => row.ticker === ticker)) return;
-    pinned = ticker;
-    state.pinned = ticker;
-    hovered = null;
-    applyFocus();
-    updateURL();
-  };
-}
-
-function renderArchitecture(data) {
-  const nodes = [];
-  data.pipeline.forEach((step, index) => {
-    if (index) nodes.push(el("div", { class: "arrow" }, "→"));
-    nodes.push(
-      el("div", { class: "step" }, [
-        el("div", { class: "step-top" }, [
-          el("span", { class: "name" }, step.name),
-          el("span", { class: `badge ${step.status}` }, step.status),
-        ]),
-        el("div", { class: "detail" }, step.detail),
-      ])
-    );
-  });
-  document.getElementById("pipeline").replaceChildren(...nodes);
-
-  document.getElementById("sources").replaceChildren(
-    el("span", { class: "source-label" }, "Graph sources"),
-    ...data.sources.map((source) =>
-      el("span", { class: `badge ${source.status}` }, source.name)
-    )
-  );
-
-  document.getElementById("next-list").replaceChildren(
-    ...(data.next || []).map((item) => el("li", {}, item))
-  );
-}
-
-function renderBacktest(data) {
-  window.__backtest = data;
-  document.getElementById("backtest-meta").textContent =
-    `${data.universe} names · ${data.start} → ${data.end} · log scale · generated ${data.generated_at.slice(0, 10)}`;
-
-  const rows = data.strategies.map((strategy) => {
-    const metrics = strategy.metrics;
-    const sharpeClass = metrics.sharpe >= 0 ? "good" : "bad";
-    return el("tr", {}, [
-      el("td", {}, [
-        el("div", { class: "ticker" }, strategy.name),
-        el("div", { class: "meta", style: "color:var(--muted);font-size:11px" }, strategy.note || ""),
-      ]),
-      el("td", { class: "num" }, fmtPct(metrics.ann)),
-      el("td", { class: "num" }, fmtPct(metrics.vol)),
-      el("td", { class: `num ${sharpeClass}` }, fmtNum(metrics.sharpe)),
-      el("td", { class: "num bad" }, fmtPct(metrics.maxdd)),
-    ]);
-  });
-
-  const table = el("table", {}, [
-    el("thead", {}, [
-      el("tr", {}, ["Strategy", "Ann.", "Vol", "Sharpe", "Max DD"]
-        .map((label) => el("th", {}, label))),
-    ]),
-    el("tbody", {}, rows),
-  ]);
-
-  const chart = el("div", { class: "chart-wrap" }, [el("canvas", { id: "chart" })]);
-  const legend = el("div", { class: "legend" }, data.strategies.map((strategy, index) =>
-    el("span", {}, [
-      el("span", { class: "swatch", style: `background:${COLORS[index % COLORS.length]}` }),
-      strategy.name,
-    ])
-  ));
-
-  const container = document.getElementById("backtest");
-  container.replaceChildren(table, chart, legend);
-  requestAnimationFrame(() => drawChart(data.strategies));
-}
-
-function drawChart(strategies) {
-  const canvas = document.getElementById("chart");
-  if (!canvas) return;
-  const ratio = window.devicePixelRatio || 1;
-  const width = canvas.clientWidth;
-  const height = canvas.clientHeight;
-  canvas.width = width * ratio;
-  canvas.height = height * ratio;
-  const ctx = canvas.getContext("2d");
-  ctx.scale(ratio, ratio);
-  ctx.clearRect(0, 0, width, height);
-
-  const pad = { left: 48, right: 12, top: 12, bottom: 26 };
-  const plotW = width - pad.left - pad.right;
-  const plotH = height - pad.top - pad.bottom;
-
-  const all = strategies.flatMap((strategy) => strategy.equity);
-  if (!all.length) return;
-  const values = all.map((point) => point.value);
-  const minValue = Math.min(...values);
-  const maxValue = Math.max(...values);
-  const logMin = Math.log(minValue);
-  const logMax = Math.log(maxValue);
-  const logSpan = logMax - logMin || 1;
-  const times = all.map((point) => Date.parse(point.date));
-  const minTime = Math.min(...times);
-  const maxTime = Math.max(...times);
-  const timeSpan = maxTime - minTime || 1;
-
-  ctx.strokeStyle = "#243040";
-  ctx.fillStyle = "#8b9bb0";
-  ctx.font = "11px ui-sans-serif, system-ui, sans-serif";
-  ctx.lineWidth = 1;
-  for (let i = 0; i <= 4; i += 1) {
-    const y = pad.top + (plotH * i) / 4;
-    ctx.beginPath();
-    ctx.moveTo(pad.left, y);
-    ctx.lineTo(width - pad.right, y);
-    ctx.stroke();
-    const value = Math.exp(logMax - (logSpan * i) / 4);
-    ctx.fillText(`${value.toFixed(2)}x`, 6, y + 4);
-  }
-
-  const dates = [minTime, minTime + timeSpan / 2, maxTime];
-  dates.forEach((time, index) => {
-    const x = pad.left + ((time - minTime) / timeSpan) * plotW;
-    const label = new Date(time).toISOString().slice(0, 7);
-    ctx.fillStyle = "#8b9bb0";
-    ctx.textAlign = index === 0 ? "left" : index === 2 ? "right" : "center";
-    ctx.fillText(label, x, height - 6);
-  });
-  ctx.textAlign = "left";
-
-  strategies.forEach((strategy, index) => {
-    ctx.beginPath();
-    ctx.strokeStyle = COLORS[index % COLORS.length];
-    ctx.lineWidth = index === 0 ? 1.5 : 2;
-    strategy.equity.forEach((point, pointIndex) => {
-      const x = pad.left + ((Date.parse(point.date) - minTime) / timeSpan) * plotW;
-      const y = pad.top + (1 - (Math.log(point.value) - logMin) / logSpan) * plotH;
-      if (pointIndex === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    });
-    ctx.stroke();
-  });
-}
-
-function focusTicker(ticker) {
-  if (window.__focusTicker) window.__focusTicker(ticker);
-  const network = document.getElementById("network");
-  if (network) network.scrollIntoView({ behavior: "smooth", block: "center" });
-}
-
-function updateURL() {
-  const params = new URLSearchParams(location.search);
-  params.set("min_t", String(state.minT));
-  if (state.pinned) params.set("ticker", state.pinned);
-  else params.delete("ticker");
-  const query = params.toString();
-  window.history.replaceState(null, "", query ? `${location.pathname}?${query}` : location.pathname);
-}
-
-function syncControls() {
-  document.querySelectorAll("#min-t-control button").forEach((button) => {
-    const active = Number(button.dataset.minT) === state.minT;
-    button.classList.toggle("active", active);
-    button.setAttribute("aria-pressed", String(active));
-  });
-  document.querySelectorAll("#color-control button").forEach((button) => {
-    const active = button.dataset.color === state.colorBy;
-    button.classList.toggle("active", active);
-    button.setAttribute("aria-pressed", String(active));
-  });
-  document.querySelectorAll("#label-control button").forEach((button) => {
-    const active = (button.dataset.labels === "all") === state.showAllLabels;
-    button.classList.toggle("active", active);
-    button.setAttribute("aria-pressed", String(active));
-  });
-}
-
-function showError(message) {
-  document.getElementById("error").replaceChildren(el("div", { class: "error" }, message));
-}
-
-function attachControls() {
-  document.querySelectorAll("#min-t-control button").forEach((button) => {
-    button.addEventListener("click", () => {
-      const value = Number(button.dataset.minT);
-      if (value === state.minT) return;
-      loadLeaderboard(value, state.pinned);
-    });
-  });
-  document.querySelectorAll("#color-control button").forEach((button) => {
-    button.addEventListener("click", () => {
-      state.colorBy = button.dataset.color;
-      syncControls();
-      if (state.leaderboard) renderNetwork(state.leaderboard);
-    });
-  });
-  document.querySelectorAll("#label-control button").forEach((button) => {
-    button.addEventListener("click", () => {
-      state.showAllLabels = button.dataset.labels === "all";
-      syncControls();
-      if (state.leaderboard) renderNetwork(state.leaderboard);
-    });
-  });
-  document.getElementById("ticker-search").addEventListener("input", (event) => {
-    state.tableQuery = event.target.value;
-    renderTable();
-  });
-  document.getElementById("role-filter").addEventListener("change", (event) => {
-    state.tableRole = event.target.value;
-    renderTable();
-  });
-  document.getElementById("sector-filter").addEventListener("change", (event) => {
-    state.tableSector = event.target.value;
-    renderTable();
-  });
-  document.getElementById("sort-select").addEventListener("change", (event) => {
-    state.tableSort = event.target.value;
-    renderTable();
-  });
-  document.getElementById("download-csv").addEventListener("click", downloadCSV);
-}
-
-async function loadLeaderboard(minT, ticker = null) {
-  try {
-    state.minT = minT;
-    const [board, history] = await Promise.all([
-      getJSON(`/api/leaderboard?min_t=${minT}`),
-      getJSON(`/api/history?min_t=${minT}`).catch((error) => ({ error: error.message })),
-    ]);
-    state.leaderboard = board;
-    state.history = history.error ? null : history;
-    state.pinned = ticker && board.scores.some((row) => row.ticker === ticker) ? ticker : null;
-    buildModelMaps();
-    syncControls();
-    renderLeaderboard(board);
-    renderEdges(board);
-    renderMovers();
-    renderCandidates();
-    renderNetwork(board);
-    if (ticker && window.__focusTicker) window.__focusTicker(ticker);
-    renderBanner();
-    updateURL();
-  } catch (error) {
-    showError(`Could not load the graph: ${error.message}`);
-  }
-}
-
-
-/* ------------------------------------------------------------------ */
-/* Forward tracker + validation lab                                    */
-/* ------------------------------------------------------------------ */
 
 const MAGMA = {
   red: "#f05245",
@@ -3028,16 +1270,15 @@ function renderValidationLab(payload) {
   }
   const rows = payload.backward || [];
   const summary = payload.backward_summary || {};
-  meta.textContent = `${summary.n || rows.length} quarterly windows · ${summary.beat_spy || 0} beat SPY · ${summary.beat_final || 0} beat final`;
+  meta.textContent = `${summary.n || rows.length} quarterly windows · ${summary.beat_spy || 0} beat SPY`;
   document.getElementById("rolling-summary").textContent =
     `${summary.positive || 0}/${summary.n || rows.length} positive · ` +
     `${summary.beat_spy || 0}/${summary.n || rows.length} beat SPY · ` +
-    `${summary.beat_final || 0}/${summary.n || rows.length} beat final · ` +
     `mean ${((summary.mean || 0) * 100).toFixed(1)}% · median ${((summary.median || 0) * 100).toFixed(1)}%`;
   if (rows.length) {
-    const clean = rows.map((row) => ({ end: row.end, switch: row.switch * 100, final: row.final * 100, spy: row.spy * 100 }));
-    groupedBarChart(document.getElementById("rolling-chart"), clean, ["switch", "final", "spy"], {
-      switch: MAGMA.red, final: MAGMA.coral, spy: MAGMA.muted,
+    const clean = rows.map((row) => ({ end: row.end, switch: row.switch * 100, spy: row.spy * 100 }));
+    groupedBarChart(document.getElementById("rolling-chart"), clean, ["switch", "spy"], {
+      switch: MAGMA.red, spy: MAGMA.muted,
     }, { height: 250 });
   } else {
     document.getElementById("rolling-chart").replaceChildren(el("div", { class: "meta" }, "No windows."));
@@ -3046,7 +1287,6 @@ function renderValidationLab(payload) {
   if ((curve.dates || []).length) {
     lineChart(document.getElementById("curve-chart"), curve.dates, [
       { name: "Risk-controlled switch", values: curve.v2 || curve.switch, color: MAGMA.red, width: 2.6 },
-      { name: "Method baseline", values: curve.final, color: MAGMA.coral, width: 2.0 },
       { name: "SPY", values: curve.spy, color: MAGMA.muted, width: 1.6 },
     ], { money: true, height: 260 });
   }
@@ -3123,6 +1363,19 @@ const METHOD_COLORS = {
   final: "#a8a29e",
   v2: "#c53030",
   full: "#f05245",
+  margin05: "#e0a33e",
+  margin1: "#c98a2e",
+  vt0_15: "#5eead4",
+  vt0_21: "#2dd4bf",
+  vt05_15: "#67e8f9",
+  vt05_21: "#22d3ee",
+  vt10_15: "#93c5fd",
+  vt10_18: "#60a5fa",
+  vt10_21: "#3b82f6",
+  blend50: "#f6ad55",
+  blend60: "#ed8936",
+  blend75: "#dd6b20",
+  riskparity: "#a78bfa",
   spy_grid: "#64748b",
 };
 
@@ -3130,9 +1383,25 @@ const METHOD_SHORT = {
   final: "Baseline",
   v2: "Risk-controlled",
   full: "Return-max",
+  margin05: "0.5% margin",
+  margin1: "1% margin",
+  vt0_15: "0% / 15%",
+  vt0_21: "0% / 21%",
+  vt05_15: "0.5% / 15%",
+  vt05_21: "0.5% / 21%",
+  vt10_15: "1% / 15%",
+  vt10_18: "1% / 18%",
+  vt10_21: "1% / 21%",
+  blend50: "50 / 50 blend",
+  blend60: "60 / 40 blend",
+  blend75: "75 / 25 blend",
+  riskparity: "Risk parity",
   spy_grid: "SPY same-grid",
   spy_daily: "SPY daily",
 };
+
+const LEG_COLORS = { gsb: "#f2b84b", momentum: "#5eead4", peer: "#93c5fd" };
+const LEG_LABELS = { gsb: "GSB", momentum: "Momentum", peer: "Peer" };
 
 function scatterChart(container, rows) {
   const width = 760;
@@ -3202,33 +1471,248 @@ function scatterChart(container, rows) {
   container.replaceChildren(svg);
 }
 
+function renderMethodRouting(payload) {
+  const meta = document.getElementById("method-routing-meta");
+  const root = document.getElementById("method-routing");
+  if (payload.error) {
+    meta.textContent = "unavailable";
+    root.replaceChildren(el("div", { class: "error" }, payload.error));
+    return;
+  }
+  const gsb = payload.gsb2 || {};
+  const state = payload.state || "gap";
+  const legs = payload.legs || {};
+  meta.textContent = `Current: ${state} · v2 ${legs.v2 || "—"} / full ${legs.full || "—"}`;
+  const active = (leg) => state === "gsb" ? leg === "rebound" : (leg === legs.v2 || leg === legs.full);
+  const chip = (label, on) => el("span", { class: `route-condition ${on ? "on" : "off"}` }, label);
+  const top = el("div", { class: `route-card route-top ${state === "gsb" ? "active" : ""}` }, [
+    el("div", { class: "route-kicker" }, "1 · GSB-2 timing"),
+    el("div", { class: "route-title" }, "Stress on, and SPY back above its 20-day average?"),
+    el("div", { class: "route-copy" }, "Stress = the 15-node cross-asset absorption ratio in the top 10% of its trailing two years, or VIX ≥ 30. Trigger = SPY closes back above its 20-day average. No signal → gap date."),
+    el("div", { class: "route-conditions" }, [
+      chip(`stress ${gsb.stress ? "on" : "off"}`, Boolean(gsb.stress)),
+      chip(`VIX ${fmtNum(gsb.vix, 1)}`, Number(gsb.vix) >= 30),
+      chip(`SPY > 20d ${gsb.above_ma ? "yes" : "no"}`, Boolean(gsb.above_ma)),
+      chip(`state ${state}`, state === "gsb"),
+      chip(`last signal ${gsb.last_signal || "—"}`, false),
+    ]),
+  ]);
+  const event = el("div", { class: `route-card ${active("rebound") ? "active" : ""}` }, [
+    el("div", { class: "route-kicker" }, "Yes · event sleeve"),
+    el("div", { class: "route-title" }, "Rebound top-10"),
+    el("div", { class: "route-copy" }, "84-session reversal plus drawdown from the high, restricted to names above their 20-day average. Hold 21 sessions."),
+    el("div", { class: "route-tags" }, [el("span", {}, "84d reversal"), el("span", {}, "drawdown"), el("span", {}, "hold 21")]),
+  ]);
+  const momentum = el("div", { class: `route-card route-leaf ${active("momentum") ? "active" : ""}` }, [
+    el("div", { class: "route-kicker" }, "Gap · momentum"),
+    el("div", { class: "route-title" }, "Momentum"),
+    el("div", { class: "route-copy" }, "126–21 risk-adjusted momentum over 63-day volatility; 252-session history; max two names per sector."),
+  ]);
+  const peer = el("div", { class: `route-card route-leaf ${active("peer") ? "active" : ""}` }, [
+    el("div", { class: "route-kicker" }, "Gap · peer"),
+    el("div", { class: "route-title" }, "Peer (lead-lag)"),
+    el("div", { class: "route-copy" }, "Downside lead-lag peer momentum, top 10 names."),
+  ]);
+  const gap = el("div", { class: `route-card ${state !== "gsb" ? "active" : ""}` }, [
+    el("div", { class: "route-kicker" }, "No · gap date"),
+    el("div", { class: "route-title" }, "Trailing 2-period winner?"),
+    el("div", { class: "route-copy" }, "Hold the stronger of peer or momentum. The active leg is highlighted; the margin is the risk setting."),
+    el("div", { class: "route-leaves" }, [momentum, peer]),
+  ]);
+  root.replaceChildren(
+    top,
+    el("div", { class: "route-branches" }, [
+      el("div", { class: "route-column" }, [el("div", { class: "route-branch-head" }, "Yes → event sleeve"), event]),
+      el("div", { class: "route-column" }, [el("div", { class: "route-branch-head" }, "No → gap date"), gap]),
+    ]),
+    el("div", { class: "route-risk" }, [
+      el("div", { class: "route-risk-title" }, "Risk method"),
+      el("div", { class: "route-risk-row" }, [
+        el("span", { class: "route-chip" }, "v2 risk-controlled · 0.5% margin · 18% vol target"),
+        el("span", { class: "route-chip" }, "full return-max · no margin · no vol target"),
+      ]),
+    ]),
+    el("div", { class: "route-rule" }, [
+      el("b", {}, "Rule: "),
+      "gap dates hold the stronger of peer or momentum; GSB dates hold the rebound top-10. 21-session hold · 20 bps round trip · point-in-time top-200 universe. Historical method, not investment advice.",
+    ]),
+  );
+}
+
+function renderMethodCurrent(payload) {
+  const meta = document.getElementById("method-current-meta");
+  if (payload.error) {
+    meta.textContent = "unavailable";
+    document.getElementById("method-current-timing").replaceChildren(
+      el("div", { class: "error" }, payload.error)
+    );
+    return;
+  }
+  const gsb = payload.gsb2 || {};
+  const legs = payload.legs || {};
+  const method = payload.method || {};
+  meta.textContent =
+    `${payload.state || "—"} · inputs ${payload.method_inputs_as_of || "—"} · ` +
+    `v2 ${legs.v2 || "—"} / full ${legs.full || "—"}`;
+  document.getElementById("method-current-timing").replaceChildren(
+    el("div", { class: "meta" }, `State: ${payload.state || "—"}`),
+    el("div", { class: "meta" }, `Stress: ${gsb.stress} · VIX ${fmtNum(gsb.vix, 2)} · above 20d: ${gsb.above_ma}`),
+    el("div", { class: "meta" }, `Last signal: ${gsb.last_signal || "—"} · ${gsb.asof || "—"}`),
+    el("div", { class: "meta" }, `Calm: ${payload.calm} · dispersion ${fmtPct(payload.dispersion_pct)} · gap rule ${payload.tertiary_rule || "—"}`),
+  );
+  const legRows = ["v2", "full"].map((key) => {
+    const row = method[key] || {};
+    return el("div", { class: "meta" },
+      `${key}: ${legs[key] || "—"} · CAGR ${fmtPct(row.cagr)} · Sharpe ${fmtNum(row.sharpe)} · maxDD ${fmtPct(row.maxdd)}`);
+  });
+  document.getElementById("method-current-legs").replaceChildren(...legRows);
+  const groups = [
+    ["Peer (lead-lag)", payload.peer],
+    ["Momentum", payload.momentum],
+    ["Rebound", payload.rebound],
+  ];
+  const wraps = groups.map(([label, leg]) => {
+    const picks = leg?.picks || [];
+    return el("div", { class: "method-current-group" }, [
+      el("div", { class: "meta" }, `${label} · ${leg?.as_of || "—"} · ${picks.length} names`),
+      el("div", { class: "holdings" }, picks.map((ticker) => el("span", { class: "holding" }, ticker))),
+    ]);
+  });
+  document.getElementById("method-current-picks").replaceChildren(...wraps);
+  document.getElementById("method-current-note").textContent =
+    `${payload.read || ""} Peer/momentum as of ${payload.peer?.as_of || "—"}; method inputs ${payload.method_inputs_as_of || "—"}.`;
+}
+
+function renderMethodUsage(methods) {
+  const container = document.getElementById("method-usage");
+  const legend = document.getElementById("method-usage-legend");
+  const note = document.getElementById("method-usage-note");
+  if (!container || !legend || !note) return;
+  const rows = methods.filter((method) => method.usage && (method.key === "v2" || method.key === "full"));
+  if (!rows.length) {
+    container.textContent = "Usage data unavailable.";
+    legend.replaceChildren();
+    note.textContent = "";
+    return;
+  }
+  const legs = ["gsb", "momentum", "peer"];
+  container.replaceChildren(...rows.map((method) => {
+    const usage = method.usage;
+    const track = el("div", { class: "method-usage-track" }, legs.map((key) => {
+      const value = Number(usage[key] || 0);
+      const count = usage.counts?.[key];
+      return el("div", {
+        class: "method-usage-seg",
+        style: `width:${(value * 100).toFixed(2)}%;background:${LEG_COLORS[key]}`,
+        title: `${LEG_LABELS[key]}: ${(value * 100).toFixed(1)}%${count != null ? ` · ${count} periods` : ""}`,
+      }, `${(value * 100).toFixed(1)}%`);
+    }));
+    return el("div", { class: "method-usage-row" }, [
+      el("div", { class: "method-usage-label" }, METHOD_SHORT[method.key] || method.name),
+      track,
+    ]);
+  }));
+  const first = rows[0].usage;
+  legend.replaceChildren(...legs.map((key) => el("span", {}, [
+    el("i", { style: `background:${LEG_COLORS[key]}` }),
+    LEG_LABELS[key],
+  ])));
+  note.textContent = `Share of ${first.periods} 21-session periods. GSB is the event sleeve; the remaining periods split between momentum and peer. Return-max uses no switch margin, so it spends more time in momentum.`;
+}
+
 function renderMethodMenu(payload) {
   const meta = document.getElementById("method-menu-meta");
   if (payload.error) {
     meta.textContent = "unavailable";
     return;
   }
-  const methods = payload.methods || [];
+  const coreMethods = payload.methods || [];
+  const variants = payload.variants || [];
+  const methods = coreMethods.filter((row) => row.key !== "final");
   const benchmarks = payload.benchmarks || [];
   const spy = benchmarks.find((row) => row.key === "spy_grid");
-  const plotted = methods.filter((row) => row.key !== "final");
-  meta.textContent = `${plotted.length} switch methods · baseline in table · default: risk-controlled switch · no leverage`;
-  document.getElementById("method-note").textContent = payload.read || "";
-  const series = plotted.map((row) => ({
-    name: METHOD_SHORT[row.key] || row.name,
-    values: row.curve,
-    color: METHOD_COLORS[row.key],
-    width: row.key === "v2" ? 2.8 : row.key === "full" ? 2.2 : 1.8,
-  }));
-  if (spy) {
-    series.push({ name: "SPY same-grid", values: spy.curve, color: METHOD_COLORS.spy_grid,
-      width: 1.5, dash: "4 3" });
-  }
-  lineChart(document.getElementById("method-curves"), payload.dates || [], series, { money: true, height: 270 });
+  const plotted = methods;
+  const entries = [...coreMethods, ...variants];
+  if (spy) entries.push({ ...spy, name: "SPY same-grid", group: "Benchmark" });
+  const defaultKeys = new Set([
+    ...(payload.default_view || ["v2", "full"]),
+    ...(spy ? ["spy_grid"] : []),
+  ]);
+  const visible = new Set([...defaultKeys].filter((key) => entries.some((row) => row.key === key)));
+  if (!visible.size) visible.add("v2");
+  const groupOrder = ["Core", "Switch", "Vol target", "Blend", "Benchmark"];
+  const colorFor = (row) => METHOD_COLORS[row.key] || "#94a3b8";
   const legend = document.getElementById("method-legend");
-  legend.replaceChildren(...series.map((row) => el("span", {}, [
-    el("i", { style: `background:${row.color}` }), row.name,
-  ])));
+  const curveRoot = document.getElementById("method-curves");
+
+  const drawLegend = () => {
+    const groups = [...groupOrder, ...new Set(entries.map((row) => row.group || "Other"))]
+      .filter((group, index, list) => list.indexOf(group) === index)
+      .map((group) => entries.filter((row) => (row.group || "Other") === group))
+      .filter((rows) => rows.length);
+    legend.replaceChildren(...groups.map((rows) => el("span", { class: "legend-group" }, [
+      el("span", { class: "legend-group-label" }, rows[0].group || "Other"),
+      ...rows.map((row) => {
+        const active = visible.has(row.key);
+        const button = el("button", {
+          class: `legend-toggle${active ? " active" : ""}`,
+          type: "button",
+          "aria-pressed": String(active),
+          title: row.name,
+        }, [
+          el("i", { style: `background:${colorFor(row)}` }),
+          METHOD_SHORT[row.key] || row.name,
+        ]);
+        button.addEventListener("click", () => {
+          if (visible.has(row.key)) {
+            if (visible.size <= 1) return;
+            visible.delete(row.key);
+          } else {
+            visible.add(row.key);
+          }
+          draw();
+        });
+        return button;
+      }),
+    ])));
+  };
+
+  const drawChart = () => {
+    const series = entries
+      .filter((row) => visible.has(row.key))
+      .map((row) => row.key === "spy_grid"
+        ? { name: "SPY same-grid", values: row.curve, color: colorFor(row), width: 1.5, dash: "4 3" }
+        : {
+            name: METHOD_SHORT[row.key] || row.name,
+            values: row.curve,
+            color: colorFor(row),
+            width: row.key === "v2" ? 2.8 : 2.0,
+          });
+    lineChart(curveRoot, payload.dates || [], series, { money: true, height: 270 });
+  };
+
+  function draw() {
+    drawChart();
+    drawLegend();
+  }
+
+  draw();
+  document.getElementById("method-default-view").onclick = () => {
+    visible.clear();
+    defaultKeys.forEach((key) => {
+      if (entries.some((row) => row.key === key)) visible.add(key);
+    });
+    if (!visible.size) visible.add("v2");
+    draw();
+  };
+  document.getElementById("method-show-all").onclick = () => {
+    entries.forEach((row) => visible.add(row.key));
+    draw();
+  };
+  const methodCount = entries.length - (spy ? 1 : 0);
+  meta.textContent = `${methodCount} methods + SPY same-grid · default view: Risk-controlled + Return-max · click legend to toggle`;
+  document.getElementById("method-note").textContent = "The two default switches share GSB-2 timing and the rebound event sleeve: risk-controlled (0.5% margin, 18% vol target) and return-max (no margin or target). Baseline, margin-only, vol-target, and blend variants are available in the chart legend. No method uses leverage.";
+  renderMethodUsage(methods);
   scatterChart(document.getElementById("method-scatter"), plotted);
   const head = ["Method", "Role", "Final $10k", "Total", "CAGR", "Sharpe", "Avg maxDD", "Worst DD", "Holdout", "50 bps"];
   const table = el("table", { class: "method-table" }, [
@@ -3269,83 +1753,26 @@ function renderMethodMenu(payload) {
 }
 
 async function main() {
-  const params = new URLSearchParams(location.search);
-  const minT = Number(params.get("min_t")) === 2.5 ? 2.5 : 1.5;
-  const ticker = params.get("ticker");
-  state.minT = minT;
-
-  const [
-    backtest,
-    architecture,
-    ablation,
-    recommendations,
-    sectors,
-    resilience,
-    futureLink,
-    diffusion,
-    buyScreener,
-    forwardTracker,
-    robustnessLab,
-    methodMenu,
-  ] = await Promise.all([
-    getJSON("/api/backtest").catch((error) => ({ error: error.message })),
-    getJSON("/api/architecture").catch((error) => ({ error: error.message })),
-    getJSON("/api/ablation").catch((error) => ({ error: error.message })),
-    getJSON("/api/recommendations").catch((error) => ({ error: error.message })),
-    getJSON("/api/sectors").catch((error) => ({ error: error.message })),
-    getJSON("/api/resilience").catch((error) => ({ error: error.message })),
-    getJSON("/api/future-link").catch((error) => ({ error: error.message })),
-    getJSON("/api/diffusion").catch((error) => ({ error: error.message })),
+  const [buyScreener, forwardTracker, robustnessLab, methodMenu, methodCurrent] = await Promise.all([
     getJSON("/api/buy-screener").catch((error) => ({ error: error.message })),
     getJSON("/api/forward-tracker").catch((error) => ({ error: error.message })),
     getJSON("/api/robustness-lab").catch((error) => ({ error: error.message })),
     getJSON("/api/method-menu").catch((error) => ({ error: error.message })),
+    getJSON("/api/method-current").catch((error) => ({ error: error.message })),
   ]);
-  state.ablation = ablation.error ? null : ablation;
-  state.recommendations = recommendations.error ? null : recommendations;
-  state.resilience = resilience.error ? null : resilience;
-  state.futureLink = futureLink.error ? null : futureLink;
-  state.diffusion = diffusion.error ? null : diffusion;
   state.buyScreener = buyScreener.error ? null : buyScreener;
   state.forwardTracker = forwardTracker.error ? { error: forwardTracker.error } : forwardTracker;
   state.robustnessLab = robustnessLab.error ? { error: robustnessLab.error } : robustnessLab;
   state.methodMenu = methodMenu.error ? { error: methodMenu.error } : methodMenu;
-  state.backtest = backtest.error ? null : backtest;
-  state.sectors = sectors.error ? {} : sectors;
-  buildModelMaps();
-  populateSectorFilter();
-  renderBanner();
-  renderAblation();
-  renderResilience();
-  renderFutureLink();
-  renderDiffusion();
+  state.methodCurrent = methodCurrent.error ? { error: methodCurrent.error } : methodCurrent;
+  renderMethodRouting(state.methodCurrent || { error: "method current unavailable" });
+  renderMethodCurrent(state.methodCurrent || { error: "method current unavailable" });
   renderBuyScreener();
   renderForwardTracker(state.forwardTracker || { error: "tracker unavailable" });
   renderValidationLab(state.forwardTracker || { error: "tracker unavailable" });
   renderRobustnessLab(state.robustnessLab || { error: "robustness lab unavailable" });
   renderMethodMenu(state.methodMenu || { error: "method menu unavailable" });
-  if (architecture.error) {
-    document.getElementById("pipeline").replaceChildren(
-      el("div", { class: "error" }, `Architecture unavailable: ${architecture.error}`)
-    );
-  } else {
-    renderArchitecture(architecture);
-  }
-  if (backtest.error) {
-    document.getElementById("backtest").replaceChildren(
-      el("div", { class: "error" }, `Backtest unavailable: ${backtest.error}`)
-    );
-    document.getElementById("backtest-meta").textContent = "missing";
-  } else {
-    renderBacktest(backtest);
-  }
-  attachControls();
-  await loadLeaderboard(minT, ticker);
 }
-
-window.addEventListener("resize", () => {
-  if (window.__backtest) drawChart(window.__backtest.strategies);
-});
 
 main();
 

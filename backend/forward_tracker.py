@@ -56,28 +56,32 @@ def _average_equity(frame: pd.DataFrame, column: str) -> pd.Series:
 
 
 def _live_prices(picks: list[str]) -> pd.DataFrame:
-    """Daily closes for the current basket plus SPY, cached for the demo."""
+    """Daily closes for the current basket plus SPY, refreshed from yfinance."""
     os.makedirs(EXTERNAL, exist_ok=True)
     names = list(dict.fromkeys(picks + ["SPY"]))
-    frame = None
+    cached = None
     if os.path.exists(LIVE_CACHE):
-        frame = pd.read_csv(LIVE_CACHE, index_col=0, parse_dates=True)
-        if not set(names).issubset(frame.columns):
-            frame = None
-    if frame is None:
-        try:
-            import yfinance as yf
+        cached = pd.read_csv(LIVE_CACHE, index_col=0, parse_dates=True)
+        if not set(names).issubset(cached.columns):
+            cached = None
+    frame = cached
+    try:
+        import yfinance as yf
 
-            raw = yf.download(names, start=START, progress=False,
-                              auto_adjust=True, threads=False)
-            if isinstance(raw.columns, pd.MultiIndex):
-                raw = raw["Close"]
+        raw = yf.download(names, start=START, progress=False,
+                          auto_adjust=True, threads=False)
+        if isinstance(raw.columns, pd.MultiIndex):
+            raw = raw["Close"]
+        if raw is not None and not raw.empty:
             raw = raw[~raw.index.duplicated(keep="last")].sort_index()
+            if cached is not None:
+                raw = pd.concat([cached, raw]).sort_index()
+                raw = raw[~raw.index.duplicated(keep="last")]
             raw.index.name = "Date"
             raw.to_csv(LIVE_CACHE, float_format="%.6f")
             frame = raw
-        except Exception:
-            frame = pd.DataFrame()
+    except Exception:
+        pass
     if frame is None or frame.empty:
         panel = pd.read_csv(os.path.join(ROOT, "data", "panel", "adjusted_close.csv"),
                             index_col=0, parse_dates=True)

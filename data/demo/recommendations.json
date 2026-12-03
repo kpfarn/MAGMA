@@ -1,160 +1,160 @@
 {
-  "generated_at": "2026-11-03T15:23:34+00:00",
-  "as_of": "2026-10-23",
+  "generated_at": "2026-12-02T17:40:03+00:00",
+  "as_of": "2026-11-24",
   "model": "LambdaRank walk-forward (classic factors)",
-  "universe": 592,
-  "members_at_as_of": 493,
+  "universe": 803,
+  "members_at_as_of": 503,
   "top_n": 20,
   "rebalance_days": 21,
   "cost_bps": 5.0,
   "backtest": {
     "strategy": {
       "name": "Top 20 long-only",
-      "start": "2013-10-02",
-      "end": "2026-10-23",
-      "ann": 0.052013,
-      "vol": 0.266474,
-      "sharpe": 0.19519,
-      "maxdd": -0.472911,
-      "avg_positions": 19.99,
-      "annual_turnover": 16.0329
+      "start": "2013-09-03",
+      "end": "2026-11-24",
+      "ann": 0.072122,
+      "vol": 0.309741,
+      "sharpe": 0.232847,
+      "maxdd": -0.523691,
+      "avg_positions": 20.0,
+      "annual_turnover": 15.8181
     },
     "strategy_raw": {
       "name": "Top 20 long-only (pre-drag)",
-      "start": "2013-10-02",
-      "end": "2026-10-23",
-      "ann": 0.102403,
-      "vol": 0.286046,
-      "sharpe": 0.357993,
-      "maxdd": -0.505395
+      "start": "2013-09-03",
+      "end": "2026-11-24",
+      "ann": 0.103927,
+      "vol": 0.310743,
+      "sharpe": 0.334447,
+      "maxdd": -0.527046
     },
     "benchmark": {
       "name": "Equal-weight index",
-      "start": "2013-10-02",
-      "end": "2026-10-23",
-      "ann": 0.071995,
-      "vol": 0.152682,
-      "sharpe": 0.471539,
-      "maxdd": -0.347422
+      "start": "2013-09-03",
+      "end": "2026-11-24",
+      "ann": 0.079214,
+      "vol": 0.154902,
+      "sharpe": 0.511377,
+      "maxdd": -0.353151
     },
-    "excess_ann": -0.019982,
-    "hit_rate": 0.496815,
-    "ic_mean": -0.00039,
-    "ic_median": -0.002775
+    "excess_ann": -0.007092,
+    "hit_rate": 0.427673,
+    "ic_mean": -0.00464,
+    "ic_median": -0.009433
   },
   "delisting": {
-    "unpriceable_members": 234,
-    "death_events": 219,
-    "open_gaps": 15,
-    "current_unpriceable": 10,
-    "current_partial_history": 5,
+    "unpriceable_members": 231,
+    "death_events": 194,
+    "open_gaps": 12,
+    "current_unpriceable": 3,
+    "current_partial_history": 9,
     "first_death": "2013-04-01",
     "last_death": "2026-10-01",
-    "drag_days": 3473,
-    "drag_sum": -0.770000766376902,
-    "drag_ann": -0.05585497787189962,
+    "drag_days": 3470,
+    "drag_sum": -0.4070241706289985,
+    "drag_ann": -0.02933927088057998,
     "method": "Observed adjusted returns are used when available. Unpriceable members receive 0% while held and a flagged -100% outcome on the first trading date at/after the next membership snapshot."
   },
   "candidates": [
     {
       "rank": 1,
-      "ticker": "MU",
-      "score": 0.891079
+      "ticker": "MPC",
+      "score": 1.342158
     },
     {
       "rank": 2,
-      "ticker": "META",
-      "score": 0.487715
+      "ticker": "FLEX",
+      "score": 1.317928
     },
     {
       "rank": 3,
-      "ticker": "MPC",
-      "score": 0.178298
+      "ticker": "VRT",
+      "score": 1.301234
     },
     {
       "rank": 4,
-      "ticker": "AMD",
-      "score": 0.012417
+      "ticker": "COHR",
+      "score": 1.217261
     },
     {
       "rank": 5,
-      "ticker": "VLO",
-      "score": -0.049895
+      "ticker": "LRCX",
+      "score": 1.028362
     },
     {
       "rank": 6,
-      "ticker": "AMZN",
-      "score": -0.081708
+      "ticker": "MPWR",
+      "score": 0.890233
     },
     {
       "rank": 7,
-      "ticker": "IQV",
-      "score": -0.093893
+      "ticker": "CVNA",
+      "score": 0.879867
     },
     {
       "rank": 8,
-      "ticker": "NTAP",
-      "score": -0.09934
+      "ticker": "P",
+      "score": 0.868902
     },
     {
       "rank": 9,
-      "ticker": "HPE",
-      "score": -0.122543
+      "ticker": "STX",
+      "score": 0.847435
     },
     {
       "rank": 10,
-      "ticker": "MRVL",
-      "score": -0.127513
+      "ticker": "WDC",
+      "score": 0.822041
     },
     {
       "rank": 11,
-      "ticker": "VEEV",
-      "score": -0.127513
+      "ticker": "SMCI",
+      "score": 0.783412
     },
     {
       "rank": 12,
-      "ticker": "WDAY",
-      "score": -0.137238
+      "ticker": "MRVL",
+      "score": 0.782275
     },
     {
       "rank": 13,
       "ticker": "AMAT",
-      "score": -0.145812
+      "score": 0.777837
     },
     {
       "rank": 14,
-      "ticker": "LITE",
-      "score": -0.150915
+      "ticker": "HPE",
+      "score": 0.772508
     },
     {
       "rank": 15,
-      "ticker": "MSFT",
-      "score": -0.162957
+      "ticker": "COIN",
+      "score": 0.736908
     },
     {
       "rank": 16,
-      "ticker": "NVDA",
-      "score": -0.164683
+      "ticker": "CRL",
+      "score": 0.714778
     },
     {
       "rank": 17,
-      "ticker": "HOOD",
-      "score": -0.171104
+      "ticker": "MOS",
+      "score": 0.710635
     },
     {
       "rank": 18,
-      "ticker": "CHTR",
-      "score": -0.19881
+      "ticker": "VLO",
+      "score": 0.708189
     },
     {
       "rank": 19,
-      "ticker": "ZTS",
-      "score": -0.19881
+      "ticker": "APP",
+      "score": 0.691943
     },
     {
       "rank": 20,
-      "ticker": "PANW",
-      "score": -0.199236
+      "ticker": "MRNA",
+      "score": 0.690847
     }
   ],
   "caveat": "Research candidates from a point-in-time walk-forward model, not investment advice. Scores are the latest walk-forward fold and may lag the panel end. The benchmark and strategy include a total-loss drag for unpriceable index exits; because the strategy cannot hold those names, its excess return remains an upper bound. Validate out of sample after costs before presenting as a buy list."

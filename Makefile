@@ -1,6 +1,6 @@
 PY ?= venv/bin/python
 
-.PHONY: demo backtest backtest-fast serve pagerank pit-universe prices panel features universe100 recommend ablation resilience future-link future-link-v2 diffusion heads-eval heads-eval-expanded heads-eval-pit heads-eval-pit-wide heads-eval-pit-buffer heads-forward sandbox-run sandbox-eval method-search method-search-lgbm delisting demo-assets graph-buy buy-screener timed-stock timed-spread timed-spread-check novel-gap novel-gap-fast coskew-compare coskew-forward lead-lag-search lead-lag-redefine lead-lag-peer-robust peer-compare peer-forward peer-replay peer-method-example peer-conditional peer-tertiary lead-lag-explorer forward-update presentation-figures poster-figures novelty-data novelty-lab event-lab sleeve-lab switch-verify competitive-audit forward-tracker robustness-lab peer-100 production-v2 method-menu v2-multiple-testing
+.PHONY: demo backtest backtest-fast serve pagerank pit-universe prices panel features universe100 recommend ablation resilience future-link future-link-v2 diffusion heads-eval heads-eval-expanded heads-eval-pit heads-eval-pit-wide heads-eval-pit-buffer heads-forward sandbox-run sandbox-eval method-search method-search-lgbm delisting demo-assets graph-buy buy-screener timed-stock timed-spread timed-spread-check novel-gap novel-gap-fast coskew-compare coskew-forward lead-lag-search lead-lag-redefine lead-lag-peer-robust peer-compare peer-forward peer-replay peer-method-example peer-conditional peer-tertiary peer-tertiary-rebuild lead-lag-explorer forward-update presentation-figures poster-figures novelty-data novelty-lab event-lab sleeve-lab switch-verify competitive-audit forward-tracker robustness-lab peer-100 production-v2 method-menu method-current v2-multiple-testing refresh
 
 # One command: build the cached reports if needed, then serve the dashboard.
 demo:
@@ -55,6 +55,26 @@ recommend:
 # Graph-feature ablation: baseline vs classic+graph vs graph-only.
 ablation:
 	cd backend && ../$(PY) ablation.py
+
+# Nightly refresh: market data -> panel -> GSB-2/method reports the app reads.
+# Use from a systemd timer or cron; the app reads the refreshed files in place.
+# Stops at the first failing step so the previous good reports stay live.
+refresh:
+	$(MAKE) prices
+	$(MAKE) panel
+	$(MAKE) universe100
+	$(MAKE) demo-assets
+	$(MAKE) graph-buy
+	$(MAKE) buy-screener
+	$(MAKE) peer-compare
+	$(MAKE) peer-tertiary-rebuild
+	$(MAKE) peer-forward
+	$(MAKE) forward-tracker
+	$(MAKE) method-menu
+	$(MAKE) method-current
+	$(MAKE) resilience
+	$(MAKE) diffusion
+	$(MAKE) delisting
 
 # Causal-resilience beta: market-shock exposure on the lead-lag graph.
 resilience:
@@ -182,6 +202,10 @@ peer-conditional:
 peer-tertiary:
 	cd backend && ../$(PY) peer_tertiary.py
 
+# Recompute the peer/tertiary grid inputs from the current panel.
+peer-tertiary-rebuild:
+	cd backend && ../$(PY) peer_tertiary.py --rebuild
+
 # Append-only prospective ledger for the GSB-2 rebound + peer-momentum gap filler.
 peer-forward:
 	cd backend && ../$(PY) coskew_forward.py --gap peer
@@ -239,6 +263,10 @@ sleeve-lab:
 # Verification battery for the sleeve-momentum switch.
 switch-verify:
 	cd backend && ../$(PY) switch_verify.py
+
+# Current GSB-2 + momentum/peer method state and leg picks (buy response).
+method-current:
+	cd backend && ../$(PY) method_current.py
 
 # Recent-tranche, benchmark, factor and capacity audit.
 competitive-audit:

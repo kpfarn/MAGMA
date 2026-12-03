@@ -18,6 +18,19 @@ class MethodMenuReportTests(unittest.TestCase):
         keys = {row["key"] for row in self.payload["methods"]}
         self.assertEqual(keys, {"final", "v2", "full"})
         self.assertEqual(self.payload["default"], "v2")
+        self.assertEqual(set(self.payload["default_view"]), {"v2", "full"})
+
+    def test_variants_are_available_for_the_chart(self):
+        variants = self.payload.get("variants", [])
+        self.assertGreaterEqual(len(variants), 10)
+        keys = {row["key"] for row in variants}
+        self.assertNotIn("v2", keys)
+        self.assertNotIn("full", keys)
+        self.assertNotIn("final", keys)
+        dates = len(self.payload["dates"])
+        for row in variants:
+            self.assertEqual(len(row["curve"]), dates)
+            self.assertIn("group", row)
 
     def test_final_baseline_has_the_lowest_mean_final(self):
         rows = {row["key"]: row for row in self.payload["methods"]}

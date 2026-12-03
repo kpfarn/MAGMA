@@ -833,371 +833,681 @@ def _fmt_signed(value, digits: int = 3) -> str:
         return "—"
 
 
-def _research_buy() -> dict:
-    rec = _optional_demo_json("recommendations.json")
-    ablation = _optional_demo_json("ablation.json")
-    leaderboard = _optional_demo_json("leaderboard_2.5.json")
-    sectors = _optional_demo_json("sectors100.json")
-    if not rec and not ablation:
-        raise HTTPException(
-            status_code=503,
-            detail="research assets missing; run `make recommend` and `make ablation`",
-        )
-
-    rec_all = rec.get("candidates") or []
-    graph_all = (ablation.get("latest") or {}).get("candidates") or []
-    rec_rank = {item.get("ticker"): item for item in rec_all if item.get("ticker")}
-    graph_rank = {item.get("ticker"): item for item in graph_all if item.get("ticker")}
-    top_rec = rec_all[:5]
-    top_graph = graph_all[:5]
-    rec_names = [item.get("ticker") for item in top_rec]
-    graph_names = [item.get("ticker") for item in top_graph]
-    overlap = [
-        name for name in rec_names
-        if name in graph_rank and int(graph_rank[name].get("rank", 999)) <= 5
-    ]
-    graph_additions = [name for name in graph_names if name not in rec_names]
-    rec_only = [name for name in rec_names if name not in graph_names]
-
-    candidates = []
-    seen = set()
-    rec_top_tickers = set(rec_names)
-    additions = [item for item in top_graph if item.get("ticker") not in rec_names]
-    for item in top_rec + additions:
-        ticker = item.get("ticker")
-        if not ticker or ticker in seen:
-            continue
-        seen.add(ticker)
-        tags = []
-        if ticker in rec_rank:
-            rank_item = rec_rank[ticker]
-            tags.append(f"LambdaRank #{rank_item.get('rank')} ({_fmt_signed(rank_item.get('score'))})")
-        if ticker in graph_rank:
-            rank_item = graph_rank[ticker]
-            tags.append(f"Classic+graph #{rank_item.get('rank')} ({_fmt_signed(rank_item.get('score'))})")
-        sector = sectors.get(ticker)
-        if sector:
-            tags.append(sector)
-        score_item = rec_rank.get(ticker) if ticker in rec_top_tickers else graph_rank.get(ticker)
-        candidates.append({
-            "ticker": ticker,
-            "score": (score_item or {}).get("score"),
-            "tags": tags,
-        })
-        if len(candidates) >= 7:
-            break
-
-    as_of = rec.get("as_of") or ablation.get("as_of") or "the latest snapshot"
-    rec_text = ", ".join(
-        f"{item.get('ticker')} ({_fmt_signed(item.get('score'))})" for item in top_rec
-    )
-    graph_text = ", ".join(
-        f"{item.get('ticker')} ({_fmt_signed(item.get('score'))})" for item in top_graph
-    )
-    summary_parts = []
-    if rec_text:
-        summary_parts.append(
-            f"As of {as_of}, the LambdaRank walk-forward model ranks {rec_text}."
-        )
-    if graph_text:
-        summary_parts.append(f"The classic+graph ablation's top five are {graph_text}.")
-    if overlap:
-        summary_parts.append(
-            f"{_join_names(overlap)} appear in both top fives, giving them the strongest cross-model support."
-        )
-    if graph_additions:
-        summary_parts.append(
-            f"{_join_names(graph_additions)} are graph-model additions outside the LambdaRank top five."
-        )
-
-    notes = []
-    if overlap:
-        verb = "is" if len(overlap) == 1 else "are"
-        noun = "name" if len(overlap) == 1 else "names"
-        notes.append({
-            "label": "Cross-model agreement",
-            "text": f"{_join_names(overlap)} {verb} the only {noun} in both top fives. That agreement is the strongest buy signal in the snapshot.",
-        })
-    divergent = []
-    if rec_only:
-        divergent.append(f"LambdaRank favors {_join_names(rec_only)}")
-    if graph_additions:
-        divergent.append(f"the graph model favors {_join_names(graph_additions)}")
-    if divergent:
-        notes.append({
-            "label": "Where the models diverge",
-            "text": "; ".join(divergent) + ". Treat single-model names as lower-conviction ideas.",
-        })
-
-    lb_names = [item.get("ticker") for item in (leaderboard.get("scores") or [])[:5]]
-    if lb_names:
-        graph_overlap = [name for name in graph_names if name in lb_names]
-        text = f"The PageRank lead-lag graph ranks {_join_names(lb_names)} highest."
-        if graph_overlap:
-            verb = "also appears" if len(graph_overlap) == 1 else "also appear"
-            text += f" {_join_names(graph_overlap)} {verb} in the classic+graph top five, so the network context supports that part of the list."
-        notes.append({"label": "Graph context", "text": text})
-
-    backtest = rec.get("backtest") or {}
-    strategy = backtest.get("strategy") or {}
-    benchmark = backtest.get("benchmark") or {}
-    if strategy and benchmark:
-        text = (
-            f"The model's own long-only backtest returned {_fmt_pct(strategy.get('ann'))} "
-            f"annualized versus {_fmt_pct(benchmark.get('ann'))} for the equal-weight benchmark "
-            f"(Sharpe {_fmt_num(strategy.get('sharpe'))} versus {_fmt_num(benchmark.get('sharpe'))}"
-        )
-        if backtest.get("excess_ann") is not None:
-            text += f", excess {_fmt_pct(backtest.get('excess_ann'), 2)}/yr"
-        if backtest.get("hit_rate") is not None:
-            text += f", monthly hit rate {_fmt_pct(backtest.get('hit_rate'))}"
-        text += ")."
-        notes.append({"label": "Validation check", "text": text})
-
-    if overlap:
-        headline = f"Buy candidates: {_join_names(overlap)} lead the cross-model screen"
-    elif rec_names:
-        headline = f"Buy candidates: {_join_names(rec_names[:2])} lead the LambdaRank screen"
-    else:
-        headline = "Buy candidates from the latest model run"
-
-    return {
-        "topic": "buy",
-        "as_of": as_of,
-        "headline": headline,
-        "summary": " ".join(summary_parts),
-        "candidates": candidates,
-        "notes": notes,
-        "caveat": (
-            "These are point-in-time research candidates, not investment advice. "
-            "The recommendation model's long-only backtest has not cleared the equal-weight "
-            "benchmark out of sample, so treat this as a watchlist and size positions accordingly."
-        ),
-        "sources": [
-            "recommendations.json",
-            "ablation.json",
-            "leaderboard_2.5.json",
-            "sectors100.json",
-        ],
-    }
+SELL_RISK_WEIGHTS = {
+    "risk": 1.0,
+    "defensive": 0.8,
+    "balanced": 0.6,
+    "growth": 0.4,
+    "return": 0.2,
+}
+PROFILE_LABELS = {
+    "risk": "Risk control",
+    "defensive": "Defensive",
+    "balanced": "Balanced",
+    "growth": "Growth",
+    "return": "Return max",
+}
 
 
-def _research_sell(tickers: str | None = None) -> dict:
-    resilience = _optional_demo_json("resilience.json")
-    diffusion = _optional_demo_json("diffusion.json")
-    recommendations = _optional_demo_json("recommendations.json")
-    if not resilience and not diffusion:
-        raise HTTPException(
-            status_code=503,
-            detail="risk assets missing; run `make resilience` and `make diffusion`",
-        )
+def _profile_key(value: str | None) -> str:
+    key = (value or "balanced").strip().lower()
+    return key if key in PROFILE_LABELS else "balanced"
 
-    requested = tuple(
+
+FOCUS_LABELS = {
+    "peer": "Peer leaders",
+    "momentum": "Momentum leaders",
+    "rebound": "Rebound candidates",
+}
+
+
+def _focus_context(profile: str | None) -> tuple[dict, str, str, str, dict]:
+    """Load the current focus list without exposing the method machinery in copy."""
+    data = _optional_demo_json("method_current.json")
+    if not data:
+        raise HTTPException(status_code=503, detail="focus list missing; run `make method-current`")
+    profile_key = _profile_key(profile)
+    method_key = "v2" if profile_key in {"risk", "defensive", "balanced"} else "full"
+    state = str(data.get("state") or "gap")
+    leg = "rebound" if state == "gsb" else ((data.get("legs") or {}).get(method_key) or "peer")
+    return data, profile_key, state, leg, data.get(leg) or {}
+
+
+def _focus_names(data: dict, leg: str) -> tuple[list[str], dict]:
+    leg_data = data.get(leg) or {}
+    names = [name for name in (leg_data.get("picks") or []) if name]
+    return names, leg_data.get("scores") or {}
+
+
+def _portfolio_names(tickers: str | None) -> list[str]:
+    return list(
         dict.fromkeys(
             normalize_symbol(name)
             for name in (tickers or "").split(",")
             if name.strip()
         )
     )
-    as_of = resilience.get("as_of") or diffusion.get("as_of") or "the latest snapshot"
-    if not requested:
-        return {
-            "topic": "sell",
-            "as_of": as_of,
-            "headline": "No portfolio holdings to evaluate",
-            "summary": "Add at least one position to your portfolio before asking for a sell candidate.",
-            "candidates": [],
-            "notes": [],
-            "caveat": "This is a research tool, not investment advice.",
-            "sources": ["resilience.json", "diffusion.json"],
-        }
 
-    resilience_scores = {
-        item.get("ticker"): item for item in (resilience.get("scores") or [])
-        if item.get("ticker")
-    }
-    diffusion_scores = {
-        item.get("ticker"): item for item in (diffusion.get("scores") or [])
-        if item.get("ticker")
-    }
+
+def _weights_for(count: int, weights: str | None) -> list[float]:
+    if count <= 0:
+        return []
+    values: list[float] = []
+    if weights:
+        for part in weights.split(","):
+            try:
+                value = float(part)
+            except (TypeError, ValueError):
+                value = 0.0
+            values.append(max(0.0, value))
+    if len(values) != count:
+        return [1.0 / count] * count
+    total = sum(values)
+    if total <= 0:
+        return [1.0 / count] * count
+    return [value / total for value in values]
+
+
+def _market_snapshot(names: list[str]) -> tuple[dict, dict]:
+    if not names:
+        return {}, {}
     try:
-        quote_payload = api_market_quotes(",".join(requested))
-        quotes_by_ticker = {
-            item.get("ticker"): item for item in (quote_payload.get("quotes") or [])
+        quote_payload = api_market_quotes(",".join(names))
+        quotes = {
+            item.get("ticker"): item
+            for item in (quote_payload.get("quotes") or [])
             if item.get("ticker")
         }
     except Exception:
-        quotes_by_ticker = {}
+        quotes = {}
+    try:
+        profile_payload = api_market_profiles(",".join(names))
+        profiles = {
+            item.get("ticker"): item
+            for item in (profile_payload.get("profiles") or [])
+            if item.get("ticker")
+        }
+    except Exception:
+        profiles = {}
+    return quotes, profiles
 
+
+def _profile_note(profile_key: str) -> str:
+    if profile_key in {"risk", "defensive"}:
+        return "Risk-control profile: keep single names and sectors capped, and size with volatility in mind."
+    if profile_key in {"growth", "return"}:
+        return "Return-max profile: higher concentration and volatility are acceptable, but drawdowns can be deeper."
+    return "Balanced profile: balance concentration with the recent momentum of the list."
+
+
+def _portfolio_rows(tickers: list[str], weights: list[float], quotes: dict, profiles: dict) -> list[dict]:
     rows = []
-    for ticker in requested:
-        risk = resilience_scores.get(ticker)
-        downside = diffusion_scores.get(ticker)
-        quote = quotes_by_ticker.get(ticker)
+    for ticker, weight in zip(tickers, weights):
+        quote = quotes.get(ticker) or {}
+        profile = profiles.get(ticker) or {}
         rows.append({
             "ticker": ticker,
-            "risk": risk,
-            "downside": downside,
-            "quote": quote,
-            "vol": (quote or {}).get("realized_vol_30d") or 0.0,
+            "weight": weight,
+            "sector": profile.get("sector") or "—",
+            "change_21d": quote.get("change_21d"),
+            "change_5d": quote.get("change_5d"),
+            "vol": quote.get("realized_vol_30d"),
+            "close": quote.get("close"),
+            "as_of": quote.get("as_of"),
         })
-    max_vol = max((row["vol"] for row in rows), default=0.0) or 1.0
+    return rows
 
-    buy_top = [item.get("ticker") for item in (recommendations.get("candidates") or [])[:5]]
+
+def _sector_weights(rows: list[dict]) -> list[tuple[str, float]]:
+    totals: dict[str, float] = {}
     for row in rows:
-        risk = row["risk"] or {}
-        downside = row["downside"] or {}
-        quote = row["quote"] or {}
-        vol_risk = row["vol"] / max_vol if max_vol else 0.0
-        fragility = None
-        if risk.get("fragile_rank") is not None:
-            # fragile_rank 1 is the worst; 100 is the most resilient.
-            fragility = max(0.0, min(1.0, (100 - float(risk["fragile_rank"])) / 99))
-        low_confidence = None
-        if downside.get("low_rank") is not None:
-            # low_rank 1 is the least confident; 100 is the most confident.
-            low_confidence = max(0.0, min(1.0, (100 - float(downside["low_rank"])) / 99))
+        totals[row["sector"]] = totals.get(row["sector"], 0.0) + row["weight"]
+    return sorted(totals.items(), key=lambda item: item[1], reverse=True)
 
-        if low_confidence is not None:
-            score = 0.70 * low_confidence + 0.20 * (fragility or 0.0) + 0.10 * vol_risk
-        elif fragility is not None:
-            score = 0.80 * fragility + 0.20 * vol_risk
-        else:
-            change_21d = quote.get("change_21d")
-            downside_move = max(0.0, -(change_21d or 0.0)) / 0.20
-            score = 0.50 * vol_risk + 0.50 * min(1.0, downside_move)
-        row["score"] = score
 
-    rows.sort(key=lambda row: row["score"], reverse=True)
-    top_rows = rows[:5]
+def _portfolio_as_of(rows: list[dict], fallback: str | None = None) -> str | None:
+    for row in rows:
+        if row.get("as_of"):
+            return row["as_of"]
+    return fallback
 
-    candidates = []
-    for row in top_rows:
-        ticker = row["ticker"]
-        risk = row["risk"] or {}
-        downside = row["downside"] or {}
-        quote = row["quote"] or {}
-        tags = []
-        if downside:
-            tags.append(f"Diffusion low-rank #{downside.get('low_rank')}/100")
-            tags.append(f"confidence {_fmt_num(downside.get('confidence'))}")
-            tags.append(f"mean shock {_fmt_pct(downside.get('mean_return'), 2)}")
-        if risk:
-            tags.append(f"Fragility #{risk.get('fragile_rank')}/100")
-            tags.append(f"beta {_fmt_signed(risk.get('beta'), 2)}")
-            tags.append(f"shock exposure {_fmt_pct(risk.get('exposure'), 2)}")
-        if quote:
-            tags.append(f"30d vol {_fmt_pct(quote.get('realized_vol_30d'))}")
-            tags.append(f"21d return {_fmt_pct(quote.get('change_21d'))}")
-        candidates.append({"ticker": ticker, "tags": tags})
 
-    pick_row = rows[0]
-    pick_ticker = pick_row["ticker"]
-    pick_risk = pick_row["risk"] or {}
-    pick_downside = pick_row["downside"] or {}
-    pick_quote = pick_row["quote"] or {}
-    reason_parts = []
-    if pick_downside:
-        reason_parts.append(
-            f"The diffusion model puts it on its low-confidence list at #{pick_downside.get('low_rank')} of 100, "
-            f"with confidence {_fmt_num(pick_downside.get('confidence'))} and a mean shock return of "
-            f"{_fmt_pct(pick_downside.get('mean_return'), 2)}."
-        )
-    if pick_risk:
-        reason_parts.append(
-            f"Resilience places it at fragility #{pick_risk.get('fragile_rank')} of 100 "
-            f"(where #1 is the most fragile), with beta {_fmt_signed(pick_risk.get('beta'), 2)} and "
-            f"shock exposure {_fmt_pct(pick_risk.get('exposure'), 2)}."
-        )
-    if pick_quote:
-        reason_parts.append(
-            f"Recent 30-day volatility is {_fmt_pct(pick_quote.get('realized_vol_30d'))} annualized "
-            f"and the 21-day return is {_fmt_pct(pick_quote.get('change_21d'))}."
-        )
-    if pick_ticker in buy_top:
-        reason_parts.append(
-            "It also ranks in the buy screen's top five, so the return and risk models disagree. "
-            "That makes this a risk-driven trim case rather than a clean negative call."
-        )
-
-    ranked_names = [row["ticker"] for row in rows]
-    summary_parts = [
-        f"I evaluated {len(requested)} portfolio holding{'s' if len(requested) != 1 else ''} "
-        f"against the repo's resilience and diffusion models."
+def _research_buy(risk: str | None = None) -> dict:
+    data, profile, state, leg, leg_data = _focus_context(risk)
+    names, scores = _focus_names(data, leg)
+    label = FOCUS_LABELS.get(leg, leg)
+    gsb = data.get("gsb2") or {}
+    as_of = leg_data.get("as_of") or data.get("method_inputs_as_of") or "the latest snapshot"
+    candidates = [
+        {"ticker": name, "score": scores.get(name), "tags": [label]}
+        for name in names
     ]
-    if len(ranked_names) >= 2:
-        summary_parts.append(
-            f"{pick_ticker} ranks as the best sell candidate in your portfolio, followed by "
-            f"{_join_names(ranked_names[1:3])}."
-        )
-    else:
-        summary_parts.append(f"{pick_ticker} ranks as the best sell candidate in your portfolio.")
-    summary_parts.append(
-        "The ranking weights the diffusion downside head most heavily, then resilience fragility and recent volatility."
+    top = names[0] if names else None
+    vix = gsb.get("vix")
+    spy = "above" if gsb.get("above_ma") else "below"
+    stress = "A stress flag is on" if gsb.get("stress") else "No stress flag is on"
+    backdrop = f"VIX {_fmt_num(vix, 1)}; the S&P 500 is {spy} its 20-day average. {stress}."
+    headline = (
+        "Fresh entry window — rebound candidates are active"
+        if state == "gsb"
+        else f"The {label.lower()} remain the focus"
     )
+    summary_parts = [
+        f"The current focus list is {label} as of {as_of}, with {len(candidates)} names.",
+        backdrop,
+        _profile_note(profile),
+    ]
+    if top:
+        summary_parts.append(f"{top} is the top-ranked name.")
+    notes = [
+        {"label": "Market backdrop", "text": backdrop},
+        {
+            "label": "Focus list",
+            "text": f"{label} as of {as_of}: {', '.join(names)}." if names else "No names are available right now.",
+        },
+        {
+            "label": "How names are chosen",
+            "text": "Names are ranked by relative momentum with a peer-leadership overlay. The list is a candidate set, not a forecast.",
+        },
+        {"label": "Risk profile", "text": _profile_note(profile)},
+    ]
+    if data.get("method_inputs_as_of"):
+        notes.append({
+            "label": "Data timing",
+            "text": f"Inputs are as of {data.get('method_inputs_as_of')}; the latest prices are as of {as_of}.",
+        })
+    return {
+        "topic": "buy",
+        "profile": profile,
+        "as_of": as_of,
+        "headline": headline,
+        "pick": (
+            {
+                "ticker": top,
+                "label": "Top name",
+                "reason": f"Highest-ranked name in the current {label} focus list.",
+            }
+            if top else None
+        ),
+        "summary": " ".join(summary_parts),
+        "candidates": candidates,
+        "notes": notes,
+        "caveat": (
+            "This is research, not investment advice. The list is a candidate set, not a "
+            "validated buy list. The demo never places trades."
+        ),
+        "sources": ["focus list snapshot", "market panel", "market quotes"],
+    }
+
+
+def _research_sell(
+    tickers: str | None = None,
+    profile: str | None = None,
+    weights: str | None = None,
+) -> dict:
+    data, profile_key, state, leg, leg_data = _focus_context(profile)
+    focus_names, focus_scores = _focus_names(data, leg)
+    label = FOCUS_LABELS.get(leg, leg)
+    requested = _portfolio_names(tickers)
+    if not requested:
+        return {
+            "topic": "sell",
+            "profile": profile_key,
+            "as_of": data.get("method_inputs_as_of"),
+            "headline": "No portfolio holdings to review",
+            "summary": "Add at least one position to your portfolio before reviewing it.",
+            "candidates": [],
+            "notes": [],
+            "caveat": "This is research, not investment advice.",
+            "sources": ["focus list snapshot", "market quotes"],
+        }
+
+    row_weights = _weights_for(len(requested), weights)
+    quotes, profiles = _market_snapshot(requested)
+    rows = _portfolio_rows(requested, row_weights, quotes, profiles)
+    for row in rows:
+        name = row["ticker"]
+        in_focus = name in focus_names
+        rank = focus_names.index(name) + 1 if in_focus else None
+        change = row["change_21d"]
+        vol = row["vol"] or 0.0
+        other = [
+            FOCUS_LABELS[key]
+            for key in ("peer", "momentum", "rebound")
+            if key != leg and name in (data.get(key) or {}).get("picks", [])
+        ]
+        if in_focus and not ((change is not None and change < -0.15) or vol > 0.6):
+            status = "Hold"
+        elif not in_focus and change is not None and change >= 0:
+            status = "Watch"
+        else:
+            status = "Review"
+        row.update({
+            "in_focus": in_focus,
+            "rank": rank,
+            "other": other,
+            "status": status,
+            "attention": (
+                (0.0 if in_focus else 1.0)
+                + max(0.0, -(change or 0.0)) / 0.20
+                + min(vol, 1.5) / 1.5
+            ),
+        })
+
+    rows.sort(key=lambda row: row["attention"], reverse=True)
+    in_names = [row["ticker"] for row in rows if row["in_focus"]]
+    out_names = [row["ticker"] for row in rows if not row["in_focus"]]
+    review_rows = [row for row in rows if row["status"] == "Review"]
+    pick_row = (review_rows or [row for row in rows if not row["in_focus"]] or rows)[0]
+    pick_ticker = pick_row["ticker"]
+
+    reason_parts = []
+    if pick_row["in_focus"]:
+        reason_parts.append(f"It remains in the {label} focus list at #{pick_row['rank']}.")
+    else:
+        reason_parts.append(f"It is outside the current {label} focus list.")
+    if pick_row["change_21d"] is not None:
+        reason_parts.append(f"The 21-day return is {_fmt_pct(pick_row['change_21d'])}.")
+    if pick_row["vol"] is not None:
+        reason_parts.append(f"30-day volatility is {_fmt_pct(pick_row['vol'])} annualized.")
+    if pick_row["status"] == "Review":
+        reason_parts.append("Momentum or risk is stretched enough to warrant a closer look.")
+
+    summary_parts = [
+        f"I compared {len(requested)} holding{'s' if len(requested) != 1 else ''} with the current {label} focus list.",
+        f"{len(in_names)} {'is' if len(in_names) == 1 else 'are'} still in the list"
+        + (f"; {len(out_names)} {'is' if len(out_names) == 1 else 'are'} outside it" if out_names else "")
+        + ".",
+    ]
+    if pick_row["status"] == "Review":
+        summary_parts.append(f"{pick_ticker} is the first name to review.")
+    elif out_names:
+        summary_parts.append(f"{pick_ticker} is the most notable name outside the list.")
+    else:
+        summary_parts.append(f"{pick_ticker} has the highest risk in an otherwise in-focus portfolio.")
 
     notes = []
-    if len(candidates) >= 2:
-        notes.append({
-            "label": "Second choice",
-            "text": f"{candidates[1]['ticker']} is the next-weakest holding in the portfolio. "
-                    "Use it as a comparison point rather than a second automatic sell.",
-        })
     notes.append({
-        "label": "Portfolio ranking",
-        "text": "Weakest to strongest: " + _join_names(ranked_names) + ".",
+        "label": "Still in focus",
+        "text": _join_names(in_names) if in_names else "None of the holdings are in the current focus list.",
     })
-    if pick_ticker in buy_top:
-        notes.append({
-            "label": "Signal conflict",
-            "text": f"{pick_ticker} also appears in the buy screen's top five. The risk models are flagging downside exposure while the return model still likes it, so the sell case is not unanimous.",
-        })
-    requested_set = set(requested)
-    unowned_fragile = [
-        item.get("ticker") for item in (resilience.get("most_fragile") or [])
-        if item.get("ticker") and item.get("ticker") not in requested_set
-    ][:3]
-    if unowned_fragile:
-        notes.append({
-            "label": "Portfolio scope",
-            "text": f"The universe screen's most fragile names include {_join_names(unowned_fragile)}, "
-                    "but they are excluded because you do not hold them. This pick is the weakest "
-                    "name you actually own.",
-        })
+    notes.append({
+        "label": "Outside focus",
+        "text": _join_names(out_names) if out_names else "All holdings are still in the current focus list.",
+    })
     notes.append({
         "label": "How to use this",
-        "text": "Selling is not necessarily the best action. This is a risk-based trim candidate, not a forecast that the stock will fall.",
+        "text": (
+            "Hold names that remain in the list; review names that have dropped out or "
+            "show weak momentum. A review is not a sell call or a forecast."
+        ),
     })
+    notes.append({"label": "Risk profile", "text": _profile_note(profile_key)})
+
+    candidates = []
+    for row in rows:
+        tags = []
+        if row["in_focus"]:
+            tags.append(f"In focus #{row['rank']}")
+        else:
+            tags.append("Outside focus")
+            if row["other"]:
+                tags.append(f"Also in {_join_names(row['other'])}")
+        if row["change_21d"] is not None:
+            tags.append(f"21d {_fmt_pct(row['change_21d'])}")
+        if row["vol"] is not None:
+            tags.append(f"30d vol {_fmt_pct(row['vol'])}")
+        tags.append(f"weight {_fmt_pct(row['weight'])}")
+        tags.append(row["status"])
+        candidates.append({"ticker": row["ticker"], "tags": tags})
+
+    as_of = _portfolio_as_of(rows, data.get("method_inputs_as_of"))
+    if review_rows:
+        headline = f"Portfolio review: {pick_ticker} needs a closer look"
+    elif out_names:
+        headline = f"Portfolio review: {len(out_names)} holding{'s' if len(out_names) != 1 else ''} outside the focus list"
+    else:
+        headline = f"Portfolio review: all {len(requested)} holdings are still in focus"
 
     return {
         "topic": "sell",
+        "profile": profile_key,
         "as_of": as_of,
-        "headline": f"Best sell candidate from your portfolio: {pick_ticker}",
+        "headline": headline,
         "pick": {
             "ticker": pick_ticker,
-            "label": "Best sell candidate",
+            "label": "Needs attention",
             "reason": " ".join(reason_parts),
         },
         "summary": " ".join(summary_parts),
         "candidates": candidates,
         "notes": notes,
         "caveat": (
-            "Selling is not necessarily the best idea. This is a risk-based trim candidate, "
-            "not a forecast that the stock will fall. Consider taxes, cost basis, your thesis, "
-            "position size, and the rest of the portfolio before acting."
+            "This is a portfolio review, not a sell recommendation or a forecast. "
+            "Consider taxes, cost basis, your thesis, position size, and the rest of the portfolio before acting."
         ),
-        "sources": [
-            "resilience.json",
-            "diffusion.json",
-            "recommendations.json",
-            "market quotes",
-        ],
+        "sources": ["focus list snapshot", "market quotes", "company profiles"],
     }
 
 
-def _research_market() -> dict:
+def _research_portfolio_risk(
+    tickers: str | None = None,
+    profile: str | None = None,
+    weights: str | None = None,
+) -> dict:
+    profile_key = _profile_key(profile)
+    names = _portfolio_names(tickers)
+    if not names:
+        return {
+            "topic": "risk",
+            "profile": profile_key,
+            "headline": "No portfolio holdings to assess",
+            "summary": "Add at least one position to your portfolio first.",
+            "candidates": [],
+            "notes": [],
+            "caveat": "This is research, not investment advice.",
+            "sources": ["market quotes", "company profiles"],
+        }
+    row_weights = _weights_for(len(names), weights)
+    quotes, profiles = _market_snapshot(names)
+    rows = _portfolio_rows(names, row_weights, quotes, profiles)
+    rows.sort(key=lambda row: row["weight"], reverse=True)
+    top = rows[0]
+    top_three = sum(row["weight"] for row in rows[:3])
+    sector_rows = _sector_weights(rows)
+    top_sector, top_sector_weight = sector_rows[0] if sector_rows else ("—", 0.0)
+    vol_rows = [row for row in rows if row["vol"] is not None]
+    weighted_vol = sum(row["weight"] * row["vol"] for row in vol_rows) if vol_rows else None
+    largest_vol = max(vol_rows, key=lambda row: row["vol"]) if vol_rows else None
+    concentrated = top["weight"] >= 0.30 or top_sector_weight >= 0.45
+    headline = (
+        f"Concentration is high: {top['ticker']} is {top['weight']:.1%} of the portfolio"
+        if concentrated
+        else f"Risk is spread across {len(rows)} holdings"
+    )
+    summary_parts = [
+        f"The largest position is {top['ticker']} at {top['weight']:.1%}; the top three are {top_three:.1%}.",
+    ]
+    if sector_rows:
+        summary_parts.append(
+            f"{top_sector} is the largest sector at {top_sector_weight:.1%}."
+        )
+    if weighted_vol is not None:
+        summary_parts.append(f"Weighted 30-day volatility is {_fmt_pct(weighted_vol)}.")
+    notes = [
+        {
+            "label": "Concentration",
+            "text": f"{top['ticker']} is {top['weight']:.1%}; the top three holdings are {top_three:.1%} of the portfolio.",
+        },
+    ]
+    if sector_rows:
+        notes.append({
+            "label": "Sector mix",
+            "text": ", ".join(f"{sector} {weight:.1%}" for sector, weight in sector_rows[:4]) + ".",
+        })
+    if weighted_vol is not None:
+        text = f"Weighted 30-day volatility is {_fmt_pct(weighted_vol)}."
+        if largest_vol:
+            text += f" The highest-volatility holding is {largest_vol['ticker']} at {_fmt_pct(largest_vol['vol'])}."
+        notes.append({"label": "Volatility", "text": text})
+    notes.append({"label": "Risk profile", "text": _profile_note(profile_key)})
+    candidates = [
+        {
+            "ticker": row["ticker"],
+            "tags": [
+                f"weight {row['weight']:.1%}",
+                row["sector"],
+                f"30d vol {_fmt_pct(row['vol'])}" if row["vol"] is not None else "30d vol —",
+                f"21d {_fmt_pct(row['change_21d'])}" if row["change_21d"] is not None else "21d —",
+            ],
+        }
+        for row in rows
+    ]
+    return {
+        "topic": "risk",
+        "profile": profile_key,
+        "as_of": _portfolio_as_of(rows),
+        "headline": headline,
+        "pick": {
+            "ticker": top["ticker"],
+            "label": "Largest position",
+            "reason": f"{top['ticker']} is {top['weight']:.1%} of the portfolio.",
+        },
+        "summary": " ".join(summary_parts),
+        "candidates": candidates,
+        "notes": notes,
+        "caveat": (
+            "This is a snapshot of position and sector concentration, not investment advice. "
+            "It does not model taxes, correlations, or your time horizon."
+        ),
+        "sources": ["market quotes", "company profiles"],
+    }
+
+
+def _research_sell_impact(
+    ticker: str | None = None,
+    tickers: str | None = None,
+    profile: str | None = None,
+    weights: str | None = None,
+) -> dict:
+    profile_key = _profile_key(profile)
+    names = _portfolio_names(tickers)
+    if not names:
+        raise HTTPException(status_code=400, detail="portfolio tickers are required")
+    target = normalize_symbol(ticker or "")
+    if target not in names:
+        raise HTTPException(status_code=400, detail="that ticker is not in the portfolio")
+    data, _, _, leg, _ = _focus_context(profile)
+    focus_names, focus_scores = _focus_names(data, leg)
+    label = FOCUS_LABELS.get(leg, leg)
+    row_weights = _weights_for(len(names), weights)
+    quotes, profiles = _market_snapshot(names)
+    rows = _portfolio_rows(names, row_weights, quotes, profiles)
+    target_row = next(row for row in rows if row["ticker"] == target)
+    remaining = [row for row in rows if row["ticker"] != target]
+    cash = target_row["weight"]
+    remaining_weight = sum(row["weight"] for row in remaining)
+    before_sectors = _sector_weights(rows)
+    after_sectors = _sector_weights(remaining)
+    after_top = max(remaining, key=lambda row: row["weight"]) if remaining else None
+    after_top_three = sum(row["weight"] for row in sorted(remaining, key=lambda row: row["weight"], reverse=True)[:3])
+    target_in_focus = target in focus_names
+    target_rank = focus_names.index(target) + 1 if target_in_focus else None
+    headline = (
+        f"Selling {target} would leave {cash:.1%} in cash"
+        + (f" and reduce {after_sectors[0][0]} to {after_sectors[0][1]:.1%}" if after_sectors else "")
+    )
+    summary_parts = [
+        f"{target} is {cash:.1%} of the portfolio. Selling it would leave {len(remaining)} holding"
+        f"{'s' if len(remaining) != 1 else ''} and {cash:.1%} in cash."
+    ]
+    if remaining_weight:
+        summary_parts.append(f"The remaining invested weight is {remaining_weight:.1%}.")
+    if after_top:
+        summary_parts.append(
+            f"The largest remaining position would be {after_top['ticker']} at {after_top['weight']:.1%}; "
+            f"the new top three would be {after_top_three:.1%}."
+        )
+    notes = [
+        {
+            "label": "What changes",
+            "text": (
+                f"Cash rises to {cash:.1%}; the portfolio goes from {len(rows)} to {len(remaining)} holdings."
+                + (f" {after_top['ticker']} becomes the largest position at {after_top['weight']:.1%}." if after_top else "")
+            ),
+        },
+    ]
+    if after_sectors:
+        notes.append({
+            "label": "Sector mix after",
+            "text": ", ".join(f"{sector} {weight:.1%}" for sector, weight in after_sectors[:4]) + ".",
+        })
+    if target_in_focus:
+        notes.append({
+            "label": "What you give up",
+            "text": f"{target} is currently #{target_rank} in the {label} focus list.",
+        })
+    else:
+        notes.append({
+            "label": "What you give up",
+            "text": f"{target} is already outside the current {label} focus list; this is mostly a cash and concentration change.",
+        })
+    notes.append({
+        "label": "Considerations",
+        "text": "Taxes, cost basis, your thesis, and re-entry timing can matter more than the weight change. This is not a sell recommendation.",
+    })
+    candidates = [
+        {
+            "ticker": row["ticker"],
+            "tags": [
+                f"weight {row['weight']:.1%}",
+                row["sector"],
+                f"21d {_fmt_pct(row['change_21d'])}" if row["change_21d"] is not None else "21d —",
+            ],
+        }
+        for row in sorted(remaining, key=lambda row: row["weight"], reverse=True)
+    ]
+    return {
+        "topic": "sell-impact",
+        "profile": profile_key,
+        "as_of": _portfolio_as_of(rows),
+        "headline": headline,
+        "summary": " ".join(summary_parts),
+        "candidates": candidates,
+        "notes": notes,
+        "caveat": (
+            "This is a weight-impact snapshot, not a recommendation to sell. It does not "
+            "model taxes, transaction costs, or what you would do with the cash."
+        ),
+        "sources": ["focus list snapshot", "market quotes", "company profiles"],
+    }
+
+
+def _research_compare(tickers: str | None = None, profile: str | None = None) -> dict:
+    data, profile_key, state, leg, leg_data = _focus_context(profile)
+    focus_names, focus_scores = _focus_names(data, leg)
+    names = _portfolio_names(tickers) or focus_names
+    names = names[:12]
+    if not names:
+        return {
+            "topic": "compare",
+            "profile": profile_key,
+            "headline": "No candidates to compare",
+            "summary": "Run a buy query first so there is a candidate list.",
+            "candidates": [],
+            "notes": [],
+            "caveat": "This is research, not investment advice.",
+            "sources": [],
+        }
+    quotes, profiles = _market_snapshot(names)
+    rows = _portfolio_rows(names, [0.0] * len(names), quotes, profiles)
+    table_rows = []
+    for row in sorted(rows, key=lambda item: focus_scores.get(item["ticker"], -99), reverse=True):
+        rank = focus_names.index(row["ticker"]) + 1 if row["ticker"] in focus_names else None
+        table_rows.append([
+            row["ticker"],
+            _fmt_num(focus_scores.get(row["ticker"]), 3) if row["ticker"] in focus_scores else "—",
+            _fmt_pct(row["change_21d"]) if row["change_21d"] is not None else "—",
+            _fmt_pct(row["vol"]) if row["vol"] is not None else "—",
+            row["sector"],
+            f"#{rank}" if rank else "—",
+        ])
+    leader = max(
+        (row for row in rows if row["change_21d"] is not None),
+        key=lambda row: row["change_21d"],
+        default=None,
+    )
+    headline = f"Comparing {len(names)} candidates"
+    summary = (
+        f"These are the names currently under consideration. "
+        f"The table orders them by relative-strength score; "
+        f"{leader['ticker'] + ' has the strongest 21-day move at ' + _fmt_pct(leader['change_21d']) if leader else 'Price data is limited'}."
+    )
+    return {
+        "topic": "compare",
+        "profile": profile_key,
+        "as_of": _portfolio_as_of(rows, data.get("method_inputs_as_of")),
+        "headline": headline,
+        "summary": summary,
+        "table": {
+            "columns": ["Ticker", "Score", "21d", "30d vol", "Sector", "Focus"],
+            "rows": table_rows,
+        },
+        "candidates": [],
+        "notes": [
+            {
+                "label": "How to read it",
+                "text": "Score is relative strength within the focus list; 21d is the recent price move; 30d vol is annualized realized volatility; Focus shows the current rank.",
+            },
+            {"label": "Risk profile", "text": _profile_note(profile_key)},
+        ],
+        "caveat": "This is a comparison, not a ranking of future returns or investment advice.",
+        "sources": ["focus list snapshot", "market quotes", "company profiles"],
+    }
+
+
+def _research_sizing(
+    tickers: str | None = None,
+    profile: str | None = None,
+    value: float | None = None,
+) -> dict:
+    data, profile_key, state, leg, leg_data = _focus_context(profile)
+    focus_names, focus_scores = _focus_names(data, leg)
+    names = (_portfolio_names(tickers) or focus_names)[:10]
+    if not names:
+        return {
+            "topic": "sizing",
+            "profile": profile_key,
+            "headline": "No names to size",
+            "summary": "Run a buy query first so there is a candidate list.",
+            "candidates": [],
+            "notes": [],
+            "caveat": "This is research, not investment advice.",
+            "sources": [],
+        }
+    weight = 1.0 / len(names)
+    amount = float(value) * weight if value and value > 0 else None
+    candidates = []
+    for index, name in enumerate(names, start=1):
+        tags = [f"{weight:.1%} weight"]
+        if amount is not None:
+            tags.append(f"${amount:,.0f}")
+        if name in focus_scores:
+            tags.append(f"score {_fmt_num(focus_scores.get(name), 3)}")
+        candidates.append({"ticker": name, "tags": tags})
+    summary = (
+        f"An equal-weight starter across these {len(names)} names would put {weight:.1%} in each. "
+        + (f"On ${float(value):,.0f}, that is about ${amount:,.0f} per name. " if amount is not None else "")
+        + "This is a neutral starting point, not a recommendation."
+    )
+    return {
+        "topic": "sizing",
+        "profile": profile_key,
+        "as_of": data.get("method_inputs_as_of"),
+        "headline": f"Equal-weight starter: {weight:.1%} in each of {len(names)} names",
+        "summary": summary,
+        "candidates": candidates,
+        "notes": [
+            {
+                "label": "Position sizing",
+                "text": "Equal weight avoids overconcentrating in the top-scored name, but it is not optimized for volatility.",
+            },
+            {
+                "label": "Cash buffer",
+                "text": "If you want dry powder, scale the whole basket down rather than changing the relative weights.",
+            },
+            {"label": "Risk profile", "text": _profile_note(profile_key)},
+        ],
+        "caveat": (
+            "This is an illustrative allocation, not investment advice. It ignores taxes, "
+            "transaction costs, correlations, and your actual risk capacity."
+        ),
+        "sources": ["focus list snapshot", "market quotes"],
+    }
+
+def _research_market(risk: str | None = None) -> dict:
+    profile = _profile_key(risk)
     sectors = _optional_demo_json("sectors100.json")
-    recommendations = _optional_demo_json("recommendations.json")
     try:
         closes = demo_closes()
     except Exception:
@@ -1235,7 +1545,6 @@ def _research_market() -> dict:
     bottom_sectors = sorted(sector_averages.items(), key=lambda item: item[1])[:3]
 
     leaders = ret21.sort_values(ascending=False).head(5)
-    laggards = ret21.sort_values().head(5)
     candidates = []
     for ticker, value in leaders.items():
         tags = []
@@ -1275,8 +1584,8 @@ def _research_market() -> dict:
         {
             "label": "Breadth",
             "text": f"{int(round(breadth_21d * universe))} of {universe} names are positive over 21 sessions. "
-                    f"The median return ({_fmt_pct(median_21d)}) is above the average ({_fmt_pct(average_21d)}), "
-                    "so a smaller group of large laggards is pulling the mean down.",
+                    f"The median return ({_fmt_pct(median_21d)}) is {'above' if median_21d > average_21d else 'below'} "
+                    f"the average ({_fmt_pct(average_21d)}).",
         },
         {
             "label": "Sector tape",
@@ -1290,40 +1599,675 @@ def _research_market() -> dict:
             "text": f"{breadth_5d:.0%} of names are positive over the last five sessions, "
                     f"with an average move of {average_5d:+.1%}.",
         })
-    buy_top = [item.get("ticker") for item in (recommendations.get("candidates") or [])[:5]]
-    buy_laggards = [ticker for ticker in buy_top if ticker in laggards.index]
-    if buy_laggards:
-        notes.append({
-            "label": "Model positioning",
-            "text": f"The buy screen's top names include {_join_names(buy_laggards)}, which are among the "
-                    "21-day laggards. The model is leaning against the current tape rather than chasing strength.",
-        })
+    notes.append({
+        "label": "Risk profile",
+        "text": {
+            "risk": "Risk-control profile: watch drawdown and position size as breadth narrows.",
+            "defensive": "Defensive profile: breadth still leads, but favor the stronger sectors and keep a cash buffer.",
+            "balanced": "Balanced profile: breadth and risk context carry equal weight in this read.",
+            "growth": "Growth profile: breadth and leadership lead; volatility is context rather than a veto.",
+            "return": "Return-max profile: breadth and leadership lead; expect wider swings.",
+        }[profile],
+    })
 
     return {
         "topic": "market",
+        "profile": profile,
         "as_of": as_of,
         "headline": headline,
         "summary": " ".join(summary_parts),
         "candidates": candidates,
+        "sectors": sorted({sector for sector in sectors.values() if sector}),
         "notes": notes,
         "caveat": (
             "This is a cross-sectional snapshot of the packaged 100-name universe over 21 sessions, "
             "not a forecast. It describes what has happened, not what will happen next."
         ),
-        "sources": ["closes100.csv", "sectors100.json", "recommendations.json"],
+        "sources": ["closes100.csv", "sectors100.json"],
+    }
+
+
+def _sector_frame(name: str) -> tuple[pd.DataFrame, pd.Series, str]:
+    sectors = _optional_demo_json("sectors100.json")
+    target = next((sector for sector in set(sectors.values()) if sector.lower() == name.lower()), None)
+    if not target:
+        raise HTTPException(status_code=404, detail="unknown sector")
+    try:
+        closes = demo_closes()
+    except Exception:
+        closes = pd.DataFrame()
+    if closes.empty or len(closes) < 22:
+        raise HTTPException(status_code=503, detail="market history missing; run `make demo-assets`")
+    names = [ticker for ticker, sector in sectors.items() if sector == target and ticker in closes.columns]
+    if not names:
+        raise HTTPException(status_code=404, detail="no cached names for that sector")
+    return closes[names], closes, target
+
+
+def _research_sector(name: str | None = None, risk: str | None = None) -> dict:
+    profile = _profile_key(risk)
+    if not name:
+        raise HTTPException(status_code=400, detail="sector is required")
+    frame, closes, target = _sector_frame(name)
+    latest = frame.iloc[-1]
+    ret21 = (latest / frame.iloc[-22] - 1).dropna()
+    ret5 = (latest / frame.iloc[-6] - 1).dropna() if len(frame) >= 6 else pd.Series(dtype=float)
+    average = float(ret21.mean())
+    breadth = float((ret21 > 0).mean())
+    average_5d = float(ret5.mean()) if not ret5.empty else None
+    breadth_5d = float((ret5 > 0).mean()) if not ret5.empty else None
+    volumes = (frame.pct_change().tail(30).std(ddof=1) * (252 ** 0.5)).dropna()
+    ordered = ret21.sort_values(ascending=False)
+    leaders = ordered.head(6)
+    laggards = ordered.tail(3).sort_values()
+    candidates = []
+    for ticker, value in leaders.items():
+        tags = [f"21d {_fmt_pct(value)}"]
+        if ticker in ret5:
+            tags.append(f"5d {_fmt_pct(ret5.get(ticker))}")
+        if ticker in volumes:
+            tags.append(f"30d vol {_fmt_pct(volumes.get(ticker))}")
+        candidates.append({"ticker": ticker, "tags": tags})
+    as_of = pd.Timestamp(frame.index[-1]).date().isoformat()
+    headline = f"{target}: {average:+.1%} over 21 sessions, {breadth:.0%} positive"
+    summary_parts = [
+        f"{target} is {average:+.1%} over 21 sessions, with {breadth:.0%} of its {len(frame.columns)} names positive.",
+    ]
+    if average_5d is not None and breadth_5d is not None:
+        summary_parts.append(f"Over five sessions the sector is {average_5d:+.1%}, with {breadth_5d:.0%} positive.")
+    summary_parts.append(f"Leaders: {_join_names(list(leaders.index))}. Laggards: {_join_names(list(laggards.index))}.")
+    notes = [
+        {
+            "label": "Breadth",
+            "text": f"{int(round(breadth * len(frame.columns)))} of {len(frame.columns)} names are positive over 21 sessions.",
+        },
+        {
+            "label": "Leaders and laggards",
+            "text": "Best: " + ", ".join(f"{ticker} {_fmt_pct(value)}" for ticker, value in leaders.items())
+                    + ". Worst: " + ", ".join(f"{ticker} {_fmt_pct(value)}" for ticker, value in laggards.items()) + ".",
+        },
+        {
+            "label": "Volatility",
+            "text": f"Median 30-day realized volatility in the sector is {_fmt_pct(volumes.median())}."
+                    if not volumes.empty else "Volatility data is limited for this sector.",
+        },
+    ]
+    return {
+        "topic": "sector",
+        "profile": profile,
+        "as_of": as_of,
+        "headline": headline,
+        "pick": (
+            {"ticker": leaders.index[0], "label": "Sector leader", "reason": f"Strongest 21-day move in {target}."}
+            if len(leaders) else None
+        ),
+        "summary": " ".join(summary_parts),
+        "candidates": candidates,
+        "notes": notes,
+        "caveat": "This is a sector snapshot, not a forecast or investment advice.",
+        "sources": ["closes100.csv", "sectors100.json"],
+    }
+
+
+def _market_tape() -> dict:
+    try:
+        closes = demo_closes()
+    except Exception:
+        closes = pd.DataFrame()
+    if closes.empty or len(closes) < 22:
+        raise HTTPException(status_code=503, detail="market history missing; run `make demo-assets`")
+    latest = closes.iloc[-1]
+    ret21 = (latest / closes.iloc[-22] - 1).dropna()
+    ret5 = (latest / closes.iloc[-6] - 1).dropna() if len(closes) >= 6 else pd.Series(dtype=float)
+    ma20 = closes.tail(20).mean().iloc[-1]
+    above20 = (latest > ma20).dropna()
+    timing = (_optional_demo_json("buy_screener.json").get("timing") or {}).get("current_status") or {}
+    return {
+        "as_of": pd.Timestamp(closes.index[-1]).date().isoformat(),
+        "ret21": ret21,
+        "ret5": ret5,
+        "vix": timing.get("vix"),
+        "spy_above_ma": timing.get("above_ma"),
+        "above20": float(above20.mean()) if len(above20) else None,
+    }
+
+
+def _research_fear(risk: str | None = None) -> dict:
+    profile = _profile_key(risk)
+    tape = _market_tape()
+    ret21 = tape["ret21"]
+    ret5 = tape["ret5"]
+    breadth_21d = float((ret21 > 0).mean())
+    breadth_5d = float((ret5 > 0).mean()) if not ret5.empty else None
+    average_21d = float(ret21.mean())
+    average_5d = float(ret5.mean()) if not ret5.empty else None
+    vix = tape["vix"]
+    vix_value = float(vix) if vix is not None else None
+    if (vix_value is not None and vix_value >= 30) or breadth_21d < 0.25:
+        label = "Fear is high"
+    elif (vix_value is not None and vix_value >= 22) or breadth_21d < 0.45:
+        label = "Fear is elevated"
+    elif (vix_value is not None and vix_value >= 16) or breadth_21d < 0.55:
+        label = "Fear is moderate"
+    else:
+        label = "Fear is calm"
+    headline = f"{label}: VIX {_fmt_num(vix_value, 1)}, {breadth_21d:.0%} breadth"
+    summary_parts = [
+        f"VIX is {_fmt_num(vix_value, 1)}; {breadth_21d:.0%} of the universe is positive over 21 sessions, "
+        f"with an average move of {average_21d:+.1%}.",
+    ]
+    if breadth_5d is not None and average_5d is not None:
+        summary_parts.append(
+            f"Over the last five sessions, {breadth_5d:.0%} are positive and the average move is {average_5d:+.1%}."
+        )
+    if tape["above20"] is not None:
+        summary_parts.append(f"{tape['above20']:.0%} of names are above their 20-day average.")
+    notes = [
+        {
+            "label": "VIX",
+            "text": f"VIX is {_fmt_num(vix_value, 1)}. It is a gauge of expected volatility, not a directional forecast.",
+        },
+        {
+            "label": "Breadth",
+            "text": f"{breadth_21d:.0%} of names are positive over 21 sessions"
+                    + (f"; {breadth_5d:.0%} over the last five." if breadth_5d is not None else "."),
+        },
+        {
+            "label": "What it means",
+            "text": "Elevated fear often comes with wider day-to-day swings. It can create opportunities, but it is not a timing signal by itself.",
+        },
+    ]
+    candidates = []
+    laggards = ret21.sort_values().head(6)
+    for ticker, value in laggards.items():
+        tags = [f"21d {_fmt_pct(value)}"]
+        if ticker in ret5:
+            tags.append(f"5d {_fmt_pct(ret5.get(ticker))}")
+        candidates.append({"ticker": ticker, "tags": tags})
+    return {
+        "topic": "fear",
+        "profile": profile,
+        "as_of": tape["as_of"],
+        "headline": headline,
+        "summary": " ".join(summary_parts),
+        "candidates": candidates,
+        "notes": notes,
+        "caveat": "This is a market-fear snapshot, not a forecast or investment advice.",
+        "sources": ["closes100.csv", "market timing snapshot"],
+    }
+
+
+def _research_outlook(risk: str | None = None) -> dict:
+    profile = _profile_key(risk)
+    tape = _market_tape()
+    ret21 = tape["ret21"]
+    ret5 = tape["ret5"]
+    sectors = _optional_demo_json("sectors100.json")
+    breadth_21d = float((ret21 > 0).mean())
+    breadth_5d = float((ret5 > 0).mean()) if not ret5.empty else None
+    average_21d = float(ret21.mean())
+    average_5d = float(ret5.mean()) if not ret5.empty else None
+    vix_value = float(tape["vix"]) if tape["vix"] is not None else None
+    if average_5d is not None and average_5d > 0 and (breadth_5d or 0) >= 0.5:
+        label = "The tape is improving"
+    elif average_5d is not None and average_5d > average_21d and (breadth_5d or 0) >= breadth_21d:
+        label = "The tape is stabilizing"
+    elif average_5d is not None and average_5d < 0 and (breadth_5d or 0) < 0.30:
+        label = "The tape is still under pressure"
+    else:
+        label = "The tape is mixed"
+    sector_returns = {}
+    for ticker, value in ret21.items():
+        sector = sectors.get(ticker)
+        if sector:
+            sector_returns.setdefault(sector, []).append(float(value))
+    ranked_sectors = sorted(
+        ((sector, sum(values) / len(values)) for sector, values in sector_returns.items()),
+        key=lambda item: item[1],
+        reverse=True,
+    )
+    headline = (
+        f"{label}: {breadth_5d:.0%} of names positive over five sessions"
+        if breadth_5d is not None else label
+    )
+    summary_parts = [
+        f"Over 21 sessions the universe is {average_21d:+.1%}, with {breadth_21d:.0%} of names positive.",
+    ]
+    if average_5d is not None and breadth_5d is not None:
+        summary_parts.append(
+            f"Over five sessions it is {average_5d:+.1%}, with {breadth_5d:.0%} positive."
+        )
+    if ranked_sectors:
+        summary_parts.append(
+            f"Leadership is in {ranked_sectors[0][0]} ({ranked_sectors[0][1]:+.1%}); "
+            f"the weakest sector is {ranked_sectors[-1][0]} ({ranked_sectors[-1][1]:+.1%})."
+        )
+    summary_parts.append(f"VIX is {_fmt_num(vix_value, 1)}.")
+    notes = [
+        {
+            "label": "What is improving",
+            "text": (
+                f"The five-session move ({average_5d:+.1%}) is stronger than the 21-session trend "
+                f"({average_21d:+.1%})." if average_5d is not None and average_5d > average_21d
+                else f"The five-session move ({_fmt_pct(average_5d)}) is not yet better than the 21-session trend ({_fmt_pct(average_21d)})."
+            ),
+        },
+        {
+            "label": "What is still weak",
+            "text": (
+                f"Only {breadth_21d:.0%} of names are positive over 21 sessions; breadth is the main thing to watch."
+                if breadth_21d < 0.5 else f"Breadth is constructive at {breadth_21d:.0%} positive over 21 sessions."
+            ),
+        },
+        {
+            "label": "Possible paths",
+            "text": (
+                "If breadth climbs above 50% while VIX stays under 20, the recent weakness looks more like a pause. "
+                "If VIX pushes above 25 and breadth stays below 30%, pressure is broadening. "
+                "A rotation back into the leading sectors would be a repair signal; continued defensive leadership would keep the tape cautious. "
+                "These are scenarios, not a forecast."
+            ),
+        },
+    ]
+    leaders = ret21.sort_values(ascending=False).head(6)
+    candidates = []
+    for ticker, value in leaders.items():
+        tags = [f"21d {_fmt_pct(value)}"]
+        sector = sectors.get(ticker)
+        if sector:
+            tags.append(sector)
+        if ticker in ret5:
+            tags.append(f"5d {_fmt_pct(ret5.get(ticker))}")
+        candidates.append({"ticker": ticker, "tags": tags})
+    return {
+        "topic": "outlook",
+        "profile": profile,
+        "as_of": tape["as_of"],
+        "headline": headline,
+        "summary": " ".join(summary_parts),
+        "candidates": candidates,
+        "notes": notes,
+        "caveat": (
+            "This is scenario framing built from recent breadth, sector, and volatility data. "
+            "It is not a forecast or investment advice."
+        ),
+        "sources": ["closes100.csv", "sectors100.json", "market timing snapshot"],
+    }
+
+
+LEG_LABELS = {
+    "peer": "Peer (lead-lag)",
+    "momentum": "Momentum",
+    "rebound": "Rebound",
+}
+
+
+def _method_key(profile: str) -> str:
+    return "v2" if profile in {"risk", "defensive", "balanced"} else "full"
+
+
+def _method_context(data: dict, profile: str) -> tuple[str, str, dict, dict]:
+    method_key = _method_key(profile)
+    method = (data.get("method") or {}).get(method_key) or {}
+    state = str(data.get("state") or "gap")
+    leg = "rebound" if state == "gsb" else ((data.get("legs") or {}).get(method_key) or "peer")
+    legs = {key: data.get(key) or {} for key in ("peer", "momentum", "rebound")}
+    return method_key, leg, method, legs
+
+
+def _money_b(value) -> str:
+    if value is None:
+        return "—"
+    return f"${float(value) / 1e9:,.1f}B"
+
+
+def _fmt_market_cap(value) -> str:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return "—"
+    if abs(number) >= 1e12:
+        return f"${number / 1e12:,.1f}T"
+    if abs(number) >= 1e9:
+        return f"${number / 1e9:,.1f}B"
+    if abs(number) >= 1e6:
+        return f"${number / 1e6:,.1f}M"
+    return f"${number:,.0f}"
+
+
+def _research_stock(ticker: str | None, risk: str | None = None) -> dict:
+    if not ticker:
+        raise HTTPException(status_code=400, detail="ticker is required")
+    name = normalize_symbol(ticker)
+    data, profile_key, state, current_leg, leg_data = _focus_context(risk)
+    focus_names, focus_scores = _focus_names(data, current_leg)
+    label = FOCUS_LABELS.get(current_leg, current_leg)
+    in_focus = name in focus_names
+    rank = focus_names.index(name) + 1 if in_focus else None
+    score = focus_scores.get(name)
+    other = [
+        FOCUS_LABELS[key]
+        for key in ("peer", "momentum", "rebound")
+        if key != current_leg and name in (data.get(key) or {}).get("picks", [])
+    ]
+
+    try:
+        quote_payload = api_market_quotes(name)
+    except HTTPException as exc:
+        raise HTTPException(status_code=404, detail=f"No cached market data for {name}.") from exc
+    quote = (quote_payload.get("quotes") or [None])[0]
+    try:
+        profile = (api_market_profiles(name).get("profiles") or [None])[0]
+    except Exception:
+        profile = None
+    try:
+        fundamentals = api_market_fundamentals(name)
+    except Exception:
+        fundamentals = {}
+    sector = (profile or {}).get("sector") or "—"
+    pe = (profile or {}).get("pe_ratio")
+    high = (quote or {}).get("high_52w")
+    low = (quote or {}).get("low_52w")
+    close = (quote or {}).get("close")
+    from_high = (close / high - 1) if close and high else None
+    from_low = (close / low - 1) if close and low else None
+
+    headline = (
+        f"{name} — {label} name #{rank}"
+        if in_focus
+        else f"{name} — outside the current focus list"
+    )
+    summary_parts = []
+    if in_focus:
+        summary_parts.append(f"{name} is ranked #{rank} in the current {label} focus list with a score of {_fmt_num(score, 3)}.")
+    else:
+        summary_parts.append(f"{name} is not in the current {label} focus list.")
+    if other:
+        summary_parts.append(f"It also appears in {_join_names(other)}.")
+    if quote:
+        summary_parts.append(
+            f"The last close was {_fmt_num(quote.get('close'), 2)} as of {quote.get('as_of')}; "
+            f"the 21-day move is {_fmt_pct(quote.get('change_21d'))} and 30-day volatility is "
+            f"{_fmt_pct(quote.get('realized_vol_30d'))}."
+        )
+        if from_high is not None:
+            summary_parts.append(f"It is {abs(from_high):.1%} below its 52-week high.")
+    notes = []
+    if quote:
+        notes.append({
+            "label": "Price and risk",
+            "text": (
+                f"Last close {_fmt_num(quote.get('close'), 2)} as of {quote.get('as_of')}; "
+                f"1d {_fmt_pct(quote.get('change_1d'))}, 5d {_fmt_pct(quote.get('change_5d'))}, "
+                f"21d {_fmt_pct(quote.get('change_21d'))}; 30d realized volatility "
+                f"{_fmt_pct(quote.get('realized_vol_30d'))} annualized; 52-week range "
+                f"{_fmt_num(quote.get('low_52w'), 2)}–{_fmt_num(quote.get('high_52w'), 2)}."
+            ),
+        })
+    fundamentals_text = (
+        f"{sector}. Latest annual revenue {_money_b(fundamentals.get('revenue'))}, "
+        f"net income {_money_b(fundamentals.get('net_income'))}, period ending {fundamentals.get('period_end')} "
+        f"(filed {fundamentals.get('filed')})."
+        if fundamentals.get("available") else
+        f"{sector}. Annual fundamentals are not cached for this ticker."
+    )
+    if pe is not None:
+        fundamentals_text += f" Trailing P/E {_fmt_num(pe, 2)}."
+    notes.append({"label": "Company", "text": fundamentals_text})
+    valuation_parts = []
+    if profile:
+        if profile.get("market_cap") is not None:
+            valuation_parts.append(f"Market cap {_fmt_market_cap(profile.get('market_cap'))}")
+        if profile.get("pe_ratio") is not None:
+            valuation_parts.append(f"trailing P/E {_fmt_num(profile.get('pe_ratio'), 2)}")
+        if profile.get("forward_pe") is not None:
+            valuation_parts.append(f"forward P/E {_fmt_num(profile.get('forward_pe'), 2)}")
+    if valuation_parts:
+        notes.append({"label": "Valuation", "text": "; ".join(valuation_parts) + "."})
+    if quote and high and low and from_high is not None and from_low is not None:
+        notes.append({
+            "label": "Range and levels",
+            "text": (
+                f"The 52-week range is {_fmt_num(low, 2)}–{_fmt_num(high, 2)}. "
+                f"The stock is {from_low:.1%} above its low and {abs(from_high):.1%} below its high. "
+                f"A close above {_fmt_num(high, 2)} would be a fresh 52-week high; a close below "
+                f"{_fmt_num(low, 2)} would mark a new 52-week low."
+            ),
+        })
+        notes.append({
+            "label": "What to watch",
+            "text": (
+                f"The 5-day move is {_fmt_pct(quote.get('change_5d'))} and the 21-day move is "
+                f"{_fmt_pct(quote.get('change_21d'))}, with 30-day volatility at "
+                f"{_fmt_pct(quote.get('realized_vol_30d'))}. The 52-week high and low are the "
+                "clean levels to watch for a breakout or a breakdown."
+            ),
+        })
+    momentum_text = (
+        f"{name} is "
+        + (f"in the current {label} focus list at #{rank}, with a relative-strength score of {_fmt_num(score, 3)}." if in_focus
+           else "outside the current focus list.")
+        + (f" It also appears in {_join_names(other)}." if other else "")
+    )
+    notes.append({"label": "Momentum", "text": momentum_text})
+    notes.append({"label": "Risk profile", "text": _profile_note(profile_key)})
+    metrics = []
+    if quote:
+        metrics = [
+            {"label": "5-day move", "value": _fmt_pct(quote.get("change_5d"))},
+            {"label": "21-day move", "value": _fmt_pct(quote.get("change_21d"))},
+            {"label": "30-day volatility", "value": f"{_fmt_pct(quote.get('realized_vol_30d'))} annualized"},
+            {"label": "From 52-week high", "value": _fmt_pct(from_high) if from_high is not None else "—"},
+            {"label": "Trailing P/E", "value": _fmt_num(pe, 2) if pe is not None else "—"},
+            {"label": "Market cap", "value": _fmt_market_cap((profile or {}).get("market_cap"))},
+        ]
+    return {
+        "topic": "stock",
+        "ticker": name,
+        "profile": profile_key,
+        "as_of": (quote or {}).get("as_of") or data.get("method_inputs_as_of"),
+        "headline": headline,
+        "summary": " ".join(summary_parts),
+        "candidates": [],
+        "pick": {
+            "ticker": name,
+            "label": "Stock under review",
+            "reason": (
+                f"Ranked #{rank} in the current {label} focus list." if in_focus
+                else "Not in the current focus list."
+            ),
+        },
+        "metrics": metrics,
+        "notes": notes,
+        "caveat": (
+            "This is a data-grounded research view, not investment advice. It reports cached "
+            "market data and the current focus list; it does not forecast the stock."
+        ),
+        "sources": ["focus list snapshot", "market quotes", "company profiles", "SEC annual fundamentals"],
+    }
+
+
+def _research_universe(scope: str | None, risk: str | None = None) -> dict:
+    data, profile_key, state, current_leg, leg_data = _focus_context(risk)
+    scope_key = (scope or "current").lower()
+    if scope_key not in {"current", "momentum", "peer", "rebound", "demo"}:
+        scope_key = "current"
+    if scope_key == "demo":
+        names = list(DEMO_UNIVERSE)
+        scores = {}
+        label = "Full universe · 100 names"
+        as_of = None
+    else:
+        leg = current_leg if scope_key == "current" else scope_key
+        names, scores = _focus_names(data, leg)
+        label = "Current focus list" if scope_key == "current" else FOCUS_LABELS.get(leg, leg)
+        as_of = (data.get(leg) or {}).get("as_of")
+    available = set(known_tickers())
+    names = [name for name in names if name in available]
+    if not names:
+        raise HTTPException(status_code=503, detail="no cached names for this view")
+    quote_payload = api_market_quotes(",".join(names))
+    quotes = {item.get("ticker"): item for item in (quote_payload.get("quotes") or []) if item.get("ticker")}
+    try:
+        profiles_payload = api_market_profiles(",".join(names))
+        profiles = {item.get("ticker"): item for item in (profiles_payload.get("profiles") or []) if item.get("ticker")}
+    except Exception:
+        profiles = {}
+    rows = []
+    for name in names:
+        quote = quotes.get(name) or {}
+        profile = profiles.get(name) or {}
+        rows.append({
+            "ticker": name,
+            "sector": profile.get("sector") or "—",
+            "change_21d": quote.get("change_21d"),
+            "vol": quote.get("realized_vol_30d"),
+            "score": scores.get(name),
+            "as_of": quote.get("as_of"),
+        })
+    valid = [row for row in rows if row["change_21d"] is not None]
+    average = sum(row["change_21d"] for row in valid) / len(valid) if valid else None
+    breadth = sum(1 for row in valid if row["change_21d"] > 0) / len(valid) if valid else None
+    volumes = [row["vol"] for row in valid if row["vol"] is not None]
+    average_vol = sum(volumes) / len(volumes) if volumes else None
+    by_change = sorted(valid, key=lambda row: row["change_21d"], reverse=True)
+    top = by_change[:3]
+    bottom = by_change[-3:]
+    sectors: dict[str, list[float]] = {}
+    for row in valid:
+        sectors.setdefault(row["sector"], []).append(row["change_21d"])
+    sector_rows = sorted(
+        ({"sector": sector, "mean": sum(values) / len(values), "count": len(values)} for sector, values in sectors.items()),
+        key=lambda row: row["mean"],
+        reverse=True,
+    )
+    ordered = sorted(
+        rows,
+        key=lambda row: (row["score"] if row["score"] is not None else row["change_21d"] or 0),
+        reverse=True,
+    )
+    candidates = [
+        {
+            "ticker": row["ticker"],
+            "score": row["score"],
+            "tags": [
+                row["sector"],
+                f"21d {_fmt_pct(row['change_21d'])}" if row["change_21d"] is not None else "21d —",
+                f"30d vol {_fmt_pct(row['vol'])}" if row["vol"] is not None else "30d vol —",
+            ],
+        }
+        for row in ordered[:12]
+    ]
+    top_names = [row["ticker"] for row in top]
+    bottom_names = [row["ticker"] for row in bottom]
+    headline = (
+        f"{label}: {breadth:.0%} positive over 21 sessions"
+        if breadth is not None else f"{label}: {len(rows)} names"
+    )
+    summary_parts = [
+        f"{label} as of {as_of or (quote_payload.get('as_of'))}: {len(rows)} cached names.",
+    ]
+    if valid:
+        summary_parts.append(
+            f"Breadth {breadth:.0%} positive over 21 sessions, average {_fmt_pct(average)}, "
+            f"average 30d volatility {_fmt_pct(average_vol)}."
+        )
+        summary_parts.append(
+            f"Leaders: {_join_names(top_names)}. Laggards: {_join_names(bottom_names)}."
+        )
+    if sector_rows:
+        summary_parts.append(
+            f"Strongest sector: {sector_rows[0]['sector']} ({_fmt_pct(sector_rows[0]['mean'])} average, "
+            f"{sector_rows[0]['count']} names)."
+        )
+    notes = []
+    if valid:
+        notes.append({
+            "label": "Breadth",
+            "text": (
+                f"{sum(1 for row in valid if row['change_21d'] > 0)} of {len(valid)} names are positive over "
+                f"21 sessions; average {_fmt_pct(average)}, median "
+                f"{_fmt_pct(sorted(row['change_21d'] for row in valid)[len(valid) // 2])}."
+            ),
+        })
+        notes.append({
+            "label": "Sector tape",
+            "text": "Best: " + ", ".join(f"{row['sector']} {_fmt_pct(row['mean'])}" for row in sector_rows[:3])
+                    + ". Worst: " + ", ".join(f"{row['sector']} {_fmt_pct(row['mean'])}" for row in sector_rows[-3:]) + ".",
+        })
+        notes.append({
+            "label": "Risk",
+            "text": (
+                f"Average 30d realized volatility is {_fmt_pct(average_vol)}. "
+                f"Highest-vol names: {_join_names([row['ticker'] for row in sorted(valid, key=lambda row: row['vol'] or 0, reverse=True)[:3]])}."
+            ),
+        })
+    notes.append({
+        "label": "Focus list",
+        "text": f"This view is the {label.lower()}." ,
+    })
+    return {
+        "topic": "universe",
+        "scope": scope_key,
+        "profile": profile_key,
+        "as_of": as_of or quote_payload.get("as_of"),
+        "headline": headline,
+        "summary": " ".join(summary_parts),
+        "candidates": candidates,
+        "pick": (
+            {
+                "ticker": candidates[0]["ticker"],
+                "label": "Top name in this view",
+                "reason": "Highest-ranked name in the selected view.",
+            }
+            if candidates else None
+        ),
+        "notes": notes,
+        "caveat": (
+            "This is a data-grounded research view, not investment advice. It reports the selected "
+            "universe and recent momentum; it does not forecast returns."
+        ),
+        "sources": ["focus list snapshot", "market quotes", "company profiles", "sectors"],
     }
 
 
 @app.get("/api/research/{topic}")
-def api_research(topic: str, tickers: str | None = None) -> dict:
+def api_research(
+    topic: str,
+    tickers: str | None = None,
+    weights: str | None = None,
+    risk: str | None = None,
+    ticker: str | None = None,
+    scope: str | None = None,
+    name: str | None = None,
+    value: float | None = None,
+) -> dict:
     """Grounded research narrative built from the repo's model outputs."""
     topic = topic.lower()
     if topic == "buy":
-        return _research_buy()
+        return _research_buy(risk)
     if topic == "sell":
-        return _research_sell(tickers)
+        return _research_sell(tickers, risk, weights)
+    if topic == "risk":
+        return _research_portfolio_risk(tickers, risk, weights)
+    if topic == "sell-impact":
+        return _research_sell_impact(ticker, tickers, risk, weights)
+    if topic == "compare":
+        return _research_compare(tickers, risk)
+    if topic == "sizing":
+        return _research_sizing(tickers, risk, value)
     if topic == "market":
-        return _research_market()
+        return _research_market(risk)
+    if topic == "sector":
+        return _research_sector(name, risk)
+    if topic == "fear":
+        return _research_fear(risk)
+    if topic == "outlook":
+        return _research_outlook(risk)
+    if topic == "stock":
+        return _research_stock(ticker, risk)
+    if topic == "universe":
+        return _research_universe(scope, risk)
     raise HTTPException(status_code=404, detail="unknown research topic")
 
 
@@ -1404,6 +2348,14 @@ def api_robustness_lab() -> dict:
     return _demo_json(
         "robustness_lab.json",
         "robustness_lab.json missing; run `make robustness-lab`",
+    )
+
+
+@app.get("/api/method-current")
+def api_method_current() -> dict:
+    return _demo_json(
+        "method_current.json",
+        "method_current.json missing; run `make method-current`",
     )
 
 

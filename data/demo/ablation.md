@@ -1,18 +1,18 @@
-# Graph-feature ablation — 2026-10-23
+# Graph-feature ablation — 2026-11-24
 
 Universe: **100 names** (current liquidity snapshot; 100 members at as-of).  
 Graph: trailing 126d, monthly, `min_t=2.5`, `top_k=3`, `margin=0.05`.  
 Trade: top 20 equal-weight, rebalance every 21 days, 5.0 bps cost.  
-Window: 2023-03-21 → 2026-10-23.
+Window: 2026-08-18 → 2026-11-24.
 
 ## Long-only result
 
 | Model | Ann | Vol | Sharpe | Max DD | Excess vs EW | IC |
 |---|---:|---:|---:|---:|---:|---:|
-| Baseline (classic) | 32.36% | 25.75% | 1.26 | -24.72% | +3.54% | +0.0118 |
-| Classic + graph | 24.95% | 26.17% | 0.95 | -25.37% | -3.88% | +0.0039 |
-| Graph only | 26.47% | 16.60% | 1.59 | -18.48% | -2.35% | -0.0003 |
-| Equal-weight index | 28.83% | 15.25% | 1.89 | -19.23% | — | — |
+| Baseline (classic) | -55.92% | 48.22% | -1.16 | -28.22% | -21.40% | -0.0269 |
+| Classic + graph | -58.50% | 53.33% | -1.10 | -30.81% | -23.98% | -0.0309 |
+| Graph only | -37.15% | 30.54% | -1.22 | -18.02% | -2.63% | +0.0244 |
+| Equal-weight index | -34.52% | 25.56% | -1.35 | -17.16% | — | — |
 
 ## Caveat
 
