@@ -697,9 +697,8 @@
         <h3>Growth of $10,000 — same timing engine, different gap allocation</h3>
         <div id="method-curves"><div class="loading">Loading methods…</div></div>
         <div class="method-chart-tools">
-          <button class="chip" type="button" id="method-default-view">Default view</button>
-          <button class="chip" type="button" id="method-show-all">Show all methods</button>
-          <span class="meta">Click a legend item to add or remove it.</span>
+          <button class="chip" type="button" id="method-default-view">Reset view</button>
+          <span class="meta">Click a method to toggle it on both charts.</span>
         </div>
         <div class="chart-legend" id="method-legend"></div>
       </div>
@@ -719,7 +718,7 @@
       </div>
     </div>
     <div class="lab-card wide" style="margin-top:16px">
-      <h3>All methods</h3>
+      <h3>Methods and benchmarks</h3>
       <div id="method-table"></div>
     </div>
   </section>
@@ -1360,44 +1359,15 @@ function renderRobustnessLab(payload) {
 
 
 const METHOD_COLORS = {
-  final: "#a8a29e",
   v2: "#c53030",
   full: "#f05245",
-  margin05: "#e0a33e",
-  margin1: "#c98a2e",
-  vt0_15: "#5eead4",
-  vt0_21: "#2dd4bf",
-  vt05_15: "#67e8f9",
-  vt05_21: "#22d3ee",
-  vt10_15: "#93c5fd",
-  vt10_18: "#60a5fa",
-  vt10_21: "#3b82f6",
-  blend50: "#f6ad55",
-  blend60: "#ed8936",
-  blend75: "#dd6b20",
-  riskparity: "#a78bfa",
   spy_grid: "#64748b",
 };
 
 const METHOD_SHORT = {
-  final: "Baseline",
   v2: "Risk-controlled",
   full: "Return-max",
-  margin05: "0.5% margin",
-  margin1: "1% margin",
-  vt0_15: "0% / 15%",
-  vt0_21: "0% / 21%",
-  vt05_15: "0.5% / 15%",
-  vt05_21: "0.5% / 21%",
-  vt10_15: "1% / 15%",
-  vt10_18: "1% / 18%",
-  vt10_21: "1% / 21%",
-  blend50: "50 / 50 blend",
-  blend60: "60 / 40 blend",
-  blend75: "75 / 25 blend",
-  riskparity: "Risk parity",
   spy_grid: "SPY same-grid",
-  spy_daily: "SPY daily",
 };
 
 const LEG_COLORS = { gsb: "#f2b84b", momentum: "#5eead4", peer: "#93c5fd" };
@@ -1588,7 +1558,7 @@ function renderMethodUsage(methods) {
   const legend = document.getElementById("method-usage-legend");
   const note = document.getElementById("method-usage-note");
   if (!container || !legend || !note) return;
-  const rows = methods.filter((method) => method.usage && (method.key === "v2" || method.key === "full"));
+  const rows = methods.filter((method) => method.usage);
   if (!rows.length) {
     container.textContent = "Usage data unavailable.";
     legend.replaceChildren();
@@ -1626,94 +1596,91 @@ function renderMethodMenu(payload) {
     meta.textContent = "unavailable";
     return;
   }
-  const coreMethods = payload.methods || [];
-  const variants = payload.variants || [];
-  const methods = coreMethods.filter((row) => row.key !== "final");
+  const methods = payload.methods || [];
   const benchmarks = payload.benchmarks || [];
   const spy = benchmarks.find((row) => row.key === "spy_grid");
-  const plotted = methods;
-  const entries = [...coreMethods, ...variants];
-  if (spy) entries.push({ ...spy, name: "SPY same-grid", group: "Benchmark" });
-  const defaultKeys = new Set([
-    ...(payload.default_view || ["v2", "full"]),
-    ...(spy ? ["spy_grid"] : []),
-  ]);
-  const visible = new Set([...defaultKeys].filter((key) => entries.some((row) => row.key === key)));
+  const visible = new Set(methods.map((row) => row.key));
   if (!visible.size) visible.add("v2");
-  const groupOrder = ["Core", "Switch", "Vol target", "Blend", "Benchmark"];
   const colorFor = (row) => METHOD_COLORS[row.key] || "#94a3b8";
   const legend = document.getElementById("method-legend");
   const curveRoot = document.getElementById("method-curves");
+  const scatterRoot = document.getElementById("method-scatter");
 
   const drawLegend = () => {
-    const groups = [...groupOrder, ...new Set(entries.map((row) => row.group || "Other"))]
-      .filter((group, index, list) => list.indexOf(group) === index)
-      .map((group) => entries.filter((row) => (row.group || "Other") === group))
-      .filter((rows) => rows.length);
-    legend.replaceChildren(...groups.map((rows) => el("span", { class: "legend-group" }, [
-      el("span", { class: "legend-group-label" }, rows[0].group || "Other"),
-      ...rows.map((row) => {
-        const active = visible.has(row.key);
-        const button = el("button", {
-          class: `legend-toggle${active ? " active" : ""}`,
-          type: "button",
-          "aria-pressed": String(active),
-          title: row.name,
-        }, [
-          el("i", { style: `background:${colorFor(row)}` }),
-          METHOD_SHORT[row.key] || row.name,
-        ]);
-        button.addEventListener("click", () => {
-          if (visible.has(row.key)) {
-            if (visible.size <= 1) return;
-            visible.delete(row.key);
-          } else {
-            visible.add(row.key);
-          }
-          draw();
-        });
-        return button;
-      }),
-    ])));
+    const groups = [
+      el("span", { class: "legend-group" }, [
+        el("span", { class: "legend-group-label" }, "Methods"),
+        ...methods.map((row) => {
+          const active = visible.has(row.key);
+          const button = el("button", {
+            class: `legend-toggle${active ? " active" : ""}`,
+            type: "button",
+            "aria-pressed": String(active),
+            title: row.name,
+          }, [
+            el("i", { style: `background:${colorFor(row)}` }),
+            METHOD_SHORT[row.key] || row.name,
+          ]);
+          button.addEventListener("click", () => {
+            if (visible.has(row.key)) {
+              if (visible.size <= 1) return;
+              visible.delete(row.key);
+            } else {
+              visible.add(row.key);
+            }
+            draw();
+          });
+          return button;
+        }),
+      ]),
+    ];
+    if (spy) {
+      groups.push(el("span", { class: "legend-group" }, [
+        el("span", { class: "legend-group-label" }, "Benchmark"),
+        el("span", { class: "legend-item" }, [
+          el("i", { style: `background:${colorFor(spy)}` }),
+          "SPY same-grid",
+        ]),
+      ]));
+    }
+    legend.replaceChildren(...groups);
   };
 
   const drawChart = () => {
-    const series = entries
+    const series = methods
       .filter((row) => visible.has(row.key))
-      .map((row) => row.key === "spy_grid"
-        ? { name: "SPY same-grid", values: row.curve, color: colorFor(row), width: 1.5, dash: "4 3" }
-        : {
-            name: METHOD_SHORT[row.key] || row.name,
-            values: row.curve,
-            color: colorFor(row),
-            width: row.key === "v2" ? 2.8 : 2.0,
-          });
+      .map((row) => ({
+        name: METHOD_SHORT[row.key] || row.name,
+        values: row.curve,
+        color: colorFor(row),
+        width: row.key === "v2" ? 2.8 : 2.0,
+      }));
+    if (spy) {
+      series.push({ name: "SPY same-grid", values: spy.curve, color: colorFor(spy),
+        width: 1.5, dash: "4 3" });
+    }
     lineChart(curveRoot, payload.dates || [], series, { money: true, height: 270 });
+  };
+
+  const drawScatter = () => {
+    scatterChart(scatterRoot, methods.filter((row) => visible.has(row.key)));
   };
 
   function draw() {
     drawChart();
+    drawScatter();
     drawLegend();
   }
 
   draw();
   document.getElementById("method-default-view").onclick = () => {
     visible.clear();
-    defaultKeys.forEach((key) => {
-      if (entries.some((row) => row.key === key)) visible.add(key);
-    });
-    if (!visible.size) visible.add("v2");
+    methods.forEach((row) => visible.add(row.key));
     draw();
   };
-  document.getElementById("method-show-all").onclick = () => {
-    entries.forEach((row) => visible.add(row.key));
-    draw();
-  };
-  const methodCount = entries.length - (spy ? 1 : 0);
-  meta.textContent = `${methodCount} methods + SPY same-grid · default view: Risk-controlled + Return-max · click legend to toggle`;
-  document.getElementById("method-note").textContent = "The two default switches share GSB-2 timing and the rebound event sleeve: risk-controlled (0.5% margin, 18% vol target) and return-max (no margin or target). Baseline, margin-only, vol-target, and blend variants are available in the chart legend. No method uses leverage.";
+  meta.textContent = `${methods.length} methods + SPY same-grid · method toggles apply to both charts`;
+  document.getElementById("method-note").textContent = "Only two method allocations are used: risk-controlled (0.5% margin, 18% vol target) and return-max (no margin or target). Both share GSB-2 timing and the rebound event sleeve. No method uses leverage; parameter variants are not included.";
   renderMethodUsage(methods);
-  scatterChart(document.getElementById("method-scatter"), plotted);
   const head = ["Method", "Role", "Final $10k", "Total", "CAGR", "Sharpe", "Avg maxDD", "Worst DD", "Holdout", "50 bps"];
   const table = el("table", { class: "method-table" }, [
     el("thead", {}, [el("tr", {}, head.map((h) => el("th", {}, h)))]),

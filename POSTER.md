@@ -1,7 +1,7 @@
 # PageRank Lead-Lag Research Workbench + Magma Portfolio
 
 **One line:** A full-stack workbench that turns daily prices into a directed lead-lag stock network, ranks with PageRank, and honestly reports it does not beat a simple benchmark — plus a polished "Magma" portfolio UI on top.
-**Repo:** capstone (dev) · 50 commits · ~41k LOC · 32 test suites · CI lint + Playwright E2E.
+**Repo:** capstone (dev) — FastAPI research dashboard + Magma portfolio workspace + Next.js research chat. CI runs JS lint and Playwright E2E; Python tests run locally.
 
 ## 1. Problem
 PageRank on an undirected correlation matrix ≈ the market factor (ranks the most market-like stock, not a leader). Fix: make the graph **directed and lag-aware** via cross-correlation at nonzero lags. Every screen is labeled screen/beta, not a buy list.
@@ -17,9 +17,9 @@ PageRank on an undirected correlation matrix ≈ the market factor (ranks the mo
 Branded "Magma" (dark theme, red accent, Jost), served at `/portfolio`; Figma-inspired, account-free (holdings in browser localStorage only).
 - Home: value KPI + today's return, 8-ticker watchlist, emblem panel, action tiles (Buy/Sell/Market Analysis).
 - Portfolio view: holdings table (name, shares, buy date, P/E, 30d vol, value, sector), select-all, sort, view modes.
-- Portfolio chart with range selector (1D/5D/1M/3M/6M/1Y/ALL).
-- Stock detail: price chart, stats (price, P/E, 1d/21d change, 30d vol, 52-wk range, annual revenue/net income), research copy, model panel (PageRank %, lead/follow strength, universe date).
-- Holdings editor: shares/$ amount, cost, buy date, autocomplete, remove confirm; "Recommend a stock buy" reruns model excluding held tickers, cached per (day, holdings).
+- Portfolio chart with range selector (Today / 1w / 3m / YTD / 5y). It plots the selected holdings' current share counts at market value, subtracts mid-range cash additions so purchases do not create jumps, and shows percent change from the range start on hover.
+- Stock detail: price chart, stats (price, P/E, 1d/21d change, 30d vol, 52-wk range, annual revenue/net income), and a grounded research snapshot.
+- Holdings editor: shares/$ amount, cost, buy date, autocomplete, remove confirm. "Recommend a stock buy" reads the current focus list and current legs; it does not place trades.
 
 ## 4. Technical highlights (careful work)
 **Data & PIT correctness**
@@ -66,8 +66,8 @@ Branded "Magma" (dark theme, red accent, Jost), served at `/portfolio`; Figma-in
 Conclusion: future link is a weak, cohort-sensitive topology signal — not a durable edge or buy list. Value = rigorous negative result + reproducible pipeline.
 
 ## 6. Quality engineering
-- 28 backend unit tests + 4 Playwright E2E (API, auth, chat, model selector).
-- CI: GitHub Actions lint on push; Playwright E2E on push/PR with cache + artifacts.
+- Backend unittest suite (`venv/bin/python -m unittest discover -s backend -p 'test_*.py'`) plus Playwright E2E.
+- CI: GitHub Actions lint on push; Playwright E2E on push/PR with cache + artifacts. Python tests are currently local-only.
 - Husky + lint-staged; biome 2.5 + ultracite 7.8; Drizzle + Postgres; NextAuth 5 (email + guest); Vercel Blob; Redis rate limiting.
 - OpenTelemetry + Vercel Analytics; AI SDK 7 multi-provider routing; RSC, Server Actions, resumable streams, artifact editors, diff view; Radix accessibility.
 
@@ -128,15 +128,16 @@ Fig 8 is the equation sheet: absorption ratio, VIX (fear gauge), 126-21
 risk-adjusted momentum, the downside-conditioned lead-lag edge test, and
 the leader-weighted peer score;
 Fig 1 gives the data behind each GSB-2 timing step;
-Fig 2, **How the Methods Perform on a Market Slice**, shows the risk-controlled
-and return-max switches vs SPY (the method baseline is in the table only); the
-moderate risk-adjusted, sector-capped momentum overlay is in Fig 4; the 2008 crisis is shown in Fig 1 as
+Fig 2, **How the Methods Perform on a Market Slice**, shows the two switch
+methods against SPY; the dashboard method menu contains only the risk-controlled
+and return-max allocations. The moderate risk-adjusted, sector-capped momentum overlay is in Fig 4; the 2008 crisis is shown in Fig 1 as
 SPY drawdown, not spliced into the 2014–26 stock-sleeve line; Fig 3 is the
 48-setting timing robustness check; Fig 4 is the final-$10k / risk comparison
 for the gap sleeve; Fig 5 is the method decision path: GSB-2 timing first, then
 the rebound event sleeve or the gap-date sleeve-momentum switch; Fig 6 is the
-no-leverage method menu (risk-controlled switch, return-max switch; method baseline in table), with
-separate average- and worst-offset drawdown panels.
+no-leverage method menu (risk-controlled switch and return-max switch), with
+separate average- and worst-offset drawdown panels. In the dashboard, one
+method-visibility toggle controls both the growth chart and the drawdown map.
 Details in [`docs/figures/README.md`](docs/figures/README.md); regenerate the
 timing figures with `make poster-figures` and the gap-filler figure with
 `make presentation-figures`.
@@ -193,8 +194,9 @@ The return-max switch is the research upper bound at $106.5k, +964.8% total,
 +21.5%/yr, avg maxDD −26.3% (worst offset −53.9%).
 The risk-controlled switch improves Sharpe, drawdown and delay robustness without borrowing.
 Both are research prospects pending forward settlement. For risk tolerance, the
-tiers are SPY (low), method baseline (moderate), risk-controlled switch (active), and
-return-max switch (aggressive/research).
+menu tiers are SPY same-grid (benchmark), risk-controlled switch (active), and
+return-max switch (aggressive/research). The method baseline is a historical
+research comparator, not a menu allocation.
 
 ![gap sleeve tiers](docs/figures/fig4_peer_gap.png)
 

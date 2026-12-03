@@ -14,6 +14,7 @@ demo:
 	@test -f data/demo/forward_tracker.json || $(MAKE) forward-tracker
 	@test -f data/demo/robustness_lab.json || $(MAKE) robustness-lab
 	@test -f data/demo/method_menu.json || $(MAKE) method-menu
+	@test -f data/demo/method_current.json || $(MAKE) method-current
 	@test -f data/demo/lead_lag_explorer.json || $(MAKE) lead-lag-explorer
 	cd backend && ../$(PY) -m uvicorn app:app --reload
 

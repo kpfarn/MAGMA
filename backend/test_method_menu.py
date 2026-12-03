@@ -14,28 +14,16 @@ class MethodMenuReportTests(unittest.TestCase):
         with open(REPORT, encoding="utf-8") as handle:
             cls.payload = json.load(handle)
 
-    def test_all_allocations_are_present(self):
+    def test_only_the_two_methods_are_present(self):
         keys = {row["key"] for row in self.payload["methods"]}
-        self.assertEqual(keys, {"final", "v2", "full"})
+        self.assertEqual(keys, {"v2", "full"})
         self.assertEqual(self.payload["default"], "v2")
-        self.assertEqual(set(self.payload["default_view"]), {"v2", "full"})
+        self.assertNotIn("variants", self.payload)
 
-    def test_variants_are_available_for_the_chart(self):
-        variants = self.payload.get("variants", [])
-        self.assertGreaterEqual(len(variants), 10)
-        keys = {row["key"] for row in variants}
-        self.assertNotIn("v2", keys)
-        self.assertNotIn("full", keys)
-        self.assertNotIn("final", keys)
+    def test_curves_match_the_shared_dates(self):
         dates = len(self.payload["dates"])
-        for row in variants:
+        for row in self.payload["methods"] + self.payload["benchmarks"]:
             self.assertEqual(len(row["curve"]), dates)
-            self.assertIn("group", row)
-
-    def test_final_baseline_has_the_lowest_mean_final(self):
-        rows = {row["key"]: row for row in self.payload["methods"]}
-        self.assertLessEqual(rows["final"]["final"], rows["v2"]["final"])
-        self.assertLessEqual(rows["v2"]["final"], rows["full"]["final"])
 
     def test_worst_drawdown_is_at_least_as_deep_as_average(self):
         for row in self.payload["methods"] + self.payload["benchmarks"]:
@@ -43,7 +31,7 @@ class MethodMenuReportTests(unittest.TestCase):
             self.assertLessEqual(row["worst_maxdd"], row["maxdd"])
             self.assertLessEqual(row["maxdd"], 0.0)
 
-    def test_v2_is_the_only_allocation_that_cuts_the_tail(self):
+    def test_risk_controlled_method_cuts_the_tail(self):
         rows = {row["key"]: row for row in self.payload["methods"]}
         # Less negative is better.
         self.assertGreater(rows["v2"]["worst_maxdd"], rows["full"]["worst_maxdd"])

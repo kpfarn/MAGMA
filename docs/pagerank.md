@@ -278,7 +278,7 @@ Suggested file plan (no code written by this doc; implement later):
 - Add `backend/pagerank.py` with `build_graph`, `pagerank`, `rank_tickers(panel, params)`.
 - Reuse `backend/yfin.download_ticker` and `backend/formulas.log_returns`.
 - Add endpoint in `backend/app.py`: `GET /pagerank?tickers=...&window=126&maxlag=3`.
-- Add a CLI in `backend/scan.py` style: `python -m backend.pagerank` prints ranked tickers.
+- Add a CLI: `python -m backend.pagerank` prints ranked tickers.
 - Keep params in `backend/config.py` or a small dataclass in `pagerank.py`.
 - Tests: unit test pagerank on a hand-made DAG with known leader; unit test
   edge-convention sanity check; integration test on synthetic panel.

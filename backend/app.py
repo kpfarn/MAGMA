@@ -373,6 +373,7 @@ def api_peer_tertiary() -> dict:
 def api_index() -> dict:
     return {
         "dashboard": "/",
+        "portfolio": "/portfolio",
         "lead_lag": "/lead-lag",
         "peer_tertiary": "/api/peer-tertiary",
         "docs": "/docs",
@@ -395,6 +396,7 @@ def api_index() -> dict:
         "forward_tracker": "/api/forward-tracker",
         "robustness_lab": "/api/robustness-lab",
         "method_menu": "/api/method-menu",
+        "method_current": "/api/method-current",
         "figures": "/figures/fig2_result.png",
         "architecture": "/api/architecture",
     }
@@ -451,14 +453,8 @@ ARCHITECTURE = {
         {"name": "10-K / transcripts", "status": "planned"},
     ],
     "next": [
-        "Total-loss-on-death overlay is live (see data/demo/delisting.md); 223 unpriceable exits charged, strategy drag is an upper bound",
-        "Diffusion beta is live (see data/demo/diffusion.md); 20 shock scenarios → directed cascade → confidence score",
-        "Future-link beta is live (see data/demo/future_link.md); "
-        "formation beats Adamic-Adar, retention does not beat current edge weight yet",
-        "Causal-resilience beta is live (see data/demo/resilience.md); validate it on a PIT panel",
-        "First 100-name graph ablation done (see data/demo/ablation.md)",
-        "Cross-asset graph buy signal is live (see data/demo/market_graph_buy.md); retrospective 252d hit rate 100%, forward ledger open",
-        "Timed buy screener is live (see data/demo/buy_screener.md); GSB-2 timing + balanced/barbell/risk-on baskets, forward ledger open",
+        "Validate the causal-resilience head on a point-in-time panel",
+        "Settle the GSB-2 and momentum/peer forward ledgers before promoting either method",
         "Scale to a point-in-time 592-name panel or PIT top-100 per rebalance",
         "Paper-trade a candidate list before calling it a recommendation",
     ],
@@ -481,10 +477,12 @@ async def not_found(request: Request, _exc):
             content={
                 "detail": "Not Found",
                 "endpoints": [
-                    "/", "/api/health", "/api/leaderboard", "/api/backtest",
+                    "/", "/portfolio", "/lead-lag", "/api/health", "/api/leaderboard", "/api/backtest",
                     "/api/resilience", "/api/future-link", "/api/diffusion", "/api/delisting",
-                    "/api/market-graph-buy", "/api/buy-screener", "/api/market/universe", "/api/market/quotes",
-                    "/api/architecture", "/docs",
+                    "/api/market-graph-buy", "/api/buy-screener", "/api/forward-tracker",
+                    "/api/robustness-lab", "/api/method-menu", "/api/method-current",
+                    "/api/market/universe", "/api/market/quotes", "/api/market/profiles",
+                    "/api/research/buy", "/api/architecture", "/docs",
                 ],
             },
         )
@@ -519,6 +517,12 @@ def health() -> dict:
         "delisting": os.path.exists(os.path.join(DEMO, "delisting.json")),
         "lead_lag_explorer": os.path.exists(os.path.join(DEMO, "lead_lag_explorer.json")),
         "peer_tertiary": os.path.exists(os.path.join(DEMO, "peer_tertiary.json")),
+        "market_graph_buy": os.path.exists(os.path.join(DEMO, "market_graph_buy_v2.json")),
+        "buy_screener": os.path.exists(os.path.join(DEMO, "buy_screener.json")),
+        "forward_tracker": os.path.exists(os.path.join(DEMO, "forward_tracker.json")),
+        "robustness_lab": os.path.exists(os.path.join(DEMO, "robustness_lab.json")),
+        "method_menu": os.path.exists(os.path.join(DEMO, "method_menu.json")),
+        "method_current": os.path.exists(os.path.join(DEMO, "method_current.json")),
     }
 
 
@@ -826,32 +830,15 @@ def _fmt_num(value, digits: int = 2) -> str:
         return "—"
 
 
-def _fmt_signed(value, digits: int = 3) -> str:
-    try:
-        return f"{float(value):+.{digits}f}"
-    except (TypeError, ValueError):
-        return "—"
-
-
-SELL_RISK_WEIGHTS = {
-    "risk": 1.0,
-    "defensive": 0.8,
-    "balanced": 0.6,
-    "growth": 0.4,
-    "return": 0.2,
-}
 PROFILE_LABELS = {
     "risk": "Risk control",
-    "defensive": "Defensive",
-    "balanced": "Balanced",
-    "growth": "Growth",
     "return": "Return max",
 }
 
 
 def _profile_key(value: str | None) -> str:
-    key = (value or "balanced").strip().lower()
-    return key if key in PROFILE_LABELS else "balanced"
+    key = (value or "risk").strip().lower()
+    return key if key in PROFILE_LABELS else "risk"
 
 
 FOCUS_LABELS = {
@@ -867,7 +854,7 @@ def _focus_context(profile: str | None) -> tuple[dict, str, str, str, dict]:
     if not data:
         raise HTTPException(status_code=503, detail="focus list missing; run `make method-current`")
     profile_key = _profile_key(profile)
-    method_key = "v2" if profile_key in {"risk", "defensive", "balanced"} else "full"
+    method_key = "v2" if profile_key == "risk" else "full"
     state = str(data.get("state") or "gap")
     leg = "rebound" if state == "gsb" else ((data.get("legs") or {}).get(method_key) or "peer")
     return data, profile_key, state, leg, data.get(leg) or {}
@@ -933,11 +920,9 @@ def _market_snapshot(names: list[str]) -> tuple[dict, dict]:
 
 
 def _profile_note(profile_key: str) -> str:
-    if profile_key in {"risk", "defensive"}:
+    if profile_key == "risk":
         return "Risk-control profile: keep single names and sectors capped, and size with volatility in mind."
-    if profile_key in {"growth", "return"}:
-        return "Return-max profile: higher concentration and volatility are acceptable, but drawdowns can be deeper."
-    return "Balanced profile: balance concentration with the recent momentum of the list."
+    return "Return-max profile: higher concentration and volatility are acceptable, but drawdowns can be deeper."
 
 
 def _portfolio_rows(tickers: list[str], weights: list[float], quotes: dict, profiles: dict) -> list[dict]:
@@ -1603,9 +1588,6 @@ def _research_market(risk: str | None = None) -> dict:
         "label": "Risk profile",
         "text": {
             "risk": "Risk-control profile: watch drawdown and position size as breadth narrows.",
-            "defensive": "Defensive profile: breadth still leads, but favor the stronger sectors and keep a cash buffer.",
-            "balanced": "Balanced profile: breadth and risk context carry equal weight in this read.",
-            "growth": "Growth profile: breadth and leadership lead; volatility is context rather than a veto.",
             "return": "Return-max profile: breadth and leadership lead; expect wider swings.",
         }[profile],
     })
@@ -1900,19 +1882,6 @@ LEG_LABELS = {
     "momentum": "Momentum",
     "rebound": "Rebound",
 }
-
-
-def _method_key(profile: str) -> str:
-    return "v2" if profile in {"risk", "defensive", "balanced"} else "full"
-
-
-def _method_context(data: dict, profile: str) -> tuple[str, str, dict, dict]:
-    method_key = _method_key(profile)
-    method = (data.get("method") or {}).get(method_key) or {}
-    state = str(data.get("state") or "gap")
-    leg = "rebound" if state == "gsb" else ((data.get("legs") or {}).get(method_key) or "peer")
-    legs = {key: data.get(key) or {} for key in ("peer", "momentum", "rebound")}
-    return method_key, leg, method, legs
 
 
 def _money_b(value) -> str:
@@ -2392,17 +2361,3 @@ def api_sectors() -> dict:
         "sectors100.json",
         "sectors100.json missing; run `make demo-assets`",
     )
-
-
-@app.get("/analyze")
-def analyze(tickers: str = ",".join(TICKERS)) -> dict:
-    out = {}
-    for ticker in tickers.split(","):
-        ticker = ticker.strip().upper()
-        data = load(ticker)
-        out[ticker] = {
-            "rows": len(data),
-            "last_date": str(data.index[-1].date()),
-            "last_close": round(float(data["Close"].iloc[-1]), 2),
-        }
-    return out

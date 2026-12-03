@@ -7,13 +7,12 @@ import "./globals.css";
 import { SessionProvider } from "next-auth/react";
 
 export const metadata: Metadata = {
-  description: "Next.js chatbot template using the AI SDK.",
-  metadataBase: new URL("https://chat.vercel.ai"),
-  title: "Next.js Chatbot Template",
-};
-
-export const viewport = {
-  maximumScale: 1,
+  description:
+    "GSB-2 timing, momentum/peer research, portfolio workspace, and grounded research chat.",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+  ),
+  title: "Magma Research Workbench",
 };
 
 const geist = Geist({

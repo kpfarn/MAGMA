@@ -1,6 +1,16 @@
-# Capstone demo: PageRank lead-lag
+# Magma research workbench
 
-Research backend plus a one-command FastAPI dashboard.
+This repo contains two runnable surfaces:
+
+- **FastAPI research dashboard + portfolio** (`backend/`): a self-contained
+  dashboard at `/`, the Magma portfolio workspace at `/portfolio`, and the
+  interactive lead-lag explorer at `/lead-lag`. This is the app described by
+  most of this README.
+- **Next.js research chat** (`app/`, `components/`, `lib/`): a separate chat UI
+  with auth, persisted conversations, artifacts, and AI SDK model routing. It
+  runs on port 3000 and needs the environment values in `.env.example`.
+
+The research dashboard needs only Python and the packaged demo data:
 
 ```bash
 python3 -m venv venv
@@ -8,6 +18,14 @@ venv/bin/pip install -r backend/requirements.txt
 make universe100   # optional: rebuild the packaged 100-name demo snapshot
 make demo-assets   # optional: precompute leaderboard snapshots + rank history
 make demo          # build if needed, then serve on :8000
+```
+
+To run the chat app separately:
+
+```bash
+cp .env.example .env
+pnpm install
+pnpm dev
 ```
 
 Rebuild the shared point-in-time market panel when source data is refreshed:
@@ -36,9 +54,13 @@ diffusion are all in beta. The table has search, role/sector filters, sorting,
 one-month rank change, row click/keyboard focus, and CSV export. See
 [`backend/README.md`](backend/README.md) for endpoints, data regeneration, and
 caveats.
-The Figma-inspired portfolio view is available at
+The Magma portfolio workspace is available at
 <http://127.0.0.1:8000/portfolio>; it uses cached quote/history and research
-APIs, with simulated holdings stored in the browser only.
+APIs, with simulated holdings stored in the browser only. The portfolio chart
+starts at the selected range's portfolio value, uses current share counts, and
+excludes mid-range cash additions so the line does not jump when a holding is
+bought. Hovering shows the dollar value and percent change from the start of
+the range.
 
 For the long-only recommendation gate:
 
@@ -58,6 +80,8 @@ make sandbox-eval # apply the frozen split / factor-alpha / deflated-Sharpe gate
 make delisting   # total-loss-on-death overlay for unpriceable index members
 make graph-buy   # cross-asset graph stress -> medium-term buy signal; writes data/demo/market_graph_buy.*
 make buy-screener # timing state + balanced/barbell/risk-on stock lists; writes data/demo/buy_screener.*
+make method-menu # two unlevered switch methods vs SPY; writes data/demo/method_menu.json
+make method-current # current switch state and leg picks; writes data/demo/method_current.json
 make timed-stock # GSB-2 timing + PageRank stock basket; writes data/demo/timed_stock_signal.*
 make timed-spread # training-free 126-session PageRank long-short spread + ledger
 make timed-spread-check # fast ledger/current-state check
@@ -218,9 +242,13 @@ variants are largely re-expressions of the absorption ratio. A recent-tranche,
 benchmark, factor and capacity audit is in `data/demo/competitive_audit.md`
 (`make competitive-audit`). Independent OOS, canonical-factor, reality-check
 and improvement tests are in `data/demo/robustness_lab.md`
-(`make robustness-lab`). The risk-controlled switch report is in
-`data/demo/production_v2.md` (`make production-v2`). Formal multiple testing and
-the top-100 cohort replication are in `data/demo/v2_multiple_testing.md`
+(`make robustness-lab`). The risk-controlled switch report is in `data/demo/production_v2.md`
+(`make production-v2`), and the dashboard method menu (`make method-menu`)
+contains exactly the two production allocations: risk-controlled (0.5% margin,
+18% vol target) and return-max (no margin or target), both unlevered. The
+dashboard's method-visibility toggles drive both the growth-of-$10,000 chart and
+the risk/return drawdown map. Formal multiple testing and the top-100 cohort
+replication are in `data/demo/v2_multiple_testing.md`
 (`make v2-multiple-testing`).
 
 The expanded run
@@ -259,74 +287,20 @@ the three standalone head screens.
 
 ---
 
-<a href="https://chatbot.ai-sdk.dev/demo">
-  <img alt="Chatbot" src="app/(chat)/opengraph-image.png">
-  <h1 align="center">Chatbot</h1>
-</a>
+## Next.js research chat
 
-<p align="center">
-    Chatbot (formerly AI Chatbot) is a free, open-source template built with Next.js and the AI SDK that helps you quickly build powerful chatbot applications.
-</p>
-
-<p align="center">
-  <a href="https://chatbot.ai-sdk.dev/docs"><strong>Read Docs</strong></a> ·
-  <a href="#features"><strong>Features</strong></a> ·
-  <a href="#model-providers"><strong>Model Providers</strong></a> ·
-  <a href="#deploy-your-own"><strong>Deploy Your Own</strong></a> ·
-  <a href="#running-locally"><strong>Running locally</strong></a>
-</p>
-<br/>
-
-## Features
-
-- [Next.js](https://nextjs.org) App Router
-  - Advanced routing for seamless navigation and performance
-  - React Server Components (RSCs) and Server Actions for server-side rendering and increased performance
-- [AI SDK](https://ai-sdk.dev/docs/introduction)
-  - Unified API for generating text, structured objects, and tool calls with LLMs
-  - Hooks for building dynamic chat and generative user interfaces
-  - Supports OpenAI, Anthropic, Google, xAI, and other model providers via AI Gateway
-- [shadcn/ui](https://ui.shadcn.com)
-  - Styling with [Tailwind CSS](https://tailwindcss.com)
-  - Component primitives from [Radix UI](https://radix-ui.com) for accessibility and flexibility
-- Data Persistence
-  - [Neon Serverless Postgres](https://vercel.com/marketplace/neon) for saving chat history and user data
-  - [Vercel Blob](https://vercel.com/storage/blob) for efficient file storage
-- [Auth.js](https://authjs.dev)
-  - Simple and secure authentication
-
-## Model Providers
-
-This template uses the [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) to access multiple AI models through a unified interface. Models are configured in `lib/ai/models.ts` with per-model provider routing. Included models: Mistral, Moonshot, DeepSeek, OpenAI, and xAI.
-
-### AI Gateway Authentication
-
-**For Vercel deployments**: Authentication is handled automatically via OIDC tokens.
-
-**For non-Vercel deployments**: You need to provide an AI Gateway API key by setting the `AI_GATEWAY_API_KEY` environment variable in your `.env.local` file.
-
-With the [AI SDK](https://ai-sdk.dev/docs/introduction), you can also switch to direct LLM providers like [OpenAI](https://openai.com), [Anthropic](https://anthropic.com), [Cohere](https://cohere.com/), and [many more](https://ai-sdk.dev/providers/ai-sdk-providers) with just a few lines of code.
-
-## Deploy Your Own
-
-You can deploy your own version of Chatbot to Vercel with one click:
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/templates/next.js/chatbot)
-
-## Running locally
-
-You will need to use the environment variables [defined in `.env.example`](.env.example) to run Chatbot. It's recommended you use [Vercel Environment Variables](https://vercel.com/docs/projects/environment-variables) for this, but a `.env` file is all that is necessary.
-
-> Note: You should not commit your `.env` file or it will expose secrets that will allow others to control access to your various AI and authentication provider accounts.
-
-1. Install Vercel CLI: `npm i -g vercel`
-2. Link local instance with Vercel and GitHub accounts (creates `.vercel` directory): `vercel link`
-3. Download your environment variables: `vercel env pull`
+The chat app lives in `app/`, `components/`, and `lib/`. It is separate from the
+FastAPI dashboard and uses Auth.js, Postgres, Vercel Blob, Redis rate limiting,
+and the AI Gateway.
 
 ```bash
 pnpm install
-pnpm db:migrate # Setup database or apply latest database changes
+pnpm db:migrate
 pnpm dev
 ```
 
-Your app template should now be running on [localhost:3000](http://localhost:3000).
+Set the values in `.env.example` before starting it. Models and provider
+routing are configured in `lib/ai/models.ts`. For non-Vercel deployments, set
+`AI_GATEWAY_API_KEY`. The GitHub Actions workflow runs the JS lint check and
+Playwright E2E tests; the Python tests are run locally with
+`venv/bin/python -m unittest discover -s backend -p 'test_*.py'`.

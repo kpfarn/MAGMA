@@ -344,6 +344,7 @@
     .chart-caption-kicker { color: var(--red); font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
     .portfolio-chart-caption strong { color: var(--text); font-size: 13px; font-weight: 500; line-height: 1.35; }
     .portfolio-chart-caption #portfolio-chart-caption-tickers { color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .portfolio-chart-caption .chart-caption-note { color: var(--muted); font-size: 10px; line-height: 1.4; }
     .table-wrap { position: relative; overflow-x: auto; border: 0; border-top: 1px solid var(--line); }
     .table-view { position: absolute; right: 4px; top: -29px; z-index: 1; }
     .table-view select { min-width: 160px; }
@@ -612,7 +613,7 @@
         </section>
 
         <section id="portfolio-view" class="hidden">
-          <h1 class="view-title">Kevin’s Portfolio</h1>
+          <h1 class="view-title">Your Portfolio</h1>
           <div class="portfolio-top">
             <div class="range-stack" id="range-stack">
               <button class="range-option" data-range="today" onclick="setRange(this)"><span class="range-radio"></span>Today</button>
@@ -626,6 +627,7 @@
               <span class="chart-caption-kicker">Chart shows</span>
               <strong id="portfolio-chart-caption-title">Selected holdings · YTD value</strong>
               <span id="portfolio-chart-caption-tickers">AAPL, NVDA, MSFT, AMZN, GOOGL</span>
+              <span class="chart-caption-note">New positions count from their buy date; added cash is excluded so the line shows portfolio performance, not deposit jumps.</span>
             </div>
           </div>
           <label class="table-view">
@@ -763,7 +765,6 @@
   </dialog>
   <div class="toast" id="toast"></div>
   <script>
-    const DEFAULT_WATCH = ["AAPL", "NVDA", "MSFT", "AMZN", "GOOGL", "META", "TSLA", "AVGO"];
     const SAMPLE_HOLDINGS = [
       { ticker: "AAPL", shares: 12, cost: 164.5 },
       { ticker: "NVDA", shares: 8, cost: 82.0 },
@@ -771,12 +772,11 @@
       { ticker: "AMZN", shares: 6, cost: 165.0 },
       { ticker: "GOOGL", shares: 9, cost: 145.0 },
     ];
-    const names = { AAPL: "Apple", NVDA: "NVIDIA", MSFT: "Microsoft", AMZN: "Amazon", GOOGL: "Alphabet", META: "Meta Platforms", TSLA: "Tesla", AVGO: "Broadcom", GOOG: "Alphabet", JPM: "JPMorgan Chase", WMT: "Walmart", COST: "Costco", TSLA: "Tesla" };
+    const names = { AAPL: "Apple", NVDA: "NVIDIA", MSFT: "Microsoft", AMZN: "Amazon", GOOGL: "Alphabet", META: "Meta Platforms", TSLA: "Tesla", AVGO: "Broadcom", GOOG: "Alphabet", JPM: "JPMorgan Chase", WMT: "Walmart", COST: "Costco" };
     let quotes = {};
     let profiles = {};
     let sectorMap = {};
     let currentProfile = null;
-    let watchlist = JSON.parse(localStorage.getItem("magma-watchlist") || "null") || DEFAULT_WATCH;
     let holdings = JSON.parse(localStorage.getItem("magma-holdings") || "null") || SAMPLE_HOLDINGS;
     let holdingSort = localStorage.getItem("magma-holding-sort") || "buy-date";
     let holdingView = localStorage.getItem("magma-holding-view") || "current-value";
@@ -1278,23 +1278,6 @@
       startNewHolding();
       refreshPortfolioChart();
       toast(`${removedTicker} removed from your portfolio.`);
-    }
-    function addHolding() {
-      const ticker = prompt("Ticker symbol (must have a cached quote):")?.trim().toUpperCase(); if (!ticker) return;
-      const shares = Number(prompt("Number of shares:", "1")); if (!Number.isFinite(shares) || shares <= 0) return toast("Enter a positive share count.");
-      const cost = Number(prompt("Average cost per share (USD):", quotes[ticker]?.close || "0")); if (!Number.isFinite(cost) || cost < 0) return toast("Enter a valid average cost.");
-      if (!holdings.some(h => h.ticker === ticker)) holdings.push({ ticker, shares, cost });
-      else { const h = holdings.find(item => item.ticker === ticker); const total = h.shares + shares; h.cost = (h.cost*h.shares + cost*shares)/total; h.shares = total; }
-      persistPortfolio(); loadQuotes(); toast(`${ticker} added to this browser's simulated portfolio.`);
-    }
-    function removeHolding(ticker) { holdings = holdings.filter(h => h.ticker !== ticker); persistPortfolio(); loadQuotes(); }
-    function addCurrentToPortfolio() { if (currentTicker) { addHoldingFor(currentTicker); } }
-    function addHoldingFor(ticker) {
-      const shares=Number(prompt(`${ticker} shares to add:`, "1")); if (!Number.isFinite(shares)||shares<=0)return;
-      const cost=Number(prompt("Average cost per share:", quotes[ticker]?.close||"0")); if (!Number.isFinite(cost)||cost<0)return;
-      const old=holdings.find(h=>h.ticker===ticker);
-      if(old){const n=old.shares+shares;old.cost=(old.cost*old.shares+cost*shares)/n;old.shares=n;}else holdings.push({ticker,shares,cost});
-      persistPortfolio(); loadQuotes(); toast(`${ticker} added to simulated holdings.`);
     }
     function showHome(push = true) {
       document.getElementById("home-view").classList.remove("hidden");

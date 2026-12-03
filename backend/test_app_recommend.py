@@ -1,121 +1,58 @@
-"""Tests for the buy-research endpoint and its holdings exclusion."""
+"""Tests for the current buy-research focus-list response."""
 
+import os
+import sys
 import unittest
 from unittest.mock import patch
 
-try:
-    import app
-except ImportError:
-    from . import app
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import app  # noqa: E402
 
 
 class ResearchBuyTests(unittest.TestCase):
-    def setUp(self):
-        app._BUY_CACHE.clear()
-        self.payloads = {
-            "recommendations.json": {
-                "as_of": "2026-01-02",
-                "generated_at": "2026-01-02T21:00:00+00:00",
-                "candidates": [
-                    {"rank": i, "ticker": ticker, "score": 1.0 - i / 100}
-                    for i, ticker in enumerate(
-                        ("MU", "META", "MPC", "AMD", "VLO", "AMZN", "IQV", "NTAP"), 1
-                    )
-                ],
-                "backtest": {},
-            },
-            "ablation.json": {
-                "latest": {
-                    "candidates": [
-                        {"rank": i, "ticker": ticker, "score": 0.9 - i / 100}
-                        for i, ticker in enumerate(
-                            ("HPE", "AMD", "GLW", "AMAT", "WDC", "KLAC"), 1
-                        )
-                    ]
-                }
-            },
-            "leaderboard_2.5.json": {
-                "scores": [
-                    {"ticker": ticker} for ticker in ("MU", "META", "HPE", "AMD", "GLW")
-                ]
-            },
-            "sectors100.json": {},
+    @staticmethod
+    def _context(leg: str = "peer", state: str = "gap", profile: str = "risk"):
+        leg_data = {
+            "as_of": "2026-01-02",
+            "picks": ["MU", "META"],
+            "scores": {"MU": 1.0, "META": 0.5},
         }
+        data = {
+            "state": state,
+            "legs": {"v2": "peer", "full": "momentum"},
+            "method_inputs_as_of": "2026-01-02",
+            "gsb2": {},
+            leg: leg_data,
+        }
+        return data, profile, state, leg, leg_data
 
-    def _demo_json(self, name):
-        return self.payloads.get(name, {})
+    def test_buy_uses_the_current_focus_leg(self):
+        with patch.object(app, "_focus_context", return_value=self._context()):
+            result = app._research_buy("risk")
 
-    def test_buy_reruns_and_excludes_held_names(self):
-        with patch.object(app, "_run_recommend") as rerun, patch.object(
-            app, "_optional_demo_json", side_effect=self._demo_json
-        ):
-            result = app._research_buy("MU,META")
+        self.assertEqual(
+            [item["ticker"] for item in result["candidates"]], ["MU", "META"]
+        )
+        self.assertEqual(result["pick"]["ticker"], "MU")
+        self.assertEqual(result["profile"], "risk")
 
-        rerun.assert_called_once()
-        tickers = [item["ticker"] for item in result["candidates"]]
-        self.assertNotIn("MU", tickers)
-        self.assertNotIn("META", tickers)
-        self.assertEqual(tickers[:3], ["MPC", "AMD", "VLO"])
-        self.assertEqual(len(tickers), 7)
-        self.assertEqual(result["generated_at"], "2026-01-02T21:00:00+00:00")
-
-    def test_buy_endpoint_passes_exclusion_list(self):
+    def test_buy_topic_dispatches_the_return_profile(self):
         with patch.object(app, "_research_buy", return_value={"candidates": []}) as buy:
-            app.api_research("buy", exclude="MU,META")
-        buy.assert_called_once_with("MU,META")
+            app.api_research("buy", risk="return")
 
-    def test_buy_endpoint_accepts_tickers_alias(self):
-        with patch.object(app, "_research_buy", return_value={"candidates": []}) as buy:
-            app.api_research("buy", tickers="MU")
-        buy.assert_called_once_with("MU")
+        buy.assert_called_once_with("return")
 
-    def test_all_top_names_held_returns_empty_candidate_list(self):
-        self.payloads["recommendations.json"]["candidates"] = [
-            {"rank": 1, "ticker": "MU", "score": 1.0}
-        ]
-        self.payloads["ablation.json"]["latest"]["candidates"] = [
-            {"rank": 1, "ticker": "META", "score": 1.0}
-        ]
-        with patch.object(app, "_run_recommend"), patch.object(
-            app, "_optional_demo_json", side_effect=self._demo_json
-        ):
-            result = app._research_buy("MU,META")
-        self.assertEqual(result["candidates"], [])
-        self.assertIn("No new candidates", result["headline"])
-
-    def test_same_day_same_portfolio_uses_cache(self):
-        with patch.object(app, "_run_recommend") as rerun, patch.object(
-            app, "_optional_demo_json", side_effect=self._demo_json
-        ):
-            first = app._research_buy("MU,META")
-            second = app._research_buy("META,MU")
-
-        rerun.assert_called_once()
-        self.assertEqual(first, second)
-        self.assertEqual(second["generated_at"], "2026-01-02T21:00:00+00:00")
-
-    def test_changed_portfolio_reruns_model(self):
-        with patch.object(app, "_run_recommend") as rerun, patch.object(
-            app, "_optional_demo_json", side_effect=self._demo_json
-        ):
-            app._research_buy("MU")
-            app._research_buy("META")
-
-        self.assertEqual(rerun.call_count, 2)
-
-    def test_new_day_invalidates_cache(self):
+    def test_buy_handles_an_empty_focus_list(self):
+        data, profile, state, leg, _ = self._context()
+        empty = {"as_of": "2026-01-02", "picks": [], "scores": {}}
+        data[leg] = empty
         with patch.object(
-            app, "_research_cache_day",
-            side_effect=("2026-01-01", "2026-01-01", "2026-01-02", "2026-01-02"),
-        ), patch.object(app, "_run_recommend") as rerun, patch.object(
-            app, "_optional_demo_json", side_effect=self._demo_json
+            app, "_focus_context", return_value=(data, profile, state, leg, empty)
         ):
-            app._research_buy("MU")
-            app._research_buy("MU")
-            app._research_buy("MU")
-            app._research_buy("MU")
+            result = app._research_buy(profile)
 
-        self.assertEqual(rerun.call_count, 2)
+        self.assertEqual(result["candidates"], [])
+        self.assertIsNone(result["pick"])
 
 
 if __name__ == "__main__":

@@ -18,7 +18,7 @@ Eight clean, print-ready figures:
 3. ``fig3_robustness.png`` — 48-combination grid and the non-overlapping check.
 4. ``fig5_recommendation_pipeline.png`` — the method decision flow: GSB-2
    timing first, then the event (rebound) or gap (peer-momentum) sleeve.
-5. ``fig6_method_menu.png`` — method baseline, risk-controlled switch and return-max switch,
+5. ``fig6_method_menu.png`` — risk-controlled switch and return-max switch,
    with average and worst-offset drawdown panels.
 6. ``fig7_lead_lag_architecture.png`` — a poster-sized network snapshot of the
    downside lead-lag graph plus the four construction steps.
@@ -1467,19 +1467,18 @@ def _offset_stats(frame: pd.DataFrame, column: str) -> dict:
 
 
 def make_method_menu(c: dict, path: Path) -> None:
-    """Poster visual: the method baseline, risk-controlled switch, and the return-max switch."""
+    """Poster visual: the risk-controlled switch and the return-max switch."""
     payload = load_json("method_menu.json")
     methods = payload["methods"]
     benchmarks = payload["benchmarks"]
     colors = {
         "full": "#f05245",
         "v2": "#c53030",
-        "final": "#a8a29e",
         "spy_grid": "#64748b",
         "spy_daily": "#94a3b8",
     }
     default = payload.get("default", "v2")
-    plotted_methods = [row for row in methods if row["key"] != "final"]
+    plotted_methods = methods
 
     fig = plt.figure(figsize=(11.2, 9.8))
     grid = fig.add_gridspec(
@@ -1492,7 +1491,7 @@ def make_method_menu(c: dict, path: Path) -> None:
     fig.text(
         0.04, 0.918,
         "GSB-2 timing + rebound event sleeve. Only the switch allocation changes. "
-        "The method baseline is in the table only.",
+        "Only the two switch methods are shown.",
         fontsize=11.4, color=c["muted"], va="top",
     )
     fig.text(

@@ -1,21 +1,16 @@
 """Build the no-leverage method menu for the dashboard and poster.
 
-Methods share the GSB-2 timing and event sleeve. Only the gap allocation
-changes:
+The method menu has exactly two no-leverage allocations. Both share the GSB-2
+timing and rebound event sleeve; only the gap-date switch changes:
 
-- method baseline (simple baseline)
-- risk-controlled switch: 0.5% margin + 18% vol target, no leverage (default)
+- risk-controlled switch: 0.5% margin + 18% vol target (default)
 - return-max switch: 2-period winner, no margin, no vol target
   (aggressive / research)
 
 The risk-controlled switch is a volatility-scaled version of the 0.5%-margin
-switch.
+switch. No other parameter variants are part of the menu.
 
 Benchmarks: same-grid SPY and daily buy-and-hold SPY.
-
-The three core allocations stay in ``methods``. Additional switch, vol-target,
-and blend rows are written to ``variants`` so the dashboard can offer them as
-optional chart lines without changing the poster/table view.
 
 Both drawdown reads are stored: ``maxdd`` is the mean of the five per-offset
 max drawdowns and ``worst_maxdd`` is the worst (most negative) offset.
@@ -131,11 +126,6 @@ def _metrics(frame: pd.DataFrame, series: pd.Series, mask: pd.Series | None = No
 
 def main() -> None:
     frame = pd.read_csv(INPUTS, parse_dates=["date"]).sort_values("date").reset_index(drop=True)
-    base = frame["tertiary_final_current_net"].astype(float)
-    peer = frame["peer_current_net"].astype(float)
-    momentum = frame["momentum_risk_long_cap_net"].astype(float)
-    gap = frame["state"] != "gsb"
-
     full = sv._switch(frame, margin=0.0)
     m5 = sv._switch(frame, margin=0.005)
     vol = m5.rolling(6).std() * np.sqrt(VOL_PERIODS)
@@ -144,18 +134,9 @@ def main() -> None:
 
     methods = [
         {
-            "key": "final",
-            "name": "Method baseline",
-            "role": "Baseline",
-            "group": "Core",
-            "description": "Calm + low dispersion momentum; otherwise peer.",
-            "series": base,
-        },
-        {
             "key": "v2",
             "name": "Risk-controlled switch (0.5% margin + 18% vol target)",
             "role": "Default · risk-controlled",
-            "group": "Core",
             "description": "0.5% margin, 18% vol target, no leverage.",
             "series": v2,
         },
@@ -163,132 +144,15 @@ def main() -> None:
             "key": "full",
             "name": "Return-max switch (no margin or vol target)",
             "role": "Aggressive / research",
-            "group": "Core",
             "description": "2-period winner, no margin, no vol target.",
             "series": full,
         },
     ]
 
-    def vol_target_switch(margin: float, target: float) -> pd.Series:
-        """Production-style no-leverage switch with a trailing vol target."""
-        choose = (
-            momentum.rolling(2).mean() > peer.rolling(2).mean() + margin
-        ).shift(1).fillna(False)
-        switch = base.copy()
-        switch[gap] = np.where(choose[gap], momentum[gap], peer[gap])
-        switch[~gap] = frame.loc[~gap, "existing_net"].astype(float)
-        vol = switch.rolling(6).std() * np.sqrt(VOL_PERIODS)
-        # Keep the same no-leverage cap for every variant.
-        weight = (target / vol).clip(0.0, 1.0).shift(1).fillna(1.0)
-        return switch * weight
-
-    vol_full = full.rolling(6).std()
-    vol_base = base.rolling(6).std()
-    risk_parity_weight = (
-        (1.0 / vol_full) / (1.0 / vol_full + 1.0 / vol_base)
-    ).shift(1).fillna(0.5)
-
-    variants = [
-        {
-            "key": "margin05",
-            "name": "0.5% margin switch (no vol target)",
-            "group": "Switch",
-            "description": "2-period winner with a 0.5% margin; no vol target.",
-            "series": m5,
-        },
-        {
-            "key": "margin1",
-            "name": "1% margin switch (no vol target)",
-            "group": "Switch",
-            "description": "2-period winner with a 1% margin; no vol target.",
-            "series": sv._switch(frame, margin=0.01),
-        },
-        {
-            "key": "vt0_15",
-            "name": "0% margin + 15% vol target",
-            "group": "Vol target",
-            "description": "No switch margin, 15% trailing vol target, no leverage.",
-            "series": vol_target_switch(0.0, 0.15),
-        },
-        {
-            "key": "vt0_21",
-            "name": "0% margin + 21% vol target",
-            "group": "Vol target",
-            "description": "No switch margin, 21% trailing vol target, no leverage.",
-            "series": vol_target_switch(0.0, 0.21),
-        },
-        {
-            "key": "vt05_15",
-            "name": "0.5% margin + 15% vol target",
-            "group": "Vol target",
-            "description": "0.5% margin, 15% trailing vol target, no leverage.",
-            "series": vol_target_switch(0.005, 0.15),
-        },
-        {
-            "key": "vt05_21",
-            "name": "0.5% margin + 21% vol target",
-            "group": "Vol target",
-            "description": "0.5% margin, 21% trailing vol target, no leverage.",
-            "series": vol_target_switch(0.005, 0.21),
-        },
-        {
-            "key": "vt10_15",
-            "name": "1% margin + 15% vol target",
-            "group": "Vol target",
-            "description": "1% margin, 15% trailing vol target, no leverage.",
-            "series": vol_target_switch(0.01, 0.15),
-        },
-        {
-            "key": "vt10_18",
-            "name": "1% margin + 18% vol target",
-            "group": "Vol target",
-            "description": "1% margin, 18% trailing vol target, no leverage.",
-            "series": vol_target_switch(0.01, 0.18),
-        },
-        {
-            "key": "vt10_21",
-            "name": "1% margin + 21% vol target",
-            "group": "Vol target",
-            "description": "1% margin, 21% trailing vol target, no leverage.",
-            "series": vol_target_switch(0.01, 0.21),
-        },
-        {
-            "key": "blend50",
-            "name": "50% Return-max / 50% baseline",
-            "group": "Blend",
-            "description": "Half return-max switch, half method baseline.",
-            "series": 0.5 * full + 0.5 * base,
-        },
-        {
-            "key": "blend60",
-            "name": "60% Return-max / 40% baseline",
-            "group": "Blend",
-            "description": "60% return-max switch, 40% method baseline.",
-            "series": 0.6 * full + 0.4 * base,
-        },
-        {
-            "key": "blend75",
-            "name": "75% Return-max / 25% baseline",
-            "group": "Blend",
-            "description": "75% return-max switch, 25% method baseline.",
-            "series": 0.75 * full + 0.25 * base,
-        },
-        {
-            "key": "riskparity",
-            "name": "Inverse-vol risk parity (Return-max / baseline)",
-            "group": "Blend",
-            "description": "Inverse-vol blend of the return-max switch and baseline.",
-            "series": risk_parity_weight * full + (1.0 - risk_parity_weight) * base,
-        },
-    ]
-
     curves = {item["key"]: _average_curve(frame, item["series"]) for item in methods}
-    variant_curves = {item["key"]: _average_curve(frame, item["series"]) for item in variants}
     common = curves["v2"].index
     for key in curves:
         common = common.intersection(curves[key].index)
-    for key in variant_curves:
-        common = common.intersection(variant_curves[key].index)
 
     out_methods = []
     for item in methods:
@@ -297,15 +161,11 @@ def main() -> None:
         cost50 = _metrics(frame, item["series"] - 0.003)
         cost100 = _metrics(frame, item["series"] - 0.008)
         curve = curves[item["key"]].reindex(common).ffill()
-        usage = (
-            _leg_usage(frame, 0.005 if item["key"] == "v2" else 0.0)
-            if item["key"] in {"v2", "full"} else None
-        )
+        usage = _leg_usage(frame, 0.005 if item["key"] == "v2" else 0.0)
         out_methods.append({
             "key": item["key"],
             "name": item["name"],
             "role": item["role"],
-            "group": item["group"],
             "description": item["description"],
             **metrics,
             "holdout": holdout["final"],
@@ -313,26 +173,6 @@ def main() -> None:
             "cost100": cost100["final"],
             "curve": [round(float(v), 0) for v in curve],
             "usage": usage,
-        })
-
-    out_variants = []
-    for item in variants:
-        metrics = _metrics(frame, item["series"])
-        holdout = _metrics(frame, item["series"], frame["date"] >= "2024-01-01")
-        cost50 = _metrics(frame, item["series"] - 0.003)
-        cost100 = _metrics(frame, item["series"] - 0.008)
-        curve = variant_curves[item["key"]].reindex(common).ffill()
-        out_variants.append({
-            "key": item["key"],
-            "name": item["name"],
-            "role": "Variant",
-            "group": item["group"],
-            "description": item["description"],
-            **metrics,
-            "holdout": holdout["final"],
-            "cost50": cost50["final"],
-            "cost100": cost100["final"],
-            "curve": [round(float(v), 0) for v in curve],
         })
 
     spy_grid = frame["spy_return"].astype(float)
@@ -364,10 +204,8 @@ def main() -> None:
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "data_end": str(frame["date"].max().date()),
         "default": "v2",
-        "default_view": ["v2", "full"],
         "dates": [str(pd.Timestamp(d).date()) for d in common],
         "methods": out_methods,
-        "variants": out_variants,
         "benchmarks": [
             {"key": "spy_grid", "name": "SPY same-grid", **spy_grid_metrics,
              "curve": [round(float(v), 0) for v in spy_grid_curve]},
@@ -375,14 +213,12 @@ def main() -> None:
              "curve": [round(float(v), 0) for v in daily]},
         ],
         "read": (
-            "All methods share GSB-2 timing and the rebound event sleeve; only "
-            "the gap allocation and the optional no-leverage volatility scaling "
-            "change. The risk-controlled switch is the default because it has "
-            "the best Sharpe and the only materially lower worst-offset "
+            "Both methods share GSB-2 timing and the rebound event sleeve; only "
+            "the gap-date switch changes. The risk-controlled switch is the "
+            "default because it has the best Sharpe and the lower worst-offset "
             "drawdown. The return-max switch is the aggressive research upper "
-            "bound and the highest-CAGR allocation; the method baseline is the "
-            "simplest allocation. The other switch, vol-target, and blend rows "
-            "are parameter variants for comparison."
+            "bound and the highest-CAGR allocation. Neither method uses "
+            "leverage, and no other parameter variants are part of the menu."
         ),
     }
     with open(OUT, "w") as handle:
