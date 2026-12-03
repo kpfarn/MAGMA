@@ -17,8 +17,8 @@ PageRank on an undirected correlation matrix ≈ the market factor (ranks the mo
 Branded "Magma" (dark theme, red accent, Jost), served at `/portfolio`; Figma-inspired, account-free (holdings in browser localStorage only).
 - Home: value KPI + today's return, 8-ticker watchlist, emblem panel, action tiles (Buy/Sell/Market Analysis).
 - Portfolio view: holdings table (name, shares, buy date, P/E, 30d vol, value, sector), select-all, sort, view modes.
-- Portfolio chart with range selector (Today / 1w / 3m / YTD / 5y). It plots the selected holdings' current share counts at market value, subtracts mid-range cash additions so purchases do not create jumps, and shows percent change from the range start on hover.
-- Stock detail: price chart, stats (price, P/E, 1d/21d change, 30d vol, 52-wk range, annual revenue/net income), and a grounded research snapshot.
+- Portfolio chart with range selector (Today / 1w / 3m / YTD / 5y). Today uses one-minute intraday bars when available, and 1w uses 15-minute bars; the chart plots the selected holdings' current share counts at market value, subtracts mid-range cash additions so purchases do not create jumps, and shows percent change from the range start on hover.
+- Stock detail: the same range selector and chart formatting as the portfolio view, plus a price chart, stats (price, P/E, 1d/21d change, 30d vol, 52-wk range, annual revenue/net income), and a grounded research snapshot.
 - Holdings editor: shares/$ amount, cost, buy date, autocomplete, remove confirm. "Recommend a stock buy" reads the current focus list and current legs; it does not place trades.
 
 ## 4. Technical highlights (careful work)
@@ -129,15 +129,16 @@ risk-adjusted momentum, the downside-conditioned lead-lag edge test, and
 the leader-weighted peer score;
 Fig 1 gives the data behind each GSB-2 timing step;
 Fig 2, **How the Methods Perform on a Market Slice**, shows the two switch
-methods against SPY; the dashboard method menu contains only the risk-controlled
-and return-max allocations. The moderate risk-adjusted, sector-capped momentum overlay is in Fig 4; the 2008 crisis is shown in Fig 1 as
+methods against SPY; the dashboard method menu adds the original method baseline
+and simple peer-only, momentum-only, and 0.5%-margin baselines. The moderate risk-adjusted, sector-capped momentum overlay is in Fig 4; the 2008 crisis is shown in Fig 1 as
 SPY drawdown, not spliced into the 2014–26 stock-sleeve line; Fig 3 is the
 48-setting timing robustness check; Fig 4 is the final-$10k / risk comparison
 for the gap sleeve; Fig 5 is the method decision path: GSB-2 timing first, then
 the rebound event sleeve or the gap-date sleeve-momentum switch; Fig 6 is the
 no-leverage method menu (risk-controlled switch and return-max switch), with
-separate average- and worst-offset drawdown panels. In the dashboard, one
-method-visibility toggle controls both the growth chart and the drawdown map.
+separate average- and worst-offset drawdown panels. In the dashboard, the
+growth chart and drawdown map sit side by side, and one method-visibility toggle
+controls both.
 Details in [`docs/figures/README.md`](docs/figures/README.md); regenerate the
 timing figures with `make poster-figures` and the gap-filler figure with
 `make presentation-figures`.
@@ -195,8 +196,8 @@ The return-max switch is the research upper bound at $106.5k, +964.8% total,
 The risk-controlled switch improves Sharpe, drawdown and delay robustness without borrowing.
 Both are research prospects pending forward settlement. For risk tolerance, the
 menu tiers are SPY same-grid (benchmark), risk-controlled switch (active), and
-return-max switch (aggressive/research). The method baseline is a historical
-research comparator, not a menu allocation.
+return-max switch (aggressive/research), alongside the original method and
+simple peer-only, momentum-only, and 0.5%-margin baselines.
 
 ![gap sleeve tiers](docs/figures/fig4_peer_gap.png)
 

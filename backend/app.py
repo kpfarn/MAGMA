@@ -382,6 +382,7 @@ def api_index() -> dict:
         "universe": "/api/market/universe",
         "profiles": "/api/market/profiles",
         "history": "/api/history",
+        "intraday": "/api/market/intraday?ticker=AAPL&interval=1m",
         "sectors": "/api/sectors",
         "research": "/api/research/buy",
         "backtest": "/api/backtest",
@@ -482,7 +483,7 @@ async def not_found(request: Request, _exc):
                     "/api/market-graph-buy", "/api/buy-screener", "/api/forward-tracker",
                     "/api/robustness-lab", "/api/method-menu", "/api/method-current",
                     "/api/market/universe", "/api/market/quotes", "/api/market/profiles",
-                    "/api/research/buy", "/api/architecture", "/docs",
+                    "/api/market/intraday", "/api/research/buy", "/api/architecture", "/docs",
                 ],
             },
         )
@@ -759,6 +760,67 @@ def api_market_history(ticker: str, days: int = 126) -> dict:
             for date, value in series.items()
         ],
     }
+
+
+INTRADAY_TTL_SECONDS = 60
+_INTRADAY_CACHE: dict[tuple[str, str, str], tuple[float, dict]] = {}
+INTRADAY_INTERVALS = {"1m", "2m", "5m", "15m", "30m", "60m"}
+INTRADAY_PERIODS = {"1d", "5d"}
+
+
+@app.get("/api/market/intraday")
+def api_market_intraday(ticker: str, interval: str = "5m", period: str = "1d") -> dict:
+    """Recent intraday bars for the one-day or one-week chart range."""
+    name = normalize_symbol(ticker)
+    if interval not in INTRADAY_INTERVALS:
+        raise HTTPException(status_code=400, detail=f"interval must be one of {sorted(INTRADAY_INTERVALS)}")
+    if period not in INTRADAY_PERIODS:
+        raise HTTPException(status_code=400, detail=f"period must be one of {sorted(INTRADAY_PERIODS)}")
+    if name not in known_tickers():
+        raise HTTPException(status_code=404, detail=f"no cached prices for {name}")
+
+    key = (name, period, interval)
+    now = time.time()
+    cached = _INTRADAY_CACHE.get(key)
+    if cached and now - cached[0] < INTRADAY_TTL_SECONDS:
+        return cached[1]
+
+    try:
+        frame = yf.Ticker(name).history(period=period, interval=interval, auto_adjust=True)
+    except Exception:
+        if cached:
+            return cached[1]
+        raise HTTPException(status_code=503, detail=f"intraday data unavailable for {name}")
+
+    if frame is None or frame.empty or "Close" not in frame:
+        if cached:
+            return cached[1]
+        return {"ticker": name, "interval": interval, "period": period, "as_of": None, "prices": []}
+
+    closes = pd.to_numeric(frame["Close"], errors="coerce").dropna()
+    if closes.empty:
+        if cached:
+            return cached[1]
+        return {"ticker": name, "interval": interval, "period": period, "as_of": None, "prices": []}
+
+    index = pd.to_datetime(closes.index)
+    if getattr(index, "tz", None) is not None:
+        index = index.tz_convert("America/New_York").tz_localize(None)
+    prices = [
+        {"date": pd.Timestamp(date).isoformat(), "close": round(float(value), 4)}
+        for date, value in zip(index, closes.to_numpy())
+    ]
+    payload = {
+        "ticker": name,
+        "interval": interval,
+        "period": period,
+        "as_of": prices[-1]["date"] if prices else None,
+        "prices": prices,
+    }
+    if len(_INTRADAY_CACHE) > 64:
+        _INTRADAY_CACHE.clear()
+    _INTRADAY_CACHE[key] = (now, payload)
+    return payload
 
 
 # alias used by docs/pagerank.md

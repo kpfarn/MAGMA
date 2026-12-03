@@ -1,16 +1,15 @@
 """Build the no-leverage method menu for the dashboard and poster.
 
-The method menu has exactly two no-leverage allocations. Both share the GSB-2
-timing and rebound event sleeve; only the gap-date switch changes:
+The method menu has two production methods plus simple baselines. All rows share
+the GSB-2 timing and rebound event sleeve; only the gap-date allocation changes:
 
 - risk-controlled switch: 0.5% margin + 18% vol target (default)
 - return-max switch: 2-period winner, no margin, no vol target
   (aggressive / research)
+- baselines: the original method baseline, peer-only gap, momentum-only gap,
+  and the 0.5%-margin switch without the volatility target.
 
-The risk-controlled switch is a volatility-scaled version of the 0.5%-margin
-switch. No other parameter variants are part of the menu.
-
-Benchmarks: same-grid SPY and daily buy-and-hold SPY.
+No row uses leverage. Benchmarks: same-grid SPY and daily buy-and-hold SPY.
 
 Both drawdown reads are stored: ``maxdd`` is the mean of the five per-offset
 max drawdowns and ``worst_maxdd`` is the worst (most negative) offset.
@@ -132,11 +131,25 @@ def main() -> None:
     scale = (0.18 / vol).clip(0.0, 1.0).shift(1).fillna(1.0)
     v2 = m5 * scale
 
+    base = frame["tertiary_final_current_net"].astype(float)
+    peer = frame["peer_current_net"].astype(float)
+    momentum = frame["momentum_risk_long_cap_net"].astype(float)
+    event = frame["state"] == "gsb"
+    gap = ~event
+
+    def gap_allocation(sleeve: pd.Series) -> pd.Series:
+        """Keep the GSB event sleeve and use one baseline on gap dates."""
+        series = base.copy()
+        series[gap] = sleeve[gap]
+        series[event] = frame.loc[event, "existing_net"].astype(float)
+        return series
+
     methods = [
         {
             "key": "v2",
             "name": "Risk-controlled switch (0.5% margin + 18% vol target)",
             "role": "Default · risk-controlled",
+            "group": "Methods",
             "description": "0.5% margin, 18% vol target, no leverage.",
             "series": v2,
         },
@@ -144,8 +157,41 @@ def main() -> None:
             "key": "full",
             "name": "Return-max switch (no margin or vol target)",
             "role": "Aggressive / research",
+            "group": "Methods",
             "description": "2-period winner, no margin, no vol target.",
             "series": full,
+        },
+        {
+            "key": "final",
+            "name": "Method baseline",
+            "role": "Baseline",
+            "group": "Baselines",
+            "description": "The original calm + low-dispersion allocation.",
+            "series": base,
+        },
+        {
+            "key": "peer",
+            "name": "Peer-only gap",
+            "role": "Baseline · peer-only",
+            "group": "Baselines",
+            "description": "Hold the peer sleeve on every non-GSB date.",
+            "series": gap_allocation(peer),
+        },
+        {
+            "key": "momentum",
+            "name": "Momentum-only gap",
+            "role": "Baseline · momentum-only",
+            "group": "Baselines",
+            "description": "Hold risk-adjusted momentum on every non-GSB date.",
+            "series": gap_allocation(momentum),
+        },
+        {
+            "key": "margin05",
+            "name": "0.5% margin switch (no vol target)",
+            "role": "Baseline · switch",
+            "group": "Baselines",
+            "description": "0.5% margin switch without the volatility target.",
+            "series": m5,
         },
     ]
 
@@ -161,11 +207,13 @@ def main() -> None:
         cost50 = _metrics(frame, item["series"] - 0.003)
         cost100 = _metrics(frame, item["series"] - 0.008)
         curve = curves[item["key"]].reindex(common).ffill()
-        usage = _leg_usage(frame, 0.005 if item["key"] == "v2" else 0.0)
+        usage_margin = {"v2": 0.005, "full": 0.0, "margin05": 0.005}
+        usage = _leg_usage(frame, usage_margin[item["key"]]) if item["key"] in usage_margin else None
         out_methods.append({
             "key": item["key"],
             "name": item["name"],
             "role": item["role"],
+            "group": item["group"],
             "description": item["description"],
             **metrics,
             "holdout": holdout["final"],
@@ -213,12 +261,13 @@ def main() -> None:
              "curve": [round(float(v), 0) for v in daily]},
         ],
         "read": (
-            "Both methods share GSB-2 timing and the rebound event sleeve; only "
-            "the gap-date switch changes. The risk-controlled switch is the "
+            "The menu keeps the two production methods and adds simple baselines. "
+            "All rows share GSB-2 timing and the rebound event sleeve; only the "
+            "gap-date allocation changes. The risk-controlled switch is the "
             "default because it has the best Sharpe and the lower worst-offset "
             "drawdown. The return-max switch is the aggressive research upper "
-            "bound and the highest-CAGR allocation. Neither method uses "
-            "leverage, and no other parameter variants are part of the menu."
+            "bound. The peer-only, momentum-only, 0.5%-margin, and original "
+            "method baseline rows are comparison baselines. No row uses leverage."
         ),
     }
     with open(OUT, "w") as handle:

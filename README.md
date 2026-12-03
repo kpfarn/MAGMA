@@ -60,7 +60,9 @@ APIs, with simulated holdings stored in the browser only. The portfolio chart
 starts at the selected range's portfolio value, uses current share counts, and
 excludes mid-range cash additions so the line does not jump when a holding is
 bought. Hovering shows the dollar value and percent change from the start of
-the range.
+the range. The Today range uses one-minute intraday bars, and the 1w range uses
+15-minute intraday bars, so neither is limited to a handful of daily closes.
+Individual stock charts use the same range selector and hover formatting.
 
 For the long-only recommendation gate:
 
@@ -80,7 +82,7 @@ make sandbox-eval # apply the frozen split / factor-alpha / deflated-Sharpe gate
 make delisting   # total-loss-on-death overlay for unpriceable index members
 make graph-buy   # cross-asset graph stress -> medium-term buy signal; writes data/demo/market_graph_buy.*
 make buy-screener # timing state + balanced/barbell/risk-on stock lists; writes data/demo/buy_screener.*
-make method-menu # two unlevered switch methods vs SPY; writes data/demo/method_menu.json
+make method-menu # production methods + baselines vs SPY; writes data/demo/method_menu.json
 make method-current # current switch state and leg picks; writes data/demo/method_current.json
 make timed-stock # GSB-2 timing + PageRank stock basket; writes data/demo/timed_stock_signal.*
 make timed-spread # training-free 126-session PageRank long-short spread + ledger
@@ -98,6 +100,17 @@ make peer-replay # walk-forward replay from 2026-10-09 (sanity check, not valida
 make lead-lag-explorer # quarterly snapshots for the interactive /lead-lag page
 make forward-update # refresh prices/panel/GSB data and update both forward ledgers
 ```
+
+To refresh the dashboard with current market data, run `make refresh`. It
+refreshes prices, the panel, the 100-name universe, demo assets, the GSB-2
+reports, the method menu/current state, and the forward tracker. For the forward
+test specifically, run `make forward-update`; it refreshes prices, the panel,
+the GSB cross-asset data, both forward ledgers, the competitive audit, and
+`data/demo/forward_tracker.json`. Reload the dashboard after either command
+finishes; the API reads the regenerated JSON files on each request. The forward
+tracker keeps tracking the first open paper basket until it settles; later
+weekly snapshots remain in the append-only ledger rather than replacing the live
+line.
 
 Canonical-v2 read: the 592-priceable-name top-20 portfolio still fails the
 buy-list gate—**5.20% annual / 0.20 Sharpe** versus **7.20% / 0.47** for the
@@ -244,12 +257,13 @@ benchmark, factor and capacity audit is in `data/demo/competitive_audit.md`
 and improvement tests are in `data/demo/robustness_lab.md`
 (`make robustness-lab`). The risk-controlled switch report is in `data/demo/production_v2.md`
 (`make production-v2`), and the dashboard method menu (`make method-menu`)
-contains exactly the two production allocations: risk-controlled (0.5% margin,
-18% vol target) and return-max (no margin or target), both unlevered. The
-dashboard's method-visibility toggles drive both the growth-of-$10,000 chart and
-the risk/return drawdown map. Formal multiple testing and the top-100 cohort
-replication are in `data/demo/v2_multiple_testing.md`
-(`make v2-multiple-testing`).
+contains the two production methods (risk-controlled and return-max) plus simple
+comparison baselines: the original method baseline, peer-only gap, momentum-only
+gap, and the 0.5% margin switch without the volatility target. All rows are
+unlevered. The dashboard's method-visibility toggles drive both the
+growth-of-$10,000 chart and the risk/return drawdown map, which sit side by
+side. Formal multiple testing and the top-100 cohort replication are in
+`data/demo/v2_multiple_testing.md` (`make v2-multiple-testing`).
 
 The expanded run
 is separate: `make heads-eval-expanded` writes

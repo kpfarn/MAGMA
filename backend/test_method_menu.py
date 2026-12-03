@@ -14,9 +14,9 @@ class MethodMenuReportTests(unittest.TestCase):
         with open(REPORT, encoding="utf-8") as handle:
             cls.payload = json.load(handle)
 
-    def test_only_the_two_methods_are_present(self):
+    def test_production_methods_and_baselines_are_present(self):
         keys = {row["key"] for row in self.payload["methods"]}
-        self.assertEqual(keys, {"v2", "full"})
+        self.assertEqual(keys, {"v2", "full", "final", "peer", "momentum", "margin05"})
         self.assertEqual(self.payload["default"], "v2")
         self.assertNotIn("variants", self.payload)
 

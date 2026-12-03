@@ -120,6 +120,11 @@
     .range-option { display: flex; align-items: center; gap: 12px; font-size: 28px; color: var(--text); background: none; border: 0; cursor: pointer; }
     .range-radio { width: 25px; height: 25px; border-radius: 50%; border: 2px solid var(--line); background: #000; position: relative; flex: 0 0 25px; }
     .range-option.active .range-radio::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--accent); }
+    .stock-range { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 9px; }
+    .stock-range .range-option { gap: 7px; font-size: 13px; line-height: 1.2; color: var(--muted); }
+    .stock-range .range-option.active { color: var(--text); }
+    .stock-range .range-radio { width: 14px; height: 14px; flex: 0 0 14px; border-width: 1.5px; }
+    .stock-range .range-option.active .range-radio::after { inset: 3px; }
     .portfolio-graph { width: 552px; height: 364px; border: 1px solid var(--line); background: #000; display: grid; place-items: center; color: var(--muted); font-size: 12px; }
     .portfolio-graph svg, .stock-graph svg { display: block; width: 100%; height: 100%; }
     .chart-label { fill: #d8d8d8; font-size: 12px; font-weight: 500; font-family: Jost, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -656,6 +661,13 @@
           </div>
           <div class="stock-layout">
             <div class="stock-left">
+              <div class="stock-range" id="stock-range-stack" role="group" aria-label="Stock chart range">
+                <button class="range-option" data-stock-range="today" onclick="setStockRange(this)"><span class="range-radio"></span>Today</button>
+                <button class="range-option" data-stock-range="1w" onclick="setStockRange(this)"><span class="range-radio"></span>1w</button>
+                <button class="range-option" data-stock-range="3m" onclick="setStockRange(this)"><span class="range-radio"></span>3m</button>
+                <button class="range-option active" data-stock-range="ytd" onclick="setStockRange(this)"><span class="range-radio"></span>YTD</button>
+                <button class="range-option" data-stock-range="5y" onclick="setStockRange(this)"><span class="range-radio"></span>5y</button>
+              </div>
               <div class="stock-graph" id="price-chart"><img class="graph-art" src="/portfolio/assets/stock-history.png" alt="Stock price history chart"></div>
               <div class="stock-stats" id="stock-stats">
                 <div>Statistics for <span id="stock-stats-name">Stock</span>:</div>
@@ -789,7 +801,10 @@
     let lastMarketDataAsOf = null;
     const historyCache = new Map();
     const historyRequests = new Map();
+    const intradayCache = new Map();
+    const intradayRequests = new Map();
     let portfolioChartRequest = 0;
+    let stockChartRequest = 0;
     let chartRenderId = 0;
     let researchRequest = 0;
     let researchStreamId = 0;
@@ -1321,6 +1336,9 @@
       document.getElementById("stock-view").classList.remove("hidden");
       document.getElementById("profile-view").classList.add("hidden");
       if (push) history.pushState({ view: "stock", ticker }, "", `/portfolio/stock/${encodeURIComponent(ticker)}`);
+      // Start the price chart immediately. Quote/profile/research failures must
+      // not leave the old static placeholder image in place.
+      loadStockHistory(ticker);
       loadStock(ticker);
     }
     function selectQuery(type) {
@@ -1653,10 +1671,14 @@
       const active = document.querySelector("#range-stack .range-option.active");
       return active?.dataset.range || "ytd";
     }
-    function slicePortfolioRange(points, range) {
+    function activeStockRange() {
+      const active = document.querySelector("#stock-range-stack .range-option.active");
+      return active?.dataset.stockRange || "ytd";
+    }
+    function slicePortfolioRange(points, range, intraday = false) {
       if (!points.length) return points;
-      if (range === "today") return points.slice(-2);
-      if (range === "1w") return points.slice(-5);
+      if (range === "today") return intraday ? points : points.slice(-2);
+      if (range === "1w") return intraday ? points : points.slice(-5);
       if (range === "3m") return points.slice(-63);
       if (range === "ytd") {
         const start = `${new Date().getFullYear()}-01-01`;
@@ -1680,6 +1702,25 @@
           throw error;
         });
       historyRequests.set(ticker, request);
+      return request;
+    }
+    async function getIntraday(ticker, period = "1d", interval = "1m") {
+      const key = `${ticker}:${period}:${interval}`;
+      const cached = intradayCache.get(key);
+      if (cached && Date.now() - cached.at < 60_000) return cached.prices;
+      if (intradayRequests.has(key)) return intradayRequests.get(key);
+      const request = getJSON(`/api/market/intraday?ticker=${encodeURIComponent(ticker)}&period=${encodeURIComponent(period)}&interval=${encodeURIComponent(interval)}`)
+        .then(data => {
+          const prices = Array.isArray(data.prices) ? data.prices : [];
+          intradayCache.set(key, { at: Date.now(), prices });
+          intradayRequests.delete(key);
+          return prices;
+        })
+        .catch(error => {
+          intradayRequests.delete(key);
+          throw error;
+        });
+      intradayRequests.set(key, request);
       return request;
     }
     function niceTicks(min, max, count = 5) {
@@ -1713,9 +1754,19 @@
         minimumFractionDigits: 0,
       }).format(value);
     }
-    function chartDateLabel(dateString, longSpan) {
-      const date = new Date(`${dateString}T00:00:00`);
-      if (Number.isNaN(date.getTime())) return dateString;
+    function parseChartDate(dateString) {
+      const text = String(dateString || "");
+      const date = new Date(text.length <= 10 ? `${text}T00:00:00` : text);
+      return Number.isNaN(date.getTime()) ? null : date;
+    }
+    function chartDateLabel(dateString, longSpan, intraday = false, multiDayIntraday = false) {
+      const date = parseChartDate(dateString);
+      if (!date) return dateString;
+      if (intraday) {
+        return multiDayIntraday
+          ? date.toLocaleDateString("en-US", { month: "short", day: "numeric" })
+          : date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+      }
       return date.toLocaleDateString("en-US", longSpan ? { month: "short", year: "numeric" } : { month: "short", day: "numeric" });
     }
     function renderLineChart(root, { points, ariaLabel, empty, formatValue = money, percentOf = null }) {
@@ -1745,6 +1796,8 @@
       const lineColor = last.value >= first.value ? "#52ff58" : "#ff1014";
       const spanDays = (Date.parse(last.date) - Date.parse(first.date)) / 86_400_000;
       const longSpan = spanDays > 240;
+      const intraday = points.some(point => String(point.date).includes("T"));
+      const multiDayIntraday = intraday && spanDays >= 0.9;
       const yGrid = ticks.map(tick => {
         const tickY = y(tick);
         return `<line class="chart-grid" x1="${margin.left}" y1="${tickY.toFixed(2)}" x2="${width - margin.right}" y2="${tickY.toFixed(2)}"></line>
@@ -1754,7 +1807,7 @@
       const xIndices = [...new Set(Array.from({ length: xTickCount }, (_, index) => Math.round(index * (points.length - 1) / Math.max(1, xTickCount - 1))))];
       const xLabels = xIndices.map(index => {
         const anchor = index === 0 ? "start" : index === points.length - 1 ? "end" : "middle";
-        return `<text class="chart-label" x="${x(index).toFixed(2)}" y="${height - 10}" text-anchor="${anchor}">${escapeHtml(chartDateLabel(points[index].date, longSpan))}</text>`;
+        return `<text class="chart-label" x="${x(index).toFixed(2)}" y="${height - 10}" text-anchor="${anchor}">${escapeHtml(chartDateLabel(points[index].date, longSpan, intraday, multiDayIntraday))}</text>`;
       }).join("");
       const gradientId = `chart-gradient-${++chartRenderId}`;
       const clipId = `chart-clip-${chartRenderId}`;
@@ -1827,7 +1880,12 @@
         hoverDot.setAttribute("cy", pointY.toFixed(2));
         tooltip.setAttribute("transform", `translate(${tooltipX.toFixed(2)} ${tooltipY.toFixed(2)})`);
         tooltipBox.setAttribute("width", tooltipWidth);
-        tooltipDate.textContent = new Date(`${point.date}T00:00:00`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+        const pointDate = parseChartDate(point.date);
+        tooltipDate.textContent = pointDate
+          ? pointDate.toLocaleString("en-US", intraday
+            ? { weekday: "short", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }
+            : { weekday: "short", month: "short", day: "numeric", year: "numeric" })
+          : point.date;
         tooltipValue.textContent = formatValue(point.value);
         const change = percentOf ? percentOf(point) : null;
         if (Number.isFinite(change)) {
@@ -1882,7 +1940,35 @@
       }
       root.innerHTML = `<div class="loading">Loading portfolio history…</div>`;
       try {
-        const histories = await Promise.all(selected.map(async holding => ({ holding, prices: await getHistory(holding.ticker) })));
+        const intradayParams = (rangeValue) => (
+          rangeValue === "today"
+            ? { period: "1d", interval: "1m" }
+            : rangeValue === "1w"
+              ? { period: "5d", interval: "15m" }
+              : null
+        );
+        const fetchPrices = async (holding, params) => {
+          try {
+            return params
+              ? await getIntraday(holding.ticker, params.period, params.interval)
+              : await getHistory(holding.ticker);
+          } catch (error) {
+            if (params) return [];
+            throw error;
+          }
+        };
+        const loadHistories = (params) => Promise.all(selected.map(async holding => ({
+          holding,
+          prices: await fetchPrices(holding, params),
+        })));
+        let params = intradayParams(range);
+        let intraday = Boolean(params);
+        let histories = await loadHistories(params);
+        if (intraday && histories.some(({ prices }) => !prices.length)) {
+          params = null;
+          intraday = false;
+          histories = await loadHistories(params);
+        }
         if (requestId !== portfolioChartRequest) return;
         const positions = histories.map(({ holding, prices }) => ({
           holding,
@@ -1926,13 +2012,13 @@
           }
           return { date, value: marketValue - cumulativeContributions };
         });
-        const visible = slicePortfolioRange(values, range);
+        const visible = slicePortfolioRange(values, range, intraday);
         // Plot the actual market value of the selected holdings so the line
         // starts at the portfolio value, not a rebased $0 gain/loss line.
         const startingValue = visible[0]?.value ?? 0;
         renderLineChart(root, {
           points: visible,
-          ariaLabel: `Portfolio value history (${range}) for ${selected.map(holding => holding.ticker).join(", ")}`,
+          ariaLabel: `${intraday ? "Intraday " : ""}portfolio value history (${range}) for ${selected.map(holding => holding.ticker).join(", ")}`,
           empty: "No price history for the selected holdings.",
           formatValue: value => money(value),
           percentOf: startingValue > 0 ? point => point.value / startingValue - 1 : null,
@@ -1946,6 +2032,11 @@
       document.querySelectorAll("#range-stack .range-option").forEach(node => node.classList.remove("active"));
       button.classList.add("active");
       refreshPortfolioChart();
+    }
+    function setStockRange(button) {
+      document.querySelectorAll("#stock-range-stack .range-option").forEach(node => node.classList.remove("active"));
+      button.classList.add("active");
+      loadStockHistory();
     }
     async function loadStock(ticker) {
       finishResearchStream();
@@ -1983,30 +2074,46 @@
             : `<div class="chat-meta">Magma research</div><p class="research-loading">No research snapshot is available for ${escapeHtml(ticker)}.</p>`;
           if (insight) streamResearchText(insightEl, streamId);
         }
-        await loadStockHistory(252); updateTotals();
+        await loadStockHistory(ticker); updateTotals();
       } catch (error) {
         const insightEl = document.getElementById("stock-insight");
         if (insightEl) insightEl.innerHTML = `<div class="chat-meta">Magma research</div><p class="research-loading">${escapeHtml(error.message)}</p>`;
       }
     }
-    async function loadStockHistory(days) {
-      if (!currentTicker) return;
+    async function loadStockHistory(ticker = currentTicker) {
+      if (!ticker) return;
+      const requestId = ++stockChartRequest;
       const chart = document.getElementById("price-chart");
       chart.innerHTML = `<div class="loading">Loading price history…</div>`;
+      const range = activeStockRange();
       try {
-        const history = await getHistory(currentTicker);
-        const points = history.slice(-days);
-        updateStockStats(quotes[currentTicker], points);
-        drawChart(points);
+        const intradayParams = range === "today"
+          ? { period: "1d", interval: "1m" }
+          : range === "1w"
+            ? { period: "5d", interval: "15m" }
+            : null;
+        let intraday = Boolean(intradayParams);
+        let history = intradayParams
+          ? await getIntraday(ticker, intradayParams.period, intradayParams.interval).catch(() => [])
+          : await getHistory(ticker);
+        if (intraday && !history.length) {
+          intraday = false;
+          history = await getHistory(ticker);
+        }
+        if (requestId !== stockChartRequest || currentTicker !== ticker) return;
+        const points = slicePortfolioRange(history, range, intraday);
+        updateStockStats(quotes[ticker], intraday ? [] : history);
+        drawChart(points, intraday, ticker);
       } catch (error) {
+        if (requestId !== stockChartRequest || currentTicker !== ticker) return;
         chart.innerHTML = `<div class="loading">${escapeHtml(error.message)}</div>`;
       }
     }
-    function drawChart(points) {
+    function drawChart(points, intraday = false, ticker = currentTicker) {
       const startingPrice = points[0]?.close;
       renderLineChart(document.getElementById("price-chart"), {
         points: points.map(point => ({ date: point.date, value: point.close })),
-        ariaLabel: `${currentTicker} adjusted closing prices`,
+        ariaLabel: `${ticker} ${intraday ? "intraday" : "adjusted closing"} prices`,
         empty: "No history available.",
         percentOf: Number.isFinite(startingPrice) && startingPrice !== 0 ? point => point.value / startingPrice - 1 : null,
       });

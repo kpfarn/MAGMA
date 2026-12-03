@@ -1478,7 +1478,7 @@ def make_method_menu(c: dict, path: Path) -> None:
         "spy_daily": "#94a3b8",
     }
     default = payload.get("default", "v2")
-    plotted_methods = methods
+    plotted_methods = [row for row in methods if row["key"] in {"v2", "full"}]
 
     fig = plt.figure(figsize=(11.2, 9.8))
     grid = fig.add_gridspec(

@@ -1,17 +1,16 @@
 {
-  "as_of": "2026-11-24",
+  "as_of": "2026-12-02",
   "selection": "100 most liquid current S&P 500 members by 126-day average dollar volume",
   "count": 100,
   "tickers": [
     "MU",
     "NVDA",
-    "SNDK",
     "AAPL",
     "TSLA",
     "AMD",
     "MSFT",
-    "INTC",
     "AMZN",
+    "INTC",
     "GOOGL",
     "AVGO",
     "MRVL",
@@ -28,122 +27,123 @@
     "NFLX",
     "GEV",
     "WMT",
-    "QCOM",
-    "JPM",
     "V",
-    "CRM",
+    "JPM",
+    "QCOM",
     "CAT",
     "BRK-B",
-    "PANW",
-    "NOW",
+    "CRM",
+    "MRNA",
     "KLAC",
-    "CSCO",
-    "HOOD",
+    "PANW",
     "UNH",
     "XOM",
-    "MRNA",
+    "CSCO",
     "CRWD",
+    "HOOD",
     "COST",
     "TXN",
+    "NOW",
     "GS",
     "COHR",
     "BAC",
     "JNJ",
-    "IBM",
-    "GLW",
     "MA",
+    "GLW",
     "CVX",
+    "IBM",
     "ADI",
     "SMCI",
     "VRT",
     "KO",
     "HD",
-    "GE",
     "ABBV",
-    "COIN",
-    "C",
-    "BA",
+    "GE",
     "MRK",
+    "C",
+    "COIN",
+    "BA",
     "PG",
-    "UBER",
     "MCD",
+    "UBER",
     "ANET",
-    "ADBE",
-    "TER",
     "TMO",
-    "INTU",
+    "TER",
+    "ADBE",
     "ACN",
     "BKNG",
     "PEP",
-    "HPE",
+    "INTU",
     "T",
-    "WFC",
     "MPWR",
+    "WFC",
     "MS",
-    "VZ",
-    "APH",
-    "MDT",
-    "NKE",
-    "CIEN",
     "AMGN",
+    "VZ",
+    "MDT",
+    "APH",
+    "HPE",
+    "NKE",
     "LIN",
-    "ISRG",
     "NXPI",
-    "DDOG",
-    "ABT",
-    "VLO",
+    "CIEN",
+    "ISRG",
     "DIS",
+    "VLO",
+    "ABT",
     "TJX",
+    "DDOG",
     "PFE",
-    "NEE",
     "GILD",
-    "AXP",
+    "NEE",
     "ETN",
+    "AXP",
     "RTX",
-    "ON",
+    "PM",
     "TMUS",
+    "ON",
     "CEG"
   ],
   "top_10": [
     {
       "ticker": "MU",
-      "avg_dollar_volume_b": 35.4
+      "avg_dollar_volume_b": 34.46
     },
     {
       "ticker": "NVDA",
-      "avg_dollar_volume_b": 32.02
-    },
-    {
-      "ticker": "SNDK",
-      "avg_dollar_volume_b": 18.27
+      "avg_dollar_volume_b": 31.84
     },
     {
       "ticker": "AAPL",
-      "avg_dollar_volume_b": 15.95
+      "avg_dollar_volume_b": 15.89
     },
     {
       "ticker": "TSLA",
-      "avg_dollar_volume_b": 14.74
+      "avg_dollar_volume_b": 14.59
     },
     {
       "ticker": "AMD",
-      "avg_dollar_volume_b": 14.54
+      "avg_dollar_volume_b": 14.46
     },
     {
       "ticker": "MSFT",
-      "avg_dollar_volume_b": 14.4
-    },
-    {
-      "ticker": "INTC",
-      "avg_dollar_volume_b": 11.57
+      "avg_dollar_volume_b": 14.03
     },
     {
       "ticker": "AMZN",
       "avg_dollar_volume_b": 11.41
     },
     {
+      "ticker": "INTC",
+      "avg_dollar_volume_b": 11.23
+    },
+    {
       "ticker": "GOOGL",
-      "avg_dollar_volume_b": 10.69
+      "avg_dollar_volume_b": 10.58
+    },
+    {
+      "ticker": "AVGO",
+      "avg_dollar_volume_b": 9.43
     }
   ]
 }
