@@ -1,0 +1,131 @@
+{
+  "generated_at": "2026-12-02T18:28:14+00:00",
+  "protocol": "gsb2-method-menu-current-v1",
+  "method_inputs_as_of": "2026-10-02",
+  "state": "gap",
+  "calm": true,
+  "dispersion_pct": 0.6538,
+  "tertiary_rule": "peer",
+  "legs": {
+    "v2": "peer",
+    "full": "peer"
+  },
+  "peer": {
+    "as_of": "2026-11-24",
+    "state": "gap_peer",
+    "picks": [
+      "DIS",
+      "SCHW",
+      "SYK",
+      "TGT",
+      "APP",
+      "ADP",
+      "MCD",
+      "ORCL",
+      "LIN",
+      "AAPL"
+    ],
+    "scores": {
+      "DIS": 0.102039,
+      "SCHW": 0.099632,
+      "SYK": 0.095692,
+      "TGT": 0.088298,
+      "APP": 0.086675,
+      "ADP": 0.077479,
+      "MCD": 0.076273,
+      "ORCL": 0.075139,
+      "LIN": 0.070601,
+      "AAPL": 0.063414
+    }
+  },
+  "momentum": {
+    "as_of": "2026-11-24",
+    "picks": [
+      "MRNA",
+      "TRV",
+      "MPC",
+      "PSX",
+      "TMO",
+      "ADP",
+      "WDAY",
+      "MCK",
+      "ILMN",
+      "NTAP"
+    ],
+    "scores": {
+      "MRNA": 25.241079,
+      "TRV": 24.598758,
+      "MPC": 24.045831,
+      "PSX": 22.932803,
+      "TMO": 22.753118,
+      "ADP": 21.847818,
+      "WDAY": 20.724129,
+      "MCK": 15.907585,
+      "ILMN": 13.29092,
+      "NTAP": 12.326843
+    }
+  },
+  "rebound": {
+    "as_of": "2026-11-06",
+    "state": "no_signal",
+    "picks": [
+      "BKNG",
+      "FSLR",
+      "APP",
+      "TMUS",
+      "F",
+      "TTWO",
+      "NXPI",
+      "UAL",
+      "NKE",
+      "GE"
+    ],
+    "scores": {}
+  },
+  "gsb2": {
+    "asof": "2026-11-13",
+    "close": 754.369995,
+    "ma": 759.02149055,
+    "above_ma": false,
+    "vix": 19.299999,
+    "absorption": 0.39143846268100196,
+    "absorption_pct": 0.36507936507936506,
+    "avg_corr": 0.18871052747753275,
+    "stress": false,
+    "raw_signal": false,
+    "state": "no_signal",
+    "last_signal": "2025-09-03",
+    "last_entry": "2025-09-04"
+  },
+  "method": {
+    "v2": {
+      "key": "v2",
+      "name": "Risk-controlled switch (0.5% margin + 18% vol target)",
+      "role": "Default \u00b7 risk-controlled",
+      "description": "0.5% margin, 18% vol target, no leverage.",
+      "cagr": 0.18507782466791922,
+      "sharpe": 1.1597740152699312,
+      "maxdd": -0.2097712771220302,
+      "worst_maxdd": -0.26495182314416343
+    },
+    "full": {
+      "key": "full",
+      "name": "Return-max switch (no margin or vol target)",
+      "role": "Aggressive / research",
+      "description": "2-period winner, no margin, no vol target.",
+      "cagr": 0.2145349113151811,
+      "sharpe": 1.060403346049785,
+      "maxdd": -0.2633748762780357,
+      "worst_maxdd": -0.5385889967997104
+    }
+  },
+  "read": "Two switches share GSB-2 timing and the rebound event sleeve: v2 risk-controlled (0.5% margin, 18% vol target) and full return-max (no margin or target). No leverage.",
+  "sources": [
+    "peer_tertiary_inputs.csv",
+    "lead_lag_peer_forward.json",
+    "buy_screener.json",
+    "market_graph_buy_v2.json",
+    "method_menu.json",
+    "data/panel"
+  ]
+}
