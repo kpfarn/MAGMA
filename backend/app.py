@@ -450,6 +450,7 @@ def api_index() -> dict:
         "profiles": "/api/market/profiles",
         "history": "/api/history",
         "intraday": "/api/market/intraday?ticker=AAPL&interval=1m",
+        "validate_trade": "/api/market/validate-trade?ticker=AAPL&date=2026-12-02&price=350",
         "sectors": "/api/sectors",
         "research": "/api/research/buy",
         "backtest": "/api/backtest",
@@ -840,6 +841,89 @@ INTRADAY_TTL_SECONDS = 60
 _INTRADAY_CACHE: dict[tuple[str, str, str], tuple[float, dict]] = {}
 INTRADAY_INTERVALS = {"1m", "2m", "5m", "15m", "30m", "60m"}
 INTRADAY_PERIODS = {"1d", "5d"}
+
+
+@app.get("/api/market/validate-trade")
+def api_market_validate_trade(ticker: str, date: str, price: float) -> dict:
+    """Validate a proposed buy date and cost against cached daily OHLC data."""
+    name = normalize_symbol(ticker)
+    if name not in known_tickers():
+        raise HTTPException(status_code=404, detail=f"no cached prices for {name}")
+    try:
+        day = pd.Timestamp(date).normalize()
+    except (TypeError, ValueError):
+        return {"valid": False, "reason": "Enter a valid buy date."}
+    if not math.isfinite(price) or price <= 0:
+        return {"valid": False, "reason": "Enter a positive average cost."}
+
+    frame = load(name)
+    if frame.empty or "Close" not in frame:
+        return {"valid": False, "reason": "No cached daily prices for this ticker."}
+    frame = frame.sort_index()
+    first_date = pd.Timestamp(frame.index[0])
+    last_date = pd.Timestamp(frame.index[-1])
+    if day < first_date:
+        return {
+            "valid": False,
+            "reason": f"No cached price history before {first_date.date()}; that is the first available session.",
+            "first_date": first_date.date().isoformat(),
+        }
+    if day > last_date:
+        return {
+            "valid": False,
+            "reason": f"No cached close for {day.date()} yet; the latest cached session is {last_date.date()}.",
+            "last_date": last_date.date().isoformat(),
+        }
+
+    session = day if day in frame.index else None
+    if session is None:
+        prior = frame.loc[frame.index <= day]
+        if prior.empty:
+            return {
+                "valid": False,
+                "reason": f"No cached price history before {day.date()}.",
+                "first_date": first_date.date().isoformat(),
+            }
+        session = pd.Timestamp(prior.index[-1])
+        return {
+            "valid": False,
+            "reason": f"{day.date()} is not a trading session; the nearest prior session is {session.date()}.",
+            "first_date": first_date.date().isoformat(),
+            "last_date": last_date.date().isoformat(),
+        }
+
+    row = frame.loc[session]
+    close = _finite_number(row.get("Close"))
+    high = _finite_number(row.get("High"))
+    low = _finite_number(row.get("Low"))
+    if close is None:
+        return {"valid": False, "reason": f"No close is cached for {session.date()}."}
+    low = low if low is not None else close
+    high = high if high is not None else close
+    lower = low * 0.995
+    upper = high * 1.005
+    if not (lower <= price <= upper):
+        return {
+            "valid": False,
+            "reason": (
+                f"${price:,.2f} is outside the {session.date()} adjusted range "
+                f"${low:,.2f}–${high:,.2f}."
+            ),
+            "date": session.date().isoformat(),
+            "low": round(low, 4),
+            "high": round(high, 4),
+        }
+    return {
+        "valid": True,
+        "ticker": name,
+        "date": session.date().isoformat(),
+        "price": float(price),
+        "low": round(low, 4),
+        "high": round(high, 4),
+        "close": round(close, 4),
+        "first_date": first_date.date().isoformat(),
+        "last_date": last_date.date().isoformat(),
+    }
 
 
 @app.get("/api/market/intraday")

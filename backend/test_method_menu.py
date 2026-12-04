@@ -37,6 +37,14 @@ class MethodMenuReportTests(unittest.TestCase):
         self.assertGreater(rows["v2"]["worst_maxdd"], rows["full"]["worst_maxdd"])
         self.assertGreater(rows["v2"]["maxdd"], rows["full"]["maxdd"])
 
+    def test_usage_includes_daily_returns_for_active_legs(self):
+        rows = {row["key"]: row for row in self.payload["methods"]}
+        self.assertIsNone(rows["margin05"].get("usage"))
+        for key in ("v2", "full"):
+            usage = rows[key]["usage"]
+            self.assertEqual(set(usage["avg_daily"]), {"gsb", "momentum", "peer"})
+            self.assertEqual(set(usage["avg_period"]), {"gsb", "momentum", "peer"})
+
 
 if __name__ == "__main__":
     unittest.main()

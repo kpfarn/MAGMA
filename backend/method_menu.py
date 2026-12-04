@@ -74,8 +74,8 @@ def _average_curve(frame: pd.DataFrame, series: pd.Series) -> pd.Series:
     return pd.concat(curves, axis=1).mean(axis=1)
 
 
-def _leg_usage(frame: pd.DataFrame, margin: float) -> dict:
-    """Share of periods spent in GSB, momentum, and peer."""
+def _leg_usage(frame: pd.DataFrame, series: pd.Series, margin: float) -> dict:
+    """Share of periods and average daily return for GSB, momentum, and peer."""
     peer = frame["peer_current_net"].astype(float)
     momentum = frame["momentum_risk_long_cap_net"].astype(float)
     choose = (
@@ -83,16 +83,31 @@ def _leg_usage(frame: pd.DataFrame, margin: float) -> dict:
     ).shift(1).fillna(False).astype(bool)
     event = frame["state"] == "gsb"
     gap = ~event
-    total = int(len(frame))
-    counts = {
-        "gsb": int(event.sum()),
-        "momentum": int((gap & choose).sum()),
-        "peer": int((gap & ~choose).sum()),
+    masks = {
+        "gsb": event,
+        "momentum": gap & choose,
+        "peer": gap & ~choose,
     }
+    total = int(len(frame))
+    counts = {key: int(mask.sum()) for key, mask in masks.items()}
+    returns = series.reindex(frame.index).astype(float)
+    avg_period = {}
+    avg_daily = {}
+    for key, mask in masks.items():
+        values = returns[mask].dropna()
+        if values.empty:
+            avg_period[key] = None
+            avg_daily[key] = None
+            continue
+        mean = float(values.mean())
+        avg_period[key] = round(mean, 6)
+        avg_daily[key] = round(float((1.0 + mean) ** (1.0 / 21.0) - 1.0), 8) if 1.0 + mean > 0 else None
     return {
         "periods": total,
         "counts": counts,
         **{key: value / total for key, value in counts.items()},
+        "avg_period": avg_period,
+        "avg_daily": avg_daily,
     }
 
 
@@ -207,8 +222,8 @@ def main() -> None:
         cost50 = _metrics(frame, item["series"] - 0.003)
         cost100 = _metrics(frame, item["series"] - 0.008)
         curve = curves[item["key"]].reindex(common).ffill()
-        usage_margin = {"v2": 0.005, "full": 0.0, "margin05": 0.005}
-        usage = _leg_usage(frame, usage_margin[item["key"]]) if item["key"] in usage_margin else None
+        usage_margin = {"v2": 0.005, "full": 0.0}
+        usage = _leg_usage(frame, item["series"], usage_margin[item["key"]]) if item["key"] in usage_margin else None
         out_methods.append({
             "key": item["key"],
             "name": item["name"],

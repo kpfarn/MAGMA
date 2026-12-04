@@ -33,8 +33,6 @@
     .brand-title { font-size: 36px; font-weight: 400; letter-spacing: .02em; margin: 0 0 4px; color: var(--text); }
     .brand-caption { color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 14px; }
     .last-refreshed { color: var(--text); font-size: 12px; margin-bottom: 14px; }
-    .refresh-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
-    .refresh-row .last-refreshed { margin: 0; min-width: 0; }
     .refresh-button { flex: none; border: 1px solid var(--line); background: transparent; color: var(--text); padding: 3px 9px; border-radius: 999px; font: inherit; font-size: 11px; line-height: 1.35; white-space: nowrap; cursor: pointer; }
     .refresh-button:hover:not(:disabled) { background: var(--panel); border-color: var(--red); }
     .refresh-button:disabled { opacity: .55; cursor: wait; }
@@ -164,14 +162,13 @@
     /* Figma layout: a fixed portfolio rail with a spacious, black canvas. */
     .shell { width: min(1918px, 100%); grid-template-columns: 313px minmax(0, 1fr); min-height: 100vh; border: 0; }
     aside { position: relative; min-height: 100vh; padding: 0 4px; border-right: 1px solid var(--line); }
-    .sidebar-controls { height: 29px; display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+    .sidebar-controls { height: 29px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .brand-title { display: block; width: 100%; margin: 5px 0 0; padding: 0; border: 0; background: transparent; color: var(--text); text-align: center; font-size: 36px; line-height: 1.1; letter-spacing: 0; }
     .brand-caption { display: none; }
-    .refresh-row { margin: 7px 15px 0; }
-    .refresh-row .last-refreshed { font-size: 16px; line-height: 1.4; white-space: nowrap; }
+    .last-refreshed { margin: 7px 15px 0; font-size: 16px; line-height: 1.4; white-space: nowrap; }
     .control-row { display: contents; }
     .chip { border-radius: 999px; padding: 3px 9px; font-size: 11px; line-height: 1.35; white-space: nowrap; }
-    .sidebar-controls .chip { height: 25px; }
+    .sidebar-controls .chip, .sidebar-controls .refresh-button { height: 25px; }
     select.chip, .order-label { appearance: none; background-color: #000; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='m2 3 3 3 3-3' fill='none' stroke='%23c5cbce' stroke-width='1.2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; padding-right: 22px; }
     .sidebar-controls select.chip { width: 136px; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
@@ -332,7 +329,6 @@
     .llm-panel .research-notes strong { color: var(--text); font-weight: 600; }
     .llm-panel .research-caveat { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 1.5; }
     .llm-panel .research-sources { margin: 10px 0 0; color: var(--muted); font-size: 10px; line-height: 1.4; }
-    .llm-panel-toolbar { display: flex; justify-content: flex-end; margin: 0 0 12px; }
     .llm-test-toggle { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; cursor: pointer; }
     .llm-test-toggle input { accent-color: var(--red); width: 14px; height: 14px; }
     .research-llm-insight { margin: 0 0 18px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #170303; }
@@ -468,8 +464,7 @@
       aside { min-height: 0; height: auto; padding: 0 10px 10px; border-right: 0; }
       .sidebar-controls { height: 29px; }
       .brand-title { font-size: 28px; }
-      .refresh-row { margin: 3px 0 7px; justify-content: space-between; }
-      .refresh-row .last-refreshed { text-align: left; }
+      .last-refreshed { margin: 3px 0 7px; text-align: left; }
       .holding-list { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
       .holding-row { padding-left: 7px; padding-right: 7px; }
       .side-foot { display: none; }
@@ -577,19 +572,17 @@
     <aside>
       <div class="sidebar-controls">
         <button class="chip" onclick="openStockEditor()">Edit stock</button>
-      <select class="chip" id="sidebar-view" aria-label="Holding value display" onchange="setViewMode(this.value)">
+        <select class="chip" id="sidebar-view" aria-label="Holding value display" onchange="setViewMode(this.value)">
           <option value="current-value">View: Current Value</option>
           <option value="total-change">View: Total Change (%)</option>
           <option value="today-change">View: Today Change (%)</option>
           <option value="total-gain">View: Gain/Loss ($)</option>
         </select>
+        <button class="refresh-button" id="refresh-button" type="button" onclick="manualRefresh()" aria-label="Refresh market data">Refresh</button>
       </div>
       <button class="brand-title" onclick="showPortfolio()">Portfolio</button>
       <div class="brand-caption">Personal workspace</div>
-      <div class="refresh-row">
-        <div class="last-refreshed" id="last-refreshed" aria-live="polite" title="No successful quote refresh yet">Last Refreshed: —</div>
-        <button class="refresh-button" id="refresh-button" type="button" onclick="manualRefresh()" aria-label="Refresh market data">Refresh</button>
-      </div>
+      <div class="last-refreshed" id="last-refreshed" aria-live="polite" title="No successful quote refresh yet">Last Refreshed: —</div>
       <div class="holding-list" id="sidebar-holdings"><div class="loading">Loading holdings…</div></div>
       <div class="side-foot"><img class="brand-wordmark" src="/portfolio/assets/magma-wordmark.png" alt="Magma"></div>
       <select class="order-label" id="holding-sort" aria-label="Order holdings" onchange="setHoldingSort(this.value)">
@@ -653,9 +646,6 @@
               </div>
             </div>
             <div class="llm-panel hidden" id="llm-panel">
-              <div class="llm-panel-toolbar">
-                <label class="llm-test-toggle"><input id="research-llm-toggle" type="checkbox" onchange="setResearchLlm(this.checked)"> Use small hosted model</label>
-              </div>
               <div id="llm-body">
                 <p class="research-loading">Select a prompt to read the latest model output.</p>
               </div>
@@ -822,7 +812,7 @@
         </div>
         <datalist id="ticker-suggestions"></datalist>
         <p class="editor-hint" id="editor-hint">Enter the share count and the average cost per share.</p>
-        <p class="editor-hint">Only current S&amp;P 500 constituents with cached prices are listed.</p>
+        <p class="editor-hint">Only current S&amp;P 500 constituents with cached prices are listed. Buy date and average cost are checked against that day's adjusted high–low range.</p>
         <p class="editor-message" id="editor-message" role="status"></p>
         <div class="editor-actions">
           <button class="chip danger hidden" type="button" id="editor-remove" onclick="removeEditingHolding()">Remove stock</button>
@@ -939,9 +929,8 @@
     function setResearchLlm(enabled) {
       researchLlmEnabled = Boolean(enabled);
       localStorage.setItem("magma-research-llm", researchLlmEnabled ? "1" : "0");
-      document.querySelectorAll("#research-llm-toggle, #profile-research-llm-toggle").forEach((input) => {
-        input.checked = researchLlmEnabled;
-      });
+      const toggle = document.getElementById("profile-research-llm-toggle");
+      if (toggle) toggle.checked = researchLlmEnabled;
       toast(researchLlmEnabled ? "Small hosted model enabled for new research." : "Small hosted model disabled.");
     }
     function withResearchLlm(url) {
@@ -1522,6 +1511,14 @@
         if (editorInputMode === "amount" && cost <= 0) throw new Error("A positive price is required to convert the total amount into shares.");
         const shares = editorInputMode === "amount" ? Number((amountValue / cost).toFixed(6)) : sharesValue;
         if (!Number.isFinite(shares) || shares <= 0) throw new Error("That amount is too small to create a holding.");
+        if (buyDate) {
+          const tradeCheck = await getJSON(
+            `/api/market/validate-trade?ticker=${encodeURIComponent(ticker)}&date=${encodeURIComponent(buyDate)}&price=${encodeURIComponent(cost)}`,
+          );
+          if (!tradeCheck.valid) {
+            throw new Error(tradeCheck.reason || "Buy date and cost do not match the cached market data.");
+          }
+        }
         if (editingTicker) {
           const holding = holdings.find(item => item.ticker === editingTicker);
           if (!holding) throw new Error("That holding no longer exists.");
@@ -2527,9 +2524,8 @@
       previewProfileLevel(mark.dataset.level);
     });
     setProfileEditing(false);
-    document.querySelectorAll("#research-llm-toggle, #profile-research-llm-toggle").forEach((input) => {
-      input.checked = researchLlmEnabled;
-    });
+    const profileResearchLlmToggle = document.getElementById("profile-research-llm-toggle");
+    if (profileResearchLlmToggle) profileResearchLlmToggle.checked = researchLlmEnabled;
     setInterval(updateRefreshLabel, 30_000);
     loadTickerUniverse();
     loadQuotes();

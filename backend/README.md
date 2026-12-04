@@ -128,6 +128,7 @@ brokerage or server-side user-account integration.
 | `GET /api/market/history?ticker=AAPL&days=126` | Adjusted close series for the stock detail chart |
 | `GET /api/market/universe` | Current S&P 500 members with cached prices (portfolio suggestions/validation) |
 | `GET /api/market/intraday?ticker=AAPL&period=5d&interval=15m` | Intraday bars for the Today (`1d`/`1m`) or 1w (`5d`/`15m`) chart range |
+| `GET /api/market/validate-trade?ticker=AAPL&date=2026-12-02&price=350` | Validate a proposed buy date and cost against cached adjusted OHLC |
 | `GET /figures/{name}.png` | Precomputed research figures |
 
 Leaderboard query parameters: `tickers` (defaults to the packaged 100-name

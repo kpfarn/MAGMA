@@ -454,7 +454,7 @@
   }
 
 
-  .method-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+  .method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   @media (max-width: 860px) { .method-grid { grid-template-columns: 1fr; } }
   .method-default-row { background: #2a1214; }
   .method-table { width: 100%; border-collapse: collapse; font-size: 11px; }
@@ -467,8 +467,9 @@
   .method-usage { display: grid; gap: 9px; margin: 10px 0 2px; }
   .method-usage-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 10px; align-items: center; }
   .method-usage-label { color: var(--muted); font-size: 10px; font-weight: 650; }
-  .method-usage-track { display: flex; min-height: 28px; border-radius: 7px; overflow: hidden; background: #16202c; }
-  .method-usage-seg { display: flex; align-items: center; justify-content: center; min-width: 0; color: #081018; font-size: 10px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .method-usage-track { display: flex; min-height: 34px; border-radius: 7px; overflow: hidden; background: #16202c; }
+  .method-usage-seg { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0; color: #081018; font-size: 10px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .method-usage-seg small { font-size: 8px; font-weight: 600; opacity: .78; white-space: nowrap; }
   .method-usage-seg + .method-usage-seg { border-left: 1px solid #08101855; }
   @media (max-width: 560px) {
     .method-usage-row { grid-template-columns: 86px minmax(0, 1fr); }
@@ -1092,7 +1093,7 @@ function lineChart(container, dates, seriesList, options = {}) {
     const value = max - (span * i) / 3;
     const label = options.money ? `$${Math.round(value / 1000)}k` : `${value.toFixed(1)}%`;
     const text = svgEl("text", { x: pad.left - 8, y: y + 4, fill: MAGMA.muted,
-      "font-size": 10, "text-anchor": "end" });
+      "font-size": 11.5, "text-anchor": "end" });
     text.textContent = label;
     svg.append(text);
   }
@@ -1149,7 +1150,7 @@ function groupedBarChart(container, rows, keys, colors, options = {}) {
       stroke: MAGMA.grid, "stroke-width": 1 }));
     const value = max - (span * i) / 3;
     const text = svgEl("text", { x: pad.left - 8, y: y + 4, fill: MAGMA.muted,
-      "font-size": 10, "text-anchor": "end" });
+      "font-size": 11.5, "text-anchor": "end" });
     text.textContent = `${value.toFixed(0)}%`;
     svg.append(text);
   }
@@ -1398,9 +1399,9 @@ const LEG_COLORS = { gsb: "#f2b84b", momentum: "#5eead4", peer: "#93c5fd" };
 const LEG_LABELS = { gsb: "GSB", momentum: "Momentum", peer: "Peer" };
 
 function scatterChart(container, rows) {
-  const width = 760;
-  const height = 290;
-  const pad = { left: 52, right: 18, top: 18, bottom: 38 };
+  const width = 560;
+  const height = 330;
+  const pad = { left: 58, right: 20, top: 20, bottom: 44 };
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
   const xs = rows.map((row) => row.maxdd * 100);
@@ -1418,14 +1419,14 @@ function scatterChart(container, rows) {
       stroke: MAGMA.grid, "stroke-width": 1 }));
     const value = yMax - ((yMax - yMin) * i) / 3;
     const text = svgEl("text", { x: pad.left - 8, y: y + 4, fill: MAGMA.muted,
-      "font-size": 10, "text-anchor": "end" });
+      "font-size": 11.5, "text-anchor": "end" });
     text.textContent = `${value.toFixed(0)}%`;
     svg.append(text);
   }
   [xMin, (xMin + xMax) / 2, xMax].forEach((value, index) => {
     const x = xAt(value);
-    const text = svgEl("text", { x, y: height - 12, fill: MAGMA.muted,
-      "font-size": 10, "text-anchor": index === 0 ? "start" : index === 2 ? "end" : "middle" });
+    const text = svgEl("text", { x, y: height - 14, fill: MAGMA.muted,
+      "font-size": 11.5, "text-anchor": index === 0 ? "start" : index === 2 ? "end" : "middle" });
     text.textContent = `${value.toFixed(0)}%`;
     svg.append(text);
   });
@@ -1450,7 +1451,7 @@ function scatterChart(container, rows) {
     dot.append(title);
     svg.append(dot);
     const text = METHOD_SHORT[row.key] || row.name;
-    const textWidth = Math.max(30, text.length * 5.4);
+    const textWidth = Math.max(36, text.length * 6.3);
     const candidates = [
       { dx: radius + 5, dy: 3, anchor: "start" },
       { dx: -radius - 5, dy: 3, anchor: "end" },
@@ -1488,7 +1489,7 @@ function scatterChart(container, rows) {
       x: x + placement.dx,
       y: y + placement.dy,
       fill: color,
-      "font-size": 9.5,
+      "font-size": 11.5,
       "text-anchor": placement.anchor,
       "font-weight": row.key === "v2" ? "700" : "500",
     });
@@ -1496,11 +1497,11 @@ function scatterChart(container, rows) {
     svg.append(label);
   });
   const xLabel = svgEl("text", { x: pad.left + plotW / 2, y: height - 1, fill: MAGMA.muted,
-    "font-size": 10, "text-anchor": "middle" });
+    "font-size": 11.5, "text-anchor": "middle" });
   xLabel.textContent = "average max drawdown (%) → less negative is better";
   svg.append(xLabel);
-  const yLabel = svgEl("text", { x: 10, y: pad.top + plotH / 2, fill: MAGMA.muted,
-    "font-size": 10, "text-anchor": "middle", transform: `rotate(-90 10 ${pad.top + plotH / 2})` });
+  const yLabel = svgEl("text", { x: 12, y: pad.top + plotH / 2, fill: MAGMA.muted,
+    "font-size": 11.5, "text-anchor": "middle", transform: `rotate(-90 12 ${pad.top + plotH / 2})` });
   yLabel.textContent = "CAGR";
   svg.append(yLabel);
   container.replaceChildren(svg);
@@ -1636,11 +1637,18 @@ function renderMethodUsage(methods) {
     const track = el("div", { class: "method-usage-track" }, legs.map((key) => {
       const value = Number(usage[key] || 0);
       const count = usage.counts?.[key];
+      const daily = usage.avg_daily?.[key];
+      const dailyText = Number.isFinite(daily)
+        ? `${daily >= 0 ? "+" : ""}${(daily * 100).toFixed(2)}%/d`
+        : "—";
       return el("div", {
         class: "method-usage-seg",
         style: `width:${(value * 100).toFixed(2)}%;background:${LEG_COLORS[key]}`,
-        title: `${LEG_LABELS[key]}: ${(value * 100).toFixed(1)}%${count != null ? ` · ${count} periods` : ""}`,
-      }, `${(value * 100).toFixed(1)}%`);
+        title: `${LEG_LABELS[key]}: ${(value * 100).toFixed(1)}%${count != null ? ` · ${count} periods` : ""} · avg ${dailyText} while active`,
+      }, [
+        el("span", {}, `${(value * 100).toFixed(1)}%`),
+        el("small", {}, dailyText),
+      ]);
     }));
     return el("div", { class: "method-usage-row" }, [
       el("div", { class: "method-usage-label" }, METHOD_SHORT[method.key] || method.name),
@@ -1652,7 +1660,7 @@ function renderMethodUsage(methods) {
     el("i", { style: `background:${LEG_COLORS[key]}` }),
     LEG_LABELS[key],
   ])));
-  note.textContent = `Share of ${first.periods} 21-session periods. GSB is the event sleeve; the remaining periods split between momentum and peer. Return-max uses no switch margin, so it spends more time in momentum.`;
+  note.textContent = `Share of ${first.periods} 21-session periods. Each segment also shows the average daily return while that leg is active. GSB is the event sleeve; the remaining periods split between momentum and peer. Return-max uses no switch margin, so it spends more time in momentum.`;
 }
 
 function renderMethodMenu(payload) {
@@ -1726,7 +1734,7 @@ function renderMethodMenu(payload) {
       series.push({ name: "SPY same-grid", values: spy.curve, color: colorFor(spy),
         width: 1.5, dash: "4 3" });
     }
-    lineChart(curveRoot, payload.dates || [], series, { money: true, height: 270 });
+    lineChart(curveRoot, payload.dates || [], series, { money: true, height: 330 });
   };
 
   const drawScatter = () => {
