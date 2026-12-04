@@ -92,10 +92,10 @@
         "LRCX": 0.057788,
         "AMAT": 0.057788
       },
-      "entry_date": null,
-      "entry_i": null,
+      "entry_date": "2026-12-03",
+      "entry_i": 3501,
       "settle_date": null,
-      "status": "pending_entry",
+      "status": "pending_settlement",
       "basket_return": null,
       "ew_return": null,
       "spy_return": null,
@@ -118,7 +118,7 @@
       }
     }
   ],
-  "last_checked": "2026-12-02",
+  "last_checked": "2026-12-03",
   "current": {
     "asof": "2026-12-02",
     "asof_i": 3500,
@@ -149,10 +149,10 @@
       "LRCX": 0.057788,
       "AMAT": 0.057788
     },
-    "entry_date": null,
-    "entry_i": null,
+    "entry_date": "2026-12-03",
+    "entry_i": 3501,
     "settle_date": null,
-    "status": "pending_entry",
+    "status": "pending_settlement",
     "basket_return": null,
     "ew_return": null,
     "spy_return": null,
@@ -165,7 +165,7 @@
     "existing_basket_return": null,
     "existing_net_return": null,
     "seed": false,
-    "note": null,
+    "note": "no new weekly snapshot; showing the last recorded holdings",
     "gsb": {
       "raw_signal": false,
       "in_gsb_hold": false,
@@ -173,7 +173,7 @@
       "vix": 28.290001,
       "above_ma": false
     },
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "last_gsb_signal": "2025-09-03"
   }
 }

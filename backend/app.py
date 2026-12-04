@@ -2124,16 +2124,70 @@ def _fmt_market_cap(value) -> str:
     return f"${number:,.0f}"
 
 
+@lru_cache(maxsize=1)
+def _universe_momentum_ranks() -> tuple[dict[str, int], int, str | None]:
+    """Rank the full cached S&P 500 universe by recent 21-session momentum."""
+    names, membership_as_of = sp500_universe()
+    if not names:
+        names = tuple(normalize_symbol(item) for item in DEMO_UNIVERSE)
+    scores: dict[str, float] = {}
+    ranking_as_of = membership_as_of
+    path = os.path.join(DATA, "panel", "adjusted_close.csv")
+    if os.path.exists(path):
+        try:
+            frame = pd.read_csv(path, index_col=0, parse_dates=True)
+        except (OSError, ValueError):
+            frame = pd.DataFrame()
+        if not frame.empty:
+            last_dates = []
+            for ticker in names:
+                if ticker not in frame.columns:
+                    continue
+                series = pd.to_numeric(frame[ticker], errors="coerce").dropna()
+                if len(series) < 22:
+                    continue
+                base = float(series.iloc[-22])
+                if base <= 0:
+                    continue
+                scores[ticker] = float(series.iloc[-1] / base - 1.0)
+                last_dates.append(pd.Timestamp(series.index[-1]))
+            if last_dates:
+                ranking_as_of = str(max(last_dates).date())
+    if not scores:
+        closes = demo_closes()
+        for ticker in DEMO_UNIVERSE:
+            if ticker not in closes.columns:
+                continue
+            series = pd.to_numeric(closes[ticker], errors="coerce").dropna()
+            if len(series) < 22:
+                continue
+            base = float(series.iloc[-22])
+            if base <= 0:
+                continue
+            scores[ticker] = float(series.iloc[-1] / base - 1.0)
+            ranking_as_of = str(pd.Timestamp(series.index[-1]).date())
+    ordered = sorted(scores.items(), key=lambda item: item[1], reverse=True)
+    ranks = {ticker: index for index, (ticker, _) in enumerate(ordered, start=1)}
+    return ranks, len(ordered), ranking_as_of
+
+
+def _universe_rank(name: str) -> dict | None:
+    ranks, total, ranking_as_of = _universe_momentum_ranks()
+    rank = ranks.get(name)
+    if rank is None:
+        return None
+    return {"rank": rank, "total": total, "as_of": ranking_as_of}
+
+
 def _research_stock(ticker: str | None, risk: str | None = None) -> dict:
     if not ticker:
         raise HTTPException(status_code=400, detail="ticker is required")
     name = normalize_symbol(ticker)
-    data, profile_key, state, current_leg, leg_data = _focus_context(risk)
-    focus_names, focus_scores = _focus_names(data, current_leg)
+    data, _profile_key, _state, current_leg, _leg_data = _focus_context(risk)
+    focus_names, _focus_scores = _focus_names(data, current_leg)
     label = FOCUS_LABELS.get(current_leg, current_leg)
     in_focus = name in focus_names
     rank = focus_names.index(name) + 1 if in_focus else None
-    score = focus_scores.get(name)
     other = [
         FOCUS_LABELS[key]
         for key in ("peer", "momentum", "rebound")
@@ -2156,13 +2210,9 @@ def _research_stock(ticker: str | None, risk: str | None = None) -> dict:
     sector = (profile or {}).get("sector") or "—"
     pe = (profile or {}).get("pe_ratio")
     high = (quote or {}).get("high_52w")
-    low = (quote or {}).get("low_52w")
     close = (quote or {}).get("close")
     from_high = (close / high - 1) if close and high else None
-    from_low = (close / low - 1) if close and low else None
-    method_key = "v2" if profile_key == "risk" else "full"
-    method_info = (data.get("method") or {}).get(method_key) or {}
-    state_label = "GSB-2 stress window" if state == "gsb" else "Gap-date switch"
+    universe_rank = _universe_rank(name)
 
     optimistic: list[str] = []
     skeptical: list[str] = []
@@ -2172,9 +2222,9 @@ def _research_stock(ticker: str | None, risk: str | None = None) -> dict:
             target.append(text)
 
     if in_focus:
-        add_reason(optimistic, f"The method ranks it #{rank} in the current {label} leg, so it passes the live focus screen.")
+        add_reason(optimistic, f"The method ranks it #{rank} in the current {label} focus list, so it passes the live screen.")
     else:
-        add_reason(skeptical, f"It is not in the current {label} focus list, so the method is not selecting it today.")
+        add_reason(skeptical, f"It is outside the current top-10 {label} focus list, so the method is not selecting it today.")
     if other:
         add_reason(optimistic, f"It also appears in {_join_names(other)}, so more than one sleeve would consider it.")
 
@@ -2183,176 +2233,91 @@ def _research_stock(ticker: str | None, risk: str | None = None) -> dict:
     realized_vol = (quote or {}).get("realized_vol_30d")
     if change_21d is not None:
         if change_21d > 0:
-            add_reason(optimistic, f"The 21-day move is {_fmt_pct(change_21d)}, positive momentum that the momentum side of the method rewards.")
+            add_reason(optimistic, "The 21-day trend is positive, which supports the momentum side of the method.")
         else:
-            add_reason(skeptical, f"The 21-day move is {_fmt_pct(change_21d)}, negative momentum that works against the momentum side of the method.")
+            add_reason(skeptical, "The 21-day trend is negative, which works against the momentum side of the method.")
     if change_5d is not None:
         if change_5d > 0:
             add_reason(optimistic, f"The 5-day move is {_fmt_pct(change_5d)}, showing near-term strength.")
         else:
             add_reason(skeptical, f"The 5-day move is {_fmt_pct(change_5d)}, showing near-term weakness.")
-    if from_high is not None:
-        if from_high > -0.05:
-            add_reason(optimistic, f"It is within {abs(from_high):.1%} of its 52-week high, so the price trend has not broken down.")
-        elif from_high < -0.15:
-            add_reason(skeptical, f"It is {abs(from_high):.0%} below its 52-week high, so the trend is damaged.")
-    if from_low is not None and from_low > 0.2:
-        add_reason(optimistic, f"It is {from_low:.0%} above its 52-week low, so the longer-term range is intact.")
     if realized_vol is not None:
         if realized_vol > 0.35:
-            add_reason(skeptical, f"30-day volatility is {_fmt_pct(realized_vol)} annualized, high enough that the risk-controlled method may cut position size.")
+            add_reason(skeptical, "30-day volatility is elevated, so the risk-controlled version of the method may size it down.")
         elif realized_vol < 0.22:
-            add_reason(optimistic, f"30-day volatility is {_fmt_pct(realized_vol)} annualized, relatively calm for the risk-controlled method.")
+            add_reason(optimistic, "30-day volatility is contained, which suits the risk-controlled version of the method.")
     if pe is not None:
         if pe > 35:
-            add_reason(skeptical, f"Trailing P/E is {_fmt_num(pe, 2)}, a rich valuation that leaves less room for disappointment.")
+            add_reason(skeptical, "The trailing valuation is rich, leaving less room for disappointment.")
         elif 0 < pe < 22:
-            add_reason(optimistic, f"Trailing P/E is {_fmt_num(pe, 2)}, a relatively modest valuation.")
+            add_reason(optimistic, "The trailing valuation is modest.")
     if fundamentals.get("available"):
         net_income = fundamentals.get("net_income")
         if net_income is not None and net_income > 0:
-            add_reason(optimistic, f"The latest annual filing shows positive net income of {_money_b(net_income)}.")
+            add_reason(optimistic, "The latest annual filing shows the company is profitable.")
         elif net_income is not None and net_income <= 0:
-            add_reason(skeptical, f"The latest annual filing shows negative net income of {_money_b(net_income)}.")
+            add_reason(skeptical, "The latest annual filing shows a loss.")
 
-    # Method-level caveats make the skeptical side useful even when the stock
-    # passes every screen.
-    add_reason(skeptical, "The focus list is a ranking screen, not a validated forecast or a buy recommendation.")
-    add_reason(skeptical, "The selected leg can change at the next 5-session focus snapshot.")
-    add_reason(optimistic, f"The {state_label.lower()} is part of the method's defined timing engine, not a discretionary trade.")
-    add_reason(optimistic, "The stock is inside the tradable S&P 500 universe with current cached market data.")
-    while len(optimistic) < 2:
-        add_reason(optimistic, "The method still treats it as part of the investable universe for monitoring.")
-    while len(skeptical) < 2:
-        add_reason(skeptical, "The view is based on cached data and can change when the panel refreshes.")
-
-    method_context = {
-        "profile": PROFILE_LABELS.get(profile_key, profile_key),
-        "method": method_info.get("name") or f"{PROFILE_LABELS.get(profile_key, profile_key)} method",
-        "method_role": method_info.get("role"),
-        "description": method_info.get("description"),
-        "rules": (
-            "GSB-2 timing runs first; the rebound sleeve is used during GSB-2 stress; "
-            "otherwise the gap-date switch chooses between peer leadership and risk-adjusted momentum. "
-            + (method_info.get("description") or "")
-        ).strip(),
-        "overview": (
-            "The method sets a market-stress backdrop, uses the rebound sleeve during stress, "
-            "and otherwise chooses between peer leadership and risk-adjusted momentum. "
-            "Risk control emphasizes smaller, steadier exposure; return max allows larger swings."
-        ),
-        "state": state,
-        "state_label": state_label,
-        "current_leg": label,
-        "focus_rank": rank,
-        "focus_score": score,
-        "other_legs": other,
-    }
-
-    headline = (
-        f"{name} — {label} name #{rank}"
+    focus_text = (
+        f"#{rank} in the {label} focus list"
         if in_focus
-        else f"{name} — outside the current focus list"
+        else f"outside the top-10 {label} focus list"
     )
-    summary_parts = []
-    if in_focus:
-        summary_parts.append(f"{name} is ranked #{rank} in the current {label} focus list with a score of {_fmt_num(score, 3)}.")
+    if universe_rank:
+        universe_text = (
+            f"#{universe_rank['rank']} of {universe_rank['total']} in the universe "
+            "by 21-day momentum"
+        )
     else:
-        summary_parts.append(f"{name} is not in the current {label} focus list.")
+        universe_text = "not in the ranked universe"
+    headline = (
+        f"{name} — #{rank} in the {label} focus"
+        if in_focus
+        else (
+            f"{name} — #{universe_rank['rank']} of {universe_rank['total']} in the universe"
+            if universe_rank
+            else f"{name} — outside the current focus list"
+        )
+    )
+    summary_parts = [f"{name} is {focus_text}."]
+    if universe_rank:
+        summary_parts.append(f"It ranks {universe_text}.")
     if other:
         summary_parts.append(f"It also appears in {_join_names(other)}.")
     if quote:
         summary_parts.append(
-            f"The last close was {_fmt_num(quote.get('close'), 2)} as of {quote.get('as_of')}; "
-            f"the 21-day move is {_fmt_pct(quote.get('change_21d'))} and 30-day volatility is "
-            f"{_fmt_pct(quote.get('realized_vol_30d'))}."
+            f"The 5-day move is {_fmt_pct(quote.get('change_5d'))}"
+            + (f"; it is {abs(from_high):.1%} below its 52-week high." if from_high is not None else ".")
         )
-        if from_high is not None:
-            summary_parts.append(f"It is {abs(from_high):.1%} below its 52-week high.")
-    notes = []
-    if quote:
-        notes.append({
-            "label": "Price and risk",
-            "text": (
-                f"Last close {_fmt_num(quote.get('close'), 2)} as of {quote.get('as_of')}; "
-                f"1d {_fmt_pct(quote.get('change_1d'))}, 5d {_fmt_pct(quote.get('change_5d'))}, "
-                f"21d {_fmt_pct(quote.get('change_21d'))}; 30d realized volatility "
-                f"{_fmt_pct(quote.get('realized_vol_30d'))} annualized; 52-week range "
-                f"{_fmt_num(quote.get('low_52w'), 2)}–{_fmt_num(quote.get('high_52w'), 2)}."
-            ),
-        })
-    fundamentals_text = (
-        f"{sector}. Latest annual revenue {_money_b(fundamentals.get('revenue'))}, "
-        f"net income {_money_b(fundamentals.get('net_income'))}, period ending {fundamentals.get('period_end')} "
-        f"(filed {fundamentals.get('filed')})."
-        if fundamentals.get("available") else
-        f"{sector}. Annual fundamentals are not cached for this ticker."
-    )
-    if pe is not None:
-        fundamentals_text += f" Trailing P/E {_fmt_num(pe, 2)}."
-    notes.append({"label": "Company", "text": fundamentals_text})
-    valuation_parts = []
-    if profile:
-        if profile.get("market_cap") is not None:
-            valuation_parts.append(f"Market cap {_fmt_market_cap(profile.get('market_cap'))}")
-        if profile.get("pe_ratio") is not None:
-            valuation_parts.append(f"trailing P/E {_fmt_num(profile.get('pe_ratio'), 2)}")
-        if profile.get("forward_pe") is not None:
-            valuation_parts.append(f"forward P/E {_fmt_num(profile.get('forward_pe'), 2)}")
-    if valuation_parts:
-        notes.append({"label": "Valuation", "text": "; ".join(valuation_parts) + "."})
-    if quote and high and low and from_high is not None and from_low is not None:
-        notes.append({
-            "label": "Range and levels",
-            "text": (
-                f"The 52-week range is {_fmt_num(low, 2)}–{_fmt_num(high, 2)}. "
-                f"The stock is {from_low:.1%} above its low and {abs(from_high):.1%} below its high. "
-                f"A close above {_fmt_num(high, 2)} would be a fresh 52-week high; a close below "
-                f"{_fmt_num(low, 2)} would mark a new 52-week low."
-            ),
-        })
-        notes.append({
-            "label": "What to watch",
-            "text": (
-                f"The 5-day move is {_fmt_pct(quote.get('change_5d'))} and the 21-day move is "
-                f"{_fmt_pct(quote.get('change_21d'))}, with 30-day volatility at "
-                f"{_fmt_pct(quote.get('realized_vol_30d'))}. The 52-week high and low are the "
-                "clean levels to watch for a breakout or a breakdown."
-            ),
-        })
-    momentum_text = (
-        f"{name} is "
-        + (f"in the current {label} focus list at #{rank}, with a relative-strength score of {_fmt_num(score, 3)}." if in_focus
-           else "outside the current focus list.")
-        + (f" It also appears in {_join_names(other)}." if other else "")
-    )
-    notes.append({"label": "Momentum", "text": momentum_text})
-    notes.append({"label": "Risk profile", "text": _profile_note(profile_key)})
-    notes.append({
-        "label": "Method fit",
-        "text": f"{method_context['method']} · {state_label} · current leg: {label}.",
-    })
-    notes.append({"label": "Reasons to be optimistic", "text": " ".join(optimistic[:3])})
-    notes.append({"label": "Reasons to be skeptical", "text": " ".join(skeptical[:3])})
+    notes = [{
+        "label": "Ranking",
+        "text": (
+            f"{focus_text.capitalize()}; {universe_text}."
+            if universe_rank else f"{focus_text.capitalize()}."
+        ),
+    }]
+    company_bits = [sector] if sector and sector != "—" else []
+    forward_pe = (profile or {}).get("forward_pe")
+    if forward_pe is not None:
+        company_bits.append(f"forward P/E {_fmt_num(forward_pe, 2)}")
+    if company_bits:
+        notes.append({"label": "Company", "text": "; ".join(company_bits) + "."})
     metrics = [
-        {"label": "Method profile", "value": method_context["profile"]},
-        {"label": "Current leg", "value": label},
-        {"label": "Method state", "value": state_label},
-        {"label": "Focus rank", "value": f"#{rank}" if rank else "Not in list"},
+        {"label": "Focus rank", "value": f"#{rank} of 10" if in_focus else "Outside top 10"},
     ]
-    if quote:
-        metrics.extend([
-            {"label": "5-day move", "value": _fmt_pct(quote.get("change_5d"))},
-            {"label": "21-day move", "value": _fmt_pct(quote.get("change_21d"))},
-            {"label": "30-day volatility", "value": f"{_fmt_pct(quote.get('realized_vol_30d'))} annualized"},
-            {"label": "From 52-week high", "value": _fmt_pct(from_high) if from_high is not None else "—"},
-            {"label": "Trailing P/E", "value": _fmt_num(pe, 2) if pe is not None else "—"},
-            {"label": "Market cap", "value": _fmt_market_cap((profile or {}).get("market_cap"))},
-        ])
+    if universe_rank:
+        metrics.append({
+            "label": "Universe rank",
+            "value": f"#{universe_rank['rank']} of {universe_rank['total']}",
+        })
+    metrics.extend([
+        {"label": "5-day move", "value": _fmt_pct(quote.get("change_5d")) if quote else "—"},
+        {"label": "From 52-week high", "value": _fmt_pct(from_high) if from_high is not None else "—"},
+        {"label": "Market cap", "value": _fmt_market_cap((profile or {}).get("market_cap"))},
+    ])
     return {
         "topic": "stock",
         "ticker": name,
-        "profile": profile_key,
         "as_of": (quote or {}).get("as_of") or data.get("method_inputs_as_of"),
         "headline": headline,
         "summary": " ".join(summary_parts),
@@ -2362,14 +2327,17 @@ def _research_stock(ticker: str | None, risk: str | None = None) -> dict:
             "label": "Stock under review",
             "reason": (
                 f"Ranked #{rank} in the current {label} focus list." if in_focus
-                else "Not in the current focus list."
+                else (
+                    f"Ranks #{universe_rank['rank']} of {universe_rank['total']} in the "
+                    "universe by 21-day momentum."
+                    if universe_rank else "Not in the current focus list or the ranked universe."
+                )
             ),
         },
         "metrics": metrics,
         "notes": notes,
         "optimistic": optimistic[:4],
         "skeptical": skeptical[:4],
-        "method_context": method_context,
         "caveat": (
             "This is a data-grounded research view, not investment advice. It reports cached "
             "market data and the current focus list; it does not forecast the stock."
@@ -2542,14 +2510,17 @@ def _research_llm_rewrite(topic: str, payload: dict) -> tuple[str | None, str | 
         "clause. Keep the answer under 180 words. Do not use Markdown, asterisks, headings, or "
         "bullet symbols. Return plain prose only."
     )
-    if payload.get("optimistic") and payload.get("skeptical"):
+    if topic == "stock":
         system += (
-            " The JSON contains optimistic and skeptical reason arrays and a method_context: use "
-            "at least two reasons from each array, and explain how the view ties to the current "
-            "method using method_context.overview. Favor the method's overarching idea over "
-            "parameter mechanics; do not list margin or vol-target values unless essential. Mention "
-            "the active profile only; do not imply both risk-control and return-max are active. Do "
-            "not add method rules or facts that are not in the JSON."
+            " Do not add disclaimers, caveats, or statements that the focus list is a screen "
+            "rather than a forecast or a buy recommendation. Do not describe method profiles, "
+            "current legs, or method states."
+        )
+    if payload.get("optimistic") or payload.get("skeptical"):
+        system += (
+            " Use the optimistic and skeptical reasons supplied; do not invent reasons. Do not "
+            "repeat numbers already shown in the metrics. Keep the stock view focused on the "
+            "company, its ranking, and the reasons. Do not add facts that are not in the JSON."
         )
     user = f"Research topic: {topic}\nResearch JSON:\n{json.dumps(payload, ensure_ascii=False, default=str)}"
     request_body = {

@@ -1,6 +1,6 @@
 # Tertiary sleeve tests
 
-Protocol `peer-tertiary-v1` · generated 2026-12-03T15:32:18.033314+00:00 · data through 2026-10-02.
+Protocol `peer-tertiary-v1` · generated 2026-12-04T14:35:16.445709+00:00 · data through 2026-10-02.
 
 **Exploratory.** GSB-2 hold dates always use rebound; only the gap sleeve is varied. Each row is the mean $10,000 final value across five non-overlapping weekly offsets, net of 20 bps. The base peer sleeve is the comparison.
 

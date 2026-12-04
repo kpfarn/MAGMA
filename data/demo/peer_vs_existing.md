@@ -1,6 +1,6 @@
 # Peer-momentum gap filler versus the existing GSB-2 method
 
-Protocol `peer-vs-existing-v1` · generated 2026-12-03T15:22:46.762328+00:00 · data through 2026-10-02.
+Protocol `peer-vs-existing-v1` · generated 2026-12-04T14:26:13.900799+00:00 · data through 2026-10-02.
 
 **Existing:** rebound top-10 in the 21-session post-GSB-2 hold window, cash otherwise. **Candidate:** replace the cash sleeve with the leader-weighted 21-session return on a downside-conditioned lead-lag graph (`downside__peer_momentum_21`). Top-10, 21-session hold, 20 bps round trip.
 

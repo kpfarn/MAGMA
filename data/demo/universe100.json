@@ -1,10 +1,11 @@
 {
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-03",
   "selection": "100 most liquid current S&P 500 members by 126-day average dollar volume",
   "count": 100,
   "tickers": [
     "MU",
     "NVDA",
+    "SNDK",
     "AAPL",
     "TSLA",
     "AMD",
@@ -101,8 +102,7 @@
     "RTX",
     "PM",
     "TMUS",
-    "ON",
-    "CEG"
+    "ON"
   ],
   "top_10": [
     {
@@ -112,6 +112,10 @@
     {
       "ticker": "NVDA",
       "avg_dollar_volume_b": 31.84
+    },
+    {
+      "ticker": "SNDK",
+      "avg_dollar_volume_b": 17.83
     },
     {
       "ticker": "AAPL",
@@ -140,10 +144,6 @@
     {
       "ticker": "GOOGL",
       "avg_dollar_volume_b": 10.58
-    },
-    {
-      "ticker": "AVGO",
-      "avg_dollar_volume_b": 9.43
     }
   ]
 }

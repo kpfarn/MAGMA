@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-02",
-  "start": "2024-03-28",
+  "as_of": "2026-12-03",
+  "start": "2025-02-14",
   "window": 126,
   "max_lag": 3,
   "min_t": 1.5,
@@ -9,6 +9,7 @@
   "universe": [
     "MU",
     "NVDA",
+    "SNDK",
     "AAPL",
     "TSLA",
     "AMD",
@@ -105,16 +106,15 @@
     "RTX",
     "PM",
     "TMUS",
-    "ON",
-    "CEG"
+    "ON"
   ],
   "scores": [
     {
       "ticker": "ON",
       "score": 1.0,
-      "raw": 0.058411,
-      "lead_strength": 4.7164,
-      "follow_strength": 0.8393,
+      "raw": 0.055588,
+      "lead_strength": 4.2431,
+      "follow_strength": 0.8235,
       "leaders": [
         "AAPL",
         "DIS",
@@ -122,58 +122,56 @@
       ],
       "followers": [
         "MU",
+        "AMD",
         "MRVL",
         "AMAT",
         "WDC",
-        "STX",
         "LRCX",
         "CAT",
         "KLAC",
         "COST",
-        "JNJ",
         "GLW",
-        "SMCI",
         "PG",
         "TER",
         "INTU",
         "VZ",
-        "TMUS",
-        "CEG"
+        "NEE",
+        "TMUS"
       ],
       "contributors": [
         {
           "ticker": "GLW",
-          "weight": 0.2919,
-          "share": 0.3167
+          "weight": 0.2812,
+          "share": 0.2747
         },
         {
           "ticker": "CAT",
-          "weight": 0.3234,
-          "share": 0.1884
+          "weight": 0.3112,
+          "share": 0.1518
+        },
+        {
+          "ticker": "MU",
+          "weight": 0.3722,
+          "share": 0.0892
+        },
+        {
+          "ticker": "WDC",
+          "weight": 0.2415,
+          "share": 0.0629
         },
         {
           "ticker": "AMAT",
-          "weight": 0.2706,
-          "share": 0.0787
-        },
-        {
-          "ticker": "TMUS",
-          "weight": 0.2437,
-          "share": 0.0779
-        },
-        {
-          "ticker": "KLAC",
-          "weight": 0.3089,
-          "share": 0.0592
+          "weight": 0.2583,
+          "share": 0.0606
         }
       ]
     },
     {
       "ticker": "GLW",
-      "score": 0.9324,
-      "raw": 0.054561,
-      "lead_strength": 4.6005,
-      "follow_strength": 0.8002,
+      "score": 0.8286,
+      "raw": 0.046316,
+      "lead_strength": 3.776,
+      "follow_strength": 0.7859,
       "leaders": [
         "ORCL",
         "C",
@@ -186,15 +184,11 @@
         "NFLX",
         "V",
         "CRM",
-        "MRNA",
         "KLAC",
         "NOW",
         "BAC",
-        "SMCI",
-        "HD",
         "BA",
         "ADBE",
-        "BKNG",
         "PEP",
         "WFC",
         "LIN",
@@ -204,37 +198,37 @@
       "contributors": [
         {
           "ticker": "NFLX",
-          "weight": 0.2581,
-          "share": 0.1853
+          "weight": 0.2711,
+          "share": 0.2084
         },
         {
           "ticker": "BA",
-          "weight": 0.3728,
-          "share": 0.1558
+          "weight": 0.3572,
+          "share": 0.1612
         },
         {
           "ticker": "NOW",
-          "weight": 0.225,
-          "share": 0.1045
+          "weight": 0.2401,
+          "share": 0.1163
         },
         {
-          "ticker": "AMAT",
-          "weight": 0.2488,
-          "share": 0.0793
+          "ticker": "ADBE",
+          "weight": 0.2192,
+          "share": 0.0819
         },
         {
           "ticker": "TSLA",
-          "weight": 0.1898,
-          "share": 0.0655
+          "weight": 0.1854,
+          "share": 0.0708
         }
       ]
     },
     {
       "ticker": "NFLX",
-      "score": 0.5524,
-      "raw": 0.03294,
-      "lead_strength": 2.3793,
-      "follow_strength": 0.7943,
+      "score": 0.5324,
+      "raw": 0.030298,
+      "lead_strength": 2.2118,
+      "follow_strength": 0.8121,
       "leaders": [
         "CAT",
         "GLW",
@@ -247,7 +241,6 @@
         "ORCL",
         "NOW",
         "UBER",
-        "ANET",
         "PEP",
         "NKE",
         "DIS"
@@ -255,239 +248,45 @@
       "contributors": [
         {
           "ticker": "ORCL",
-          "weight": 0.2325,
-          "share": 0.1751
+          "weight": 0.2581,
+          "share": 0.2245
         },
         {
           "ticker": "DIS",
-          "weight": 0.213,
-          "share": 0.1488
-        },
-        {
-          "ticker": "UBER",
-          "weight": 0.2214,
-          "share": 0.1387
+          "weight": 0.2145,
+          "share": 0.1578
         },
         {
           "ticker": "NOW",
-          "weight": 0.1676,
-          "share": 0.1332
+          "weight": 0.1735,
+          "share": 0.1304
         },
         {
-          "ticker": "GOOGL",
-          "weight": 0.2767,
-          "share": 0.0982
-        }
-      ]
-    },
-    {
-      "ticker": "CAT",
-      "score": 0.4885,
-      "raw": 0.029298,
-      "lead_strength": 1.4404,
-      "follow_strength": 0.7522,
-      "leaders": [
-        "AMAT",
-        "UBER",
-        "ON"
-      ],
-      "followers": [
-        "AAPL",
-        "INTC",
-        "LLY",
-        "NFLX",
-        "ABBV",
-        "MRK"
-      ],
-      "contributors": [
-        {
-          "ticker": "INTC",
-          "weight": 0.2846,
-          "share": 0.3164
-        },
-        {
-          "ticker": "NFLX",
-          "weight": 0.2243,
-          "share": 0.2915
-        },
-        {
-          "ticker": "AAPL",
-          "weight": 0.2428,
-          "share": 0.2374
-        },
-        {
-          "ticker": "ABBV",
-          "weight": 0.2341,
-          "share": 0.0812
-        },
-        {
-          "ticker": "LLY",
-          "weight": 0.2626,
-          "share": 0.0455
-        }
-      ]
-    },
-    {
-      "ticker": "MSFT",
-      "score": 0.4833,
-      "raw": 0.029004,
-      "lead_strength": 1.5159,
-      "follow_strength": 0.6632,
-      "leaders": [
-        "KO",
-        "ADBE",
-        "APH"
-      ],
-      "followers": [
-        "AMZN",
-        "PLTR",
-        "ORCL",
-        "VRT",
-        "ETN"
-      ],
-      "contributors": [
-        {
-          "ticker": "VRT",
-          "weight": 0.2507,
-          "share": 0.2773
-        },
-        {
-          "ticker": "ORCL",
-          "weight": 0.3175,
-          "share": 0.2555
-        },
-        {
-          "ticker": "ETN",
-          "weight": 0.2435,
-          "share": 0.2552
-        },
-        {
-          "ticker": "PLTR",
-          "weight": 0.3936,
-          "share": 0.1164
-        },
-        {
-          "ticker": "AMZN",
-          "weight": 0.3106,
-          "share": 0.0956
-        }
-      ]
-    },
-    {
-      "ticker": "INTC",
-      "score": 0.4689,
-      "raw": 0.028187,
-      "lead_strength": 1.5335,
-      "follow_strength": 0.8598,
-      "leaders": [
-        "CAT",
-        "NOW",
-        "BA"
-      ],
-      "followers": [
-        "JNJ",
-        "VRT",
-        "ABBV",
-        "MRK",
-        "DDOG",
-        "ETN",
-        "RTX"
-      ],
-      "contributors": [
-        {
-          "ticker": "VRT",
-          "weight": 0.2282,
-          "share": 0.2995
-        },
-        {
-          "ticker": "ETN",
-          "weight": 0.2319,
-          "share": 0.2884
-        },
-        {
-          "ticker": "RTX",
-          "weight": 0.2421,
-          "share": 0.1532
-        },
-        {
-          "ticker": "DDOG",
-          "weight": 0.1896,
+          "ticker": "GOOG",
+          "weight": 0.2681,
           "share": 0.114
         },
         {
-          "ticker": "ABBV",
-          "weight": 0.2367,
-          "share": 0.0985
-        }
-      ]
-    },
-    {
-      "ticker": "VRT",
-      "score": 0.4614,
-      "raw": 0.027759,
-      "lead_strength": 2.7057,
-      "follow_strength": 0.6977,
-      "leaders": [
-        "MSFT",
-        "INTC",
-        "QCOM"
-      ],
-      "followers": [
-        "AAPL",
-        "LLY",
-        "WMT",
-        "MPWR",
-        "AMGN",
-        "MDT",
-        "LIN",
-        "NXPI",
-        "ABT",
-        "TJX",
-        "GILD",
-        "NEE"
-      ],
-      "contributors": [
-        {
-          "ticker": "AAPL",
-          "weight": 0.2223,
-          "share": 0.2461
-        },
-        {
-          "ticker": "TJX",
-          "weight": 0.2112,
-          "share": 0.1999
-        },
-        {
-          "ticker": "ABT",
-          "weight": 0.2389,
-          "share": 0.1244
-        },
-        {
-          "ticker": "MPWR",
-          "weight": 0.244,
-          "share": 0.1228
-        },
-        {
-          "ticker": "NEE",
-          "weight": 0.2551,
-          "share": 0.0977
+          "ticker": "GOOGL",
+          "weight": 0.2881,
+          "share": 0.1083
         }
       ]
     },
     {
       "ticker": "ETN",
-      "score": 0.4358,
-      "raw": 0.026303,
-      "lead_strength": 1.8505,
-      "follow_strength": 0.7155,
+      "score": 0.5157,
+      "raw": 0.029394,
+      "lead_strength": 2.0325,
+      "follow_strength": 0.6872,
       "leaders": [
         "MSFT",
-        "INTC",
-        "WDC"
+        "WDC",
+        "QCOM"
       ],
       "followers": [
+        "SNDK",
         "AAPL",
-        "WMT",
         "JPM",
         "HD",
         "BKNG",
@@ -498,37 +297,129 @@
       "contributors": [
         {
           "ticker": "AAPL",
-          "weight": 0.2658,
-          "share": 0.3205
+          "weight": 0.2689,
+          "share": 0.3335
         },
         {
           "ticker": "TJX",
-          "weight": 0.2432,
-          "share": 0.2509
-        },
-        {
-          "ticker": "DIS",
-          "weight": 0.2158,
-          "share": 0.1966
+          "weight": 0.2408,
+          "share": 0.201
         },
         {
           "ticker": "HD",
-          "weight": 0.2706,
-          "share": 0.1335
+          "weight": 0.2643,
+          "share": 0.1874
+        },
+        {
+          "ticker": "DIS",
+          "weight": 0.2044,
+          "share": 0.1637
         },
         {
           "ticker": "BKNG",
-          "weight": 0.2429,
-          "share": 0.0448
+          "weight": 0.2442,
+          "share": 0.0359
+        }
+      ]
+    },
+    {
+      "ticker": "AAPL",
+      "score": 0.5075,
+      "raw": 0.02895,
+      "lead_strength": 1.2184,
+      "follow_strength": 0.7466,
+      "leaders": [
+        "CAT",
+        "VRT",
+        "ETN"
+      ],
+      "followers": [
+        "WDC",
+        "CVX",
+        "NXPI",
+        "VLO",
+        "ON"
+      ],
+      "contributors": [
+        {
+          "ticker": "ON",
+          "weight": 0.3059,
+          "share": 0.6812
+        },
+        {
+          "ticker": "VLO",
+          "weight": 0.2453,
+          "share": 0.1521
+        },
+        {
+          "ticker": "WDC",
+          "weight": 0.2492,
+          "share": 0.1234
+        },
+        {
+          "ticker": "CVX",
+          "weight": 0.2098,
+          "share": 0.0309
+        },
+        {
+          "ticker": "NXPI",
+          "weight": 0.2082,
+          "share": 0.0125
+        }
+      ]
+    },
+    {
+      "ticker": "MSFT",
+      "score": 0.4734,
+      "raw": 0.027104,
+      "lead_strength": 1.4967,
+      "follow_strength": 0.6422,
+      "leaders": [
+        "ADBE",
+        "APH",
+        "PFE"
+      ],
+      "followers": [
+        "AMZN",
+        "PLTR",
+        "ORCL",
+        "VRT",
+        "ETN"
+      ],
+      "contributors": [
+        {
+          "ticker": "ORCL",
+          "weight": 0.3115,
+          "share": 0.2981
+        },
+        {
+          "ticker": "ETN",
+          "weight": 0.229,
+          "share": 0.2914
+        },
+        {
+          "ticker": "VRT",
+          "weight": 0.2389,
+          "share": 0.2519
+        },
+        {
+          "ticker": "AMZN",
+          "weight": 0.308,
+          "share": 0.085
+        },
+        {
+          "ticker": "PLTR",
+          "weight": 0.4092,
+          "share": 0.0736
         }
       ]
     },
     {
       "ticker": "APH",
-      "score": 0.4208,
-      "raw": 0.025446,
-      "lead_strength": 1.5662,
-      "follow_strength": 0.6516,
+      "score": 0.4365,
+      "raw": 0.025111,
+      "lead_strength": 1.5575,
+      "follow_strength": 0.6113,
       "leaders": [
         "TSLA",
         "CSCO",
@@ -545,83 +436,301 @@
       "contributors": [
         {
           "ticker": "MSFT",
-          "weight": 0.2322,
-          "share": 0.2993
+          "weight": 0.2141,
+          "share": 0.2728
         },
         {
           "ticker": "BA",
-          "weight": 0.3499,
-          "share": 0.2983
+          "weight": 0.3162,
+          "share": 0.2644
         },
         {
           "ticker": "AMAT",
-          "weight": 0.2708,
-          "share": 0.176
+          "weight": 0.2805,
+          "share": 0.1467
         },
         {
-          "ticker": "VZ",
-          "weight": 0.2619,
-          "share": 0.1015
+          "ticker": "GE",
+          "weight": 0.2295,
+          "share": 0.1161
         },
         {
           "ticker": "LRCX",
-          "weight": 0.2324,
-          "share": 0.0795
+          "weight": 0.2477,
+          "share": 0.1136
         }
       ]
     },
     {
-      "ticker": "AAPL",
-      "score": 0.4092,
-      "raw": 0.024788,
-      "lead_strength": 1.1764,
-      "follow_strength": 0.7308,
+      "ticker": "VRT",
+      "score": 0.4225,
+      "raw": 0.02435,
+      "lead_strength": 2.0255,
+      "follow_strength": 0.7104,
       "leaders": [
-        "CAT",
+        "MSFT",
+        "INTC",
+        "QCOM"
+      ],
+      "followers": [
+        "AAPL",
+        "LLY",
+        "WMT",
+        "AMGN",
+        "LIN",
+        "ABT",
+        "TJX",
+        "GILD",
+        "NEE"
+      ],
+      "contributors": [
+        {
+          "ticker": "AAPL",
+          "weight": 0.2181,
+          "share": 0.3258
+        },
+        {
+          "ticker": "TJX",
+          "weight": 0.2104,
+          "share": 0.2116
+        },
+        {
+          "ticker": "NEE",
+          "weight": 0.2376,
+          "share": 0.155
+        },
+        {
+          "ticker": "ABT",
+          "weight": 0.2433,
+          "share": 0.1004
+        },
+        {
+          "ticker": "LIN",
+          "weight": 0.2455,
+          "share": 0.0608
+        }
+      ]
+    },
+    {
+      "ticker": "CAT",
+      "score": 0.3998,
+      "raw": 0.023125,
+      "lead_strength": 1.3904,
+      "follow_strength": 0.7089,
+      "leaders": [
+        "MU",
+        "AMAT",
+        "ON"
+      ],
+      "followers": [
+        "AAPL",
+        "LLY",
+        "NFLX",
+        "ABBV",
+        "MRK",
+        "BKNG"
+      ],
+      "contributors": [
+        {
+          "ticker": "AAPL",
+          "weight": 0.2596,
+          "share": 0.3932
+        },
+        {
+          "ticker": "NFLX",
+          "weight": 0.2319,
+          "share": 0.3677
+        },
+        {
+          "ticker": "ABBV",
+          "weight": 0.2381,
+          "share": 0.116
+        },
+        {
+          "ticker": "LLY",
+          "weight": 0.2534,
+          "share": 0.047
+        },
+        {
+          "ticker": "BKNG",
+          "weight": 0.2243,
+          "share": 0.0403
+        }
+      ]
+    },
+    {
+      "ticker": "ORCL",
+      "score": 0.381,
+      "raw": 0.022109,
+      "lead_strength": 1.3172,
+      "follow_strength": 0.8115,
+      "leaders": [
+        "MSFT",
+        "NFLX",
+        "NOW"
+      ],
+      "followers": [
+        "LITE",
+        "COHR",
+        "GLW",
+        "SMCI",
+        "CIEN"
+      ],
+      "contributors": [
+        {
+          "ticker": "GLW",
+          "weight": 0.2715,
+          "share": 0.6768
+        },
+        {
+          "ticker": "COHR",
+          "weight": 0.2573,
+          "share": 0.1516
+        },
+        {
+          "ticker": "CIEN",
+          "weight": 0.283,
+          "share": 0.0904
+        },
+        {
+          "ticker": "LITE",
+          "weight": 0.305,
+          "share": 0.0516
+        },
+        {
+          "ticker": "SMCI",
+          "weight": 0.2004,
+          "share": 0.0296
+        }
+      ]
+    },
+    {
+      "ticker": "QCOM",
+      "score": 0.3548,
+      "raw": 0.020693,
+      "lead_strength": 1.0795,
+      "follow_strength": 0.7107,
+      "leaders": [
+        "HOOD",
+        "GS",
+        "MS"
+      ],
+      "followers": [
+        "CSCO",
+        "SMCI",
+        "VRT",
+        "TMO",
+        "ETN"
+      ],
+      "contributors": [
+        {
+          "ticker": "ETN",
+          "weight": 0.2291,
+          "share": 0.4329
+        },
+        {
+          "ticker": "VRT",
+          "weight": 0.2424,
+          "share": 0.3794
+        },
+        {
+          "ticker": "CSCO",
+          "weight": 0.2305,
+          "share": 0.1304
+        },
+        {
+          "ticker": "SMCI",
+          "weight": 0.2164,
+          "share": 0.0382
+        },
+        {
+          "ticker": "TMO",
+          "weight": 0.161,
+          "share": 0.019
+        }
+      ]
+    },
+    {
+      "ticker": "INTC",
+      "score": 0.3372,
+      "raw": 0.01974,
+      "lead_strength": 1.293,
+      "follow_strength": 0.8733,
+      "leaders": [
+        "GOOG",
+        "NOW",
+        "BA"
+      ],
+      "followers": [
+        "JNJ",
+        "VRT",
+        "ABBV",
+        "MRK",
+        "DDOG",
+        "RTX"
+      ],
+      "contributors": [
+        {
+          "ticker": "VRT",
+          "weight": 0.229,
+          "share": 0.394
+        },
+        {
+          "ticker": "RTX",
+          "weight": 0.2314,
+          "share": 0.1912
+        },
+        {
+          "ticker": "DDOG",
+          "weight": 0.1922,
+          "share": 0.1869
+        },
+        {
+          "ticker": "ABBV",
+          "weight": 0.2433,
+          "share": 0.16
+        },
+        {
+          "ticker": "MRK",
+          "weight": 0.1627,
+          "share": 0.043
+        }
+      ]
+    },
+    {
+      "ticker": "TJX",
+      "score": 0.3326,
+      "raw": 0.019491,
+      "lead_strength": 0.5064,
+      "follow_strength": 0.6911,
+      "leaders": [
+        "PANW",
         "VRT",
         "ETN"
       ],
       "followers": [
-        "CVX",
-        "NXPI",
-        "VLO",
-        "ON",
-        "CEG"
+        "TXN",
+        "ON"
       ],
       "contributors": [
         {
           "ticker": "ON",
-          "weight": 0.3032,
-          "share": 0.8149
+          "weight": 0.2843,
+          "share": 0.9176
         },
         {
-          "ticker": "VLO",
-          "weight": 0.235,
-          "share": 0.1355
-        },
-        {
-          "ticker": "CVX",
-          "weight": 0.2046,
-          "share": 0.0198
-        },
-        {
-          "ticker": "CEG",
-          "weight": 0.2337,
-          "share": 0.0161
-        },
-        {
-          "ticker": "NXPI",
-          "weight": 0.1999,
-          "share": 0.0138
+          "ticker": "TXN",
+          "weight": 0.2221,
+          "share": 0.0824
         }
       ]
     },
     {
       "ticker": "NOW",
-      "score": 0.348,
-      "raw": 0.021305,
-      "lead_strength": 1.4932,
-      "follow_strength": 0.7097,
+      "score": 0.3254,
+      "raw": 0.0191,
+      "lead_strength": 1.2946,
+      "follow_strength": 0.7357,
       "leaders": [
         "NFLX",
         "GLW",
@@ -632,191 +741,42 @@
         "ORCL",
         "LITE",
         "XOM",
-        "CVX",
-        "CIEN"
+        "CVX"
       ],
       "contributors": [
         {
           "ticker": "INTC",
-          "weight": 0.2881,
-          "share": 0.4513
+          "weight": 0.2858,
+          "share": 0.3517
         },
         {
           "ticker": "ORCL",
-          "weight": 0.2479,
-          "share": 0.2783
+          "weight": 0.2419,
+          "share": 0.3334
         },
         {
           "ticker": "XOM",
-          "weight": 0.2283,
-          "share": 0.1758
+          "weight": 0.2317,
+          "share": 0.2027
         },
         {
           "ticker": "LITE",
-          "weight": 0.3229,
-          "share": 0.0534
+          "weight": 0.3111,
+          "share": 0.0609
         },
         {
           "ticker": "CVX",
-          "weight": 0.2204,
-          "share": 0.0257
-        }
-      ]
-    },
-    {
-      "ticker": "TJX",
-      "score": 0.3461,
-      "raw": 0.021197,
-      "lead_strength": 0.5409,
-      "follow_strength": 0.6876,
-      "leaders": [
-        "PANW",
-        "VRT",
-        "ETN"
-      ],
-      "followers": [
-        "TXN",
-        "ON"
-      ],
-      "contributors": [
-        {
-          "ticker": "ON",
-          "weight": 0.298,
-          "share": 0.9065
-        },
-        {
-          "ticker": "TXN",
-          "weight": 0.2429,
-          "share": 0.0935
-        }
-      ]
-    },
-    {
-      "ticker": "ORCL",
-      "score": 0.3286,
-      "raw": 0.020199,
-      "lead_strength": 1.1953,
-      "follow_strength": 0.7979,
-      "leaders": [
-        "MSFT",
-        "NFLX",
-        "NOW"
-      ],
-      "followers": [
-        "LITE",
-        "COHR",
-        "GLW",
-        "HPE",
-        "CIEN"
-      ],
-      "contributors": [
-        {
-          "ticker": "GLW",
-          "weight": 0.2545,
-          "share": 0.8109
-        },
-        {
-          "ticker": "COHR",
-          "weight": 0.2405,
-          "share": 0.0997
-        },
-        {
-          "ticker": "LITE",
-          "weight": 0.2793,
-          "share": 0.0485
-        },
-        {
-          "ticker": "CIEN",
-          "weight": 0.2396,
-          "share": 0.021
-        },
-        {
-          "ticker": "HPE",
-          "weight": 0.1814,
-          "share": 0.02
-        }
-      ]
-    },
-    {
-      "ticker": "C",
-      "score": 0.322,
-      "raw": 0.019825,
-      "lead_strength": 0.8782,
-      "follow_strength": 0.5904,
-      "leaders": [
-        "PEP",
-        "VZ",
-        "TMUS"
-      ],
-      "followers": [
-        "DELL",
-        "WMT",
-        "GLW",
-        "TMO"
-      ],
-      "contributors": [
-        {
-          "ticker": "GLW",
-          "weight": 0.2538,
-          "share": 0.8423
-        },
-        {
-          "ticker": "DELL",
-          "weight": 0.2281,
-          "share": 0.0961
-        },
-        {
-          "ticker": "TMO",
-          "weight": 0.1822,
-          "share": 0.042
-        },
-        {
-          "ticker": "WMT",
-          "weight": 0.2142,
-          "share": 0.0195
-        }
-      ]
-    },
-    {
-      "ticker": "BA",
-      "score": 0.3107,
-      "raw": 0.019183,
-      "lead_strength": 0.8616,
-      "follow_strength": 1.0393,
-      "leaders": [
-        "LRCX",
-        "GLW",
-        "APH"
-      ],
-      "followers": [
-        "INTC",
-        "PLTR",
-        "NOW"
-      ],
-      "contributors": [
-        {
-          "ticker": "INTC",
-          "weight": 0.2871,
-          "share": 0.4829
-        },
-        {
-          "ticker": "NOW",
-          "weight": 0.3171,
-          "share": 0.4031
-        },
-        {
-          "ticker": "PLTR",
-          "weight": 0.2574,
-          "share": 0.114
+          "weight": 0.2241,
+          "share": 0.0513
         }
       ]
     },
     {
       "ticker": "DIS",
-      "score": 0.3027,
-      "raw": 0.018727,
-      "lead_strength": 0.4248,
-      "follow_strength": 0.6716,
+      "score": 0.318,
+      "raw": 0.018701,
+      "lead_strength": 0.4274,
+      "follow_strength": 0.6499,
       "leaders": [
         "NFLX",
         "MS",
@@ -829,281 +789,149 @@
       "contributors": [
         {
           "ticker": "ON",
-          "weight": 0.2382,
-          "share": 0.8562
+          "weight": 0.2333,
+          "share": 0.8119
         },
         {
           "ticker": "VLO",
-          "weight": 0.1866,
-          "share": 0.1438
+          "weight": 0.1941,
+          "share": 0.1881
         }
       ]
     },
     {
-      "ticker": "IBM",
-      "score": 0.3022,
-      "raw": 0.018699,
-      "lead_strength": 1.2511,
-      "follow_strength": 0.5349,
+      "ticker": "BA",
+      "score": 0.3012,
+      "raw": 0.017789,
+      "lead_strength": 1.1095,
+      "follow_strength": 0.9749,
       "leaders": [
-        "XOM",
-        "COST",
-        "RTX"
+        "LRCX",
+        "GLW",
+        "APH"
       ],
       "followers": [
-        "DELL",
-        "NFLX",
-        "KO",
-        "ISRG"
-      ],
-      "contributors": [
-        {
-          "ticker": "NFLX",
-          "weight": 0.3118,
-          "share": 0.6809
-        },
-        {
-          "ticker": "KO",
-          "weight": 0.2963,
-          "share": 0.189
-        },
-        {
-          "ticker": "DELL",
-          "weight": 0.1839,
-          "share": 0.0844
-        },
-        {
-          "ticker": "ISRG",
-          "weight": 0.4591,
-          "share": 0.0457
-        }
-      ]
-    },
-    {
-      "ticker": "UBER",
-      "score": 0.2689,
-      "raw": 0.016804,
-      "lead_strength": 1.1273,
-      "follow_strength": 0.5994,
-      "leaders": [
-        "NFLX",
-        "MCD",
-        "TMUS"
-      ],
-      "followers": [
-        "AMD",
-        "CAT",
-        "PANW",
+        "INTC",
+        "PLTR",
         "CSCO",
-        "ANET"
+        "NOW"
       ],
       "contributors": [
         {
-          "ticker": "CAT",
-          "weight": 0.2135,
-          "share": 0.5213
+          "ticker": "NOW",
+          "weight": 0.322,
+          "share": 0.405
         },
         {
-          "ticker": "PANW",
-          "weight": 0.182,
-          "share": 0.2087
+          "ticker": "INTC",
+          "weight": 0.3031,
+          "share": 0.394
         },
         {
           "ticker": "CSCO",
-          "weight": 0.2146,
-          "share": 0.1614
+          "weight": 0.224,
+          "share": 0.1298
         },
         {
-          "ticker": "ANET",
-          "weight": 0.3156,
-          "share": 0.0648
-        },
-        {
-          "ticker": "AMD",
-          "weight": 0.2015,
-          "share": 0.0439
+          "ticker": "PLTR",
+          "weight": 0.2603,
+          "share": 0.0712
         }
       ]
     },
     {
-      "ticker": "TMUS",
-      "score": 0.2562,
-      "raw": 0.016081,
-      "lead_strength": 0.9509,
-      "follow_strength": 0.7128,
+      "ticker": "HD",
+      "score": 0.2784,
+      "raw": 0.016557,
+      "lead_strength": 1.3629,
+      "follow_strength": 0.7757,
       "leaders": [
+        "MU",
+        "COHR",
+        "ETN"
+      ],
+      "followers": [
+        "TSLA",
         "GEV",
-        "MPWR",
-        "ON"
-      ],
-      "followers": [
-        "DELL",
-        "GS",
-        "C",
-        "UBER",
-        "HPE"
+        "BRK-B",
+        "MA",
+        "MCD",
+        "PEP"
       ],
       "contributors": [
         {
-          "ticker": "C",
-          "weight": 0.1858,
-          "share": 0.361
+          "ticker": "BRK-B",
+          "weight": 0.2763,
+          "share": 0.2898
         },
         {
-          "ticker": "UBER",
-          "weight": 0.1994,
-          "share": 0.3284
+          "ticker": "TSLA",
+          "weight": 0.1868,
+          "share": 0.2414
         },
         {
-          "ticker": "GS",
-          "weight": 0.1877,
-          "share": 0.1469
+          "ticker": "GEV",
+          "weight": 0.2698,
+          "share": 0.1359
         },
         {
-          "ticker": "DELL",
-          "weight": 0.19,
-          "share": 0.129
+          "ticker": "MCD",
+          "weight": 0.2268,
+          "share": 0.1356
         },
         {
-          "ticker": "HPE",
-          "weight": 0.1879,
-          "share": 0.0347
+          "ticker": "PEP",
+          "weight": 0.2082,
+          "share": 0.1307
         }
       ]
     },
     {
-      "ticker": "TSLA",
-      "score": 0.2521,
-      "raw": 0.015847,
-      "lead_strength": 1.0014,
-      "follow_strength": 0.5746,
+      "ticker": "MS",
+      "score": 0.2638,
+      "raw": 0.01577,
+      "lead_strength": 0.8648,
+      "follow_strength": 0.626,
       "leaders": [
-        "DELL",
-        "CRM",
-        "GLW"
+        "TSLA",
+        "TXN",
+        "PEP"
       ],
       "followers": [
-        "JPM",
-        "GS",
-        "MS",
-        "APH",
-        "AXP"
+        "QCOM",
+        "CIEN",
+        "ISRG",
+        "DIS"
       ],
       "contributors": [
         {
-          "ticker": "APH",
-          "weight": 0.2119,
-          "share": 0.4973
+          "ticker": "QCOM",
+          "weight": 0.268,
+          "share": 0.4799
         },
         {
-          "ticker": "MS",
-          "weight": 0.2467,
-          "share": 0.3059
+          "ticker": "DIS",
+          "weight": 0.231,
+          "share": 0.3737
         },
         {
-          "ticker": "GS",
-          "weight": 0.1865,
-          "share": 0.1372
+          "ticker": "CIEN",
+          "weight": 0.1882,
+          "share": 0.0966
         },
         {
-          "ticker": "JPM",
-          "weight": 0.1623,
-          "share": 0.0328
-        },
-        {
-          "ticker": "AXP",
-          "weight": 0.1939,
-          "share": 0.0268
-        }
-      ]
-    },
-    {
-      "ticker": "AMAT",
-      "score": 0.2306,
-      "raw": 0.014623,
-      "lead_strength": 0.5931,
-      "follow_strength": 0.7902,
-      "leaders": [
-        "GLW",
-        "APH",
-        "ON"
-      ],
-      "followers": [
-        "CAT",
-        "KLAC",
-        "PANW"
-      ],
-      "contributors": [
-        {
-          "ticker": "CAT",
-          "weight": 0.2153,
-          "share": 0.594
-        },
-        {
-          "ticker": "PANW",
-          "weight": 0.1622,
-          "share": 0.2102
-        },
-        {
-          "ticker": "KLAC",
-          "weight": 0.2157,
-          "share": 0.1958
-        }
-      ]
-    },
-    {
-      "ticker": "XOM",
-      "score": 0.2171,
-      "raw": 0.013854,
-      "lead_strength": 1.2984,
-      "follow_strength": 0.6063,
-      "leaders": [
-        "CRM",
-        "NOW",
-        "DDOG"
-      ],
-      "followers": [
-        "IBM",
-        "COIN",
-        "ACN",
-        "MDT",
-        "ABT",
-        "PFE"
-      ],
-      "contributors": [
-        {
-          "ticker": "IBM",
-          "weight": 0.1917,
-          "share": 0.3981
-        },
-        {
-          "ticker": "ABT",
-          "weight": 0.2625,
-          "share": 0.3398
-        },
-        {
-          "ticker": "COIN",
-          "weight": 0.2483,
-          "share": 0.1531
-        },
-        {
-          "ticker": "MDT",
-          "weight": 0.2047,
-          "share": 0.0438
-        },
-        {
-          "ticker": "ACN",
-          "weight": 0.2039,
-          "share": 0.034
+          "ticker": "ISRG",
+          "weight": 0.1776,
+          "share": 0.0498
         }
       ]
     },
     {
       "ticker": "PANW",
-      "score": 0.2154,
-      "raw": 0.01376,
-      "lead_strength": 1.3738,
-      "follow_strength": 0.5079,
+      "score": 0.2601,
+      "raw": 0.015567,
+      "lead_strength": 1.5367,
+      "follow_strength": 0.5247,
       "leaders": [
         "AMAT",
         "BRK-B",
@@ -1112,6 +940,7 @@
       "followers": [
         "JNJ",
         "ABBV",
+        "PG",
         "AMGN",
         "TJX",
         "GILD"
@@ -1119,237 +948,37 @@
       "contributors": [
         {
           "ticker": "TJX",
-          "weight": 0.2333,
-          "share": 0.4792
+          "weight": 0.24,
+          "share": 0.4123
         },
         {
           "ticker": "ABBV",
-          "weight": 0.2518,
-          "share": 0.2148
-        },
-        {
-          "ticker": "GILD",
-          "weight": 0.3543,
-          "share": 0.1534
-        },
-        {
-          "ticker": "AMGN",
-          "weight": 0.2583,
-          "share": 0.1125
-        },
-        {
-          "ticker": "JNJ",
-          "weight": 0.2761,
-          "share": 0.0401
-        }
-      ]
-    },
-    {
-      "ticker": "ADBE",
-      "score": 0.2149,
-      "raw": 0.013732,
-      "lead_strength": 0.9532,
-      "follow_strength": 0.6578,
-      "leaders": [
-        "GLW",
-        "DDOG",
-        "RTX"
-      ],
-      "followers": [
-        "MSFT",
-        "AVGO",
-        "ACN",
-        "MPWR"
-      ],
-      "contributors": [
-        {
-          "ticker": "MSFT",
-          "weight": 0.2126,
-          "share": 0.6125
-        },
-        {
-          "ticker": "MPWR",
-          "weight": 0.2611,
-          "share": 0.2922
-        },
-        {
-          "ticker": "AVGO",
-          "weight": 0.2863,
-          "share": 0.0665
-        },
-        {
-          "ticker": "ACN",
-          "weight": 0.1932,
-          "share": 0.0288
-        }
-      ]
-    },
-    {
-      "ticker": "MS",
-      "score": 0.2099,
-      "raw": 0.013447,
-      "lead_strength": 0.9057,
-      "follow_strength": 0.68,
-      "leaders": [
-        "TSLA",
-        "TXN",
-        "PEP"
-      ],
-      "followers": [
-        "QCOM",
-        "PG",
-        "ISRG",
-        "DIS"
-      ],
-      "contributors": [
-        {
-          "ticker": "DIS",
-          "weight": 0.2427,
-          "share": 0.4799
-        },
-        {
-          "ticker": "QCOM",
-          "weight": 0.2641,
-          "share": 0.3651
+          "weight": 0.2463,
+          "share": 0.2021
         },
         {
           "ticker": "PG",
-          "weight": 0.193,
-          "share": 0.1224
+          "weight": 0.1847,
+          "share": 0.1386
         },
         {
-          "ticker": "ISRG",
-          "weight": 0.2059,
-          "share": 0.0326
-        }
-      ]
-    },
-    {
-      "ticker": "RTX",
-      "score": 0.2088,
-      "raw": 0.013383,
-      "lead_strength": 0.6943,
-      "follow_strength": 0.6458,
-      "leaders": [
-        "INTC",
-        "KLAC",
-        "UNH"
-      ],
-      "followers": [
-        "CRM",
-        "IBM",
-        "ADBE",
-        "INTU"
-      ],
-      "contributors": [
-        {
-          "ticker": "IBM",
-          "weight": 0.1662,
-          "share": 0.3983
+          "ticker": "AMGN",
+          "weight": 0.2474,
+          "share": 0.1168
         },
         {
-          "ticker": "ADBE",
-          "weight": 0.1767,
-          "share": 0.3109
-        },
-        {
-          "ticker": "CRM",
-          "weight": 0.1574,
-          "share": 0.2026
-        },
-        {
-          "ticker": "INTU",
-          "weight": 0.1939,
-          "share": 0.0881
-        }
-      ]
-    },
-    {
-      "ticker": "QCOM",
-      "score": 0.2038,
-      "raw": 0.013098,
-      "lead_strength": 0.6656,
-      "follow_strength": 0.6987,
-      "leaders": [
-        "PLTR",
-        "GS",
-        "MS"
-      ],
-      "followers": [
-        "CSCO",
-        "SMCI",
-        "VRT"
-      ],
-      "contributors": [
-        {
-          "ticker": "VRT",
-          "weight": 0.2187,
-          "share": 0.6572
-        },
-        {
-          "ticker": "CSCO",
-          "weight": 0.2141,
-          "share": 0.2091
-        },
-        {
-          "ticker": "SMCI",
-          "weight": 0.2328,
-          "share": 0.1338
-        }
-      ]
-    },
-    {
-      "ticker": "DDOG",
-      "score": 0.1971,
-      "raw": 0.012719,
-      "lead_strength": 1.0929,
-      "follow_strength": 0.5736,
-      "leaders": [
-        "INTC",
-        "GOOGL",
-        "GOOG"
-      ],
-      "followers": [
-        "NVDA",
-        "XOM",
-        "ADBE",
-        "INTU",
-        "PFE"
-      ],
-      "contributors": [
-        {
-          "ticker": "ADBE",
-          "weight": 0.2639,
-          "share": 0.4368
-        },
-        {
-          "ticker": "XOM",
-          "weight": 0.1995,
-          "share": 0.3331
-        },
-        {
-          "ticker": "NVDA",
-          "weight": 0.1907,
-          "share": 0.104
-        },
-        {
-          "ticker": "INTU",
-          "weight": 0.1896,
-          "share": 0.081
-        },
-        {
-          "ticker": "PFE",
-          "weight": 0.2493,
-          "share": 0.0451
+          "ticker": "GILD",
+          "weight": 0.339,
+          "share": 0.0931
         }
       ]
     },
     {
       "ticker": "VLO",
-      "score": 0.1938,
-      "raw": 0.012527,
-      "lead_strength": 1.1751,
-      "follow_strength": 0.6334,
+      "score": 0.2585,
+      "raw": 0.01548,
+      "lead_strength": 1.162,
+      "follow_strength": 0.6695,
       "leaders": [
         "AAPL",
         "ABBV",
@@ -1363,33 +992,505 @@
       ],
       "contributors": [
         {
-          "ticker": "GOOGL",
-          "weight": 0.335,
-          "share": 0.3139
-        },
-        {
-          "ticker": "UNH",
-          "weight": 0.2453,
-          "share": 0.3
+          "ticker": "GOOG",
+          "weight": 0.3281,
+          "share": 0.2788
         },
         {
           "ticker": "NEE",
-          "weight": 0.2557,
-          "share": 0.2158
+          "weight": 0.2599,
+          "share": 0.2584
         },
         {
-          "ticker": "GOOG",
-          "weight": 0.3391,
-          "share": 0.1703
+          "ticker": "GOOGL",
+          "weight": 0.3235,
+          "share": 0.243
+        },
+        {
+          "ticker": "UNH",
+          "weight": 0.2505,
+          "share": 0.2198
+        }
+      ]
+    },
+    {
+      "ticker": "TSLA",
+      "score": 0.2507,
+      "raw": 0.015061,
+      "lead_strength": 0.6214,
+      "follow_strength": 0.5577,
+      "leaders": [
+        "GLW",
+        "HD",
+        "GE"
+      ],
+      "followers": [
+        "MS",
+        "APH",
+        "AXP"
+      ],
+      "contributors": [
+        {
+          "ticker": "APH",
+          "weight": 0.216,
+          "share": 0.5539
+        },
+        {
+          "ticker": "MS",
+          "weight": 0.2218,
+          "share": 0.3571
+        },
+        {
+          "ticker": "AXP",
+          "weight": 0.1837,
+          "share": 0.089
+        }
+      ]
+    },
+    {
+      "ticker": "ADBE",
+      "score": 0.2445,
+      "raw": 0.014725,
+      "lead_strength": 0.9119,
+      "follow_strength": 0.6839,
+      "leaders": [
+        "GLW",
+        "DDOG",
+        "RTX"
+      ],
+      "followers": [
+        "MSFT",
+        "AVGO",
+        "ACN",
+        "MPWR"
+      ],
+      "contributors": [
+        {
+          "ticker": "MSFT",
+          "weight": 0.2135,
+          "share": 0.5415
+        },
+        {
+          "ticker": "MPWR",
+          "weight": 0.2357,
+          "share": 0.2803
+        },
+        {
+          "ticker": "AVGO",
+          "weight": 0.2661,
+          "share": 0.1506
+        },
+        {
+          "ticker": "ACN",
+          "weight": 0.1965,
+          "share": 0.0276
+        }
+      ]
+    },
+    {
+      "ticker": "IBM",
+      "score": 0.2404,
+      "raw": 0.014502,
+      "lead_strength": 1.4597,
+      "follow_strength": 0.5361,
+      "leaders": [
+        "XOM",
+        "COST",
+        "RTX"
+      ],
+      "followers": [
+        "DELL",
+        "NFLX",
+        "KO",
+        "MDT",
+        "ISRG"
+      ],
+      "contributors": [
+        {
+          "ticker": "NFLX",
+          "weight": 0.3092,
+          "share": 0.7726
+        },
+        {
+          "ticker": "ISRG",
+          "weight": 0.4622,
+          "share": 0.1235
+        },
+        {
+          "ticker": "DELL",
+          "weight": 0.1815,
+          "share": 0.0412
+        },
+        {
+          "ticker": "KO",
+          "weight": 0.304,
+          "share": 0.0376
+        },
+        {
+          "ticker": "MDT",
+          "weight": 0.2028,
+          "share": 0.0251
+        }
+      ]
+    },
+    {
+      "ticker": "C",
+      "score": 0.2392,
+      "raw": 0.014439,
+      "lead_strength": 0.6613,
+      "follow_strength": 0.5698,
+      "leaders": [
+        "AVGO",
+        "MPWR",
+        "VZ"
+      ],
+      "followers": [
+        "DELL",
+        "WMT",
+        "GLW"
+      ],
+      "contributors": [
+        {
+          "ticker": "GLW",
+          "weight": 0.2332,
+          "share": 0.9222
+        },
+        {
+          "ticker": "DELL",
+          "weight": 0.214,
+          "share": 0.0503
+        },
+        {
+          "ticker": "WMT",
+          "weight": 0.2141,
+          "share": 0.0274
+        }
+      ]
+    },
+    {
+      "ticker": "XOM",
+      "score": 0.2317,
+      "raw": 0.014031,
+      "lead_strength": 1.4786,
+      "follow_strength": 0.6248,
+      "leaders": [
+        "CRM",
+        "NOW",
+        "DDOG"
+      ],
+      "followers": [
+        "IBM",
+        "KO",
+        "COIN",
+        "ACN",
+        "MDT",
+        "ABT",
+        "PFE"
+      ],
+      "contributors": [
+        {
+          "ticker": "IBM",
+          "weight": 0.1876,
+          "share": 0.2958
+        },
+        {
+          "ticker": "ABT",
+          "weight": 0.271,
+          "share": 0.2357
+        },
+        {
+          "ticker": "PFE",
+          "weight": 0.188,
+          "share": 0.188
+        },
+        {
+          "ticker": "COIN",
+          "weight": 0.2258,
+          "share": 0.1817
+        },
+        {
+          "ticker": "ACN",
+          "weight": 0.2124,
+          "share": 0.0346
+        }
+      ]
+    },
+    {
+      "ticker": "DDOG",
+      "score": 0.2268,
+      "raw": 0.013768,
+      "lead_strength": 1.0561,
+      "follow_strength": 0.565,
+      "leaders": [
+        "INTC",
+        "GOOGL",
+        "GOOG"
+      ],
+      "followers": [
+        "SNDK",
+        "XOM",
+        "ADBE",
+        "PFE"
+      ],
+      "contributors": [
+        {
+          "ticker": "ADBE",
+          "weight": 0.2644,
+          "share": 0.4081
+        },
+        {
+          "ticker": "XOM",
+          "weight": 0.2078,
+          "share": 0.3057
+        },
+        {
+          "ticker": "PFE",
+          "weight": 0.2409,
+          "share": 0.2322
+        },
+        {
+          "ticker": "SNDK",
+          "weight": 0.343,
+          "share": 0.0539
+        }
+      ]
+    },
+    {
+      "ticker": "MPWR",
+      "score": 0.2072,
+      "raw": 0.012708,
+      "lead_strength": 1.5135,
+      "follow_strength": 0.7525,
+      "leaders": [
+        "COIN",
+        "ADBE",
+        "NEE"
+      ],
+      "followers": [
+        "CRM",
+        "COST",
+        "C",
+        "T",
+        "WFC",
+        "VZ",
+        "TMUS"
+      ],
+      "contributors": [
+        {
+          "ticker": "C",
+          "weight": 0.1783,
+          "share": 0.302
+        },
+        {
+          "ticker": "VZ",
+          "weight": 0.2742,
+          "share": 0.2194
+        },
+        {
+          "ticker": "COST",
+          "weight": 0.225,
+          "share": 0.1506
+        },
+        {
+          "ticker": "CRM",
+          "weight": 0.1657,
+          "share": 0.1161
+        },
+        {
+          "ticker": "TMUS",
+          "weight": 0.2231,
+          "share": 0.1134
+        }
+      ]
+    },
+    {
+      "ticker": "NEE",
+      "score": 0.206,
+      "raw": 0.012644,
+      "lead_strength": 0.9136,
+      "follow_strength": 0.7158,
+      "leaders": [
+        "VRT",
+        "VLO",
+        "ON"
+      ],
+      "followers": [
+        "MU",
+        "GE",
+        "MCD",
+        "MPWR"
+      ],
+      "contributors": [
+        {
+          "ticker": "MPWR",
+          "weight": 0.2328,
+          "share": 0.31
+        },
+        {
+          "ticker": "MU",
+          "weight": 0.2325,
+          "share": 0.2769
+        },
+        {
+          "ticker": "GE",
+          "weight": 0.2161,
+          "share": 0.2436
+        },
+        {
+          "ticker": "MCD",
+          "weight": 0.2321,
+          "share": 0.1695
+        }
+      ]
+    },
+    {
+      "ticker": "WDC",
+      "score": 0.2008,
+      "raw": 0.012359,
+      "lead_strength": 0.4284,
+      "follow_strength": 0.7289,
+      "leaders": [
+        "AAPL",
+        "AMGN",
+        "ON"
+      ],
+      "followers": [
+        "PG",
+        "ETN"
+      ],
+      "contributors": [
+        {
+          "ticker": "ETN",
+          "weight": 0.2291,
+          "share": 0.7987
+        },
+        {
+          "ticker": "PG",
+          "weight": 0.1993,
+          "share": 0.2013
+        }
+      ]
+    },
+    {
+      "ticker": "BRK-B",
+      "score": 0.1983,
+      "raw": 0.012223,
+      "lead_strength": 1.2385,
+      "follow_strength": 0.7414,
+      "leaders": [
+        "HD",
+        "GE",
+        "CIEN"
+      ],
+      "followers": [
+        "AVGO",
+        "PANW",
+        "CRWD",
+        "HOOD",
+        "ANET"
+      ],
+      "contributors": [
+        {
+          "ticker": "PANW",
+          "weight": 0.1868,
+          "share": 0.3447
+        },
+        {
+          "ticker": "AVGO",
+          "weight": 0.2909,
+          "share": 0.2086
+        },
+        {
+          "ticker": "HOOD",
+          "weight": 0.1858,
+          "share": 0.1583
+        },
+        {
+          "ticker": "CRWD",
+          "weight": 0.2739,
+          "share": 0.1501
+        },
+        {
+          "ticker": "ANET",
+          "weight": 0.3011,
+          "share": 0.1384
+        }
+      ]
+    },
+    {
+      "ticker": "RTX",
+      "score": 0.1885,
+      "raw": 0.011697,
+      "lead_strength": 0.7469,
+      "follow_strength": 0.6539,
+      "leaders": [
+        "INTC",
+        "UNH",
+        "PG"
+      ],
+      "followers": [
+        "CRM",
+        "IBM",
+        "ADBE",
+        "INTU"
+      ],
+      "contributors": [
+        {
+          "ticker": "ADBE",
+          "weight": 0.2003,
+          "share": 0.4129
+        },
+        {
+          "ticker": "IBM",
+          "weight": 0.1655,
+          "share": 0.3361
+        },
+        {
+          "ticker": "CRM",
+          "weight": 0.1706,
+          "share": 0.1427
+        },
+        {
+          "ticker": "INTU",
+          "weight": 0.2105,
+          "share": 0.1082
+        }
+      ]
+    },
+    {
+      "ticker": "MU",
+      "score": 0.1825,
+      "raw": 0.011369,
+      "lead_strength": 0.4414,
+      "follow_strength": 0.8019,
+      "leaders": [
+        "ANET",
+        "NEE",
+        "ON"
+      ],
+      "followers": [
+        "CAT",
+        "HD"
+      ],
+      "contributors": [
+        {
+          "ticker": "CAT",
+          "weight": 0.1942,
+          "share": 0.5232
+        },
+        {
+          "ticker": "HD",
+          "weight": 0.2472,
+          "share": 0.4768
         }
       ]
     },
     {
       "ticker": "UNH",
-      "score": 0.1919,
-      "raw": 0.012423,
-      "lead_strength": 1.7431,
-      "follow_strength": 0.7382,
+      "score": 0.1785,
+      "raw": 0.011155,
+      "lead_strength": 1.3211,
+      "follow_strength": 0.7248,
       "leaders": [
         "GOOGL",
         "ABBV",
@@ -1398,433 +1499,283 @@
       "followers": [
         "NVDA",
         "AMD",
-        "AVGO",
         "V",
         "CRWD",
         "MA",
-        "KO",
         "RTX"
       ],
       "contributors": [
         {
           "ticker": "RTX",
-          "weight": 0.201,
-          "share": 0.3183
-        },
-        {
-          "ticker": "KO",
-          "weight": 0.1714,
-          "share": 0.1951
-        },
-        {
-          "ticker": "CRWD",
-          "weight": 0.2556,
-          "share": 0.1332
+          "weight": 0.2252,
+          "share": 0.3574
         },
         {
           "ticker": "NVDA",
-          "weight": 0.2104,
-          "share": 0.1127
+          "weight": 0.2105,
+          "share": 0.1839
+        },
+        {
+          "ticker": "CRWD",
+          "weight": 0.2704,
+          "share": 0.1696
         },
         {
           "ticker": "AMD",
-          "weight": 0.2251,
-          "share": 0.0697
-        }
-      ]
-    },
-    {
-      "ticker": "ABT",
-      "score": 0.1785,
-      "raw": 0.011657,
-      "lead_strength": 0.8694,
-      "follow_strength": 0.7141,
-      "leaders": [
-        "XOM",
-        "GS",
-        "VRT"
-      ],
-      "followers": [
-        "MU",
-        "MRVL",
-        "WDC",
-        "APH"
-      ],
-      "contributors": [
-        {
-          "ticker": "APH",
-          "weight": 0.213,
-          "share": 0.6812
-        },
-        {
-          "ticker": "WDC",
-          "weight": 0.1945,
-          "share": 0.22
-        },
-        {
-          "ticker": "MRVL",
-          "weight": 0.2286,
-          "share": 0.0549
-        },
-        {
-          "ticker": "MU",
-          "weight": 0.2333,
-          "share": 0.044
-        }
-      ]
-    },
-    {
-      "ticker": "PEP",
-      "score": 0.1734,
-      "raw": 0.01137,
-      "lead_strength": 0.644,
-      "follow_strength": 0.6144,
-      "leaders": [
-        "NFLX",
-        "GLW",
-        "HD"
-      ],
-      "followers": [
-        "AMD",
-        "C",
-        "MS"
-      ],
-      "contributors": [
-        {
-          "ticker": "C",
-          "weight": 0.1897,
-          "share": 0.5145
-        },
-        {
-          "ticker": "MS",
-          "weight": 0.2179,
-          "share": 0.4009
-        },
-        {
-          "ticker": "AMD",
-          "weight": 0.2364,
-          "share": 0.0846
-        }
-      ]
-    },
-    {
-      "ticker": "MPWR",
-      "score": 0.1716,
-      "raw": 0.011266,
-      "lead_strength": 1.1808,
-      "follow_strength": 0.788,
-      "leaders": [
-        "VRT",
-        "COIN",
-        "ADBE"
-      ],
-      "followers": [
-        "COST",
-        "T",
-        "WFC",
-        "VZ",
-        "TMUS"
-      ],
-      "contributors": [
-        {
-          "ticker": "TMUS",
-          "weight": 0.2312,
-          "share": 0.4453
-        },
-        {
-          "ticker": "VZ",
-          "weight": 0.2753,
-          "share": 0.2875
-        },
-        {
-          "ticker": "COST",
-          "weight": 0.2166,
-          "share": 0.1753
-        },
-        {
-          "ticker": "T",
-          "weight": 0.2616,
-          "share": 0.0566
-        },
-        {
-          "ticker": "WFC",
-          "weight": 0.1961,
-          "share": 0.0352
-        }
-      ]
-    },
-    {
-      "ticker": "HD",
-      "score": 0.1518,
-      "raw": 0.010139,
-      "lead_strength": 0.9009,
-      "follow_strength": 0.7767,
-      "leaders": [
-        "COHR",
-        "GLW",
-        "ETN"
-      ],
-      "followers": [
-        "BRK-B",
-        "MA",
-        "MCD",
-        "PEP"
-      ],
-      "contributors": [
-        {
-          "ticker": "PEP",
-          "weight": 0.2026,
-          "share": 0.3391
-        },
-        {
-          "ticker": "BRK-B",
-          "weight": 0.2755,
-          "share": 0.3223
-        },
-        {
-          "ticker": "MCD",
-          "weight": 0.2289,
-          "share": 0.2619
+          "weight": 0.1934,
+          "share": 0.1438
         },
         {
           "ticker": "MA",
-          "weight": 0.1939,
-          "share": 0.0768
+          "weight": 0.1764,
+          "share": 0.0954
         }
       ]
     },
     {
-      "ticker": "CRM",
-      "score": 0.1501,
-      "raw": 0.010044,
-      "lead_strength": 0.5573,
-      "follow_strength": 0.4792,
+      "ticker": "AMAT",
+      "score": 0.1779,
+      "raw": 0.011124,
+      "lead_strength": 0.3614,
+      "follow_strength": 0.7872,
       "leaders": [
         "GLW",
-        "SMCI",
-        "RTX"
-      ],
-      "followers": [
-        "TSLA",
-        "XOM",
-        "CVX"
-      ],
-      "contributors": [
-        {
-          "ticker": "TSLA",
-          "weight": 0.1935,
-          "share": 0.5172
-        },
-        {
-          "ticker": "XOM",
-          "weight": 0.1785,
-          "share": 0.4172
-        },
-        {
-          "ticker": "CVX",
-          "weight": 0.1853,
-          "share": 0.0656
-        }
-      ]
-    },
-    {
-      "ticker": "KLAC",
-      "score": 0.143,
-      "raw": 0.009638,
-      "lead_strength": 1.106,
-      "follow_strength": 0.7811,
-      "leaders": [
-        "AMAT",
-        "GLW",
+        "APH",
         "ON"
       ],
       "followers": [
-        "V",
-        "COST",
-        "MA",
-        "GE",
-        "RTX"
+        "CAT",
+        "PANW"
       ],
       "contributors": [
         {
-          "ticker": "RTX",
-          "weight": 0.2027,
-          "share": 0.4373
+          "ticker": "CAT",
+          "weight": 0.2036,
+          "share": 0.6571
         },
         {
-          "ticker": "COST",
-          "weight": 0.2088,
-          "share": 0.2274
+          "ticker": "PANW",
+          "weight": 0.1578,
+          "share": 0.3429
+        }
+      ]
+    },
+    {
+      "ticker": "COHR",
+      "score": 0.1747,
+      "raw": 0.010951,
+      "lead_strength": 0.9047,
+      "follow_strength": 0.7457,
+      "leaders": [
+        "AMD",
+        "ORCL",
+        "PG"
+      ],
+      "followers": [
+        "AVGO",
+        "CSCO",
+        "SMCI",
+        "HD"
+      ],
+      "contributors": [
+        {
+          "ticker": "HD",
+          "weight": 0.2643,
+          "share": 0.534
         },
         {
-          "ticker": "GE",
-          "weight": 0.2547,
-          "share": 0.1914
+          "ticker": "CSCO",
+          "weight": 0.2225,
+          "share": 0.239
         },
         {
-          "ticker": "MA",
-          "weight": 0.1958,
-          "share": 0.0849
+          "ticker": "AVGO",
+          "weight": 0.2155,
+          "share": 0.1591
         },
         {
-          "ticker": "V",
-          "weight": 0.2439,
+          "ticker": "SMCI",
+          "weight": 0.2024,
+          "share": 0.0679
+        }
+      ]
+    },
+    {
+      "ticker": "GOOG",
+      "score": 0.1721,
+      "raw": 0.010809,
+      "lead_strength": 0.47,
+      "follow_strength": 0.8173,
+      "leaders": [
+        "NFLX",
+        "MA",
+        "VLO"
+      ],
+      "followers": [
+        "INTC",
+        "DDOG"
+      ],
+      "contributors": [
+        {
+          "ticker": "INTC",
+          "weight": 0.2844,
+          "share": 0.6872
+        },
+        {
+          "ticker": "DDOG",
+          "weight": 0.1856,
+          "share": 0.3128
+        }
+      ]
+    },
+    {
+      "ticker": "GE",
+      "score": 0.1712,
+      "raw": 0.010759,
+      "lead_strength": 0.6241,
+      "follow_strength": 0.6624,
+      "leaders": [
+        "KLAC",
+        "APH",
+        "NEE"
+      ],
+      "followers": [
+        "TSLA",
+        "BRK-B",
+        "MRNA"
+      ],
+      "contributors": [
+        {
+          "ticker": "BRK-B",
+          "weight": 0.257,
+          "share": 0.4607
+        },
+        {
+          "ticker": "TSLA",
+          "weight": 0.1856,
+          "share": 0.4098
+        },
+        {
+          "ticker": "MRNA",
+          "weight": 0.1815,
+          "share": 0.1295
+        }
+      ]
+    },
+    {
+      "ticker": "GS",
+      "score": 0.1562,
+      "raw": 0.009948,
+      "lead_strength": 0.6596,
+      "follow_strength": 0.5802,
+      "leaders": [
+        "MCD",
+        "NKE",
+        "AXP"
+      ],
+      "followers": [
+        "QCOM",
+        "HPE",
+        "ABT"
+      ],
+      "contributors": [
+        {
+          "ticker": "QCOM",
+          "weight": 0.2367,
+          "share": 0.6942
+        },
+        {
+          "ticker": "ABT",
+          "weight": 0.2177,
+          "share": 0.2468
+        },
+        {
+          "ticker": "HPE",
+          "weight": 0.2052,
           "share": 0.059
         }
       ]
     },
     {
-      "ticker": "KO",
-      "score": 0.1427,
-      "raw": 0.00962,
-      "lead_strength": 0.2184,
-      "follow_strength": 0.65,
+      "ticker": "LRCX",
+      "score": 0.1527,
+      "raw": 0.009758,
+      "lead_strength": 0.7265,
+      "follow_strength": 0.78,
       "leaders": [
-        "UNH",
-        "IBM",
-        "TMO"
+        "GLW",
+        "APH",
+        "ON"
       ],
       "followers": [
-        "MSFT"
+        "KLAC",
+        "BA",
+        "AXP"
       ],
       "contributors": [
         {
-          "ticker": "MSFT",
-          "weight": 0.2184,
-          "share": 1.0
+          "ticker": "BA",
+          "weight": 0.3015,
+          "share": 0.634
+        },
+        {
+          "ticker": "KLAC",
+          "weight": 0.2509,
+          "share": 0.2684
+        },
+        {
+          "ticker": "AXP",
+          "weight": 0.1741,
+          "share": 0.0976
         }
       ]
     },
     {
       "ticker": "GOOGL",
-      "score": 0.1409,
-      "raw": 0.009517,
-      "lead_strength": 0.8234,
-      "follow_strength": 0.842,
+      "score": 0.1489,
+      "raw": 0.009556,
+      "lead_strength": 0.8786,
+      "follow_strength": 0.8444,
       "leaders": [
         "NFLX",
         "MRK",
         "VLO"
       ],
       "followers": [
+        "MRVL",
         "LITE",
         "UNH",
-        "DDOG",
-        "AXP"
+        "DDOG"
       ],
       "contributors": [
         {
-          "ticker": "UNH",
-          "weight": 0.2317,
-          "share": 0.4585
+          "ticker": "DDOG",
+          "weight": 0.1872,
+          "share": 0.4099
         },
         {
-          "ticker": "DDOG",
-          "weight": 0.193,
-          "share": 0.3911
+          "ticker": "UNH",
+          "weight": 0.2228,
+          "share": 0.3953
         },
         {
           "ticker": "LITE",
-          "weight": 0.2342,
-          "share": 0.111
+          "weight": 0.2504,
+          "share": 0.1251
         },
         {
-          "ticker": "AXP",
-          "weight": 0.1644,
-          "share": 0.0393
-        }
-      ]
-    },
-    {
-      "ticker": "GEV",
-      "score": 0.1331,
-      "raw": 0.009073,
-      "lead_strength": 0.9479,
-      "follow_strength": 0.7022,
-      "leaders": [
-        "PG",
-        "GILD",
-        "NEE"
-      ],
-      "followers": [
-        "HOOD",
-        "COIN",
-        "MDT",
-        "TMUS"
-      ],
-      "contributors": [
-        {
-          "ticker": "TMUS",
-          "weight": 0.2378,
-          "share": 0.6066
-        },
-        {
-          "ticker": "COIN",
-          "weight": 0.2108,
-          "share": 0.1857
-        },
-        {
-          "ticker": "HOOD",
-          "weight": 0.2177,
-          "share": 0.1216
-        },
-        {
-          "ticker": "MDT",
-          "weight": 0.2815,
-          "share": 0.0861
-        }
-      ]
-    },
-    {
-      "ticker": "CSCO",
-      "score": 0.1322,
-      "raw": 0.009024,
-      "lead_strength": 0.2267,
-      "follow_strength": 0.6497,
-      "leaders": [
-        "QCOM",
-        "COHR",
-        "UBER"
-      ],
-      "followers": [
-        "APH"
-      ],
-      "contributors": [
-        {
-          "ticker": "APH",
-          "weight": 0.2267,
-          "share": 1.0
-        }
-      ]
-    },
-    {
-      "ticker": "WDC",
-      "score": 0.1318,
-      "raw": 0.009003,
-      "lead_strength": 0.2401,
-      "follow_strength": 0.6598,
-      "leaders": [
-        "AMGN",
-        "ABT",
-        "ON"
-      ],
-      "followers": [
-        "ETN"
-      ],
-      "contributors": [
-        {
-          "ticker": "ETN",
-          "weight": 0.2401,
-          "share": 1.0
+          "ticker": "MRVL",
+          "weight": 0.2182,
+          "share": 0.0698
         }
       ]
     },
     {
       "ticker": "ABBV",
-      "score": 0.1282,
-      "raw": 0.008798,
-      "lead_strength": 0.4731,
-      "follow_strength": 0.7226,
+      "score": 0.1444,
+      "raw": 0.009309,
+      "lead_strength": 0.4814,
+      "follow_strength": 0.7276,
       "leaders": [
         "INTC",
         "CAT",
@@ -1836,23 +1787,321 @@
       ],
       "contributors": [
         {
-          "ticker": "UNH",
-          "weight": 0.2613,
-          "share": 0.5502
+          "ticker": "VLO",
+          "weight": 0.23,
+          "share": 0.5594
         },
         {
-          "ticker": "VLO",
-          "weight": 0.2118,
-          "share": 0.4498
+          "ticker": "UNH",
+          "weight": 0.2514,
+          "share": 0.4406
+        }
+      ]
+    },
+    {
+      "ticker": "PFE",
+      "score": 0.1423,
+      "raw": 0.009197,
+      "lead_strength": 0.2146,
+      "follow_strength": 0.6151,
+      "leaders": [
+        "NVDA",
+        "XOM",
+        "DDOG"
+      ],
+      "followers": [
+        "MSFT"
+      ],
+      "contributors": [
+        {
+          "ticker": "MSFT",
+          "weight": 0.2146,
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "ticker": "KLAC",
+      "score": 0.1396,
+      "raw": 0.009049,
+      "lead_strength": 1.1106,
+      "follow_strength": 0.8119,
+      "leaders": [
+        "LRCX",
+        "GLW",
+        "ON"
+      ],
+      "followers": [
+        "V",
+        "COST",
+        "MA",
+        "GE",
+        "LIN"
+      ],
+      "contributors": [
+        {
+          "ticker": "GE",
+          "weight": 0.2168,
+          "share": 0.3974
+        },
+        {
+          "ticker": "COST",
+          "weight": 0.2267,
+          "share": 0.2205
+        },
+        {
+          "ticker": "LIN",
+          "weight": 0.2309,
+          "share": 0.1889
+        },
+        {
+          "ticker": "MA",
+          "weight": 0.1929,
+          "share": 0.131
+        },
+        {
+          "ticker": "V",
+          "weight": 0.2433,
+          "share": 0.0622
+        }
+      ]
+    },
+    {
+      "ticker": "CSCO",
+      "score": 0.135,
+      "raw": 0.008801,
+      "lead_strength": 0.2091,
+      "follow_strength": 0.677,
+      "leaders": [
+        "QCOM",
+        "COHR",
+        "BA"
+      ],
+      "followers": [
+        "APH"
+      ],
+      "contributors": [
+        {
+          "ticker": "APH",
+          "weight": 0.2091,
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "ticker": "PG",
+      "score": 0.1297,
+      "raw": 0.008516,
+      "lead_strength": 0.6966,
+      "follow_strength": 0.5701,
+      "leaders": [
+        "WDC",
+        "PANW",
+        "ON"
+      ],
+      "followers": [
+        "COHR",
+        "TER",
+        "RTX"
+      ],
+      "contributors": [
+        {
+          "ticker": "COHR",
+          "weight": 0.2935,
+          "share": 0.5512
+        },
+        {
+          "ticker": "RTX",
+          "weight": 0.1973,
+          "share": 0.3958
+        },
+        {
+          "ticker": "TER",
+          "weight": 0.2058,
+          "share": 0.053
+        }
+      ]
+    },
+    {
+      "ticker": "ABT",
+      "score": 0.1202,
+      "raw": 0.008001,
+      "lead_strength": 0.1862,
+      "follow_strength": 0.7319,
+      "leaders": [
+        "XOM",
+        "GS",
+        "VRT"
+      ],
+      "followers": [
+        "APH"
+      ],
+      "contributors": [
+        {
+          "ticker": "APH",
+          "weight": 0.1862,
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "ticker": "COIN",
+      "score": 0.1091,
+      "raw": 0.007401,
+      "lead_strength": 0.6477,
+      "follow_strength": 0.6675,
+      "leaders": [
+        "GEV",
+        "XOM",
+        "LIN"
+      ],
+      "followers": [
+        "STX",
+        "JPM",
+        "MPWR"
+      ],
+      "contributors": [
+        {
+          "ticker": "MPWR",
+          "weight": 0.2839,
+          "share": 0.7652
+        },
+        {
+          "ticker": "JPM",
+          "weight": 0.1422,
+          "share": 0.1391
+        },
+        {
+          "ticker": "STX",
+          "weight": 0.2216,
+          "share": 0.0958
+        }
+      ]
+    },
+    {
+      "ticker": "PEP",
+      "score": 0.1075,
+      "raw": 0.007316,
+      "lead_strength": 0.4058,
+      "follow_strength": 0.6096,
+      "leaders": [
+        "NFLX",
+        "GLW",
+        "HD"
+      ],
+      "followers": [
+        "AMD",
+        "MS"
+      ],
+      "contributors": [
+        {
+          "ticker": "MS",
+          "weight": 0.1969,
+          "share": 0.7305
+        },
+        {
+          "ticker": "AMD",
+          "weight": 0.2089,
+          "share": 0.2695
+        }
+      ]
+    },
+    {
+      "ticker": "HOOD",
+      "score": 0.1051,
+      "raw": 0.007186,
+      "lead_strength": 0.4189,
+      "follow_strength": 0.7558,
+      "leaders": [
+        "GEV",
+        "BRK-B",
+        "MRNA"
+      ],
+      "followers": [
+        "QCOM",
+        "HPE"
+      ],
+      "contributors": [
+        {
+          "ticker": "QCOM",
+          "weight": 0.2059,
+          "share": 0.908
+        },
+        {
+          "ticker": "HPE",
+          "weight": 0.2129,
+          "share": 0.092
+        }
+      ]
+    },
+    {
+      "ticker": "UBER",
+      "score": 0.105,
+      "raw": 0.007178,
+      "lead_strength": 0.4893,
+      "follow_strength": 0.5978,
+      "leaders": [
+        "NFLX",
+        "MCD",
+        "TMUS"
+      ],
+      "followers": [
+        "PANW",
+        "ANET"
+      ],
+      "contributors": [
+        {
+          "ticker": "PANW",
+          "weight": 0.1801,
+          "share": 0.7006
+        },
+        {
+          "ticker": "ANET",
+          "weight": 0.3092,
+          "share": 0.2994
+        }
+      ]
+    },
+    {
+      "ticker": "MCD",
+      "score": 0.1012,
+      "raw": 0.006971,
+      "lead_strength": 0.6419,
+      "follow_strength": 0.6825,
+      "leaders": [
+        "AMZN",
+        "HD",
+        "NEE"
+      ],
+      "followers": [
+        "GS",
+        "UBER",
+        "ANET"
+      ],
+      "contributors": [
+        {
+          "ticker": "GS",
+          "weight": 0.1813,
+          "share": 0.4333
+        },
+        {
+          "ticker": "UBER",
+          "weight": 0.1739,
+          "share": 0.2998
+        },
+        {
+          "ticker": "ANET",
+          "weight": 0.2867,
+          "share": 0.2669
         }
       ]
     },
     {
       "ticker": "VZ",
-      "score": 0.1268,
-      "raw": 0.008718,
-      "lead_strength": 0.452,
-      "follow_strength": 0.8406,
+      "score": 0.0984,
+      "raw": 0.006822,
+      "lead_strength": 0.445,
+      "follow_strength": 0.8428,
       "leaders": [
         "MPWR",
         "APH",
@@ -1865,372 +2114,118 @@
       "contributors": [
         {
           "ticker": "C",
-          "weight": 0.2149,
-          "share": 0.8259
+          "weight": 0.2006,
+          "share": 0.7753
         },
         {
           "ticker": "BKNG",
-          "weight": 0.237,
-          "share": 0.1741
+          "weight": 0.2444,
+          "share": 0.2247
         }
       ]
     },
     {
-      "ticker": "NEE",
-      "score": 0.1243,
-      "raw": 0.008571,
-      "lead_strength": 1.0989,
-      "follow_strength": 0.7421,
+      "ticker": "NVDA",
+      "score": 0.0913,
+      "raw": 0.006439,
+      "lead_strength": 0.7909,
+      "follow_strength": 0.6317,
       "leaders": [
+        "AMZN",
+        "UNH",
+        "CRWD"
+      ],
+      "followers": [
         "TXN",
-        "VRT",
-        "VLO"
-      ],
-      "followers": [
-        "MU",
-        "GEV",
-        "COHR",
-        "MCD",
-        "TER"
+        "ADI",
+        "PFE"
       ],
       "contributors": [
         {
-          "ticker": "GEV",
-          "weight": 0.2248,
-          "share": 0.3474
+          "ticker": "TXN",
+          "weight": 0.2761,
+          "share": 0.4443
         },
         {
-          "ticker": "MCD",
-          "weight": 0.2247,
-          "share": 0.2975
+          "ticker": "PFE",
+          "weight": 0.1862,
+          "share": 0.4315
         },
         {
-          "ticker": "COHR",
-          "weight": 0.1985,
-          "share": 0.2399
-        },
-        {
-          "ticker": "MU",
-          "weight": 0.236,
-          "share": 0.0603
-        },
-        {
-          "ticker": "TER",
-          "weight": 0.2149,
-          "share": 0.0549
-        }
-      ]
-    },
-    {
-      "ticker": "GS",
-      "score": 0.1139,
-      "raw": 0.00798,
-      "lead_strength": 0.4342,
-      "follow_strength": 0.5989,
-      "leaders": [
-        "TSLA",
-        "NKE",
-        "TMUS"
-      ],
-      "followers": [
-        "QCOM",
-        "ABT"
-      ],
-      "contributors": [
-        {
-          "ticker": "QCOM",
-          "weight": 0.2214,
-          "share": 0.5389
-        },
-        {
-          "ticker": "ABT",
-          "weight": 0.2128,
-          "share": 0.4611
-        }
-      ]
-    },
-    {
-      "ticker": "BRK-B",
-      "score": 0.1132,
-      "raw": 0.007945,
-      "lead_strength": 0.9095,
-      "follow_strength": 0.7427,
-      "leaders": [
-        "HD",
-        "GE",
-        "MCD"
-      ],
-      "followers": [
-        "AVGO",
-        "PANW",
-        "CRWD",
-        "ANET"
-      ],
-      "contributors": [
-        {
-          "ticker": "PANW",
-          "weight": 0.1637,
-          "share": 0.4946
-        },
-        {
-          "ticker": "CRWD",
-          "weight": 0.2553,
-          "share": 0.2469
-        },
-        {
-          "ticker": "ANET",
-          "weight": 0.2435,
-          "share": 0.1317
-        },
-        {
-          "ticker": "AVGO",
-          "weight": 0.247,
-          "share": 0.1268
-        }
-      ]
-    },
-    {
-      "ticker": "MCD",
-      "score": 0.1102,
-      "raw": 0.007771,
-      "lead_strength": 0.4003,
-      "follow_strength": 0.6902,
-      "leaders": [
-        "AMZN",
-        "HD",
-        "NEE"
-      ],
-      "followers": [
-        "BRK-B",
-        "UBER"
-      ],
-      "contributors": [
-        {
-          "ticker": "UBER",
-          "weight": 0.1786,
-          "share": 0.6302
-        },
-        {
-          "ticker": "BRK-B",
-          "weight": 0.2217,
-          "share": 0.3698
-        }
-      ]
-    },
-    {
-      "ticker": "AMZN",
-      "score": 0.1094,
-      "raw": 0.007727,
-      "lead_strength": 0.799,
-      "follow_strength": 0.9478,
-      "leaders": [
-        "MSFT",
-        "NFLX",
-        "BKNG"
-      ],
-      "followers": [
-        "PLTR",
-        "PG",
-        "MCD"
-      ],
-      "contributors": [
-        {
-          "ticker": "PLTR",
-          "weight": 0.3697,
-          "share": 0.478
-        },
-        {
-          "ticker": "MCD",
-          "weight": 0.2366,
-          "share": 0.3202
-        },
-        {
-          "ticker": "PG",
-          "weight": 0.1928,
-          "share": 0.2018
-        }
-      ]
-    },
-    {
-      "ticker": "LRCX",
-      "score": 0.1088,
-      "raw": 0.007691,
-      "lead_strength": 0.5281,
-      "follow_strength": 0.7629,
-      "leaders": [
-        "GLW",
-        "APH",
-        "ON"
-      ],
-      "followers": [
-        "GE",
-        "BA"
-      ],
-      "contributors": [
-        {
-          "ticker": "BA",
-          "weight": 0.3167,
-          "share": 0.8604
-        },
-        {
-          "ticker": "GE",
-          "weight": 0.2115,
-          "share": 0.1396
-        }
-      ]
-    },
-    {
-      "ticker": "PLTR",
-      "score": 0.1041,
-      "raw": 0.007423,
-      "lead_strength": 0.6766,
-      "follow_strength": 1.0207,
-      "leaders": [
-        "MSFT",
-        "AMZN",
-        "BA"
-      ],
-      "followers": [
-        "LLY",
-        "QCOM",
-        "AMGN"
-      ],
-      "contributors": [
-        {
-          "ticker": "QCOM",
-          "weight": 0.2132,
-          "share": 0.5754
-        },
-        {
-          "ticker": "AMGN",
-          "weight": 0.2509,
-          "share": 0.2324
-        },
-        {
-          "ticker": "LLY",
-          "weight": 0.2125,
-          "share": 0.1922
+          "ticker": "ADI",
+          "weight": 0.3286,
+          "share": 0.1242
         }
       ]
     },
     {
       "ticker": "TXN",
-      "score": 0.1035,
-      "raw": 0.007391,
-      "lead_strength": 0.4467,
-      "follow_strength": 0.7367,
+      "score": 0.0904,
+      "raw": 0.006387,
+      "lead_strength": 0.3729,
+      "follow_strength": 0.7187,
       "leaders": [
         "NVDA",
         "NKE",
         "TJX"
       ],
       "followers": [
-        "MS",
-        "NEE"
+        "TMO",
+        "MS"
       ],
       "contributors": [
         {
           "ticker": "MS",
-          "weight": 0.2154,
-          "share": 0.5936
+          "weight": 0.2073,
+          "share": 0.9148
         },
         {
-          "ticker": "NEE",
-          "weight": 0.2313,
-          "share": 0.4064
+          "ticker": "TMO",
+          "weight": 0.1656,
+          "share": 0.0852
         }
       ]
     },
     {
-      "ticker": "COHR",
-      "score": 0.0983,
-      "raw": 0.007096,
-      "lead_strength": 0.4901,
-      "follow_strength": 0.6967,
+      "ticker": "AMZN",
+      "score": 0.0901,
+      "raw": 0.006374,
+      "lead_strength": 0.7881,
+      "follow_strength": 0.9726,
       "leaders": [
-        "ORCL",
-        "PG",
-        "NEE"
+        "MSFT",
+        "NFLX",
+        "BKNG"
       ],
       "followers": [
-        "CSCO",
-        "HD"
+        "NVDA",
+        "PLTR",
+        "MCD"
       ],
       "contributors": [
         {
-          "ticker": "HD",
-          "weight": 0.2691,
-          "share": 0.5778
+          "ticker": "MCD",
+          "weight": 0.2236,
+          "share": 0.3588
         },
         {
-          "ticker": "CSCO",
-          "weight": 0.221,
-          "share": 0.4222
-        }
-      ]
-    },
-    {
-      "ticker": "DELL",
-      "score": 0.0953,
-      "raw": 0.006926,
-      "lead_strength": 0.6793,
-      "follow_strength": 0.602,
-      "leaders": [
-        "IBM",
-        "C",
-        "TMUS"
-      ],
-      "followers": [
-        "TSLA",
-        "BAC",
-        "WFC"
-      ],
-      "contributors": [
-        {
-          "ticker": "TSLA",
-          "weight": 0.1913,
-          "share": 0.8055
+          "ticker": "PLTR",
+          "weight": 0.3715,
+          "share": 0.3551
         },
         {
-          "ticker": "WFC",
-          "weight": 0.2543,
-          "share": 0.1013
-        },
-        {
-          "ticker": "BAC",
-          "weight": 0.2336,
-          "share": 0.0931
-        }
-      ]
-    },
-    {
-      "ticker": "COST",
-      "score": 0.0924,
-      "raw": 0.006758,
-      "lead_strength": 0.177,
-      "follow_strength": 0.6233,
-      "leaders": [
-        "KLAC",
-        "MPWR",
-        "ON"
-      ],
-      "followers": [
-        "IBM"
-      ],
-      "contributors": [
-        {
-          "ticker": "IBM",
-          "weight": 0.177,
-          "share": 1.0
+          "ticker": "NVDA",
+          "weight": 0.193,
+          "share": 0.2861
         }
       ]
     },
     {
       "ticker": "NKE",
-      "score": 0.0804,
-      "raw": 0.006076,
-      "lead_strength": 0.4629,
-      "follow_strength": 0.746,
+      "score": 0.0858,
+      "raw": 0.006139,
+      "lead_strength": 0.4245,
+      "follow_strength": 0.7492,
       "leaders": [
         "LLY",
         "NFLX",
@@ -2243,190 +2238,196 @@
       "contributors": [
         {
           "ticker": "GS",
-          "weight": 0.2247,
-          "share": 0.5046
+          "weight": 0.204,
+          "share": 0.5903
         },
         {
           "ticker": "TXN",
-          "weight": 0.2382,
-          "share": 0.4954
+          "weight": 0.2205,
+          "share": 0.4097
         }
       ]
     },
     {
-      "ticker": "PG",
-      "score": 0.0792,
-      "raw": 0.006008,
-      "lead_strength": 0.4651,
-      "follow_strength": 0.5869,
+      "ticker": "AVGO",
+      "score": 0.0841,
+      "raw": 0.00605,
+      "lead_strength": 0.4019,
+      "follow_strength": 0.7725,
       "leaders": [
-        "AMZN",
-        "MS",
-        "ON"
+        "BRK-B",
+        "COHR",
+        "ADBE"
       ],
       "followers": [
-        "GEV",
-        "COHR"
+        "C",
+        "NXPI"
       ],
       "contributors": [
         {
-          "ticker": "GEV",
-          "weight": 0.2073,
-          "share": 0.507
-        },
-        {
-          "ticker": "COHR",
-          "weight": 0.2577,
-          "share": 0.493
-        }
-      ]
-    },
-    {
-      "ticker": "COIN",
-      "score": 0.0712,
-      "raw": 0.005552,
-      "lead_strength": 0.4903,
-      "follow_strength": 0.6841,
-      "leaders": [
-        "GEV",
-        "XOM",
-        "LIN"
-      ],
-      "followers": [
-        "STX",
-        "MPWR"
-      ],
-      "contributors": [
-        {
-          "ticker": "MPWR",
-          "weight": 0.2829,
-          "share": 0.8841
-        },
-        {
-          "ticker": "STX",
-          "weight": 0.2074,
-          "share": 0.1159
-        }
-      ]
-    },
-    {
-      "ticker": "SMCI",
-      "score": 0.0669,
-      "raw": 0.00531,
-      "lead_strength": 0.3901,
-      "follow_strength": 0.6282,
-      "leaders": [
-        "QCOM",
-        "GLW",
-        "ON"
-      ],
-      "followers": [
-        "CRM",
-        "TMO"
-      ],
-      "contributors": [
-        {
-          "ticker": "CRM",
-          "weight": 0.1393,
-          "share": 0.5953
-        },
-        {
-          "ticker": "TMO",
-          "weight": 0.2508,
-          "share": 0.4047
-        }
-      ]
-    },
-    {
-      "ticker": "GOOG",
-      "score": 0.0632,
-      "raw": 0.005099,
-      "lead_strength": 0.1909,
-      "follow_strength": 0.821,
-      "leaders": [
-        "NFLX",
-        "MA",
-        "VLO"
-      ],
-      "followers": [
-        "DDOG"
-      ],
-      "contributors": [
-        {
-          "ticker": "DDOG",
+          "ticker": "C",
           "weight": 0.1909,
+          "share": 0.897
+        },
+        {
+          "ticker": "NXPI",
+          "weight": 0.211,
+          "share": 0.103
+        }
+      ]
+    },
+    {
+      "ticker": "CRM",
+      "score": 0.0827,
+      "raw": 0.005976,
+      "lead_strength": 0.3722,
+      "follow_strength": 0.5275,
+      "leaders": [
+        "GLW",
+        "MPWR",
+        "RTX"
+      ],
+      "followers": [
+        "XOM",
+        "CVX"
+      ],
+      "contributors": [
+        {
+          "ticker": "XOM",
+          "weight": 0.1852,
+          "share": 0.7911
+        },
+        {
+          "ticker": "CVX",
+          "weight": 0.187,
+          "share": 0.2089
+        }
+      ]
+    },
+    {
+      "ticker": "CIEN",
+      "score": 0.082,
+      "raw": 0.005933,
+      "lead_strength": 0.6263,
+      "follow_strength": 0.6794,
+      "leaders": [
+        "ORCL",
+        "JPM",
+        "MS"
+      ],
+      "followers": [
+        "BRK-B",
+        "JNJ",
+        "TMUS"
+      ],
+      "contributors": [
+        {
+          "ticker": "BRK-B",
+          "weight": 0.2081,
+          "share": 0.6751
+        },
+        {
+          "ticker": "TMUS",
+          "weight": 0.2107,
+          "share": 0.2424
+        },
+        {
+          "ticker": "JNJ",
+          "weight": 0.2074,
+          "share": 0.0826
+        }
+      ]
+    },
+    {
+      "ticker": "GEV",
+      "score": 0.0808,
+      "raw": 0.00587,
+      "lead_strength": 0.7202,
+      "follow_strength": 0.8239,
+      "leaders": [
+        "HD",
+        "ISRG",
+        "GILD"
+      ],
+      "followers": [
+        "HOOD",
+        "COIN",
+        "MDT"
+      ],
+      "contributors": [
+        {
+          "ticker": "COIN",
+          "weight": 0.2175,
+          "share": 0.443
+        },
+        {
+          "ticker": "HOOD",
+          "weight": 0.2234,
+          "share": 0.4417
+        },
+        {
+          "ticker": "MDT",
+          "weight": 0.2793,
+          "share": 0.1153
+        }
+      ]
+    },
+    {
+      "ticker": "COST",
+      "score": 0.0778,
+      "raw": 0.005706,
+      "lead_strength": 0.1829,
+      "follow_strength": 0.6593,
+      "leaders": [
+        "KLAC",
+        "MPWR",
+        "ON"
+      ],
+      "followers": [
+        "IBM"
+      ],
+      "contributors": [
+        {
+          "ticker": "IBM",
+          "weight": 0.1829,
           "share": 1.0
         }
       ]
     },
     {
-      "ticker": "GE",
-      "score": 0.0556,
-      "raw": 0.004662,
-      "lead_strength": 0.4233,
-      "follow_strength": 0.6852,
+      "ticker": "AMD",
+      "score": 0.0736,
+      "raw": 0.005482,
+      "lead_strength": 0.3959,
+      "follow_strength": 0.6085,
       "leaders": [
-        "LRCX",
-        "KLAC",
-        "APH"
+        "UNH",
+        "PEP",
+        "ON"
       ],
       "followers": [
-        "BRK-B",
-        "MRNA"
+        "MRNA",
+        "COHR"
       ],
       "contributors": [
         {
-          "ticker": "BRK-B",
-          "weight": 0.2455,
-          "share": 0.7631
+          "ticker": "COHR",
+          "weight": 0.1949,
+          "share": 0.6859
         },
         {
           "ticker": "MRNA",
-          "weight": 0.1778,
-          "share": 0.2369
-        }
-      ]
-    },
-    {
-      "ticker": "NVDA",
-      "score": 0.0532,
-      "raw": 0.004527,
-      "lead_strength": 0.7573,
-      "follow_strength": 0.625,
-      "leaders": [
-        "UNH",
-        "CRWD",
-        "DDOG"
-      ],
-      "followers": [
-        "TXN",
-        "ADI",
-        "PFE"
-      ],
-      "contributors": [
-        {
-          "ticker": "TXN",
-          "weight": 0.2556,
-          "share": 0.7151
-        },
-        {
-          "ticker": "ADI",
-          "weight": 0.3117,
-          "share": 0.177
-        },
-        {
-          "ticker": "PFE",
-          "weight": 0.19,
-          "share": 0.1079
+          "weight": 0.201,
+          "share": 0.3141
         }
       ]
     },
     {
       "ticker": "AMGN",
-      "score": 0.0526,
-      "raw": 0.004495,
-      "lead_strength": 0.4227,
-      "follow_strength": 0.6848,
+      "score": 0.0713,
+      "raw": 0.005357,
+      "lead_strength": 0.4414,
+      "follow_strength": 0.6664,
       "leaders": [
         "PLTR",
         "PANW",
@@ -2439,48 +2440,110 @@
       "contributors": [
         {
           "ticker": "WDC",
-          "weight": 0.2212,
-          "share": 0.8683
+          "weight": 0.2383,
+          "share": 0.9062
         },
         {
           "ticker": "ACN",
-          "weight": 0.2015,
-          "share": 0.1317
+          "weight": 0.2031,
+          "share": 0.0938
         }
       ]
     },
     {
-      "ticker": "GILD",
-      "score": 0.0521,
-      "raw": 0.004466,
-      "lead_strength": 0.27,
-      "follow_strength": 0.8379,
+      "ticker": "MRNA",
+      "score": 0.0622,
+      "raw": 0.004865,
+      "lead_strength": 0.597,
+      "follow_strength": 0.5366,
       "leaders": [
-        "PANW",
-        "CRWD",
-        "VRT"
+        "AMD",
+        "GE",
+        "LIN"
       ],
       "followers": [
-        "GEV"
+        "MRVL",
+        "HOOD"
       ],
       "contributors": [
         {
-          "ticker": "GEV",
-          "weight": 0.27,
-          "share": 1.0
+          "ticker": "HOOD",
+          "weight": 0.3466,
+          "share": 0.8317
+        },
+        {
+          "ticker": "MRVL",
+          "weight": 0.2504,
+          "share": 0.1683
+        }
+      ]
+    },
+    {
+      "ticker": "LIN",
+      "score": 0.061,
+      "raw": 0.0048,
+      "lead_strength": 0.3783,
+      "follow_strength": 0.7152,
+      "leaders": [
+        "KLAC",
+        "GLW",
+        "VRT"
+      ],
+      "followers": [
+        "MRNA",
+        "COIN"
+      ],
+      "contributors": [
+        {
+          "ticker": "COIN",
+          "weight": 0.2242,
+          "share": 0.6888
+        },
+        {
+          "ticker": "MRNA",
+          "weight": 0.1541,
+          "share": 0.3112
+        }
+      ]
+    },
+    {
+      "ticker": "AXP",
+      "score": 0.06,
+      "raw": 0.004744,
+      "lead_strength": 0.3888,
+      "follow_strength": 0.583,
+      "leaders": [
+        "TSLA",
+        "LRCX",
+        "GLW"
+      ],
+      "followers": [
+        "GS",
+        "NXPI"
+      ],
+      "contributors": [
+        {
+          "ticker": "GS",
+          "weight": 0.1949,
+          "share": 0.8695
+        },
+        {
+          "ticker": "NXPI",
+          "weight": 0.1939,
+          "share": 0.1305
         }
       ]
     },
     {
       "ticker": "CRWD",
-      "score": 0.051,
-      "raw": 0.004404,
-      "lead_strength": 0.7583,
-      "follow_strength": 0.688,
+      "score": 0.0578,
+      "raw": 0.004625,
+      "lead_strength": 0.7342,
+      "follow_strength": 0.7332,
       "leaders": [
+        "JPM",
         "BRK-B",
-        "UNH",
-        "ANET"
+        "UNH"
       ],
       "followers": [
         "NVDA",
@@ -2489,106 +2552,162 @@
       ],
       "contributors": [
         {
-          "ticker": "GILD",
-          "weight": 0.2412,
-          "share": 0.4257
+          "ticker": "NVDA",
+          "weight": 0.2281,
+          "share": 0.5673
         },
         {
-          "ticker": "NVDA",
-          "weight": 0.2239,
-          "share": 0.4005
+          "ticker": "GILD",
+          "weight": 0.2234,
+          "share": 0.2688
         },
         {
           "ticker": "ADI",
-          "weight": 0.2933,
-          "share": 0.1739
+          "weight": 0.2828,
+          "share": 0.1638
         }
       ]
     },
     {
-      "ticker": "LLY",
-      "score": 0.0508,
-      "raw": 0.004388,
-      "lead_strength": 0.6654,
-      "follow_strength": 0.7045,
+      "ticker": "JPM",
+      "score": 0.0575,
+      "raw": 0.00461,
+      "lead_strength": 0.6027,
+      "follow_strength": 0.4528,
       "leaders": [
-        "PLTR",
-        "CAT",
-        "VRT"
+        "CVX",
+        "COIN",
+        "ETN"
       ],
       "followers": [
-        "NKE",
-        "LIN",
-        "PM"
+        "STX",
+        "CRWD",
+        "CIEN"
       ],
       "contributors": [
         {
-          "ticker": "NKE",
-          "weight": 0.242,
-          "share": 0.5977
+          "ticker": "CIEN",
+          "weight": 0.2082,
+          "share": 0.4887
         },
         {
-          "ticker": "LIN",
-          "weight": 0.2284,
-          "share": 0.2833
+          "ticker": "CRWD",
+          "weight": 0.189,
+          "share": 0.3457
         },
         {
-          "ticker": "PM",
-          "weight": 0.195,
-          "share": 0.119
+          "ticker": "STX",
+          "weight": 0.2056,
+          "share": 0.1657
         }
       ]
     },
     {
-      "ticker": "TMO",
-      "score": 0.0403,
-      "raw": 0.003794,
-      "lead_strength": 0.1823,
-      "follow_strength": 0.6091,
+      "ticker": "TMUS",
+      "score": 0.0524,
+      "raw": 0.004334,
+      "lead_strength": 0.4051,
+      "follow_strength": 0.6751,
       "leaders": [
-        "HOOD",
-        "SMCI",
-        "C"
+        "MPWR",
+        "CIEN",
+        "ON"
       ],
       "followers": [
-        "KO"
+        "DELL",
+        "UBER"
       ],
       "contributors": [
         {
-          "ticker": "KO",
-          "weight": 0.1823,
+          "ticker": "UBER",
+          "weight": 0.1991,
+          "share": 0.7158
+        },
+        {
+          "ticker": "DELL",
+          "weight": 0.206,
+          "share": 0.2842
+        }
+      ]
+    },
+    {
+      "ticker": "PLTR",
+      "score": 0.0491,
+      "raw": 0.004153,
+      "lead_strength": 0.4709,
+      "follow_strength": 1.041,
+      "leaders": [
+        "MSFT",
+        "AMZN",
+        "BA"
+      ],
+      "followers": [
+        "LLY",
+        "AMGN"
+      ],
+      "contributors": [
+        {
+          "ticker": "AMGN",
+          "weight": 0.2541,
+          "share": 0.6394
+        },
+        {
+          "ticker": "LLY",
+          "weight": 0.2168,
+          "share": 0.3606
+        }
+      ]
+    },
+    {
+      "ticker": "MA",
+      "score": 0.046,
+      "raw": 0.003986,
+      "lead_strength": 0.2211,
+      "follow_strength": 0.5644,
+      "leaders": [
+        "KLAC",
+        "UNH",
+        "HD"
+      ],
+      "followers": [
+        "GOOG"
+      ],
+      "contributors": [
+        {
+          "ticker": "GOOG",
+          "weight": 0.2211,
           "share": 1.0
         }
       ]
     },
     {
-      "ticker": "BKNG",
-      "score": 0.0402,
-      "raw": 0.003789,
-      "lead_strength": 0.3304,
-      "follow_strength": 0.7046,
+      "ticker": "ANET",
+      "score": 0.0439,
+      "raw": 0.003877,
+      "lead_strength": 0.1972,
+      "follow_strength": 0.8969,
       "leaders": [
-        "GLW",
-        "VZ",
-        "ETN"
+        "BRK-B",
+        "MCD",
+        "UBER"
       ],
       "followers": [
-        "AMZN"
+        "MU"
       ],
       "contributors": [
         {
-          "ticker": "AMZN",
-          "weight": 0.3304,
+          "ticker": "MU",
+          "weight": 0.1972,
           "share": 1.0
         }
       ]
     },
     {
       "ticker": "MRK",
-      "score": 0.0389,
-      "raw": 0.003713,
-      "lead_strength": 0.2303,
-      "follow_strength": 0.5278,
+      "score": 0.0414,
+      "raw": 0.00374,
+      "lead_strength": 0.2329,
+      "follow_strength": 0.512,
       "leaders": [
         "INTC",
         "LITE",
@@ -2600,19 +2719,19 @@
       "contributors": [
         {
           "ticker": "GOOGL",
-          "weight": 0.2303,
+          "weight": 0.2329,
           "share": 1.0
         }
       ]
     },
     {
       "ticker": "INTU",
-      "score": 0.0359,
-      "raw": 0.003545,
-      "lead_strength": 0.4984,
-      "follow_strength": 0.5828,
+      "score": 0.0401,
+      "raw": 0.003672,
+      "lead_strength": 0.5081,
+      "follow_strength": 0.6068,
       "leaders": [
-        "DDOG",
+        "CVX",
         "RTX",
         "ON"
       ],
@@ -2623,106 +2742,122 @@
       "contributors": [
         {
           "ticker": "NKE",
-          "weight": 0.2403,
-          "share": 0.7905
+          "weight": 0.2588,
+          "share": 0.8095
         },
         {
           "ticker": "ADI",
-          "weight": 0.258,
-          "share": 0.2095
+          "weight": 0.2493,
+          "share": 0.1905
         }
       ]
     },
     {
-      "ticker": "HOOD",
-      "score": 0.0355,
-      "raw": 0.00352,
-      "lead_strength": 0.5487,
-      "follow_strength": 0.7338,
+      "ticker": "CVX",
+      "score": 0.0401,
+      "raw": 0.003671,
+      "lead_strength": 0.3279,
+      "follow_strength": 0.6209,
       "leaders": [
-        "GEV",
+        "AAPL",
+        "CRM",
+        "NOW"
+      ],
+      "followers": [
         "JPM",
-        "MRNA"
-      ],
-      "followers": [
-        "STX",
-        "TMO",
-        "HPE"
+        "INTU"
       ],
       "contributors": [
         {
-          "ticker": "TMO",
-          "weight": 0.1762,
-          "share": 0.4794
+          "ticker": "INTU",
+          "weight": 0.1899,
+          "share": 0.523
         },
         {
-          "ticker": "STX",
-          "weight": 0.1859,
-          "share": 0.2684
-        },
-        {
-          "ticker": "HPE",
-          "weight": 0.1867,
-          "share": 0.2522
+          "ticker": "JPM",
+          "weight": 0.1379,
+          "share": 0.477
         }
       ]
     },
     {
-      "ticker": "MRNA",
-      "score": 0.0335,
-      "raw": 0.003406,
-      "lead_strength": 0.5837,
-      "follow_strength": 0.5536,
+      "ticker": "LLY",
+      "score": 0.0377,
+      "raw": 0.003541,
+      "lead_strength": 0.4168,
+      "follow_strength": 0.7114,
       "leaders": [
-        "AMD",
-        "GLW",
-        "GE"
-      ],
-      "followers": [
-        "MRVL",
-        "HOOD"
-      ],
-      "contributors": [
-        {
-          "ticker": "HOOD",
-          "weight": 0.3462,
-          "share": 0.7288
-        },
-        {
-          "ticker": "MRVL",
-          "weight": 0.2375,
-          "share": 0.2712
-        }
-      ]
-    },
-    {
-      "ticker": "LIN",
-      "score": 0.0273,
-      "raw": 0.003052,
-      "lead_strength": 0.2249,
-      "follow_strength": 0.7176,
-      "leaders": [
-        "LLY",
-        "GLW",
+        "PLTR",
+        "CAT",
         "VRT"
       ],
       "followers": [
-        "COIN"
+        "NKE",
+        "PM"
       ],
       "contributors": [
         {
-          "ticker": "COIN",
-          "weight": 0.2249,
+          "ticker": "NKE",
+          "weight": 0.2216,
+          "share": 0.7852
+        },
+        {
+          "ticker": "PM",
+          "weight": 0.1953,
+          "share": 0.2148
+        }
+      ]
+    },
+    {
+      "ticker": "BKNG",
+      "score": 0.0358,
+      "raw": 0.003435,
+      "lead_strength": 0.3473,
+      "follow_strength": 0.7129,
+      "leaders": [
+        "CAT",
+        "VZ",
+        "ETN"
+      ],
+      "followers": [
+        "AMZN"
+      ],
+      "contributors": [
+        {
+          "ticker": "AMZN",
+          "weight": 0.3473,
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "ticker": "ISRG",
+      "score": 0.0322,
+      "raw": 0.003239,
+      "lead_strength": 0.2872,
+      "follow_strength": 0.8291,
+      "leaders": [
+        "GLW",
+        "IBM",
+        "MS"
+      ],
+      "followers": [
+        "GEV"
+      ],
+      "contributors": [
+        {
+          "ticker": "GEV",
+          "weight": 0.2872,
           "share": 1.0
         }
       ]
     },
     {
       "ticker": "LITE",
-      "score": 0.0259,
-      "raw": 0.002976,
-      "lead_strength": 0.407,
-      "follow_strength": 0.8364,
+      "score": 0.0303,
+      "raw": 0.003141,
+      "lead_strength": 0.4051,
+      "follow_strength": 0.8666,
       "leaders": [
         "GOOGL",
         "ORCL",
@@ -2735,164 +2870,126 @@
       "contributors": [
         {
           "ticker": "MRK",
-          "weight": 0.167,
-          "share": 0.6327
+          "weight": 0.1661,
+          "share": 0.577
         },
         {
           "ticker": "PM",
-          "weight": 0.24,
-          "share": 0.3673
+          "weight": 0.239,
+          "share": 0.423
         }
       ]
     },
     {
-      "ticker": "MA",
-      "score": 0.0209,
-      "raw": 0.002688,
-      "lead_strength": 0.2251,
-      "follow_strength": 0.5854,
+      "ticker": "GILD",
+      "score": 0.0299,
+      "raw": 0.003116,
+      "lead_strength": 0.2669,
+      "follow_strength": 0.8114,
       "leaders": [
-        "KLAC",
-        "UNH",
-        "HD"
+        "PANW",
+        "CRWD",
+        "VRT"
       ],
       "followers": [
-        "GOOG"
+        "GEV"
       ],
       "contributors": [
         {
-          "ticker": "GOOG",
-          "weight": 0.2251,
+          "ticker": "GEV",
+          "weight": 0.2669,
           "share": 1.0
         }
       ]
     },
     {
-      "ticker": "AMD",
-      "score": 0.0196,
-      "raw": 0.002617,
-      "lead_strength": 0.2136,
-      "follow_strength": 0.6631,
+      "ticker": "DELL",
+      "score": 0.0232,
+      "raw": 0.002754,
+      "lead_strength": 0.4843,
+      "follow_strength": 0.6015,
       "leaders": [
-        "UNH",
-        "UBER",
-        "PEP"
+        "IBM",
+        "C",
+        "TMUS"
       ],
       "followers": [
-        "MRNA"
+        "BAC",
+        "WFC"
       ],
       "contributors": [
         {
-          "ticker": "MRNA",
-          "weight": 0.2136,
-          "share": 1.0
-        }
-      ]
-    },
-    {
-      "ticker": "ANET",
-      "score": 0.0169,
-      "raw": 0.002464,
-      "lead_strength": 0.1771,
-      "follow_strength": 0.7932,
-      "leaders": [
-        "NFLX",
-        "BRK-B",
-        "UBER"
-      ],
-      "followers": [
-        "CRWD"
-      ],
-      "contributors": [
-        {
-          "ticker": "CRWD",
-          "weight": 0.1771,
-          "share": 1.0
-        }
-      ]
-    },
-    {
-      "ticker": "AVGO",
-      "score": 0.0147,
-      "raw": 0.002338,
-      "lead_strength": 0.4141,
-      "follow_strength": 0.7639,
-      "leaders": [
-        "BRK-B",
-        "UNH",
-        "ADBE"
-      ],
-      "followers": [
-        "NXPI",
-        "CIEN"
-      ],
-      "contributors": [
-        {
-          "ticker": "NXPI",
-          "weight": 0.2297,
-          "share": 0.5548
+          "ticker": "WFC",
+          "weight": 0.2556,
+          "share": 0.5072
         },
         {
-          "ticker": "CIEN",
-          "weight": 0.1844,
-          "share": 0.4452
+          "ticker": "BAC",
+          "weight": 0.2287,
+          "share": 0.4928
         }
       ]
     },
     {
-      "ticker": "JPM",
-      "score": 0.0122,
-      "raw": 0.002193,
-      "lead_strength": 0.1699,
-      "follow_strength": 0.4773,
+      "ticker": "SMCI",
+      "score": 0.0231,
+      "raw": 0.002748,
+      "lead_strength": 0.4572,
+      "follow_strength": 0.6192,
       "leaders": [
-        "TSLA",
-        "CVX",
-        "ETN"
+        "ORCL",
+        "QCOM",
+        "COHR"
       ],
       "followers": [
-        "HOOD"
+        "TMO",
+        "HPE"
       ],
       "contributors": [
         {
-          "ticker": "HOOD",
-          "weight": 0.1699,
-          "share": 1.0
+          "ticker": "TMO",
+          "weight": 0.2519,
+          "share": 0.5266
+        },
+        {
+          "ticker": "HPE",
+          "weight": 0.2053,
+          "share": 0.4734
         }
       ]
     },
     {
-      "ticker": "CVX",
-      "score": 0.0105,
-      "raw": 0.002099,
-      "lead_strength": 0.1533,
-      "follow_strength": 0.6104,
+      "ticker": "BAC",
+      "score": 0.0108,
+      "raw": 0.002085,
+      "lead_strength": 0.2181,
+      "follow_strength": 0.6366,
       "leaders": [
-        "AAPL",
-        "CRM",
-        "NOW"
+        "DELL",
+        "GLW",
+        "HPE"
       ],
       "followers": [
-        "JPM"
+        "STX"
       ],
       "contributors": [
         {
-          "ticker": "JPM",
-          "weight": 0.1533,
+          "ticker": "STX",
+          "weight": 0.2181,
           "share": 1.0
         }
       ]
     },
     {
       "ticker": "STX",
-      "score": 0.009,
-      "raw": 0.002013,
-      "lead_strength": 0.2501,
-      "follow_strength": 0.5782,
+      "score": 0.0099,
+      "raw": 0.002037,
+      "lead_strength": 0.2509,
+      "follow_strength": 0.6453,
       "leaders": [
-        "HOOD",
-        "COIN",
-        "ON"
+        "JPM",
+        "BAC",
+        "COIN"
       ],
       "followers": [
         "T"
@@ -2900,42 +2997,42 @@
       "contributors": [
         {
           "ticker": "T",
-          "weight": 0.2501,
+          "weight": 0.2509,
           "share": 1.0
         }
       ]
     },
     {
-      "ticker": "MDT",
-      "score": 0.0075,
-      "raw": 0.001929,
-      "lead_strength": 0.2424,
-      "follow_strength": 0.6882,
+      "ticker": "HPE",
+      "score": 0.0098,
+      "raw": 0.002028,
+      "lead_strength": 0.1898,
+      "follow_strength": 0.6235,
       "leaders": [
-        "GEV",
-        "XOM",
-        "VRT"
+        "HOOD",
+        "GS",
+        "SMCI"
       ],
       "followers": [
-        "CEG"
+        "BAC"
       ],
       "contributors": [
         {
-          "ticker": "CEG",
-          "weight": 0.2424,
+          "ticker": "BAC",
+          "weight": 0.1898,
           "share": 1.0
         }
       ]
     },
     {
       "ticker": "MRVL",
-      "score": 0.0072,
-      "raw": 0.00191,
-      "lead_strength": 0.2063,
-      "follow_strength": 0.7796,
+      "score": 0.0095,
+      "raw": 0.002012,
+      "lead_strength": 0.201,
+      "follow_strength": 0.7597,
       "leaders": [
+        "GOOGL",
         "MRNA",
-        "ABT",
         "ON"
       ],
       "followers": [
@@ -2944,39 +3041,61 @@
       "contributors": [
         {
           "ticker": "PM",
-          "weight": 0.2063,
+          "weight": 0.201,
           "share": 1.0
         }
       ]
     },
     {
-      "ticker": "HPE",
-      "score": 0.0067,
-      "raw": 0.001883,
-      "lead_strength": 0.1955,
-      "follow_strength": 0.5561,
+      "ticker": "WFC",
+      "score": 0.0078,
+      "raw": 0.00192,
+      "lead_strength": 0.2109,
+      "follow_strength": 0.6753,
       "leaders": [
-        "ORCL",
-        "HOOD",
-        "TMUS"
+        "DELL",
+        "GLW",
+        "MPWR"
       ],
       "followers": [
-        "BAC"
+        "WMT"
       ],
       "contributors": [
         {
-          "ticker": "BAC",
-          "weight": 0.1955,
+          "ticker": "WMT",
+          "weight": 0.2109,
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "ticker": "PM",
+      "score": 0.0075,
+      "raw": 0.001906,
+      "lead_strength": 0.3484,
+      "follow_strength": 0.6352,
+      "leaders": [
+        "MRVL",
+        "LITE",
+        "LLY"
+      ],
+      "followers": [
+        "SNDK"
+      ],
+      "contributors": [
+        {
+          "ticker": "SNDK",
+          "weight": 0.3484,
           "share": 1.0
         }
       ]
     },
     {
       "ticker": "T",
-      "score": 0.0054,
-      "raw": 0.001808,
-      "lead_strength": 0.1767,
-      "follow_strength": 0.7486,
+      "score": 0.0064,
+      "raw": 0.001846,
+      "lead_strength": 0.2013,
+      "follow_strength": 0.7327,
       "leaders": [
         "STX",
         "MPWR",
@@ -2988,21 +3107,43 @@
       "contributors": [
         {
           "ticker": "TER",
-          "weight": 0.1767,
+          "weight": 0.2013,
           "share": 1.0
         }
       ]
     },
     {
-      "ticker": "MU",
+      "ticker": "TMO",
+      "score": 0.0063,
+      "raw": 0.001839,
+      "lead_strength": 0.1769,
+      "follow_strength": 0.5786,
+      "leaders": [
+        "QCOM",
+        "TXN",
+        "SMCI"
+      ],
+      "followers": [
+        "KO"
+      ],
+      "contributors": [
+        {
+          "ticker": "KO",
+          "weight": 0.1769,
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "ticker": "SNDK",
       "score": 0.0,
       "raw": 0.0015,
       "lead_strength": 0.0,
-      "follow_strength": 0.8373,
+      "follow_strength": 1.0952,
       "leaders": [
-        "ABT",
-        "NEE",
-        "ON"
+        "DDOG",
+        "ETN",
+        "PM"
       ],
       "followers": [],
       "contributors": []
@@ -3012,11 +3153,11 @@
       "score": 0.0,
       "raw": 0.0015,
       "lead_strength": 0.0,
-      "follow_strength": 0.6456,
+      "follow_strength": 0.6405,
       "leaders": [
         "VRT",
         "C",
-        "ETN"
+        "WFC"
       ],
       "followers": [],
       "contributors": []
@@ -3026,7 +3167,7 @@
       "score": 0.0,
       "raw": 0.0015,
       "lead_strength": 0.0,
-      "follow_strength": 0.7667,
+      "follow_strength": 0.7505,
       "leaders": [
         "KLAC",
         "UNH",
@@ -3036,29 +3177,15 @@
       "contributors": []
     },
     {
-      "ticker": "BAC",
-      "score": 0.0,
-      "raw": 0.0015,
-      "lead_strength": 0.0,
-      "follow_strength": 0.6502,
-      "leaders": [
-        "DELL",
-        "GLW",
-        "HPE"
-      ],
-      "followers": [],
-      "contributors": []
-    },
-    {
       "ticker": "JNJ",
       "score": 0.0,
       "raw": 0.0015,
       "lead_strength": 0.0,
-      "follow_strength": 0.71,
+      "follow_strength": 0.7213,
       "leaders": [
         "INTC",
         "PANW",
-        "ON"
+        "CIEN"
       ],
       "followers": [],
       "contributors": []
@@ -3068,7 +3195,7 @@
       "score": 0.0,
       "raw": 0.0015,
       "lead_strength": 0.0,
-      "follow_strength": 0.863,
+      "follow_strength": 0.8606,
       "leaders": [
         "NVDA",
         "CRWD",
@@ -3078,14 +3205,28 @@
       "contributors": []
     },
     {
+      "ticker": "KO",
+      "score": 0.0,
+      "raw": 0.0015,
+      "lead_strength": 0.0,
+      "follow_strength": 0.6649,
+      "leaders": [
+        "XOM",
+        "IBM",
+        "TMO"
+      ],
+      "followers": [],
+      "contributors": []
+    },
+    {
       "ticker": "TER",
       "score": 0.0,
       "raw": 0.0015,
       "lead_strength": 0.0,
-      "follow_strength": 0.7322,
+      "follow_strength": 0.7429,
       "leaders": [
+        "PG",
         "T",
-        "NEE",
         "ON"
       ],
       "followers": [],
@@ -3096,7 +3237,7 @@
       "score": 0.0,
       "raw": 0.0015,
       "lead_strength": 0.0,
-      "follow_strength": 0.5986,
+      "follow_strength": 0.6121,
       "leaders": [
         "XOM",
         "ADBE",
@@ -3106,15 +3247,15 @@
       "contributors": []
     },
     {
-      "ticker": "WFC",
+      "ticker": "MDT",
       "score": 0.0,
       "raw": 0.0015,
       "lead_strength": 0.0,
-      "follow_strength": 0.6719,
+      "follow_strength": 0.692,
       "leaders": [
-        "DELL",
-        "GLW",
-        "MPWR"
+        "GEV",
+        "XOM",
+        "IBM"
       ],
       "followers": [],
       "contributors": []
@@ -3124,95 +3265,11 @@
       "score": 0.0,
       "raw": 0.0015,
       "lead_strength": 0.0,
-      "follow_strength": 0.6475,
+      "follow_strength": 0.6131,
       "leaders": [
         "AAPL",
         "AVGO",
-        "VRT"
-      ],
-      "followers": [],
-      "contributors": []
-    },
-    {
-      "ticker": "CIEN",
-      "score": 0.0,
-      "raw": 0.0015,
-      "lead_strength": 0.0,
-      "follow_strength": 0.6096,
-      "leaders": [
-        "AVGO",
-        "ORCL",
-        "NOW"
-      ],
-      "followers": [],
-      "contributors": []
-    },
-    {
-      "ticker": "ISRG",
-      "score": 0.0,
-      "raw": 0.0015,
-      "lead_strength": 0.0,
-      "follow_strength": 0.8593,
-      "leaders": [
-        "GLW",
-        "IBM",
-        "MS"
-      ],
-      "followers": [],
-      "contributors": []
-    },
-    {
-      "ticker": "PFE",
-      "score": 0.0,
-      "raw": 0.0015,
-      "lead_strength": 0.0,
-      "follow_strength": 0.6266,
-      "leaders": [
-        "NVDA",
-        "XOM",
-        "DDOG"
-      ],
-      "followers": [],
-      "contributors": []
-    },
-    {
-      "ticker": "AXP",
-      "score": 0.0,
-      "raw": 0.0015,
-      "lead_strength": 0.0,
-      "follow_strength": 0.5895,
-      "leaders": [
-        "TSLA",
-        "GOOGL",
-        "GLW"
-      ],
-      "followers": [],
-      "contributors": []
-    },
-    {
-      "ticker": "PM",
-      "score": 0.0,
-      "raw": 0.0015,
-      "lead_strength": 0.0,
-      "follow_strength": 0.6414,
-      "leaders": [
-        "MRVL",
-        "LITE",
-        "LLY"
-      ],
-      "followers": [],
-      "contributors": []
-    },
-    {
-      "ticker": "CEG",
-      "score": 0.0,
-      "raw": 0.0015,
-      "lead_strength": 0.0,
-      "follow_strength": 0.7213,
-      "leaders": [
-        "AAPL",
-        "MDT",
-        "ON"
+        "AXP"
       ],
       "followers": [],
       "contributors": []
@@ -3222,1502 +3279,1502 @@
     {
       "follower": "ISRG",
       "leader": "IBM",
-      "weight": 0.4591
+      "weight": 0.4622
     },
     {
       "follower": "PLTR",
       "leader": "MSFT",
-      "weight": 0.3936
+      "weight": 0.4092
     },
     {
-      "follower": "BA",
-      "leader": "GLW",
-      "weight": 0.3728
-    },
-    {
-      "follower": "PLTR",
-      "leader": "AMZN",
-      "weight": 0.3697
+      "follower": "SNDK",
+      "leader": "ETN",
+      "weight": 0.4038
     },
     {
       "follower": "MU",
       "leader": "ON",
-      "weight": 0.3681
+      "weight": 0.3722
     },
     {
-      "follower": "GILD",
-      "leader": "PANW",
-      "weight": 0.3543
+      "follower": "PLTR",
+      "leader": "AMZN",
+      "weight": 0.3715
     },
     {
       "follower": "BA",
-      "leader": "APH",
-      "weight": 0.3499
+      "leader": "GLW",
+      "weight": 0.3572
     },
     {
-      "follower": "HOOD",
-      "leader": "MRNA",
-      "weight": 0.3462
-    },
-    {
-      "follower": "TER",
-      "leader": "ON",
-      "weight": 0.3406
-    },
-    {
-      "follower": "GOOG",
-      "leader": "VLO",
-      "weight": 0.3391
-    },
-    {
-      "follower": "GOOGL",
-      "leader": "VLO",
-      "weight": 0.335
+      "follower": "SNDK",
+      "leader": "PM",
+      "weight": 0.3484
     },
     {
       "follower": "AMZN",
       "leader": "BKNG",
-      "weight": 0.3304
+      "weight": 0.3473
     },
     {
-      "follower": "CAT",
+      "follower": "HOOD",
+      "leader": "MRNA",
+      "weight": 0.3466
+    },
+    {
+      "follower": "SNDK",
+      "leader": "DDOG",
+      "weight": 0.343
+    },
+    {
+      "follower": "GILD",
+      "leader": "PANW",
+      "weight": 0.339
+    },
+    {
+      "follower": "TER",
       "leader": "ON",
-      "weight": 0.3234
+      "weight": 0.3358
     },
     {
-      "follower": "LITE",
-      "leader": "NOW",
-      "weight": 0.3229
+      "follower": "ADI",
+      "leader": "NVDA",
+      "weight": 0.3286
     },
     {
-      "follower": "ORCL",
-      "leader": "MSFT",
-      "weight": 0.3175
+      "follower": "GOOG",
+      "leader": "VLO",
+      "weight": 0.3281
+    },
+    {
+      "follower": "GOOGL",
+      "leader": "VLO",
+      "weight": 0.3235
     },
     {
       "follower": "NOW",
       "leader": "BA",
-      "weight": 0.3171
+      "weight": 0.322
+    },
+    {
+      "follower": "AMZN",
+      "leader": "NFLX",
+      "weight": 0.3172
+    },
+    {
+      "follower": "BA",
+      "leader": "APH",
+      "weight": 0.3162
+    },
+    {
+      "follower": "ORCL",
+      "leader": "MSFT",
+      "weight": 0.3115
+    },
+    {
+      "follower": "CAT",
+      "leader": "ON",
+      "weight": 0.3112
+    },
+    {
+      "follower": "LITE",
+      "leader": "NOW",
+      "weight": 0.3111
+    },
+    {
+      "follower": "NFLX",
+      "leader": "IBM",
+      "weight": 0.3092
+    },
+    {
+      "follower": "ANET",
+      "leader": "UBER",
+      "weight": 0.3092
+    },
+    {
+      "follower": "AMZN",
+      "leader": "MSFT",
+      "weight": 0.308
+    },
+    {
+      "follower": "ON",
+      "leader": "AAPL",
+      "weight": 0.3059
+    },
+    {
+      "follower": "LITE",
+      "leader": "ORCL",
+      "weight": 0.305
+    },
+    {
+      "follower": "KO",
+      "leader": "IBM",
+      "weight": 0.304
+    },
+    {
+      "follower": "INTC",
+      "leader": "BA",
+      "weight": 0.3031
+    },
+    {
+      "follower": "KLAC",
+      "leader": "ON",
+      "weight": 0.3024
     },
     {
       "follower": "BA",
       "leader": "LRCX",
-      "weight": 0.3167
+      "weight": 0.3015
     },
     {
       "follower": "ANET",
-      "leader": "UBER",
-      "weight": 0.3156
+      "leader": "BRK-B",
+      "weight": 0.3011
+    },
+    {
+      "follower": "VZ",
+      "leader": "ON",
+      "weight": 0.2991
+    },
+    {
+      "follower": "COHR",
+      "leader": "PG",
+      "weight": 0.2935
     },
     {
       "follower": "MRVL",
       "leader": "ON",
-      "weight": 0.3135
-    },
-    {
-      "follower": "NFLX",
-      "leader": "IBM",
-      "weight": 0.3118
-    },
-    {
-      "follower": "ADI",
-      "leader": "NVDA",
-      "weight": 0.3117
-    },
-    {
-      "follower": "AMZN",
-      "leader": "MSFT",
-      "weight": 0.3106
-    },
-    {
-      "follower": "KLAC",
-      "leader": "ON",
-      "weight": 0.3089
-    },
-    {
-      "follower": "AMZN",
-      "leader": "NFLX",
-      "weight": 0.3068
-    },
-    {
-      "follower": "VZ",
-      "leader": "ON",
-      "weight": 0.3034
-    },
-    {
-      "follower": "ON",
-      "leader": "AAPL",
-      "weight": 0.3032
-    },
-    {
-      "follower": "ON",
-      "leader": "TJX",
-      "weight": 0.298
-    },
-    {
-      "follower": "KO",
-      "leader": "IBM",
-      "weight": 0.2963
-    },
-    {
-      "follower": "ADI",
-      "leader": "CRWD",
-      "weight": 0.2933
-    },
-    {
-      "follower": "GLW",
-      "leader": "ON",
-      "weight": 0.2919
-    },
-    {
-      "follower": "INTC",
-      "leader": "NOW",
-      "weight": 0.2881
-    },
-    {
-      "follower": "INTC",
-      "leader": "BA",
-      "weight": 0.2871
+      "weight": 0.2912
     },
     {
       "follower": "AVGO",
-      "leader": "ADBE",
-      "weight": 0.2863
-    },
-    {
-      "follower": "LRCX",
-      "leader": "ON",
-      "weight": 0.2856
-    },
-    {
-      "follower": "INTC",
-      "leader": "CAT",
-      "weight": 0.2846
-    },
-    {
-      "follower": "MPWR",
-      "leader": "COIN",
-      "weight": 0.2829
-    },
-    {
-      "follower": "MDT",
-      "leader": "GEV",
-      "weight": 0.2815
-    },
-    {
-      "follower": "LITE",
-      "leader": "ORCL",
-      "weight": 0.2793
+      "leader": "BRK-B",
+      "weight": 0.2909
     },
     {
       "follower": "GOOGL",
       "leader": "NFLX",
-      "weight": 0.2767
+      "weight": 0.2881
     },
     {
-      "follower": "JNJ",
-      "leader": "PANW",
-      "weight": 0.2761
+      "follower": "GEV",
+      "leader": "ISRG",
+      "weight": 0.2872
     },
     {
-      "follower": "BRK-B",
-      "leader": "HD",
-      "weight": 0.2755
+      "follower": "ANET",
+      "leader": "MCD",
+      "weight": 0.2867
     },
     {
-      "follower": "VZ",
-      "leader": "MPWR",
-      "weight": 0.2753
+      "follower": "INTC",
+      "leader": "NOW",
+      "weight": 0.2858
+    },
+    {
+      "follower": "LRCX",
+      "leader": "ON",
+      "weight": 0.2845
+    },
+    {
+      "follower": "INTC",
+      "leader": "GOOG",
+      "weight": 0.2844
+    },
+    {
+      "follower": "ON",
+      "leader": "TJX",
+      "weight": 0.2843
+    },
+    {
+      "follower": "MPWR",
+      "leader": "COIN",
+      "weight": 0.2839
+    },
+    {
+      "follower": "CIEN",
+      "leader": "ORCL",
+      "weight": 0.283
+    },
+    {
+      "follower": "ADI",
+      "leader": "CRWD",
+      "weight": 0.2828
+    },
+    {
+      "follower": "GLW",
+      "leader": "ON",
+      "weight": 0.2812
     },
     {
       "follower": "AMAT",
       "leader": "APH",
-      "weight": 0.2708
+      "weight": 0.2805
     },
     {
-      "follower": "AMAT",
-      "leader": "ON",
-      "weight": 0.2706
+      "follower": "JNJ",
+      "leader": "PANW",
+      "weight": 0.2794
     },
     {
-      "follower": "HD",
+      "follower": "MDT",
+      "leader": "GEV",
+      "weight": 0.2793
+    },
+    {
+      "follower": "BRK-B",
+      "leader": "HD",
+      "weight": 0.2763
+    },
+    {
+      "follower": "TXN",
+      "leader": "NVDA",
+      "weight": 0.2761
+    },
+    {
+      "follower": "VZ",
+      "leader": "MPWR",
+      "weight": 0.2742
+    },
+    {
+      "follower": "CRWD",
+      "leader": "BRK-B",
+      "weight": 0.2739
+    },
+    {
+      "follower": "GLW",
+      "leader": "ORCL",
+      "weight": 0.2715
+    },
+    {
+      "follower": "NFLX",
+      "leader": "GLW",
+      "weight": 0.2711
+    },
+    {
+      "follower": "ABT",
+      "leader": "XOM",
+      "weight": 0.271
+    },
+    {
+      "follower": "CRWD",
+      "leader": "UNH",
+      "weight": 0.2704
+    },
+    {
+      "follower": "GEV",
+      "leader": "HD",
+      "weight": 0.2698
+    },
+    {
+      "follower": "VZ",
+      "leader": "APH",
+      "weight": 0.2695
+    },
+    {
+      "follower": "AAPL",
       "leader": "ETN",
-      "weight": 0.2706
+      "weight": 0.2689
+    },
+    {
+      "follower": "NKE",
+      "leader": "NFLX",
+      "weight": 0.2688
+    },
+    {
+      "follower": "GOOG",
+      "leader": "NFLX",
+      "weight": 0.2681
+    },
+    {
+      "follower": "QCOM",
+      "leader": "MS",
+      "weight": 0.268
     },
     {
       "follower": "GEV",
       "leader": "GILD",
-      "weight": 0.27
+      "weight": 0.2669
     },
     {
-      "follower": "V",
-      "leader": "GLW",
-      "weight": 0.2694
-    },
-    {
-      "follower": "HD",
-      "leader": "COHR",
-      "weight": 0.2691
-    },
-    {
-      "follower": "AAPL",
-      "leader": "ETN",
-      "weight": 0.2658
-    },
-    {
-      "follower": "QCOM",
-      "leader": "MS",
-      "weight": 0.2641
+      "follower": "AVGO",
+      "leader": "ADBE",
+      "weight": 0.2661
     },
     {
       "follower": "ADBE",
       "leader": "DDOG",
-      "weight": 0.2639
+      "weight": 0.2644
     },
     {
-      "follower": "NKE",
-      "leader": "NFLX",
-      "weight": 0.2637
+      "follower": "HD",
+      "leader": "COHR",
+      "weight": 0.2643
     },
     {
-      "follower": "LLY",
-      "leader": "CAT",
-      "weight": 0.2626
+      "follower": "HD",
+      "leader": "ETN",
+      "weight": 0.2643
     },
     {
-      "follower": "ABT",
-      "leader": "XOM",
-      "weight": 0.2625
-    },
-    {
-      "follower": "VZ",
-      "leader": "APH",
-      "weight": 0.2619
-    },
-    {
-      "follower": "T",
-      "leader": "MPWR",
-      "weight": 0.2616
-    },
-    {
-      "follower": "UNH",
-      "leader": "ABBV",
-      "weight": 0.2613
-    },
-    {
-      "follower": "MPWR",
-      "leader": "ADBE",
-      "weight": 0.2611
-    },
-    {
-      "follower": "AMGN",
-      "leader": "PANW",
-      "weight": 0.2583
-    },
-    {
-      "follower": "NFLX",
+      "follower": "V",
       "leader": "GLW",
-      "weight": 0.2581
-    },
-    {
-      "follower": "ADI",
-      "leader": "INTU",
-      "weight": 0.258
-    },
-    {
-      "follower": "COHR",
-      "leader": "PG",
-      "weight": 0.2577
+      "weight": 0.262
     },
     {
       "follower": "PLTR",
       "leader": "BA",
-      "weight": 0.2574
-    },
-    {
-      "follower": "GOOG",
-      "leader": "NFLX",
-      "weight": 0.2569
-    },
-    {
-      "follower": "KLAC",
-      "leader": "GLW",
-      "weight": 0.2565
+      "weight": 0.2603
     },
     {
       "follower": "NEE",
       "leader": "VLO",
-      "weight": 0.2557
-    },
-    {
-      "follower": "CRWD",
-      "leader": "UNH",
-      "weight": 0.2556
-    },
-    {
-      "follower": "TXN",
-      "leader": "NVDA",
-      "weight": 0.2556
-    },
-    {
-      "follower": "CRWD",
-      "leader": "BRK-B",
-      "weight": 0.2553
-    },
-    {
-      "follower": "NEE",
-      "leader": "VRT",
-      "weight": 0.2551
-    },
-    {
-      "follower": "GE",
-      "leader": "KLAC",
-      "weight": 0.2547
-    },
-    {
-      "follower": "GLW",
-      "leader": "ORCL",
-      "weight": 0.2545
-    },
-    {
-      "follower": "WFC",
-      "leader": "DELL",
-      "weight": 0.2543
-    },
-    {
-      "follower": "GLW",
-      "leader": "C",
-      "weight": 0.2538
-    },
-    {
-      "follower": "V",
-      "leader": "UNH",
-      "weight": 0.2534
-    },
-    {
-      "follower": "ABBV",
-      "leader": "PANW",
-      "weight": 0.2518
-    },
-    {
-      "follower": "AMGN",
-      "leader": "PLTR",
-      "weight": 0.2509
-    },
-    {
-      "follower": "TMO",
-      "leader": "SMCI",
-      "weight": 0.2508
-    },
-    {
-      "follower": "VRT",
-      "leader": "MSFT",
-      "weight": 0.2507
-    },
-    {
-      "follower": "T",
-      "leader": "STX",
-      "weight": 0.2501
-    },
-    {
-      "follower": "LIN",
-      "leader": "VRT",
-      "weight": 0.2493
-    },
-    {
-      "follower": "PFE",
-      "leader": "DDOG",
-      "weight": 0.2493
-    },
-    {
-      "follower": "AMAT",
-      "leader": "GLW",
-      "weight": 0.2488
-    },
-    {
-      "follower": "COIN",
-      "leader": "XOM",
-      "weight": 0.2483
-    },
-    {
-      "follower": "ORCL",
-      "leader": "NOW",
-      "weight": 0.2479
-    },
-    {
-      "follower": "AVGO",
-      "leader": "BRK-B",
-      "weight": 0.247
-    },
-    {
-      "follower": "MS",
-      "leader": "TSLA",
-      "weight": 0.2467
-    },
-    {
-      "follower": "BRK-B",
-      "leader": "GE",
-      "weight": 0.2455
-    },
-    {
-      "follower": "UNH",
-      "leader": "VLO",
-      "weight": 0.2453
-    },
-    {
-      "follower": "CEG",
-      "leader": "ON",
-      "weight": 0.2451
-    },
-    {
-      "follower": "LRCX",
-      "leader": "GLW",
-      "weight": 0.2448
-    },
-    {
-      "follower": "WDC",
-      "leader": "ON",
-      "weight": 0.2442
-    },
-    {
-      "follower": "MPWR",
-      "leader": "VRT",
-      "weight": 0.244
-    },
-    {
-      "follower": "V",
-      "leader": "KLAC",
-      "weight": 0.2439
-    },
-    {
-      "follower": "TMUS",
-      "leader": "ON",
-      "weight": 0.2437
-    },
-    {
-      "follower": "ANET",
-      "leader": "BRK-B",
-      "weight": 0.2435
-    },
-    {
-      "follower": "ETN",
-      "leader": "MSFT",
-      "weight": 0.2435
-    },
-    {
-      "follower": "TJX",
-      "leader": "ETN",
-      "weight": 0.2432
-    },
-    {
-      "follower": "TXN",
-      "leader": "TJX",
-      "weight": 0.2429
-    },
-    {
-      "follower": "BKNG",
-      "leader": "ETN",
-      "weight": 0.2429
+      "weight": 0.2599
     },
     {
       "follower": "AAPL",
       "leader": "CAT",
-      "weight": 0.2428
-    },
-    {
-      "follower": "DIS",
-      "leader": "MS",
-      "weight": 0.2427
-    },
-    {
-      "follower": "GILD",
-      "leader": "VRT",
-      "weight": 0.2424
-    },
-    {
-      "follower": "CEG",
-      "leader": "MDT",
-      "weight": 0.2424
-    },
-    {
-      "follower": "RTX",
-      "leader": "INTC",
-      "weight": 0.2421
-    },
-    {
-      "follower": "NKE",
-      "leader": "LLY",
-      "weight": 0.242
-    },
-    {
-      "follower": "GILD",
-      "leader": "CRWD",
-      "weight": 0.2412
-    },
-    {
-      "follower": "COHR",
-      "leader": "ORCL",
-      "weight": 0.2405
+      "weight": 0.2596
     },
     {
       "follower": "NKE",
       "leader": "INTU",
-      "weight": 0.2403
+      "weight": 0.2588
     },
     {
-      "follower": "ETN",
-      "leader": "WDC",
-      "weight": 0.2401
-    },
-    {
-      "follower": "LIN",
+      "follower": "KLAC",
       "leader": "GLW",
-      "weight": 0.24
+      "weight": 0.2585
     },
     {
-      "follower": "PM",
-      "leader": "LITE",
-      "weight": 0.24
-    },
-    {
-      "follower": "CIEN",
-      "leader": "ORCL",
-      "weight": 0.2396
-    },
-    {
-      "follower": "ABT",
-      "leader": "VRT",
-      "weight": 0.2389
-    },
-    {
-      "follower": "TXN",
-      "leader": "NKE",
-      "weight": 0.2382
-    },
-    {
-      "follower": "ON",
-      "leader": "DIS",
-      "weight": 0.2382
-    },
-    {
-      "follower": "TMUS",
-      "leader": "GEV",
-      "weight": 0.2378
-    },
-    {
-      "follower": "MRVL",
-      "leader": "MRNA",
-      "weight": 0.2375
-    },
-    {
-      "follower": "BKNG",
-      "leader": "VZ",
-      "weight": 0.237
-    },
-    {
-      "follower": "HD",
-      "leader": "GLW",
-      "weight": 0.2369
-    },
-    {
-      "follower": "T",
-      "leader": "ETN",
-      "weight": 0.2369
-    },
-    {
-      "follower": "ABBV",
-      "leader": "INTC",
-      "weight": 0.2367
-    },
-    {
-      "follower": "MCD",
-      "leader": "AMZN",
-      "weight": 0.2366
-    },
-    {
-      "follower": "AMD",
-      "leader": "PEP",
-      "weight": 0.2364
-    },
-    {
-      "follower": "JNJ",
-      "leader": "INTC",
-      "weight": 0.2362
-    },
-    {
-      "follower": "MU",
-      "leader": "NEE",
-      "weight": 0.236
-    },
-    {
-      "follower": "VLO",
-      "leader": "AAPL",
-      "weight": 0.235
-    },
-    {
-      "follower": "LITE",
-      "leader": "GOOGL",
-      "weight": 0.2342
-    },
-    {
-      "follower": "ABBV",
-      "leader": "CAT",
-      "weight": 0.2341
-    },
-    {
-      "follower": "ANET",
-      "leader": "NFLX",
-      "weight": 0.2341
-    },
-    {
-      "follower": "CEG",
-      "leader": "AAPL",
-      "weight": 0.2337
-    },
-    {
-      "follower": "BAC",
-      "leader": "DELL",
-      "weight": 0.2336
-    },
-    {
-      "follower": "MU",
-      "leader": "ABT",
-      "weight": 0.2333
-    },
-    {
-      "follower": "TJX",
-      "leader": "PANW",
-      "weight": 0.2333
-    },
-    {
-      "follower": "SMCI",
-      "leader": "QCOM",
-      "weight": 0.2328
+      "follower": "AMAT",
+      "leader": "ON",
+      "weight": 0.2583
     },
     {
       "follower": "ORCL",
       "leader": "NFLX",
-      "weight": 0.2325
+      "weight": 0.2581
+    },
+    {
+      "follower": "COHR",
+      "leader": "ORCL",
+      "weight": 0.2573
+    },
+    {
+      "follower": "BRK-B",
+      "leader": "GE",
+      "weight": 0.257
+    },
+    {
+      "follower": "WFC",
+      "leader": "DELL",
+      "weight": 0.2556
+    },
+    {
+      "follower": "AMGN",
+      "leader": "PLTR",
+      "weight": 0.2541
+    },
+    {
+      "follower": "LLY",
+      "leader": "CAT",
+      "weight": 0.2534
+    },
+    {
+      "follower": "TMO",
+      "leader": "SMCI",
+      "weight": 0.2519
+    },
+    {
+      "follower": "UNH",
+      "leader": "ABBV",
+      "weight": 0.2514
+    },
+    {
+      "follower": "KLAC",
+      "leader": "LRCX",
+      "weight": 0.2509
+    },
+    {
+      "follower": "T",
+      "leader": "STX",
+      "weight": 0.2509
+    },
+    {
+      "follower": "UNH",
+      "leader": "VLO",
+      "weight": 0.2505
+    },
+    {
+      "follower": "MRVL",
+      "leader": "MRNA",
+      "weight": 0.2504
+    },
+    {
+      "follower": "LITE",
+      "leader": "GOOGL",
+      "weight": 0.2504
+    },
+    {
+      "follower": "ADI",
+      "leader": "INTU",
+      "weight": 0.2493
+    },
+    {
+      "follower": "WDC",
+      "leader": "AAPL",
+      "weight": 0.2492
+    },
+    {
+      "follower": "GILD",
+      "leader": "VRT",
+      "weight": 0.249
+    },
+    {
+      "follower": "AMAT",
+      "leader": "GLW",
+      "weight": 0.2485
+    },
+    {
+      "follower": "T",
+      "leader": "MPWR",
+      "weight": 0.2483
+    },
+    {
+      "follower": "LRCX",
+      "leader": "GLW",
+      "weight": 0.2478
     },
     {
       "follower": "LRCX",
       "leader": "APH",
-      "weight": 0.2324
+      "weight": 0.2477
     },
     {
-      "follower": "MSFT",
-      "leader": "APH",
-      "weight": 0.2322
+      "follower": "AMGN",
+      "leader": "PANW",
+      "weight": 0.2474
     },
     {
-      "follower": "ETN",
+      "follower": "HD",
+      "leader": "MU",
+      "weight": 0.2472
+    },
+    {
+      "follower": "ABBV",
+      "leader": "PANW",
+      "weight": 0.2463
+    },
+    {
+      "follower": "LIN",
+      "leader": "VRT",
+      "weight": 0.2455
+    },
+    {
+      "follower": "VLO",
+      "leader": "AAPL",
+      "weight": 0.2453
+    },
+    {
+      "follower": "V",
+      "leader": "UNH",
+      "weight": 0.2451
+    },
+    {
+      "follower": "BKNG",
+      "leader": "VZ",
+      "weight": 0.2444
+    },
+    {
+      "follower": "BKNG",
+      "leader": "ETN",
+      "weight": 0.2442
+    },
+    {
+      "follower": "V",
+      "leader": "KLAC",
+      "weight": 0.2433
+    },
+    {
+      "follower": "ABBV",
       "leader": "INTC",
-      "weight": 0.2319
+      "weight": 0.2433
     },
     {
-      "follower": "UNH",
-      "leader": "GOOGL",
-      "weight": 0.2317
+      "follower": "ABT",
+      "leader": "VRT",
+      "weight": 0.2433
     },
     {
-      "follower": "NEE",
-      "leader": "TXN",
-      "weight": 0.2313
+      "follower": "VRT",
+      "leader": "QCOM",
+      "weight": 0.2424
+    },
+    {
+      "follower": "ORCL",
+      "leader": "NOW",
+      "weight": 0.2419
+    },
+    {
+      "follower": "WDC",
+      "leader": "ON",
+      "weight": 0.2415
     },
     {
       "follower": "TMUS",
-      "leader": "MPWR",
-      "weight": 0.2312
+      "leader": "ON",
+      "weight": 0.2413
     },
     {
-      "follower": "AXP",
+      "follower": "LLY",
+      "leader": "VRT",
+      "weight": 0.2412
+    },
+    {
+      "follower": "PFE",
+      "leader": "DDOG",
+      "weight": 0.2409
+    },
+    {
+      "follower": "TJX",
+      "leader": "ETN",
+      "weight": 0.2408
+    },
+    {
+      "follower": "NOW",
       "leader": "GLW",
-      "weight": 0.2311
+      "weight": 0.2401
     },
     {
-      "follower": "AVGO",
-      "leader": "UNH",
-      "weight": 0.2306
+      "follower": "TJX",
+      "leader": "PANW",
+      "weight": 0.24
+    },
+    {
+      "follower": "PM",
+      "leader": "LITE",
+      "weight": 0.239
+    },
+    {
+      "follower": "VRT",
+      "leader": "MSFT",
+      "weight": 0.2389
+    },
+    {
+      "follower": "LIN",
+      "leader": "GLW",
+      "weight": 0.2388
+    },
+    {
+      "follower": "WDC",
+      "leader": "AMGN",
+      "weight": 0.2383
+    },
+    {
+      "follower": "ABBV",
+      "leader": "CAT",
+      "weight": 0.2381
+    },
+    {
+      "follower": "NEE",
+      "leader": "VRT",
+      "weight": 0.2376
+    },
+    {
+      "follower": "QCOM",
+      "leader": "GS",
+      "weight": 0.2367
+    },
+    {
+      "follower": "MPWR",
+      "leader": "ADBE",
+      "weight": 0.2357
+    },
+    {
+      "follower": "JNJ",
+      "leader": "INTC",
+      "weight": 0.2345
+    },
+    {
+      "follower": "T",
+      "leader": "ETN",
+      "weight": 0.2335
+    },
+    {
+      "follower": "ON",
+      "leader": "DIS",
+      "weight": 0.2333
+    },
+    {
+      "follower": "GLW",
+      "leader": "C",
+      "weight": 0.2332
     },
     {
       "follower": "GOOGL",
       "leader": "MRK",
-      "weight": 0.2303
+      "weight": 0.2329
     },
     {
-      "follower": "NXPI",
-      "leader": "AVGO",
-      "weight": 0.2297
-    },
-    {
-      "follower": "LLY",
-      "leader": "VRT",
-      "weight": 0.2293
-    },
-    {
-      "follower": "MCD",
-      "leader": "HD",
-      "weight": 0.2289
-    },
-    {
-      "follower": "MRVL",
-      "leader": "ABT",
-      "weight": 0.2286
-    },
-    {
-      "follower": "LIN",
-      "leader": "LLY",
-      "weight": 0.2284
-    },
-    {
-      "follower": "XOM",
-      "leader": "NOW",
-      "weight": 0.2283
-    },
-    {
-      "follower": "VRT",
-      "leader": "INTC",
-      "weight": 0.2282
-    },
-    {
-      "follower": "DELL",
-      "leader": "C",
-      "weight": 0.2281
-    },
-    {
-      "follower": "APH",
-      "leader": "CSCO",
-      "weight": 0.2267
-    },
-    {
-      "follower": "AMD",
-      "leader": "UNH",
-      "weight": 0.2251
-    },
-    {
-      "follower": "GOOG",
-      "leader": "MA",
-      "weight": 0.2251
-    },
-    {
-      "follower": "NOW",
-      "leader": "GLW",
-      "weight": 0.225
-    },
-    {
-      "follower": "COIN",
-      "leader": "LIN",
-      "weight": 0.2249
-    },
-    {
-      "follower": "GEV",
+      "follower": "MPWR",
       "leader": "NEE",
-      "weight": 0.2248
+      "weight": 0.2328
     },
     {
-      "follower": "GS",
-      "leader": "NKE",
-      "weight": 0.2247
+      "follower": "MU",
+      "leader": "NEE",
+      "weight": 0.2325
     },
     {
       "follower": "MCD",
       "leader": "NEE",
-      "weight": 0.2247
-    },
-    {
-      "follower": "BKNG",
-      "leader": "GLW",
-      "weight": 0.2246
+      "weight": 0.2321
     },
     {
       "follower": "NFLX",
       "leader": "CAT",
-      "weight": 0.2243
+      "weight": 0.2319
     },
     {
-      "follower": "NVDA",
-      "leader": "CRWD",
-      "weight": 0.2239
-    },
-    {
-      "follower": "AAPL",
-      "leader": "VRT",
-      "weight": 0.2223
-    },
-    {
-      "follower": "BRK-B",
-      "leader": "MCD",
-      "weight": 0.2217
-    },
-    {
-      "follower": "WFC",
-      "leader": "GLW",
-      "weight": 0.2215
-    },
-    {
-      "follower": "QCOM",
-      "leader": "GS",
-      "weight": 0.2214
-    },
-    {
-      "follower": "UBER",
-      "leader": "NFLX",
-      "weight": 0.2214
-    },
-    {
-      "follower": "WDC",
-      "leader": "AMGN",
-      "weight": 0.2212
-    },
-    {
-      "follower": "CSCO",
-      "leader": "COHR",
-      "weight": 0.221
-    },
-    {
-      "follower": "BAC",
-      "leader": "GLW",
-      "weight": 0.221
-    },
-    {
-      "follower": "CVX",
+      "follower": "XOM",
       "leader": "NOW",
-      "weight": 0.2204
+      "weight": 0.2317
     },
     {
-      "follower": "GE",
-      "leader": "APH",
-      "weight": 0.219
-    },
-    {
-      "follower": "VRT",
-      "leader": "QCOM",
-      "weight": 0.2187
-    },
-    {
-      "follower": "MSFT",
-      "leader": "KO",
-      "weight": 0.2184
-    },
-    {
-      "follower": "MS",
-      "leader": "PEP",
-      "weight": 0.2179
-    },
-    {
-      "follower": "NXPI",
-      "leader": "VRT",
-      "weight": 0.2179
-    },
-    {
-      "follower": "WMT",
-      "leader": "VRT",
-      "weight": 0.2178
-    },
-    {
-      "follower": "HOOD",
-      "leader": "GEV",
-      "weight": 0.2177
-    },
-    {
-      "follower": "ADBE",
-      "leader": "GLW",
-      "weight": 0.2172
-    },
-    {
-      "follower": "COST",
-      "leader": "MPWR",
-      "weight": 0.2166
+      "follower": "RTX",
+      "leader": "INTC",
+      "weight": 0.2314
     },
     {
       "follower": "DIS",
-      "leader": "ETN",
-      "weight": 0.2158
+      "leader": "MS",
+      "weight": 0.231
     },
     {
-      "follower": "KLAC",
-      "leader": "AMAT",
-      "weight": 0.2157
-    },
-    {
-      "follower": "MS",
-      "leader": "TXN",
-      "weight": 0.2154
-    },
-    {
-      "follower": "CAT",
-      "leader": "AMAT",
-      "weight": 0.2153
-    },
-    {
-      "follower": "C",
-      "leader": "VZ",
-      "weight": 0.2149
-    },
-    {
-      "follower": "TER",
-      "leader": "NEE",
-      "weight": 0.2149
-    },
-    {
-      "follower": "CSCO",
-      "leader": "UBER",
-      "weight": 0.2146
-    },
-    {
-      "follower": "WMT",
-      "leader": "C",
-      "weight": 0.2142
+      "follower": "LIN",
+      "leader": "KLAC",
+      "weight": 0.2309
     },
     {
       "follower": "CSCO",
       "leader": "QCOM",
-      "weight": 0.2141
-    },
-    {
-      "follower": "WMT",
-      "leader": "ETN",
-      "weight": 0.2136
-    },
-    {
-      "follower": "MRNA",
-      "leader": "AMD",
-      "weight": 0.2136
-    },
-    {
-      "follower": "CAT",
-      "leader": "UBER",
-      "weight": 0.2135
-    },
-    {
-      "follower": "QCOM",
-      "leader": "PLTR",
-      "weight": 0.2132
-    },
-    {
-      "follower": "APH",
-      "leader": "ABT",
-      "weight": 0.213
-    },
-    {
-      "follower": "DIS",
-      "leader": "NFLX",
-      "weight": 0.213
-    },
-    {
-      "follower": "ABT",
-      "leader": "GS",
-      "weight": 0.2128
-    },
-    {
-      "follower": "MSFT",
-      "leader": "ADBE",
-      "weight": 0.2126
-    },
-    {
-      "follower": "LLY",
-      "leader": "PLTR",
-      "weight": 0.2125
-    },
-    {
-      "follower": "APH",
-      "leader": "TSLA",
-      "weight": 0.2119
+      "weight": 0.2305
     },
     {
       "follower": "VLO",
       "leader": "ABBV",
-      "weight": 0.2118
+      "weight": 0.23
     },
     {
       "follower": "GE",
-      "leader": "LRCX",
-      "weight": 0.2115
+      "leader": "APH",
+      "weight": 0.2295
     },
     {
-      "follower": "TJX",
-      "leader": "VRT",
-      "weight": 0.2112
+      "follower": "ETN",
+      "leader": "WDC",
+      "weight": 0.2291
     },
     {
-      "follower": "COIN",
-      "leader": "GEV",
-      "weight": 0.2108
+      "follower": "ETN",
+      "leader": "QCOM",
+      "weight": 0.2291
+    },
+    {
+      "follower": "VRT",
+      "leader": "INTC",
+      "weight": 0.229
+    },
+    {
+      "follower": "ETN",
+      "leader": "MSFT",
+      "weight": 0.229
+    },
+    {
+      "follower": "BAC",
+      "leader": "DELL",
+      "weight": 0.2287
     },
     {
       "follower": "NVDA",
-      "leader": "UNH",
-      "weight": 0.2104
+      "leader": "CRWD",
+      "weight": 0.2281
+    },
+    {
+      "follower": "MCD",
+      "leader": "HD",
+      "weight": 0.2268
     },
     {
       "follower": "COST",
       "leader": "KLAC",
-      "weight": 0.2088
+      "weight": 0.2267
+    },
+    {
+      "follower": "COIN",
+      "leader": "XOM",
+      "weight": 0.2258
+    },
+    {
+      "follower": "AXP",
+      "leader": "GLW",
+      "weight": 0.2252
+    },
+    {
+      "follower": "RTX",
+      "leader": "UNH",
+      "weight": 0.2252
+    },
+    {
+      "follower": "COST",
+      "leader": "MPWR",
+      "weight": 0.225
+    },
+    {
+      "follower": "UBER",
+      "leader": "NFLX",
+      "weight": 0.2248
+    },
+    {
+      "follower": "BKNG",
+      "leader": "CAT",
+      "weight": 0.2243
+    },
+    {
+      "follower": "COIN",
+      "leader": "LIN",
+      "weight": 0.2242
+    },
+    {
+      "follower": "CVX",
+      "leader": "NOW",
+      "weight": 0.2241
+    },
+    {
+      "follower": "CSCO",
+      "leader": "BA",
+      "weight": 0.224
+    },
+    {
+      "follower": "MCD",
+      "leader": "AMZN",
+      "weight": 0.2236
+    },
+    {
+      "follower": "HOOD",
+      "leader": "GEV",
+      "weight": 0.2234
+    },
+    {
+      "follower": "GILD",
+      "leader": "CRWD",
+      "weight": 0.2234
+    },
+    {
+      "follower": "TMUS",
+      "leader": "MPWR",
+      "weight": 0.2231
+    },
+    {
+      "follower": "UNH",
+      "leader": "GOOGL",
+      "weight": 0.2228
+    },
+    {
+      "follower": "CSCO",
+      "leader": "COHR",
+      "weight": 0.2225
+    },
+    {
+      "follower": "TXN",
+      "leader": "TJX",
+      "weight": 0.2221
+    },
+    {
+      "follower": "MS",
+      "leader": "TSLA",
+      "weight": 0.2218
     },
     {
       "follower": "STX",
       "leader": "COIN",
-      "weight": 0.2074
+      "weight": 0.2216
     },
     {
-      "follower": "GEV",
-      "leader": "PG",
-      "weight": 0.2073
+      "follower": "NKE",
+      "leader": "LLY",
+      "weight": 0.2216
     },
     {
-      "follower": "PEP",
-      "leader": "NFLX",
-      "weight": 0.2066
+      "follower": "GOOG",
+      "leader": "MA",
+      "weight": 0.2211
     },
     {
-      "follower": "PM",
-      "leader": "MRVL",
-      "weight": 0.2063
-    },
-    {
-      "follower": "ISRG",
-      "leader": "MS",
-      "weight": 0.2059
-    },
-    {
-      "follower": "PEP",
+      "follower": "WFC",
       "leader": "GLW",
-      "weight": 0.2052
+      "weight": 0.2209
+    },
+    {
+      "follower": "TXN",
+      "leader": "NKE",
+      "weight": 0.2205
+    },
+    {
+      "follower": "ADBE",
+      "leader": "GLW",
+      "weight": 0.2192
+    },
+    {
+      "follower": "NEE",
+      "leader": "ON",
+      "weight": 0.2183
+    },
+    {
+      "follower": "MRVL",
+      "leader": "GOOGL",
+      "weight": 0.2182
+    },
+    {
+      "follower": "AAPL",
+      "leader": "VRT",
+      "weight": 0.2181
+    },
+    {
+      "follower": "STX",
+      "leader": "BAC",
+      "weight": 0.2181
+    },
+    {
+      "follower": "BAC",
+      "leader": "GLW",
+      "weight": 0.2181
+    },
+    {
+      "follower": "ABT",
+      "leader": "GS",
+      "weight": 0.2177
+    },
+    {
+      "follower": "COIN",
+      "leader": "GEV",
+      "weight": 0.2175
+    },
+    {
+      "follower": "LLY",
+      "leader": "PLTR",
+      "weight": 0.2168
+    },
+    {
+      "follower": "GE",
+      "leader": "KLAC",
+      "weight": 0.2168
+    },
+    {
+      "follower": "SMCI",
+      "leader": "QCOM",
+      "weight": 0.2164
+    },
+    {
+      "follower": "GE",
+      "leader": "NEE",
+      "weight": 0.2161
+    },
+    {
+      "follower": "APH",
+      "leader": "TSLA",
+      "weight": 0.216
+    },
+    {
+      "follower": "AVGO",
+      "leader": "COHR",
+      "weight": 0.2155
+    },
+    {
+      "follower": "WMT",
+      "leader": "VRT",
+      "weight": 0.2155
+    },
+    {
+      "follower": "MSFT",
+      "leader": "PFE",
+      "weight": 0.2146
+    },
+    {
+      "follower": "DIS",
+      "leader": "NFLX",
+      "weight": 0.2145
+    },
+    {
+      "follower": "MSFT",
+      "leader": "APH",
+      "weight": 0.2141
+    },
+    {
+      "follower": "WMT",
+      "leader": "C",
+      "weight": 0.2141
+    },
+    {
+      "follower": "DELL",
+      "leader": "C",
+      "weight": 0.214
+    },
+    {
+      "follower": "MSFT",
+      "leader": "ADBE",
+      "weight": 0.2135
+    },
+    {
+      "follower": "HPE",
+      "leader": "HOOD",
+      "weight": 0.2129
+    },
+    {
+      "follower": "ACN",
+      "leader": "XOM",
+      "weight": 0.2124
+    },
+    {
+      "follower": "NXPI",
+      "leader": "AVGO",
+      "weight": 0.211
+    },
+    {
+      "follower": "WMT",
+      "leader": "WFC",
+      "weight": 0.2109
+    },
+    {
+      "follower": "TMUS",
+      "leader": "CIEN",
+      "weight": 0.2107
+    },
+    {
+      "follower": "NVDA",
+      "leader": "UNH",
+      "weight": 0.2105
+    },
+    {
+      "follower": "INTU",
+      "leader": "RTX",
+      "weight": 0.2105
+    },
+    {
+      "follower": "TJX",
+      "leader": "VRT",
+      "weight": 0.2104
     },
     {
       "follower": "MDT",
       "leader": "XOM",
-      "weight": 0.2047
+      "weight": 0.2099
     },
     {
       "follower": "CVX",
       "leader": "AAPL",
-      "weight": 0.2046
+      "weight": 0.2098
     },
     {
-      "follower": "ACN",
-      "leader": "XOM",
-      "weight": 0.2039
+      "follower": "APH",
+      "leader": "CSCO",
+      "weight": 0.2091
     },
     {
-      "follower": "RTX",
-      "leader": "KLAC",
-      "weight": 0.2027
+      "follower": "AMD",
+      "leader": "PEP",
+      "weight": 0.2089
     },
     {
       "follower": "PEP",
       "leader": "HD",
-      "weight": 0.2026
-    },
-    {
-      "follower": "MDT",
-      "leader": "VRT",
-      "weight": 0.202
-    },
-    {
-      "follower": "AMD",
-      "leader": "UBER",
-      "weight": 0.2015
-    },
-    {
-      "follower": "ACN",
-      "leader": "AMGN",
-      "weight": 0.2015
-    },
-    {
-      "follower": "PG",
-      "leader": "ON",
-      "weight": 0.2011
-    },
-    {
-      "follower": "RTX",
-      "leader": "UNH",
-      "weight": 0.201
+      "weight": 0.2082
     },
     {
       "follower": "NXPI",
       "leader": "AAPL",
-      "weight": 0.1999
+      "weight": 0.2082
+    },
+    {
+      "follower": "CIEN",
+      "leader": "JPM",
+      "weight": 0.2082
+    },
+    {
+      "follower": "BRK-B",
+      "leader": "CIEN",
+      "weight": 0.2081
     },
     {
       "follower": "XOM",
       "leader": "DDOG",
-      "weight": 0.1995
-    },
-    {
-      "follower": "UBER",
-      "leader": "TMUS",
-      "weight": 0.1994
-    },
-    {
-      "follower": "INTU",
-      "leader": "ON",
-      "weight": 0.1992
-    },
-    {
-      "follower": "SMCI",
-      "leader": "GLW",
-      "weight": 0.1988
-    },
-    {
-      "follower": "COHR",
-      "leader": "NEE",
-      "weight": 0.1985
+      "weight": 0.2078
     },
     {
       "follower": "COST",
       "leader": "ON",
-      "weight": 0.1979
+      "weight": 0.2075
     },
     {
       "follower": "JNJ",
-      "leader": "ON",
-      "weight": 0.1977
+      "leader": "CIEN",
+      "weight": 0.2074
     },
     {
-      "follower": "SMCI",
-      "leader": "ON",
-      "weight": 0.1965
-    },
-    {
-      "follower": "WFC",
-      "leader": "MPWR",
-      "weight": 0.1961
-    },
-    {
-      "follower": "MA",
-      "leader": "KLAC",
-      "weight": 0.1958
-    },
-    {
-      "follower": "MA",
-      "leader": "UNH",
-      "weight": 0.1957
-    },
-    {
-      "follower": "BAC",
-      "leader": "HPE",
-      "weight": 0.1955
-    },
-    {
-      "follower": "PM",
-      "leader": "LLY",
-      "weight": 0.195
-    },
-    {
-      "follower": "WDC",
-      "leader": "ABT",
-      "weight": 0.1945
-    },
-    {
-      "follower": "ISRG",
-      "leader": "GLW",
-      "weight": 0.1943
-    },
-    {
-      "follower": "MA",
-      "leader": "HD",
-      "weight": 0.1939
+      "follower": "MS",
+      "leader": "TXN",
+      "weight": 0.2073
     },
     {
       "follower": "INTU",
-      "leader": "RTX",
-      "weight": 0.1939
+      "leader": "ON",
+      "weight": 0.2064
     },
     {
-      "follower": "AXP",
-      "leader": "TSLA",
-      "weight": 0.1939
+      "follower": "AMD",
+      "leader": "ON",
+      "weight": 0.2062
     },
     {
-      "follower": "TSLA",
-      "leader": "CRM",
-      "weight": 0.1935
+      "follower": "DELL",
+      "leader": "TMUS",
+      "weight": 0.206
+    },
+    {
+      "follower": "QCOM",
+      "leader": "HOOD",
+      "weight": 0.2059
+    },
+    {
+      "follower": "TER",
+      "leader": "PG",
+      "weight": 0.2058
+    },
+    {
+      "follower": "STX",
+      "leader": "JPM",
+      "weight": 0.2056
+    },
+    {
+      "follower": "HPE",
+      "leader": "SMCI",
+      "weight": 0.2053
+    },
+    {
+      "follower": "HPE",
+      "leader": "GS",
+      "weight": 0.2052
+    },
+    {
+      "follower": "DIS",
+      "leader": "ETN",
+      "weight": 0.2044
+    },
+    {
+      "follower": "GS",
+      "leader": "NKE",
+      "weight": 0.204
+    },
+    {
+      "follower": "CAT",
+      "leader": "AMAT",
+      "weight": 0.2036
     },
     {
       "follower": "ACN",
-      "leader": "ADBE",
-      "weight": 0.1932
+      "leader": "AMGN",
+      "weight": 0.2031
     },
     {
-      "follower": "PG",
-      "leader": "MS",
-      "weight": 0.193
-    },
-    {
-      "follower": "DDOG",
-      "leader": "GOOGL",
-      "weight": 0.193
-    },
-    {
-      "follower": "PG",
-      "leader": "AMZN",
-      "weight": 0.1928
-    },
-    {
-      "follower": "MRK",
-      "leader": "CAT",
-      "weight": 0.192
-    },
-    {
-      "follower": "IBM",
-      "leader": "XOM",
-      "weight": 0.1917
-    },
-    {
-      "follower": "TSLA",
-      "leader": "DELL",
-      "weight": 0.1913
-    },
-    {
-      "follower": "DDOG",
-      "leader": "GOOG",
-      "weight": 0.1909
-    },
-    {
-      "follower": "NVDA",
-      "leader": "DDOG",
-      "weight": 0.1907
-    },
-    {
-      "follower": "DELL",
-      "leader": "TMUS",
-      "weight": 0.19
-    },
-    {
-      "follower": "PFE",
-      "leader": "NVDA",
-      "weight": 0.19
-    },
-    {
-      "follower": "TSLA",
+      "follower": "PEP",
       "leader": "GLW",
-      "weight": 0.1898
+      "weight": 0.2028
     },
     {
-      "follower": "C",
-      "leader": "PEP",
-      "weight": 0.1897
-    },
-    {
-      "follower": "INTU",
-      "leader": "DDOG",
-      "weight": 0.1896
-    },
-    {
-      "follower": "DDOG",
-      "leader": "INTC",
-      "weight": 0.1896
-    },
-    {
-      "follower": "HPE",
-      "leader": "TMUS",
-      "weight": 0.1879
-    },
-    {
-      "follower": "GS",
-      "leader": "TMUS",
-      "weight": 0.1877
-    },
-    {
-      "follower": "PFE",
-      "leader": "XOM",
-      "weight": 0.1873
-    },
-    {
-      "follower": "HPE",
-      "leader": "HOOD",
-      "weight": 0.1867
-    },
-    {
-      "follower": "VLO",
-      "leader": "DIS",
-      "weight": 0.1866
-    },
-    {
-      "follower": "GS",
-      "leader": "TSLA",
-      "weight": 0.1865
-    },
-    {
-      "follower": "STX",
-      "leader": "HOOD",
-      "weight": 0.1859
-    },
-    {
-      "follower": "C",
-      "leader": "TMUS",
-      "weight": 0.1858
-    },
-    {
-      "follower": "CIEN",
-      "leader": "NOW",
-      "weight": 0.1856
-    },
-    {
-      "follower": "CVX",
-      "leader": "CRM",
-      "weight": 0.1853
-    },
-    {
-      "follower": "STX",
-      "leader": "ON",
-      "weight": 0.1849
-    },
-    {
-      "follower": "CIEN",
-      "leader": "AVGO",
-      "weight": 0.1844
-    },
-    {
-      "follower": "DELL",
+      "follower": "MDT",
       "leader": "IBM",
-      "weight": 0.1839
+      "weight": 0.2028
     },
     {
-      "follower": "CRM",
-      "leader": "GLW",
-      "weight": 0.1824
-    },
-    {
-      "follower": "KO",
-      "leader": "TMO",
-      "weight": 0.1823
-    },
-    {
-      "follower": "TMO",
-      "leader": "C",
-      "weight": 0.1822
-    },
-    {
-      "follower": "PANW",
-      "leader": "UBER",
-      "weight": 0.182
-    },
-    {
-      "follower": "HPE",
-      "leader": "ORCL",
-      "weight": 0.1814
-    },
-    {
-      "follower": "UBER",
-      "leader": "MCD",
-      "weight": 0.1786
-    },
-    {
-      "follower": "XOM",
-      "leader": "CRM",
-      "weight": 0.1785
-    },
-    {
-      "follower": "MRNA",
-      "leader": "GE",
-      "weight": 0.1778
-    },
-    {
-      "follower": "CRWD",
-      "leader": "ANET",
-      "weight": 0.1771
-    },
-    {
-      "follower": "IBM",
-      "leader": "COST",
-      "weight": 0.177
+      "follower": "SMCI",
+      "leader": "COHR",
+      "weight": 0.2024
     },
     {
       "follower": "TER",
       "leader": "T",
-      "weight": 0.1767
+      "weight": 0.2013
+    },
+    {
+      "follower": "MRNA",
+      "leader": "AMD",
+      "weight": 0.201
+    },
+    {
+      "follower": "PM",
+      "leader": "MRVL",
+      "weight": 0.201
+    },
+    {
+      "follower": "C",
+      "leader": "VZ",
+      "weight": 0.2006
+    },
+    {
+      "follower": "SMCI",
+      "leader": "ORCL",
+      "weight": 0.2004
     },
     {
       "follower": "ADBE",
       "leader": "RTX",
-      "weight": 0.1767
+      "weight": 0.2003
     },
     {
-      "follower": "TMO",
-      "leader": "HOOD",
-      "weight": 0.1762
+      "follower": "PG",
+      "leader": "WDC",
+      "weight": 0.1993
     },
     {
-      "follower": "AMGN",
-      "leader": "VRT",
-      "weight": 0.1756
+      "follower": "UBER",
+      "leader": "TMUS",
+      "weight": 0.1991
     },
     {
-      "follower": "KO",
-      "leader": "UNH",
-      "weight": 0.1714
+      "follower": "WFC",
+      "leader": "MPWR",
+      "weight": 0.1988
     },
     {
-      "follower": "HOOD",
-      "leader": "JPM",
-      "weight": 0.1699
-    },
-    {
-      "follower": "MRK",
-      "leader": "INTC",
-      "weight": 0.1687
-    },
-    {
-      "follower": "NOW",
+      "follower": "PEP",
       "leader": "NFLX",
-      "weight": 0.1676
+      "weight": 0.1986
     },
     {
-      "follower": "MRK",
-      "leader": "LITE",
-      "weight": 0.167
+      "follower": "RTX",
+      "leader": "PG",
+      "weight": 0.1973
+    },
+    {
+      "follower": "MU",
+      "leader": "ANET",
+      "weight": 0.1972
+    },
+    {
+      "follower": "MS",
+      "leader": "PEP",
+      "weight": 0.1969
+    },
+    {
+      "follower": "ACN",
+      "leader": "ADBE",
+      "weight": 0.1965
+    },
+    {
+      "follower": "PM",
+      "leader": "LLY",
+      "weight": 0.1953
+    },
+    {
+      "follower": "MA",
+      "leader": "HD",
+      "weight": 0.195
+    },
+    {
+      "follower": "GS",
+      "leader": "AXP",
+      "weight": 0.1949
+    },
+    {
+      "follower": "COHR",
+      "leader": "AMD",
+      "weight": 0.1949
+    },
+    {
+      "follower": "CAT",
+      "leader": "MU",
+      "weight": 0.1942
+    },
+    {
+      "follower": "VLO",
+      "leader": "DIS",
+      "weight": 0.1941
+    },
+    {
+      "follower": "NXPI",
+      "leader": "AXP",
+      "weight": 0.1939
+    },
+    {
+      "follower": "AMD",
+      "leader": "UNH",
+      "weight": 0.1934
+    },
+    {
+      "follower": "NVDA",
+      "leader": "AMZN",
+      "weight": 0.193
+    },
+    {
+      "follower": "MA",
+      "leader": "KLAC",
+      "weight": 0.1929
+    },
+    {
+      "follower": "DDOG",
+      "leader": "INTC",
+      "weight": 0.1922
+    },
+    {
+      "follower": "CRM",
+      "leader": "GLW",
+      "weight": 0.1912
+    },
+    {
+      "follower": "C",
+      "leader": "AVGO",
+      "weight": 0.1909
+    },
+    {
+      "follower": "INTU",
+      "leader": "CVX",
+      "weight": 0.1899
+    },
+    {
+      "follower": "BAC",
+      "leader": "HPE",
+      "weight": 0.1898
+    },
+    {
+      "follower": "ISRG",
+      "leader": "GLW",
+      "weight": 0.1892
+    },
+    {
+      "follower": "CRWD",
+      "leader": "JPM",
+      "weight": 0.189
+    },
+    {
+      "follower": "CIEN",
+      "leader": "MS",
+      "weight": 0.1882
+    },
+    {
+      "follower": "PFE",
+      "leader": "XOM",
+      "weight": 0.188
     },
     {
       "follower": "IBM",
-      "leader": "RTX",
-      "weight": 0.1662
+      "leader": "XOM",
+      "weight": 0.1876
     },
     {
-      "follower": "AXP",
+      "follower": "DDOG",
       "leader": "GOOGL",
-      "weight": 0.1644
+      "weight": 0.1872
+    },
+    {
+      "follower": "CVX",
+      "leader": "CRM",
+      "weight": 0.187
+    },
+    {
+      "follower": "TSLA",
+      "leader": "HD",
+      "weight": 0.1868
     },
     {
       "follower": "PANW",
       "leader": "BRK-B",
-      "weight": 0.1637
+      "weight": 0.1868
     },
     {
-      "follower": "JPM",
+      "follower": "APH",
+      "leader": "ABT",
+      "weight": 0.1862
+    },
+    {
+      "follower": "PFE",
+      "leader": "NVDA",
+      "weight": 0.1862
+    },
+    {
+      "follower": "PG",
+      "leader": "ON",
+      "weight": 0.1861
+    },
+    {
+      "follower": "HOOD",
+      "leader": "BRK-B",
+      "weight": 0.1858
+    },
+    {
+      "follower": "TSLA",
+      "leader": "GE",
+      "weight": 0.1856
+    },
+    {
+      "follower": "DDOG",
+      "leader": "GOOG",
+      "weight": 0.1856
+    },
+    {
+      "follower": "TSLA",
+      "leader": "GLW",
+      "weight": 0.1854
+    },
+    {
+      "follower": "XOM",
+      "leader": "CRM",
+      "weight": 0.1852
+    },
+    {
+      "follower": "PG",
+      "leader": "PANW",
+      "weight": 0.1847
+    },
+    {
+      "follower": "KO",
+      "leader": "XOM",
+      "weight": 0.1839
+    },
+    {
+      "follower": "AXP",
       "leader": "TSLA",
-      "weight": 0.1623
+      "weight": 0.1837
+    },
+    {
+      "follower": "MRK",
+      "leader": "CAT",
+      "weight": 0.1832
+    },
+    {
+      "follower": "IBM",
+      "leader": "COST",
+      "weight": 0.1829
+    },
+    {
+      "follower": "DELL",
+      "leader": "IBM",
+      "weight": 0.1815
     },
     {
       "follower": "MRNA",
-      "leader": "GLW",
-      "weight": 0.1623
+      "leader": "GE",
+      "weight": 0.1815
+    },
+    {
+      "follower": "GS",
+      "leader": "MCD",
+      "weight": 0.1813
     },
     {
       "follower": "PANW",
-      "leader": "AMAT",
-      "weight": 0.1622
+      "leader": "UBER",
+      "weight": 0.1801
+    },
+    {
+      "follower": "C",
+      "leader": "MPWR",
+      "weight": 0.1783
+    },
+    {
+      "follower": "ISRG",
+      "leader": "MS",
+      "weight": 0.1776
+    },
+    {
+      "follower": "KO",
+      "leader": "TMO",
+      "weight": 0.1769
+    },
+    {
+      "follower": "MA",
+      "leader": "UNH",
+      "weight": 0.1764
+    },
+    {
+      "follower": "AXP",
+      "leader": "LRCX",
+      "weight": 0.1741
+    },
+    {
+      "follower": "UBER",
+      "leader": "MCD",
+      "weight": 0.1739
+    },
+    {
+      "follower": "NOW",
+      "leader": "NFLX",
+      "weight": 0.1735
     },
     {
       "follower": "JPM",
       "leader": "ETN",
-      "weight": 0.1616
+      "weight": 0.1726
     },
     {
       "follower": "CRM",
       "leader": "RTX",
-      "weight": 0.1574
+      "weight": 0.1706
+    },
+    {
+      "follower": "MRK",
+      "leader": "LITE",
+      "weight": 0.1661
+    },
+    {
+      "follower": "CRM",
+      "leader": "MPWR",
+      "weight": 0.1657
+    },
+    {
+      "follower": "TMO",
+      "leader": "TXN",
+      "weight": 0.1656
+    },
+    {
+      "follower": "IBM",
+      "leader": "RTX",
+      "weight": 0.1655
+    },
+    {
+      "follower": "AMGN",
+      "leader": "VRT",
+      "weight": 0.165
+    },
+    {
+      "follower": "MRK",
+      "leader": "INTC",
+      "weight": 0.1627
+    },
+    {
+      "follower": "TMO",
+      "leader": "QCOM",
+      "weight": 0.161
+    },
+    {
+      "follower": "PANW",
+      "leader": "AMAT",
+      "weight": 0.1578
+    },
+    {
+      "follower": "MRNA",
+      "leader": "LIN",
+      "weight": 0.1541
+    },
+    {
+      "follower": "JPM",
+      "leader": "COIN",
+      "weight": 0.1422
     },
     {
       "follower": "JPM",
       "leader": "CVX",
-      "weight": 0.1533
-    },
-    {
-      "follower": "CRM",
-      "leader": "SMCI",
-      "weight": 0.1393
+      "weight": 0.1379
     }
   ]
 }

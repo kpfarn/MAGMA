@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T15:33:12+00:00",
+  "generated_at": "2026-12-04T14:36:20+00:00",
   "protocol": "gsb2-method-menu-current-v1",
   "method_inputs_as_of": "2026-10-02",
   "state": "gap",
@@ -39,47 +39,14 @@
     }
   },
   "momentum": {
-    "as_of": "2026-12-02",
-    "picks": [
-      "MRNA",
-      "TRV",
-      "MA",
-      "V",
-      "ABBV",
-      "KO",
-      "PSX",
-      "MPC",
-      "WELL",
-      "LMT"
-    ],
-    "scores": {
-      "MRNA": 26.87626,
-      "TRV": 26.453109,
-      "MA": 23.521102,
-      "V": 21.896427,
-      "ABBV": 21.67904,
-      "KO": 18.538313,
-      "PSX": 18.168643,
-      "MPC": 17.331425,
-      "WELL": 13.123893,
-      "LMT": 11.308685
-    }
+    "as_of": null,
+    "picks": [],
+    "scores": {}
   },
   "rebound": {
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "state": "no_signal",
-    "picks": [
-      "INTC",
-      "TER",
-      "AXON",
-      "RDDT",
-      "WDC",
-      "LITE",
-      "MRVL",
-      "STX",
-      "FLEX",
-      "DDOG"
-    ],
+    "picks": [],
     "scores": {}
   },
   "gsb2": {

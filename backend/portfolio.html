@@ -1814,7 +1814,7 @@
         ${notes && !(hasModel && isStockInsight) ? `<div class="research-notes">${notes}</div>` : ""}
         ${data.caveat ? `<p class="research-caveat">${escapeHtml(data.caveat)}</p>` : ""}
         ${sources ? `<p class="research-sources">Sources: ${sources}</p>` : ""}
-        <p class="research-sources">Profile: ${escapeHtml(currentProfileLevel().label)}</p>
+        ${data.topic === "stock" ? "" : `<p class="research-sources">Profile: ${escapeHtml(currentProfileLevel().label)}</p>`}
       `;
     }
     function portfolioSnapshot() {

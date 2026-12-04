@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-03T15:33:22+00:00",
-  "as_of": "2026-12-02",
+  "generated_at": "2026-12-04T14:36:31+00:00",
+  "as_of": "2026-12-03",
   "universe_priceable": 803,
   "unpriceable_members": 231,
   "death_events": 193,
   "open_gaps": 12,
-  "current_unpriceable": 4,
-  "current_partial_history": 8,
+  "current_unpriceable": 3,
+  "current_partial_history": 9,
   "first_death": "2013-04-01",
   "last_death": "2026-10-01",
-  "drag_days": 3474,
+  "drag_days": 3473,
   "drag_sum": -0.4050241706289984,
-  "drag_ann": -0.029153410739362354,
+  "drag_ann": -0.029145085950459053,
   "method": "Observed adjusted returns are used when available. Unpriceable members receive 0% while held and a flagged -100% outcome on the first trading date at/after the next membership snapshot.",
   "events": [
     {
@@ -297,7 +297,7 @@
       "last_member_snapshot": "2026-10-01",
       "index_exit": "",
       "first_price": "2013-01-02",
-      "last_price": "2026-11-24",
+      "last_price": "2026-12-03",
       "status": "current_priceable",
       "death_date": "",
       "assumed_return": NaN
@@ -8025,8 +8025,8 @@
       "last_member_snapshot": "2026-10-01",
       "index_exit": "",
       "first_price": "2025-02-13",
-      "last_price": "2026-11-19",
-      "status": "current_unpriceable",
+      "last_price": "2026-12-03",
+      "status": "current_partial_history",
       "death_date": "",
       "assumed_return": NaN
     },
@@ -9869,7 +9869,7 @@
   ],
   "drag_series": {
     "start": "2013-01-03",
-    "end": "2026-12-02",
+    "end": "2026-12-03",
     "cumulative": -0.334261,
     "worst_day": -0.015926
   },

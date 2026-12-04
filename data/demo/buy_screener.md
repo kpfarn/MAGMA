@@ -1,6 +1,6 @@
 # Timed buy screener — when to deploy, what to buy
 
-Protocol `timed-buy-screener-v2` · generated 2026-12-03T15:22:39+00:00 · data through 2026-12-02.
+Protocol `timed-buy-screener-v2` · generated 2026-12-04T14:26:07+00:00 · data through 2026-12-03.
 
 **Status: research screener, not a validated buy list.** The timing rule is the strongest retrospective signal in this project; the stock baskets are candidate expressions of it. The historical holdout has been inspected, so the append-only forward ledger is the clean test.
 
@@ -18,19 +18,15 @@ Protocol `timed-buy-screener-v2` · generated 2026-12-03T15:22:39+00:00 · data 
 
 ## Current state
 
-- As of **2026-12-02** (timing state 2026-11-25).
+- As of **2026-12-03** (timing state 2026-11-25).
 - State: **no signal — wait** · buy window open: **False**.
 - Stress: False · above 20-day average: False · absorption percentile: 22.4% · VIX: 28.3.
 - Last signal: 2025-09-03 · sessions since: 310.
 
-- **rebound** watchlist (current beta 2.66, historical event avg 1.11): INTC, TER, AXON, RDDT, WDC, LITE, MRVL, STX, FLEX, DDOG.
-- **barbell** watchlist (current beta 2.09, historical event avg 1.36 · showing top 20 of 38): GLW, INTC, AAPL, AEP, AKAM, AMAT, AMD, AXON, BA, CIEN, COHR, DELL, ELV, FLEX, FTNT, HOOD, IBM, ILMN, KLAC, LITE.
-- **balanced** watchlist (current beta 1.10, historical event avg 1.00): BA, ON, IBM, LMT, URI, AKAM, AXON, FTNT, ELV, GLW, NFLX, ILMN, NOW, INTC, WM, AAPL, RDDT, NKE, MSFT, AEP.
-- **risk_on** watchlist (current beta 3.08, historical event avg 1.73): SMCI, COHR, MU, MRVL, TER, AMD, LRCX, LITE, INTC, WDC, GLW, FLEX, AMAT, KLAC, CIEN, DELL, VRT, MPWR, STX, HOOD.
-- **Risk warning:** The current risk-on basket has an average trailing beta of 3.08, far above the historical event average. It is an extreme risk-on list, not a normal stock screen.
-- **Beta warning (rebound):** current beta 2.66 vs historical 1.11.
-- **Beta warning (barbell):** current beta 2.09 vs historical 1.36.
-- **Beta warning (risk_on):** current beta 3.08 vs historical 1.73.
+- **rebound** watchlist (current beta —, historical event avg 1.11): .
+- **barbell** watchlist (current beta —, historical event avg 1.36): .
+- **balanced** watchlist (current beta —, historical event avg 1.00): .
+- **risk_on** watchlist (current beta —, historical event avg 1.73): .
 - **Last signal basket** (2025-09-03, rebound, 21 sessions): CNC, FICO, UNH, ELV, VRTX, ACN, EXE, WDAY, AJG, CRM. It returned +6.68% versus SPY +3.38% (excess +3.30%).
 
 ## Timing evidence (GSB-2, frozen)
