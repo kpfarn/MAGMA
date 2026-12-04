@@ -239,6 +239,9 @@
     .profile-notes li { margin-bottom: 8px; }
     .profile-notes strong { color: var(--text); font-weight: 500; }
     .profile-footnote { margin: 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11px; }
+    .profile-model-setting { margin: 0 0 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .profile-model-setting .llm-test-toggle { color: var(--text); font-size: 13px; }
+    .profile-model-setting p { margin: 8px 0 0; font-size: 11px; line-height: 1.5; }
     .profile-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
     .profile-card-head .profile-eyebrow { margin: 0; }
     .profile-edit-actions { display: flex; gap: 8px; }
@@ -301,6 +304,8 @@
     .chat-message.user .chat-bubble { background: #1a0a0a; border-color: var(--red); border-bottom-right-radius: 4px; }
     .chat-message.assistant .chat-bubble { max-width: 100%; padding: 0; border: 0; background: transparent; }
     .streaming .chat-meta::after { content: " · streaming"; color: var(--red); font-size: 8px; letter-spacing: .1em; }
+    .stream-hidden { opacity: 0; pointer-events: none; }
+    .research-metric, .research-reason-card, .research-llm-insight, .research-pick, .research-table-wrap, .research-list > li { transition: opacity .18s ease; }
     .home-body.selection { display: block; }
     .home-body.selection .graph-wrap { top: 72px; left: 41px; width: 420px; }
     .home-body.selection .graph-box { width: 412px; height: 412px; margin: 0 auto; }
@@ -327,6 +332,20 @@
     .llm-panel .research-notes strong { color: var(--text); font-weight: 600; }
     .llm-panel .research-caveat { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 1.5; }
     .llm-panel .research-sources { margin: 10px 0 0; color: var(--muted); font-size: 10px; line-height: 1.4; }
+    .llm-panel-toolbar { display: flex; justify-content: flex-end; margin: 0 0 12px; }
+    .llm-test-toggle { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; cursor: pointer; }
+    .llm-test-toggle input { accent-color: var(--red); width: 14px; height: 14px; }
+    .research-llm-insight { margin: 0 0 18px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #170303; }
+    .research-llm-label { display: block; margin-bottom: 6px; color: var(--red); font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .research-llm-insight p { margin: 0; color: var(--text); font-size: 14px; line-height: 1.5; }
+    .research-llm-error { margin: 0 0 14px; color: #ffb3b0; font-size: 11px; line-height: 1.4; }
+    .research-reasons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 22px; }
+    .research-reason-card { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #0b0b0b; }
+    .research-reason-card h3 { margin: 0 0 7px; color: var(--red); font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .research-reason-card ul { margin: 0; padding-left: 16px; }
+    .research-reason-card li { margin: 0 0 7px; color: var(--text); font-size: 12px; line-height: 1.45; }
+    .research-reason-card li:last-child { margin-bottom: 0; }
+    @media (max-width: 620px) { .research-reasons { grid-template-columns: 1fr; } }
     .glossary-hint { margin: 0 0 14px; color: var(--muted); font-size: 11px; line-height: 1.4; }
     .glossary-term { color: var(--red); border-bottom: 1px dotted currentColor; cursor: help; font-weight: 500; }
     .glossary-term:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
@@ -430,7 +449,7 @@
     .stock-research .llm-panel { position: static; top: auto; right: auto; bottom: auto; left: auto; height: auto; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; overflow: visible; }
     .llm-panel .research-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 22px; }
     .llm-panel .research-metric { padding: 10px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
-    .llm-panel .research-metric span { display: block; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .llm-panel .research-metric > span { display: block; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
     .llm-panel .research-metric strong { display: block; margin-top: 4px; color: var(--text); font-size: 14px; font-weight: 600; }
     .research-copy { font-size: 18px; line-height: 1.6; }
     .research-copy p:first-child { margin-top: 0; }
@@ -604,7 +623,7 @@
                   </div>
                   <button class="option-button" type="button" onclick="runCompareCandidates()">Compare candidates</button>
                   <div class="option-item">
-                    <button class="option-button" type="button" aria-expanded="false" onclick="toggleOptionMenu('any-stock')">View LLM output for a stock <span class="option-caret">▾</span></button>
+                    <button class="option-button" type="button" aria-expanded="false" onclick="toggleOptionMenu('any-stock')">Get information for another stock <span class="option-caret">▾</span></button>
                     <div class="option-menu hidden" id="option-menu-any-stock">
                       <input class="option-search" id="any-stock-search" type="search" placeholder="Search ticker or company" autocomplete="off" oninput="populateAnyStockMenu(this.value)">
                       <select class="option-select" id="any-stock-select" aria-label="Choose any stock in the S&P 500 universe" onchange="const value = this.value; this.value = ''; runAnyStockAnalysis(value);" disabled></select>
@@ -634,6 +653,9 @@
               </div>
             </div>
             <div class="llm-panel hidden" id="llm-panel">
+              <div class="llm-panel-toolbar">
+                <label class="llm-test-toggle"><input id="research-llm-toggle" type="checkbox" onchange="setResearchLlm(this.checked)"> Use small hosted model</label>
+              </div>
               <div id="llm-body">
                 <p class="research-loading">Select a prompt to read the latest model output.</p>
               </div>
@@ -756,6 +778,11 @@
                 <li><strong>Risk control</strong> — lower volatility, smaller drawdowns.</li>
                 <li><strong>Return max</strong> — higher growth potential, larger swings.</li>
               </ul>
+              <div class="profile-model-setting">
+                <h3>Research explanation</h3>
+                <label class="llm-test-toggle"><input id="profile-research-llm-toggle" type="checkbox" onchange="setResearchLlm(this.checked)"> Use small hosted model</label>
+                <p>Adds a plain-English layer on top of the structured data, with reasons to be optimistic and skeptical. The underlying data stays visible.</p>
+              </div>
               <p class="profile-footnote">Saved in this browser only. This demo never places trades and does not connect to a brokerage.</p>
             </aside>
           </div>
@@ -856,6 +883,7 @@
     let profileEditing = false;
     let profileDraft = profileLevel;
     let researchTopic = "buy";
+    let researchLlmEnabled = localStorage.getItem("magma-research-llm") === "1";
     let researchCandidates = [];
     let currentIntent = "buy";
     let buyCandidates = [];
@@ -907,6 +935,17 @@
       const panel = document.getElementById("llm-panel");
       const home = document.getElementById("home-view");
       if (panel && home && !panel.classList.contains("hidden") && !home.classList.contains("hidden")) loadResearch(researchTopic);
+    }
+    function setResearchLlm(enabled) {
+      researchLlmEnabled = Boolean(enabled);
+      localStorage.setItem("magma-research-llm", researchLlmEnabled ? "1" : "0");
+      document.querySelectorAll("#research-llm-toggle, #profile-research-llm-toggle").forEach((input) => {
+        input.checked = researchLlmEnabled;
+      });
+      toast(researchLlmEnabled ? "Small hosted model enabled for new research." : "Small hosted model disabled.");
+    }
+    function withResearchLlm(url) {
+      return `${url}${url.includes("?") ? "&" : "?"}llm=${researchLlmEnabled ? "1" : "0"}`;
     }
 
     const money = value => Number.isFinite(value) ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(value) : "—";
@@ -992,7 +1031,7 @@
         acceptNode(node) {
           if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
           const parent = node.parentElement;
-          if (!parent || parent.closest(".chat-meta, .research-score, .research-ticker, .research-tags, .glossary-term, a, button, code, pre")) {
+          if (!parent || parent.closest(".chat-meta, .research-metric, .research-score, .research-ticker, .research-tags, .glossary-term, a, button, code, pre")) {
             return NodeFilter.FILTER_REJECT;
           }
           return NodeFilter.FILTER_ACCEPT;
@@ -1632,7 +1671,7 @@
         }
         if (topic === "buy" || topic === "sell" || topic === "market") params.set("risk", currentProfileLevel().key);
         const query = params.toString();
-        const data = await getJSON(`/api/research/${encodeURIComponent(topic)}${query ? `?${query}` : ""}`);
+        const data = await getJSON(withResearchLlm(`/api/research/${encodeURIComponent(topic)}${query ? `?${query}` : ""}`));
         if (requestId !== researchRequest) return;
         assistant.innerHTML = `<div class="chat-meta">Magma research</div>${researchHtml(data)}`;
         applyGlossary(assistant);
@@ -1645,6 +1684,8 @@
     function finishResearchStream() {
       if (!activeResearchStream) return;
       activeResearchStream.items.forEach(item => { item.node.nodeValue = item.text; });
+      activeResearchStream.sizeTargets.forEach(target => { target.style.minHeight = ""; });
+      activeResearchStream.hiddenBoxes.forEach(box => box.classList.remove("stream-hidden"));
       activeResearchStream.container?.classList.remove("streaming");
       activeResearchStream = null;
     }
@@ -1652,6 +1693,13 @@
       if (!container) return;
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       finishResearchStream();
+      const sizeTargets = [...container.children].filter((child) => !child.classList.contains("chat-meta"));
+      sizeTargets.forEach((target) => {
+        const height = target.getBoundingClientRect().height;
+        if (height > 0) target.style.minHeight = `${height}px`;
+      });
+      const hiddenBoxes = [...container.querySelectorAll(".research-metric, .research-reason-card, .research-llm-insight, .research-pick, .research-table-wrap, .research-list > li")];
+      hiddenBoxes.forEach((box) => box.classList.add("stream-hidden"));
       const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
         acceptNode(node) {
           if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
@@ -1668,24 +1716,46 @@
         node.nodeValue = "";
         for (const char of text) chars.push({ node, char });
       }
-      if (!chars.length) return;
+      if (!chars.length) {
+        sizeTargets.forEach((target) => { target.style.minHeight = ""; });
+        hiddenBoxes.forEach((box) => box.classList.remove("stream-hidden"));
+        return;
+      }
+      const schedule = [];
+      let elapsed = 0;
+      const charsPerSecond = 300;
+      for (const { char } of chars) {
+        elapsed += 1000 / charsPerSecond;
+        if (char === "\n") elapsed += 120;
+        else if (".!?".includes(char)) elapsed += 100;
+        else if (",;:".includes(char)) elapsed += 40;
+        schedule.push(elapsed);
+      }
+      const panel = container.closest(".llm-panel");
       container.classList.add("streaming");
-      activeResearchStream = { streamId, items, container };
+      activeResearchStream = { streamId, items, sizeTargets, hiddenBoxes, container };
       let index = 0;
-      const tick = () => {
+      const started = performance.now();
+      const tick = (now) => {
         if (!activeResearchStream || activeResearchStream.streamId !== streamId || streamId !== researchStreamId || !container.isConnected) {
           return;
         }
-        const target = Math.min(chars.length, index + 24);
-        while (index < target) {
+        const elapsedMs = now - started;
+        let changed = false;
+        while (index < chars.length && schedule[index] <= elapsedMs) {
           const { node, char } = chars[index++];
           node.nodeValue += char;
+          const box = node.parentElement?.closest(".stream-hidden");
+          if (box) box.classList.remove("stream-hidden");
+          changed = true;
+        }
+        if (changed && panel && panel.scrollHeight - panel.scrollTop - panel.clientHeight < 90) {
+          panel.scrollTop = panel.scrollHeight;
         }
         if (index < chars.length) {
           window.requestAnimationFrame(tick);
         } else {
-          container.classList.remove("streaming");
-          activeResearchStream = null;
+          finishResearchStream();
         }
       };
       window.requestAnimationFrame(tick);
@@ -1697,7 +1767,11 @@
         const tags = (item.tags || []).map(tag => escapeHtml(tag)).join(" · ");
         return `<li><span class="research-ticker">${escapeHtml(item.ticker)}</span>${scoreText}${tags ? `<div class="research-tags">${tags}</div>` : ""}</li>`;
       }).join("");
-      const notes = (data.notes || []).map(note => `<p><strong>${escapeHtml(note.label)}.</strong> ${escapeHtml(note.text)}</p>`).join("");
+      const reasonLabels = new Set(["Reasons to be optimistic", "Reasons to be skeptical"]);
+      const notes = (data.notes || [])
+        .filter((note) => !reasonLabels.has(note.label))
+        .map((note) => `<p><strong>${escapeHtml(note.label)}.</strong> ${escapeHtml(note.text)}</p>`)
+        .join("");
       const sources = (data.sources || []).map(source => escapeHtml(source)).join(" · ");
       const metrics = data.metrics && data.metrics.length
         ? `<div class="research-metrics">${data.metrics.map(metric => `<div class="research-metric"><span>${escapeHtml(metric.label || "")}</span><strong>${escapeHtml(metric.value || "—")}</strong></div>`).join("")}</div>`
@@ -1705,22 +1779,42 @@
       const table = data.table && data.table.columns && data.table.rows
         ? `<div class="research-table-wrap"><table class="research-table"><thead><tr>${data.table.columns.map(column => `<th>${escapeHtml(column)}</th>`).join("")}</tr></thead><tbody>${data.table.rows.map(row => `<tr>${row.map(cell => `<td>${escapeHtml(String(cell))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
         : "";
-      const pick = data.pick
+      const hasModel = Boolean(data.llm_text);
+      const isStockInsight = Boolean((data.optimistic || []).length || (data.skeptical || []).length);
+      const pick = data.pick && !(hasModel && isStockInsight)
         ? `<div class="research-pick">
              <span class="research-pick-label">${escapeHtml(data.pick.label || "Best choice")}</span>
              <strong>${escapeHtml(data.pick.ticker || "")}</strong>
              <p>${escapeHtml(data.pick.reason || "")}</p>
            </div>`
         : "";
+      const reasonCard = (label, items) => (items && items.length)
+        ? `<section class="research-reason-card"><h3>${escapeHtml(label)}</h3><ul>${items.slice(0, 4).map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></section>`
+        : "";
+      const reasons = isStockInsight
+        ? `<div class="research-reasons">${reasonCard("Reasons to be optimistic", data.optimistic)}${reasonCard("Reasons to be skeptical", data.skeptical)}</div>`
+        : "";
+      const llmCopy = data.llm_text
+        ? `<div class="research-llm-copy">${escapeHtml(data.llm_text).split(/\n{2,}/).map((paragraph) => `<p>${paragraph.replace(/\n/g, "<br>")}</p>`).join("")}</div>`
+        : "";
+      const llmInsight = data.llm_text
+        ? `<div class="research-llm-insight"><span class="research-llm-label">Explainable insight</span>${llmCopy}</div>`
+        : "";
+      const llmError = data.llm_error
+        ? `<p class="research-llm-error">Hosted model unavailable: ${escapeHtml(data.llm_error)}</p>`
+        : "";
       return `
+        ${llmError}
         <p class="glossary-hint">Underlined terms have plain-English definitions — hover or focus them.</p>
         <p class="research-headline">${escapeHtml(data.headline || "")}</p>
         ${metrics}
+        ${llmInsight}
+        ${hasModel ? "" : `<p class="research-summary">${escapeHtml(data.summary || "")}</p>`}
+        ${reasons}
         ${pick}
-        <p>${escapeHtml(data.summary || "")}</p>
         ${table}
         ${candidates ? `<ol class="research-list">${candidates}</ol>` : ""}
-        ${notes ? `<div class="research-notes">${notes}</div>` : ""}
+        ${notes && !(hasModel && isStockInsight) ? `<div class="research-notes">${notes}</div>` : ""}
         ${data.caveat ? `<p class="research-caveat">${escapeHtml(data.caveat)}</p>` : ""}
         ${sources ? `<p class="research-sources">Sources: ${sources}</p>` : ""}
         <p class="research-sources">Profile: ${escapeHtml(currentProfileLevel().label)}</p>
@@ -1835,7 +1929,7 @@
       const risk = currentProfileLevel().key;
       await runFollowUp(
         `/api/research/stock?ticker=${encodeURIComponent(ticker)}&risk=${encodeURIComponent(risk)}`,
-        `Please explain ${ticker} in plain English`,
+        `Please give insights on stock ${ticker}`,
       );
     }
     async function runCompareCandidates() {
@@ -1910,7 +2004,7 @@
         panel.scrollTop = Math.max(0, user.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop - 12);
       }
       try {
-        const data = await getJSON(url);
+        const data = await getJSON(withResearchLlm(url));
         if (streamId !== researchStreamId) return;
         assistant.innerHTML = `<div class="chat-meta">Magma research</div>${researchHtml(data)}`;
         applyGlossary(assistant);
@@ -2309,7 +2403,7 @@
           getJSON(`/api/market/quotes?tickers=${encoded}`),
           getJSON(`/api/market/fundamentals?ticker=${encoded}`).catch(() => null),
           getJSON(`/api/market/profiles?tickers=${encoded}`).catch(() => null),
-          getJSON(`/api/research/stock?ticker=${encoded}&risk=${encodeURIComponent(currentProfileLevel().key)}`).catch(() => null),
+          getJSON(withResearchLlm(`/api/research/stock?ticker=${encoded}&risk=${encodeURIComponent(currentProfileLevel().key)}`)).catch(() => null),
         ]);
         const q = quoteData.quotes[0]; if (!q) throw new Error(`No cached quote for ${ticker}.`);
         if (streamId !== researchStreamId) return;
@@ -2433,6 +2527,9 @@
       previewProfileLevel(mark.dataset.level);
     });
     setProfileEditing(false);
+    document.querySelectorAll("#research-llm-toggle, #profile-research-llm-toggle").forEach((input) => {
+      input.checked = researchLlmEnabled;
+    });
     setInterval(updateRefreshLabel, 30_000);
     loadTickerUniverse();
     loadQuotes();

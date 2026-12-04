@@ -11,6 +11,8 @@ import json
 import math
 import os
 import time
+import urllib.error
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 
@@ -39,6 +41,31 @@ except ImportError:  # package import: python -m backend.app
     from .yfin import download_ticker
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+
+
+def _load_local_env() -> None:
+    """Load local .env values for the demo server without overriding real env."""
+    root = os.path.dirname(ROOT)
+    for name in (".env.local", ".env"):
+        path = os.path.join(root, name)
+        if not os.path.exists(path):
+            continue
+        try:
+            with open(path, encoding="utf-8") as handle:
+                for line in handle:
+                    stripped = line.strip()
+                    if not stripped or stripped.startswith("#") or "=" not in stripped:
+                        continue
+                    key, value = stripped.split("=", 1)
+                    value = value.strip().strip('"').strip("'")
+                    if not value or value.lower() in {"placeholder", "changeme", "your-key-here"} or set(value) == {"*"}:
+                        continue
+                    os.environ.setdefault(key.strip(), value)
+        except OSError:
+            continue
+
+
+_load_local_env()
 DATA = os.path.join(ROOT, "..", "data")
 RAW = os.path.join(DATA, "raw")
 DEMO = os.path.join(DATA, "demo")
@@ -2049,6 +2076,94 @@ def _research_stock(ticker: str | None, risk: str | None = None) -> dict:
     close = (quote or {}).get("close")
     from_high = (close / high - 1) if close and high else None
     from_low = (close / low - 1) if close and low else None
+    method_key = "v2" if profile_key == "risk" else "full"
+    method_info = (data.get("method") or {}).get(method_key) or {}
+    state_label = "GSB-2 stress window" if state == "gsb" else "Gap-date switch"
+
+    optimistic: list[str] = []
+    skeptical: list[str] = []
+
+    def add_reason(target: list[str], text: str) -> None:
+        if text and text not in target:
+            target.append(text)
+
+    if in_focus:
+        add_reason(optimistic, f"The method ranks it #{rank} in the current {label} leg, so it passes the live focus screen.")
+    else:
+        add_reason(skeptical, f"It is not in the current {label} focus list, so the method is not selecting it today.")
+    if other:
+        add_reason(optimistic, f"It also appears in {_join_names(other)}, so more than one sleeve would consider it.")
+
+    change_5d = (quote or {}).get("change_5d")
+    change_21d = (quote or {}).get("change_21d")
+    realized_vol = (quote or {}).get("realized_vol_30d")
+    if change_21d is not None:
+        if change_21d > 0:
+            add_reason(optimistic, f"The 21-day move is {_fmt_pct(change_21d)}, positive momentum that the momentum side of the method rewards.")
+        else:
+            add_reason(skeptical, f"The 21-day move is {_fmt_pct(change_21d)}, negative momentum that works against the momentum side of the method.")
+    if change_5d is not None:
+        if change_5d > 0:
+            add_reason(optimistic, f"The 5-day move is {_fmt_pct(change_5d)}, showing near-term strength.")
+        else:
+            add_reason(skeptical, f"The 5-day move is {_fmt_pct(change_5d)}, showing near-term weakness.")
+    if from_high is not None:
+        if from_high > -0.05:
+            add_reason(optimistic, f"It is within {abs(from_high):.1%} of its 52-week high, so the price trend has not broken down.")
+        elif from_high < -0.15:
+            add_reason(skeptical, f"It is {abs(from_high):.0%} below its 52-week high, so the trend is damaged.")
+    if from_low is not None and from_low > 0.2:
+        add_reason(optimistic, f"It is {from_low:.0%} above its 52-week low, so the longer-term range is intact.")
+    if realized_vol is not None:
+        if realized_vol > 0.35:
+            add_reason(skeptical, f"30-day volatility is {_fmt_pct(realized_vol)} annualized, high enough that the risk-controlled method may cut position size.")
+        elif realized_vol < 0.22:
+            add_reason(optimistic, f"30-day volatility is {_fmt_pct(realized_vol)} annualized, relatively calm for the risk-controlled method.")
+    if pe is not None:
+        if pe > 35:
+            add_reason(skeptical, f"Trailing P/E is {_fmt_num(pe, 2)}, a rich valuation that leaves less room for disappointment.")
+        elif 0 < pe < 22:
+            add_reason(optimistic, f"Trailing P/E is {_fmt_num(pe, 2)}, a relatively modest valuation.")
+    if fundamentals.get("available"):
+        net_income = fundamentals.get("net_income")
+        if net_income is not None and net_income > 0:
+            add_reason(optimistic, f"The latest annual filing shows positive net income of {_money_b(net_income)}.")
+        elif net_income is not None and net_income <= 0:
+            add_reason(skeptical, f"The latest annual filing shows negative net income of {_money_b(net_income)}.")
+
+    # Method-level caveats make the skeptical side useful even when the stock
+    # passes every screen.
+    add_reason(skeptical, "The focus list is a ranking screen, not a validated forecast or a buy recommendation.")
+    add_reason(skeptical, "The selected leg can change at the next 5-session focus snapshot.")
+    add_reason(optimistic, f"The {state_label.lower()} is part of the method's defined timing engine, not a discretionary trade.")
+    add_reason(optimistic, "The stock is inside the tradable S&P 500 universe with current cached market data.")
+    while len(optimistic) < 2:
+        add_reason(optimistic, "The method still treats it as part of the investable universe for monitoring.")
+    while len(skeptical) < 2:
+        add_reason(skeptical, "The view is based on cached data and can change when the panel refreshes.")
+
+    method_context = {
+        "profile": PROFILE_LABELS.get(profile_key, profile_key),
+        "method": method_info.get("name") or f"{PROFILE_LABELS.get(profile_key, profile_key)} method",
+        "method_role": method_info.get("role"),
+        "description": method_info.get("description"),
+        "rules": (
+            "GSB-2 timing runs first; the rebound sleeve is used during GSB-2 stress; "
+            "otherwise the gap-date switch chooses between peer leadership and risk-adjusted momentum. "
+            + (method_info.get("description") or "")
+        ).strip(),
+        "overview": (
+            "The method sets a market-stress backdrop, uses the rebound sleeve during stress, "
+            "and otherwise chooses between peer leadership and risk-adjusted momentum. "
+            "Risk control emphasizes smaller, steadier exposure; return max allows larger swings."
+        ),
+        "state": state,
+        "state_label": state_label,
+        "current_leg": label,
+        "focus_rank": rank,
+        "focus_score": score,
+        "other_legs": other,
+    }
 
     headline = (
         f"{name} — {label} name #{rank}"
@@ -2129,16 +2244,27 @@ def _research_stock(ticker: str | None, risk: str | None = None) -> dict:
     )
     notes.append({"label": "Momentum", "text": momentum_text})
     notes.append({"label": "Risk profile", "text": _profile_note(profile_key)})
-    metrics = []
+    notes.append({
+        "label": "Method fit",
+        "text": f"{method_context['method']} · {state_label} · current leg: {label}.",
+    })
+    notes.append({"label": "Reasons to be optimistic", "text": " ".join(optimistic[:3])})
+    notes.append({"label": "Reasons to be skeptical", "text": " ".join(skeptical[:3])})
+    metrics = [
+        {"label": "Method profile", "value": method_context["profile"]},
+        {"label": "Current leg", "value": label},
+        {"label": "Method state", "value": state_label},
+        {"label": "Focus rank", "value": f"#{rank}" if rank else "Not in list"},
+    ]
     if quote:
-        metrics = [
+        metrics.extend([
             {"label": "5-day move", "value": _fmt_pct(quote.get("change_5d"))},
             {"label": "21-day move", "value": _fmt_pct(quote.get("change_21d"))},
             {"label": "30-day volatility", "value": f"{_fmt_pct(quote.get('realized_vol_30d'))} annualized"},
             {"label": "From 52-week high", "value": _fmt_pct(from_high) if from_high is not None else "—"},
             {"label": "Trailing P/E", "value": _fmt_num(pe, 2) if pe is not None else "—"},
             {"label": "Market cap", "value": _fmt_market_cap((profile or {}).get("market_cap"))},
-        ]
+        ])
     return {
         "topic": "stock",
         "ticker": name,
@@ -2157,6 +2283,9 @@ def _research_stock(ticker: str | None, risk: str | None = None) -> dict:
         },
         "metrics": metrics,
         "notes": notes,
+        "optimistic": optimistic[:4],
+        "skeptical": skeptical[:4],
+        "method_context": method_context,
         "caveat": (
             "This is a data-grounded research view, not investment advice. It reports cached "
             "market data and the current focus list; it does not forecast the stock."
@@ -2309,6 +2438,83 @@ def _research_universe(scope: str | None, risk: str | None = None) -> dict:
     }
 
 
+def _research_llm_enabled(requested: bool | None) -> bool:
+    if requested is not None:
+        return requested
+    return os.environ.get("RESEARCH_LLM_ENABLED", "").strip().lower() in {"1", "true", "yes"}
+
+
+def _research_llm_rewrite(topic: str, payload: dict) -> tuple[str | None, str | None]:
+    """Optionally rewrite a research payload with a small hosted model."""
+    api_key = os.environ.get("RESEARCH_LLM_API_KEY") or os.environ.get("AI_GATEWAY_API_KEY")
+    if not api_key or api_key.strip().lower() in {"placeholder", "changeme", "your-key-here"} or set(api_key.strip()) == {"*"}:
+        return None, "AI_GATEWAY_API_KEY is not a real key. Create a Vercel AI Gateway key and put it in .env.local, then restart the server."
+    model = os.environ.get("RESEARCH_LLM_MODEL", "openai/gpt-oss-20b")
+    base_url = os.environ.get("RESEARCH_LLM_BASE_URL", "https://ai-gateway.vercel.sh/v1").rstrip("/")
+    system = (
+        "You explain quantitative investing research to a non-expert. Use only facts in the "
+        "supplied JSON. Do not invent or change numbers. Begin with the most useful numbers. "
+        "Use plain English, avoid jargon, and define any unavoidable technical term in a short "
+        "clause. Keep the answer under 180 words. Do not use Markdown, asterisks, headings, or "
+        "bullet symbols. Return plain prose only."
+    )
+    if payload.get("optimistic") and payload.get("skeptical"):
+        system += (
+            " The JSON contains optimistic and skeptical reason arrays and a method_context: use "
+            "at least two reasons from each array, and explain how the view ties to the current "
+            "method using method_context.overview. Favor the method's overarching idea over "
+            "parameter mechanics; do not list margin or vol-target values unless essential. Mention "
+            "the active profile only; do not imply both risk-control and return-max are active. Do "
+            "not add method rules or facts that are not in the JSON."
+        )
+    user = f"Research topic: {topic}\nResearch JSON:\n{json.dumps(payload, ensure_ascii=False, default=str)}"
+    request_body = {
+        "model": model,
+        "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+        "temperature": 0.2,
+        "max_tokens": 650,
+    }
+    # GPT-OSS on Groq spends completion tokens on reasoning first; keep that
+    # short so the plain-English answer is actually returned.
+    if model.startswith("openai/gpt-oss"):
+        request_body["reasoning_effort"] = "low"
+    body = json.dumps(request_body).encode("utf-8")
+    request = urllib.request.Request(
+        f"{base_url}/chat/completions",
+        data=body,
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "User-Agent": "capstone-demo",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            data = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")
+        if exc.code == 401:
+            return None, "authentication failed; check AI_GATEWAY_API_KEY or RESEARCH_LLM_API_KEY."
+        if exc.code == 403 and "credit card" in detail.lower():
+            return None, (
+                "Vercel AI Gateway requires a credit card on file to use free credit. "
+                "Add one in Vercel, or point RESEARCH_LLM_BASE_URL/RESEARCH_LLM_API_KEY "
+                "at another OpenAI-compatible provider."
+            )
+        if exc.code == 403:
+            return None, "the model provider refused the request (403). Check the API key and provider settings."
+        return None, f"model request failed ({exc.code}): {detail[:180]}"
+    except Exception as exc:
+        return None, f"model request failed: {exc}"
+    try:
+        content = data["choices"][0]["message"]["content"]
+    except (KeyError, IndexError, TypeError):
+        return None, "model response did not contain text"
+    text = str(content).strip()
+    return (text or None), None
+
+
 @app.get("/api/research/{topic}")
 def api_research(
     topic: str,
@@ -2319,34 +2525,45 @@ def api_research(
     scope: str | None = None,
     name: str | None = None,
     value: float | None = None,
+    llm: bool | None = None,
 ) -> dict:
     """Grounded research narrative built from the repo's model outputs."""
     topic = topic.lower()
     if topic == "buy":
-        return _research_buy(risk)
-    if topic == "sell":
-        return _research_sell(tickers, risk, weights)
-    if topic == "risk":
-        return _research_portfolio_risk(tickers, risk, weights)
-    if topic == "sell-impact":
-        return _research_sell_impact(ticker, tickers, risk, weights)
-    if topic == "compare":
-        return _research_compare(tickers, risk)
-    if topic == "sizing":
-        return _research_sizing(tickers, risk, value)
-    if topic == "market":
-        return _research_market(risk)
-    if topic == "sector":
-        return _research_sector(name, risk)
-    if topic == "fear":
-        return _research_fear(risk)
-    if topic == "outlook":
-        return _research_outlook(risk)
-    if topic == "stock":
-        return _research_stock(ticker, risk)
-    if topic == "universe":
-        return _research_universe(scope, risk)
-    raise HTTPException(status_code=404, detail="unknown research topic")
+        result = _research_buy(risk)
+    elif topic == "sell":
+        result = _research_sell(tickers, risk, weights)
+    elif topic == "risk":
+        result = _research_portfolio_risk(tickers, risk, weights)
+    elif topic == "sell-impact":
+        result = _research_sell_impact(ticker, tickers, risk, weights)
+    elif topic == "compare":
+        result = _research_compare(tickers, risk)
+    elif topic == "sizing":
+        result = _research_sizing(tickers, risk, value)
+    elif topic == "market":
+        result = _research_market(risk)
+    elif topic == "sector":
+        result = _research_sector(name, risk)
+    elif topic == "fear":
+        result = _research_fear(risk)
+    elif topic == "outlook":
+        result = _research_outlook(risk)
+    elif topic == "stock":
+        result = _research_stock(ticker, risk)
+    elif topic == "universe":
+        result = _research_universe(scope, risk)
+    else:
+        raise HTTPException(status_code=404, detail="unknown research topic")
+
+    if _research_llm_enabled(llm):
+        text, error = _research_llm_rewrite(topic, result)
+        if text:
+            result["llm_text"] = text
+            result["llm_model"] = os.environ.get("RESEARCH_LLM_MODEL", "openai/gpt-oss-20b")
+        elif error:
+            result["llm_error"] = error
+    return result
 
 
 @app.get("/api/recommendations")

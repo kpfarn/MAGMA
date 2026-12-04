@@ -67,6 +67,23 @@ The holdings editor suggests and validates against the current S&P 500
 membership that has cached prices, so every listed ticker is inside the traded
 universe.
 
+### Optional hosted-model rewrite
+
+The portfolio research text is generated deterministically by default. Tick
+**Use small hosted model** in the research panel or on the Profile page, or send
+`llm=1` to `/api/research/{topic}`, to add a plain-English model layer. Configure
+it with:
+
+```bash
+RESEARCH_LLM_ENABLED=1
+RESEARCH_LLM_MODEL=openai/gpt-oss-20b
+RESEARCH_LLM_BASE_URL=https://ai-gateway.vercel.sh/v1
+# uses AI_GATEWAY_API_KEY, or set RESEARCH_LLM_API_KEY
+```
+
+If the key or model call fails, the deterministic research text still renders
+and the panel shows a short model error.
+
 For the long-only recommendation gate:
 
 ```bash
