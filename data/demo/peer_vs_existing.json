@@ -1,315 +1,315 @@
 {
   "protocol": "peer-vs-existing-v1",
-  "generated_at": "2026-12-04T14:26:13.900799+00:00",
-  "data_end": "2026-10-02",
+  "generated_at": "2026-12-04T16:44:10.365631+00:00",
+  "data_end": "2026-10-23",
   "gap_definition": "w126_l3_k3__peer_momentum_21",
   "series": {
     "existing_gsb_hold": {
       "excess": {
-        "grid_dates": 613,
-        "coverage": 0.157,
-        "mean_excess_pct": 0.145,
-        "t_nonoverlap": 0.69,
-        "hit_rate_active": 0.615,
+        "grid_dates": 616,
+        "coverage": 0.156,
+        "mean_excess_pct": 0.162,
+        "t_nonoverlap": 0.76,
+        "hit_rate_active": 0.604,
         "splits": {
           "development": {
-            "mean_excess_pct": 0.083,
+            "mean_excess_pct": 0.114,
             "coverage": 0.174
           },
           "validation": {
-            "mean_excess_pct": 0.452,
+            "mean_excess_pct": 0.442,
             "coverage": 0.19
           },
           "holdout": {
-            "mean_excess_pct": 0.094,
-            "coverage": 0.086
+            "mean_excess_pct": 0.092,
+            "coverage": 0.085
           }
         }
       },
       "absolute": {
-        "annual_return_pct": 3.31,
-        "annual_vol_pct": 12.64,
-        "sharpe": 0.36,
-        "max_drawdown_pct": -25.77,
-        "worst_drawdown_pct": -60.81,
-        "hit_rate": 0.697,
-        "period_return_pct": 56.0
+        "annual_return_pct": 3.5,
+        "annual_vol_pct": 12.57,
+        "sharpe": 0.38,
+        "max_drawdown_pct": -25.3,
+        "worst_drawdown_pct": -60.2,
+        "hit_rate": 0.696,
+        "period_return_pct": 60.13
       }
     },
     "peer_gap_hold": {
       "excess": {
-        "grid_dates": 613,
+        "grid_dates": 616,
         "coverage": 1.0,
-        "mean_excess_pct": 0.452,
-        "t_nonoverlap": 1.31,
-        "hit_rate_active": 0.568,
+        "mean_excess_pct": 0.431,
+        "t_nonoverlap": 1.27,
+        "hit_rate_active": 0.56,
         "splits": {
           "development": {
-            "mean_excess_pct": 0.243,
+            "mean_excess_pct": 0.153,
             "coverage": 1.0
           },
           "validation": {
-            "mean_excess_pct": 0.797,
+            "mean_excess_pct": 1.023,
             "coverage": 1.0
           },
           "holdout": {
-            "mean_excess_pct": 0.766,
+            "mean_excess_pct": 0.747,
             "coverage": 1.0
           }
         }
       },
       "absolute": {
-        "annual_return_pct": 15.09,
-        "annual_vol_pct": 21.05,
-        "sharpe": 0.79,
-        "max_drawdown_pct": -29.72,
+        "annual_return_pct": 14.92,
+        "annual_vol_pct": 20.53,
+        "sharpe": 0.8,
+        "max_drawdown_pct": -30.3,
         "worst_drawdown_pct": -53.86,
-        "hit_rate": 0.617,
-        "period_return_pct": 473.06
+        "hit_rate": 0.611,
+        "period_return_pct": 471.29
       }
     },
     "peer_only": {
       "excess": {
-        "grid_dates": 613,
+        "grid_dates": 616,
         "coverage": 1.0,
-        "mean_excess_pct": 0.368,
-        "t_nonoverlap": 1.28,
-        "hit_rate_active": 0.553,
+        "mean_excess_pct": 0.329,
+        "t_nonoverlap": 1.16,
+        "hit_rate_active": 0.549,
         "splits": {
           "development": {
-            "mean_excess_pct": 0.195,
+            "mean_excess_pct": 0.047,
             "coverage": 1.0
           },
           "validation": {
-            "mean_excess_pct": 0.58,
+            "mean_excess_pct": 0.905,
             "coverage": 1.0
           },
           "holdout": {
-            "mean_excess_pct": 0.682,
+            "mean_excess_pct": 0.668,
             "coverage": 1.0
           }
         }
       },
       "absolute": {
-        "annual_return_pct": 14.64,
-        "annual_vol_pct": 19.21,
-        "sharpe": 0.83,
-        "max_drawdown_pct": -26.01,
-        "worst_drawdown_pct": -35.07,
-        "hit_rate": 0.613,
-        "period_return_pct": 431.32
+        "annual_return_pct": 14.22,
+        "annual_vol_pct": 18.83,
+        "sharpe": 0.82,
+        "max_drawdown_pct": -27.06,
+        "worst_drawdown_pct": -36.0,
+        "hit_rate": 0.609,
+        "period_return_pct": 416.27
       }
     },
     "peer_at_gsb_hold": {
       "excess": {
-        "grid_dates": 613,
-        "coverage": 0.157,
-        "mean_excess_pct": 0.062,
-        "t_nonoverlap": 0.54,
-        "hit_rate_active": 0.521,
+        "grid_dates": 616,
+        "coverage": 0.156,
+        "mean_excess_pct": 0.06,
+        "t_nonoverlap": 0.56,
+        "hit_rate_active": 0.531,
         "splits": {
           "development": {
-            "mean_excess_pct": 0.035,
+            "mean_excess_pct": 0.008,
             "coverage": 0.174
           },
           "validation": {
-            "mean_excess_pct": 0.235,
+            "mean_excess_pct": 0.324,
             "coverage": 0.19
           },
           "holdout": {
-            "mean_excess_pct": 0.01,
-            "coverage": 0.086
+            "mean_excess_pct": 0.013,
+            "coverage": 0.085
           }
         }
       },
       "absolute": {
-        "annual_return_pct": 2.9,
-        "annual_vol_pct": 9.44,
-        "sharpe": 0.39,
-        "max_drawdown_pct": -19.75,
-        "worst_drawdown_pct": -35.76,
-        "hit_rate": 0.674,
-        "period_return_pct": 44.21
+        "annual_return_pct": 2.86,
+        "annual_vol_pct": 9.62,
+        "sharpe": 0.38,
+        "max_drawdown_pct": -20.85,
+        "worst_drawdown_pct": -37.4,
+        "hit_rate": 0.683,
+        "period_return_pct": 44.09
       }
     },
     "always_rebound": {
       "excess": {
-        "grid_dates": 613,
+        "grid_dates": 616,
         "coverage": 1.0,
-        "mean_excess_pct": -0.441,
-        "t_nonoverlap": -1.02,
-        "hit_rate_active": 0.458,
+        "mean_excess_pct": -0.413,
+        "t_nonoverlap": -1.0,
+        "hit_rate_active": 0.466,
         "splits": {
           "development": {
-            "mean_excess_pct": -0.336,
+            "mean_excess_pct": -0.364,
             "coverage": 1.0
           },
           "validation": {
-            "mean_excess_pct": 0.136,
+            "mean_excess_pct": 0.184,
             "coverage": 1.0
           },
           "holdout": {
-            "mean_excess_pct": -1.14,
+            "mean_excess_pct": -0.964,
             "coverage": 1.0
           }
         }
       },
       "absolute": {
-        "annual_return_pct": 4.87,
-        "annual_vol_pct": 22.93,
-        "sharpe": 0.34,
-        "max_drawdown_pct": -35.37,
-        "worst_drawdown_pct": -59.8,
-        "hit_rate": 0.548,
-        "period_return_pct": 102.29
+        "annual_return_pct": 5.18,
+        "annual_vol_pct": 22.61,
+        "sharpe": 0.35,
+        "max_drawdown_pct": -36.2,
+        "worst_drawdown_pct": -55.97,
+        "hit_rate": 0.546,
+        "period_return_pct": 103.67
       }
     },
     "random_gap_hold": {
       "excess": {
-        "grid_dates": 613,
+        "grid_dates": 616,
         "coverage": 1.0,
-        "mean_excess_pct": -0.16,
-        "t_nonoverlap": -0.52,
-        "hit_rate_active": 0.502,
+        "mean_excess_pct": -0.096,
+        "t_nonoverlap": -0.33,
+        "hit_rate_active": 0.523,
         "splits": {
           "development": {
-            "mean_excess_pct": -0.142,
+            "mean_excess_pct": -0.136,
             "coverage": 1.0
           },
           "validation": {
-            "mean_excess_pct": 0.288,
+            "mean_excess_pct": 0.456,
             "coverage": 1.0
           },
           "holdout": {
-            "mean_excess_pct": -0.53,
+            "mean_excess_pct": -0.382,
             "coverage": 1.0
           }
         }
       },
       "absolute": {
-        "annual_return_pct": 8.9,
-        "annual_vol_pct": 17.98,
-        "sharpe": 0.6,
-        "max_drawdown_pct": -28.18,
-        "worst_drawdown_pct": -56.04,
-        "hit_rate": 0.579,
-        "period_return_pct": 213.96
+        "annual_return_pct": 9.56,
+        "annual_vol_pct": 17.97,
+        "sharpe": 0.63,
+        "max_drawdown_pct": -28.94,
+        "worst_drawdown_pct": -58.04,
+        "hit_rate": 0.607,
+        "period_return_pct": 241.28
       }
     },
     "shuffled_gap_hold": {
       "excess": {
-        "grid_dates": 613,
+        "grid_dates": 616,
         "coverage": 1.0,
-        "mean_excess_pct": -0.039,
-        "t_nonoverlap": -0.11,
-        "hit_rate_active": 0.511,
+        "mean_excess_pct": 0.005,
+        "t_nonoverlap": 0.04,
+        "hit_rate_active": 0.524,
         "splits": {
           "development": {
-            "mean_excess_pct": -0.088,
+            "mean_excess_pct": -0.065,
             "coverage": 1.0
           },
           "validation": {
-            "mean_excess_pct": 0.215,
+            "mean_excess_pct": 0.06,
             "coverage": 1.0
           },
           "holdout": {
-            "mean_excess_pct": -0.089,
+            "mean_excess_pct": 0.152,
             "coverage": 1.0
           }
         }
       },
       "absolute": {
-        "annual_return_pct": 10.08,
-        "annual_vol_pct": 18.6,
+        "annual_return_pct": 10.41,
+        "annual_vol_pct": 18.87,
         "sharpe": 0.64,
-        "max_drawdown_pct": -28.38,
-        "worst_drawdown_pct": -59.38,
-        "hit_rate": 0.599,
-        "period_return_pct": 239.81
+        "max_drawdown_pct": -31.78,
+        "worst_drawdown_pct": -59.59,
+        "hit_rate": 0.612,
+        "period_return_pct": 240.1
       }
     },
     "ownmom_gap_hold": {
       "excess": {
-        "grid_dates": 613,
+        "grid_dates": 616,
         "coverage": 1.0,
-        "mean_excess_pct": -0.044,
-        "t_nonoverlap": -0.11,
-        "hit_rate_active": 0.519,
+        "mean_excess_pct": -0.085,
+        "t_nonoverlap": -0.19,
+        "hit_rate_active": 0.511,
         "splits": {
           "development": {
-            "mean_excess_pct": -0.489,
+            "mean_excess_pct": -0.486,
             "coverage": 1.0
           },
           "validation": {
-            "mean_excess_pct": 0.221,
+            "mean_excess_pct": 0.094,
             "coverage": 1.0
           },
           "holdout": {
-            "mean_excess_pct": 0.962,
+            "mean_excess_pct": 0.843,
             "coverage": 1.0
           }
         }
       },
       "absolute": {
-        "annual_return_pct": 8.94,
-        "annual_vol_pct": 23.68,
-        "sharpe": 0.49,
-        "max_drawdown_pct": -36.58,
-        "worst_drawdown_pct": -59.7,
-        "hit_rate": 0.573,
-        "period_return_pct": 212.87
+        "annual_return_pct": 8.43,
+        "annual_vol_pct": 23.8,
+        "sharpe": 0.47,
+        "max_drawdown_pct": -35.88,
+        "worst_drawdown_pct": -59.97,
+        "hit_rate": 0.572,
+        "period_return_pct": 203.53
       }
     }
   },
   "paired": {
     "peer_gap_hold \u2212 existing_gsb_hold": {
-      "n": 613,
-      "mean_pct": 0.307,
+      "n": 616,
+      "mean_pct": 0.269,
       "ci95_pct": [
-        0.002,
-        0.626
+        -0.003,
+        0.574
       ]
     },
     "peer_gap_hold \u2212 random_gap_hold": {
-      "n": 613,
-      "mean_pct": 0.612,
+      "n": 616,
+      "mean_pct": 0.528,
       "ci95_pct": [
-        0.188,
-        1.05
+        0.166,
+        0.963
       ]
     },
     "peer_gap_hold \u2212 shuffled_gap_hold": {
-      "n": 613,
-      "mean_pct": 0.491,
+      "n": 616,
+      "mean_pct": 0.426,
       "ci95_pct": [
-        0.121,
-        0.872
+        0.102,
+        0.776
       ]
     },
     "peer_gap_hold \u2212 ownmom_gap_hold": {
-      "n": 613,
-      "mean_pct": 0.496,
+      "n": 616,
+      "mean_pct": 0.517,
       "ci95_pct": [
-        -0.122,
-        1.015
+        -0.12,
+        1.081
       ]
     },
     "peer_at_gsb_hold \u2212 existing_gsb_hold": {
-      "n": 613,
-      "mean_pct": -0.084,
+      "n": 616,
+      "mean_pct": -0.102,
       "ci95_pct": [
-        -0.252,
-        0.098
+        -0.265,
+        0.066
       ]
     }
   },
   "rule_audit": {
-    "weekly_dates": 613,
+    "weekly_dates": 616,
     "gsb_hold_dates": 96,
-    "peer_gap_dates": 517,
+    "peer_gap_dates": 520,
     "max_abs_diff_in_gsb_hold": 0.0,
     "gap_dates_with_zero_return": 0
   },
   "signal_quality": "The base cell's cross-sectional IC is +0.014 (t 3.24), the basket's average dollar-volume percentile is 0.50 and its beta is 1.01, so the sign is not a size or market-beta exposure. It survives a 50 bps round trip at +0.107%/mo. The shuffled-score placebo is negative (\u22120.16%/mo) and the own-momentum control is negative (\u22120.20%/mo), so the graph mapping and the leader spillover matter.",
-  "read": "The existing GSB-hold method earns **0.14%/mo** (t 0.69). The peer gap filler raises it to **0.45%/mo** (t 1.31), a paired difference of **0.31%** (95% CI 0.00 to 0.63). It also beats the random gap filler by 0.61% (CI 0.19 to 1.05) and the shuffled-score placebo by 0.49% (CI 0.12 to 0.87). The improvement over the existing method is positive, but the CI lower bound is essentially zero (0.002); treat it as a weak sign. Peer momentum used *at* GSB events is not better than rebound, so it is a gap-filler only."
+  "read": "The existing GSB-hold method earns **0.16%/mo** (t 0.76). The peer gap filler raises it to **0.43%/mo** (t 1.27), a paired difference of **0.27%** (95% CI -0.00 to 0.57). It also beats the random gap filler by 0.53% (CI 0.17 to 0.96) and the shuffled-score placebo by 0.43% (CI 0.10 to 0.78). The improvement over the existing method is positive but the 95% CI still includes zero (-0.00 to 0.57). Peer momentum used *at* GSB events is not better than rebound, so it is a gap-filler only."
 }

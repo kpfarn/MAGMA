@@ -318,6 +318,7 @@
     .llm-panel .research-headline { margin: 0 0 16px; color: var(--text); font-size: 22px; font-weight: 500; line-height: 1.25; }
     .llm-panel .research-list { margin: 0 0 24px; padding-left: 34px; }
     .llm-panel .research-list li { margin: 0 0 14px; padding-left: 4px; }
+    .llm-panel .research-list-label { display: block; margin: 0 0 10px; color: var(--red); font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
     .llm-panel .research-pick { margin: 0 0 22px; padding: 14px 16px; border: 1px solid var(--red); border-radius: 10px; background: #170303; }
     .llm-panel .research-pick-label { display: block; margin-bottom: 4px; color: var(--red); font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
     .llm-panel .research-pick strong { display: block; color: var(--text); font-size: 23px; font-weight: 600; }
@@ -575,7 +576,7 @@
         <select class="chip" id="sidebar-view" aria-label="Holding value display" onchange="setViewMode(this.value)">
           <option value="current-value">View: Current Value</option>
           <option value="total-change">View: Total Change (%)</option>
-          <option value="today-change">View: Today Change (%)</option>
+          <option value="today-change">View: Today's Change (%)</option>
           <option value="total-gain">View: Gain/Loss ($)</option>
         </select>
         <button class="refresh-button" id="refresh-button" type="button" onclick="manualRefresh()" aria-label="Refresh market data">Refresh</button>
@@ -590,7 +591,7 @@
         <option value="name">Order: Name A–Z</option>
         <option value="total-value">Order: Total value ↓</option>
         <option value="total-return">Order: Total return ↓</option>
-        <option value="today-change">Order: Today change ↓</option>
+        <option value="today-change">Order: Today's change ↓</option>
       </select>
     </aside>
     <main>
@@ -640,7 +641,7 @@
                       <select class="option-select" id="sector-select" aria-label="Choose a sector" onchange="const value = this.value; this.value = ''; runSectorAnalysis(value);" disabled></select>
                     </div>
                   </div>
-                  <button class="option-button" type="button" onclick="runMarketFear()">Market fear</button>
+                  <button class="option-button" type="button" onclick="runMarketSentiment()">Market sentiment</button>
                   <button class="option-button" type="button" onclick="runMarketOutlook()">Market outlook</button>
                 </div>
               </div>
@@ -681,7 +682,7 @@
             <select class="chip" id="portfolio-view-mode" aria-label="Holding value display" onchange="setViewMode(this.value)">
               <option value="current-value">View: Current Value</option>
               <option value="total-change">View: Total Change (%)</option>
-              <option value="today-change">View: Today Change (%)</option>
+              <option value="today-change">View: Today's Change (%)</option>
               <option value="total-gain">View: Gain/Loss ($)</option>
             </select>
           </label>
@@ -1006,7 +1007,7 @@
       { term: "beta", definition: "How much a stock tends to move with the overall market. 1.0 is roughly market-like." },
       { term: "CAGR", definition: "Compound annual growth rate; the yearly growth rate that compounds to the total return." },
       { term: "revenue", definition: "Sales before expenses." },
-      { term: "VIX", definition: "A market fear gauge based on expected S&P 500 volatility." },
+      { term: "VIX", definition: "A volatility gauge based on expected S&P 500 volatility." },
       { term: "SPY", definition: "An exchange-traded fund that tracks the S&P 500." },
       { term: "P/E", definition: "Price divided by earnings per share." },
     ];
@@ -1776,6 +1777,9 @@
       const table = data.table && data.table.columns && data.table.rows
         ? `<div class="research-table-wrap"><table class="research-table"><thead><tr>${data.table.columns.map(column => `<th>${escapeHtml(column)}</th>`).join("")}</tr></thead><tbody>${data.table.rows.map(row => `<tr>${row.map(cell => `<td>${escapeHtml(String(cell))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
         : "";
+      const candidateLabel = data.candidates_label
+        ? `<p class="research-list-label">${escapeHtml(data.candidates_label)}</p>`
+        : "";
       const hasModel = Boolean(data.llm_text);
       const isStockInsight = Boolean((data.optimistic || []).length || (data.skeptical || []).length);
       const pick = data.pick && !(hasModel && isStockInsight)
@@ -1810,7 +1814,7 @@
         ${reasons}
         ${pick}
         ${table}
-        ${candidates ? `<ol class="research-list">${candidates}</ol>` : ""}
+        ${candidates ? `${candidateLabel}<ol class="research-list">${candidates}</ol>` : ""}
         ${notes && !(hasModel && isStockInsight) ? `<div class="research-notes">${notes}</div>` : ""}
         ${data.caveat ? `<p class="research-caveat">${escapeHtml(data.caveat)}</p>` : ""}
         ${sources ? `<p class="research-sources">Sources: ${sources}</p>` : ""}
@@ -1974,10 +1978,10 @@
         `Analyze the ${sector} sector`,
       );
     }
-    async function runMarketFear() {
+    async function runMarketSentiment() {
       closeOptionMenus();
       const risk = currentProfileLevel().key;
-      await runFollowUp(`/api/research/fear?risk=${encodeURIComponent(risk)}`, "How fearful is the market?");
+      await runFollowUp(`/api/research/sentiment?risk=${encodeURIComponent(risk)}`, "How is market sentiment?");
     }
     async function runMarketOutlook() {
       closeOptionMenus();

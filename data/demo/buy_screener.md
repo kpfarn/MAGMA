@@ -1,6 +1,6 @@
 # Timed buy screener — when to deploy, what to buy
 
-Protocol `timed-buy-screener-v2` · generated 2026-12-04T14:26:07+00:00 · data through 2026-12-03.
+Protocol `timed-buy-screener-v2` · generated 2026-12-04T15:34:00+00:00 · data through 2026-12-03.
 
 **Status: research screener, not a validated buy list.** The timing rule is the strongest retrospective signal in this project; the stock baskets are candidate expressions of it. The historical holdout has been inspected, so the append-only forward ledger is the clean test.
 

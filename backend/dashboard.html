@@ -69,249 +69,7 @@
   }
   .banner strong { color: var(--warn); }
   .banner-text { color: #d6c9a4; font-size: 13px; }
-  .banner-metrics {
-    display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px;
-    color: var(--muted); font-size: 12px;
-  }
-  .banner-metrics span { border-left: 2px solid #3d3318; padding-left: 9px; }
   .banner-foot { color: #8b7b54; font-size: 11px; margin-top: 8px; }
-  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .segmented {
-    display: inline-flex; border: 1px solid var(--border); border-radius: 999px;
-    overflow: hidden; background: #0f151d;
-  }
-  .segmented button {
-    background: transparent; color: var(--muted); border: 0; padding: 5px 9px;
-    font-size: 11px; font-family: inherit; cursor: pointer;
-  }
-  .segmented button:hover { color: var(--text); }
-  .segmented button.active { background: #16323a; color: var(--text); }
-  .segmented button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .table-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; }
-  .table-controls input, .table-controls select {
-    background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
-    border-radius: 8px; padding: 6px 8px; font-size: 12px; font-family: inherit;
-  }
-  .table-controls input { min-width: 150px; }
-  .table-controls select { max-width: 190px; }
-  .btn {
-    background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
-    border-radius: 8px; padding: 6px 10px; font-size: 12px; font-family: inherit; cursor: pointer;
-  }
-  .btn:hover { border-color: #3b4d63; }
-  .btn:focus-visible, .link-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .link-btn {
-    background: none; border: 0; color: var(--accent); font-size: 11px;
-    font-family: inherit; cursor: pointer; padding: 2px 0;
-  }
-  .link-btn:hover { text-decoration: underline; }
-  .network-grid {
-    display: grid; grid-template-columns: minmax(0, 1fr) 230px;
-    gap: 16px; align-items: start;
-  }
-  @media (max-width: 860px) { .network-grid { grid-template-columns: 1fr; } }
-  .graph-wrap {
-    width: 100%; height: 420px; border: 1px solid var(--border);
-    border-radius: 14px; overflow: hidden;
-    background: radial-gradient(600px 300px at 50% 40%, #10232b 0%, #0d141c 70%);
-  }
-  .graph-wrap svg { width: 100%; height: 100%; display: block; }
-  .network-side { color: var(--muted); font-size: 12px; min-width: 0; }
-  .legend-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; font-size: 11px; }
-  .legend-title {
-    color: var(--muted); font-size: 10px; text-transform: uppercase;
-    letter-spacing: 0.08em; margin-bottom: 7px;
-  }
-  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: 0 0 auto; }
-  .dot.leader { background: var(--accent); }
-  .dot.follower { background: var(--accent-2); }
-  .dot.isolated { background: #64748b; }
-  .network-note { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 14px 0 0; }
-  #network .node { cursor: pointer; transition: opacity 0.15s; }
-  #network .node:focus-visible circle { stroke: var(--warn); stroke-width: 3; }
-  #network .node-label { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
-  #network .node-label.always { opacity: 1; }
-  #network line { transition: stroke-opacity 0.15s; }
-  #network.focused .node { opacity: 0.14; }
-  #network.focused .node.active { opacity: 1; }
-  #network.focused .node.active .node-label { opacity: 1; }
-  #network.focused line { stroke-opacity: 0.05; }
-  #network.focused line.active { stroke-opacity: 0.95; }
-  .network-focus {
-    margin-top: 14px; border-top: 1px solid var(--border);
-    padding-top: 12px; min-height: 102px;
-  }
-  .focus-hint {
-    color: #4b5d73; font-size: 10px; text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
-  .focus-name {
-    display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
-    font-size: 14px; font-weight: 650; margin-top: 6px;
-  }
-  .focus-line { color: var(--muted); font-size: 11px; line-height: 1.5; margin-top: 4px; }
-  .focus-line b { color: var(--text); font-weight: 600; }
-  .focus-model { color: var(--warn); font-size: 11px; line-height: 1.5; margin-top: 5px; }
-  .focus-model b { color: var(--text); font-weight: 600; }
-  .sparkline { margin-top: 8px; }
-  .sparkline svg { width: 100%; height: 34px; display: block; }
-  .sparkline-label {
-    display: flex; justify-content: space-between; gap: 8px;
-    color: #4b5d73; font-size: 9px; margin-top: 2px;
-  }
-  .pipeline { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
-  .step {
-    flex: 1; min-width: 145px; background: var(--panel-2);
-    border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
-  }
-  .step-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .step .name { font-weight: 650; font-size: 13px; }
-  .step .detail { color: var(--muted); font-size: 11px; margin-top: 4px; line-height: 1.4; }
-  .arrow { align-self: center; color: #4b5d73; font-size: 16px; }
-  .sources { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
-  .source-label {
-    color: var(--muted); font-size: 11px; text-transform: uppercase;
-    letter-spacing: 0.08em; margin-right: 4px;
-  }
-  .next-up { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
-  .next-up .label {
-    color: var(--muted); font-size: 11px; text-transform: uppercase;
-    letter-spacing: 0.08em; margin-bottom: 6px;
-  }
-  .next-up ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 1.7; }
-  .method-map { margin-top: 16px; }
-  .method-map-head {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
-    margin-bottom: 8px;
-  }
-  .method-map-kicker {
-    color: var(--muted); font-size: 10px; text-transform: uppercase;
-    letter-spacing: 0.1em;
-  }
-  .method-map-title { font-size: 13px; font-weight: 600; }
-  .method-map-warning {
-    color: var(--warn); border: 1px solid #5b4a1f; background: #211a08;
-    border-radius: 999px; padding: 2px 8px; font-size: 10px;
-    letter-spacing: 0.04em;
-  }
-  .method-map-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .method-map svg { width: 100%; min-width: 780px; height: auto; display: block; }
-  .method-map-note {
-    color: var(--muted); font-size: 11px; line-height: 1.5; margin: 8px 0 0;
-  }
-  .resilience-grid {
-    display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
-    gap: 16px; align-items: start;
-  }
-  @media (max-width: 860px) { .resilience-grid { grid-template-columns: 1fr; } }
-  .resilience-method p {
-    color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0 0 10px;
-  }
-  .resilience-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
-  .resilience-steps span {
-    border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
-    border-radius: 999px; padding: 3px 8px; font-size: 10px;
-  }
-  .resilience-lists {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 14px; min-width: 0;
-  }
-  @media (max-width: 620px) { .resilience-lists { grid-template-columns: 1fr; } }
-  .resilience-list h3 {
-    color: var(--muted); font-size: 11px; text-transform: uppercase;
-    letter-spacing: 0.08em; margin: 0 0 6px;
-  }
-  .resilience-row {
-    display: grid; grid-template-columns: 18px minmax(64px, 90px) minmax(40px, 1fr) 52px 48px;
-    gap: 8px; align-items: center; width: 100%; background: none; border: 0;
-    border-bottom: 1px solid #1b2431; color: inherit; padding: 6px 0;
-    font-family: inherit; font-size: 11px; text-align: left; cursor: pointer;
-  }
-  .resilience-row:hover .res-ticker { color: var(--accent); }
-  .resilience-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .resilience-row .rank { color: #4b5d73; font-size: 10px; text-align: right; }
-  .res-ticker { display: flex; align-items: center; gap: 5px; font-weight: 600; font-size: 12px; }
-  .resilience-row .bar { height: 6px; background: #1b2431; border-radius: 999px; overflow: hidden; }
-  .resilience-row .bar span { display: block; height: 100%; border-radius: 999px; }
-  .resilience-row.resilient .bar span { background: var(--good); }
-  .resilience-row.fragile .bar span { background: var(--bad); }
-  .resilience-row.rising .bar span { background: var(--good); }
-  .resilience-row.falling .bar span { background: var(--bad); }
-  .resilience-row .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
-  .resilience-row .beta { text-align: right; color: var(--muted); font-size: 10px; }
-  .future-validation {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0;
-  }
-  @media (max-width: 520px) { .future-validation { grid-template-columns: 1fr; } }
-  .future-metric {
-    border: 1px solid var(--border); background: var(--panel-2);
-    border-radius: 9px; padding: 7px 9px;
-  }
-  .future-metric .label {
-    color: var(--muted); font-size: 9px; text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-  .future-metric .value {
-    font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums;
-    margin-top: 2px;
-  }
-  .future-metric .base { color: var(--muted); font-size: 10px; }
-  .future-tables {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 16px;
-  }
-  @media (max-width: 760px) { .future-tables { grid-template-columns: 1fr; } }
-  .future-table h3 {
-    color: var(--muted); font-size: 11px; text-transform: uppercase;
-    letter-spacing: 0.08em; margin: 0 0 6px;
-  }
-  .future-table table { font-size: 12px; }
-  .future-table td, .future-table th { padding: 6px 8px; }
-  .future-table .ticker { font-size: 12px; }
-  .method-map .mm-built { fill: #0d1a14; stroke: #1f5b3a; }
-  .method-map .mm-beta { fill: #0d2a2a; stroke: #1f5b5a; }
-  .method-map .mm-future { fill: #0d1a2a; stroke: #1f3b5b; }
-  .method-map .mm-planned {
-    fill: #0f151d; stroke: var(--border); stroke-dasharray: 6 4;
-  }
-  .method-map .mm-pill { fill: #0f151d; stroke: var(--border); }
-  .method-map .mm-chip { fill: #121821; stroke: var(--border); }
-  .method-map .mm-chip-dot { fill: var(--good); }
-  .method-map .mm-arrow {
-    stroke: #3b4d63; stroke-width: 1.5; fill: none;
-  }
-  .method-map .mm-arrow-dashed {
-    stroke: #3b4d63; stroke-width: 1.5; fill: none; stroke-dasharray: 4 3;
-  }
-  .method-map .mm-arrow-head { fill: #3b4d63; }
-  .method-map .mm-kicker {
-    fill: var(--muted); font-size: 9px; letter-spacing: 0.12em;
-  }
-  .method-map .mm-detail { fill: var(--muted); font-size: 11px; }
-  .method-map .mm-title {
-    fill: var(--text); font-size: 14px; font-weight: 650;
-  }
-  .method-map .mm-pill-text { fill: var(--text); font-size: 10.5px; }
-  .method-map .mm-badge-text {
-    font-size: 8.5px; font-weight: 700; letter-spacing: 0.08em;
-  }
-  .method-map .mm-badge-beta { fill: #0d2a2a; stroke: #1f5b5a; }
-  .method-map .mm-badge-future { fill: #0d1a2a; stroke: #1f3b5b; }
-  .method-map .mm-badge-planned { fill: var(--panel-2); stroke: var(--border); }
-  .method-map .mm-chip-text { fill: var(--text); font-size: 10.5px; }
-  .method-map .mm-gap { fill: #4b5d73; font-size: 14px; }
-  .method-map .mm-ensemble {
-    fill: #0f151d; stroke: var(--border); stroke-dasharray: 6 4;
-  }
-  .method-map .mm-ensemble-kicker {
-    fill: var(--warn); font-size: 9px; font-weight: 700;
-    letter-spacing: 0.12em;
-  }
-  .method-map .mm-ensemble-text { fill: var(--text); font-size: 12px; }
-  .method-map .mm-out { fill: var(--panel-2); stroke: var(--border); }
-  .method-map .mm-out-text { fill: var(--text); font-size: 10.5px; }
-  .badge.done { color: var(--good); border-color: #1f5b3a; background: #0d2a1a; }
-  .badge.beta { color: var(--accent); border-color: #1f5b5a; background: #0d2a2a; }
-  .badge.next { color: var(--warn); border-color: #5b4a1f; background: #2a220d; }
-  .badge.planned { color: var(--muted); }
   .buy-screener {
     display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
     gap: 16px; align-items: start;
@@ -360,11 +118,19 @@
     flex-wrap: wrap; gap: 8px 12px; margin-bottom: 12px;
   }
   .panel-head .meta { color: var(--muted); font-size: 12px; }
-  #leaderboard { max-height: 620px; overflow: auto; -webkit-overflow-scrolling: touch; }
-  #leaderboard table { min-width: 820px; }
-  #leaderboard table thead th {
-    position: sticky; top: 0; background: var(--panel); z-index: 1;
+  .qa { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .qa > summary {
+    cursor: pointer; color: var(--muted); font-size: 10px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; list-style: none;
   }
+  .qa > summary::-webkit-details-marker { display: none; }
+  .qa > summary::after { content: " ▾"; color: #f05245; }
+  .qa[open] > summary { color: var(--text); }
+  .qa[open] > summary::after { content: " ▴"; }
+  .qa-list { display: grid; gap: 8px; margin-top: 10px; }
+  .qa-item { background: #0f151d; border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; }
+  .qa-item h3 { margin: 0 0 4px; color: var(--text); font-size: 12px; line-height: 1.35; }
+  .qa-item p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th {
     text-align: left; color: var(--muted); font-weight: 500; font-size: 11px;
@@ -413,25 +179,6 @@
   .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
   .note { color: var(--muted); font-size: 12px; line-height: 1.6; border-left: 2px solid var(--border); padding-left: 12px; }
   .candidate-note { margin: 10px 0 0; }
-  .movers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  @media (max-width: 640px) { .movers-grid { grid-template-columns: 1fr; } }
-  .mover-title {
-    color: var(--muted); font-size: 10px; text-transform: uppercase;
-    letter-spacing: 0.08em; margin-bottom: 5px;
-  }
-  .mover-row {
-    display: flex; justify-content: space-between; gap: 8px; align-items: baseline;
-    padding: 6px 0; border-bottom: 1px solid #1b2431; font-size: 12px;
-    cursor: pointer;
-  }
-  .mover-row:last-child { border-bottom: 0; }
-  .mover-row:hover { color: var(--text); }
-  .mover-row:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .mover-ticker { font-weight: 650; letter-spacing: 0.02em; }
-  .mover-delta { font-variant-numeric: tabular-nums; font-size: 11px; }
-  .mover-delta.up { color: var(--good); }
-  .mover-delta.down { color: var(--bad); }
-  .mover-delta.flat { color: var(--muted); }
   .limitations { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   @media (max-width: 860px) { .limitations { grid-template-columns: 1fr; } }
   .method-list { margin: 0; padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 1.7; }
@@ -445,12 +192,6 @@
   @media (max-width: 640px) {
     main { padding: 24px 14px 48px; }
     .panel { padding: 14px; }
-    .graph-wrap { height: 360px; }
-    .table-controls input { flex: 1; min-width: 0; }
-    .table-controls select { max-width: 100%; }
-    .banner-metrics { display: block; }
-    .banner-metrics span { display: block; border-left: 0; padding-left: 0; margin-top: 5px; }
-    .banner-metrics span:first-child { margin-top: 0; }
   }
 
 
@@ -510,9 +251,6 @@
   .route-chip { border: 1px solid #5a2520; border-radius: 999px; padding: 4px 10px; color: #ffb3b0; font-size: 10px; background: #1a0e0e; }
   .route-rule { color: var(--muted); font-size: 11px; line-height: 1.55; border-top: 1px solid var(--border); padding-top: 10px; }
   .route-rule b { color: var(--text); }
-  .method-current-group { margin-bottom: 10px; }
-  .method-current-group:last-child { margin-bottom: 0; }
-  .method-current-group .holdings { margin-top: 4px; }
 
   /* Forward tracker + validation lab */
   .tracker-kpis, .capacity-kpis {
@@ -613,7 +351,7 @@
     <div class="banner-head">
       <span class="banner-kicker">Research method</span>
       <strong>Not investment advice.</strong>
-      <span class="banner-text">GSB-2 timing is retrospective and episode-limited. The momentum/peer switch and rebound sleeve are candidate expressions. Current state, legs, and picks are below.</span>
+      <span class="banner-text">GSB-2 timing is retrospective and episode-limited. The momentum/peer switch and rebound sleeve are candidate expressions. Current state and method routing are below.</span>
     </div>
   </section>
 
@@ -623,28 +361,43 @@
       <div class="meta" id="method-routing-meta">loading…</div>
     </div>
     <div class="routing" id="method-routing"></div>
-  </section>
-
-  <section class="panel" id="method-current-panel">
-    <div class="panel-head">
-      <h2>Current method</h2>
-      <div class="meta" id="method-current-meta">loading…</div>
-    </div>
-    <div class="lab-grid">
-      <div class="lab-card">
-        <h3>GSB-2 timing</h3>
-        <div id="method-current-timing"></div>
+    <details class="qa">
+      <summary>Questions answered</summary>
+      <div class="qa-list">
+        <div class="qa-item">
+          <h3>What is the actual stock-return method?</h3>
+          <p>GSB-2 stress timing plus three sleeves: rebound during post-GSB windows, otherwise peer lead-lag or momentum. It holds top-10 equal-weight names for 21 sessions, assumes 20 bps round-trip costs, and uses no leverage. The risk-controlled version adds a 0.5% switch margin and an 18% volatility target.</p>
+        </div>
+        <div class="qa-item">
+          <h3>How are stocks scored?</h3>
+          <p>Peer: downside-conditioned lead-lag graph, leader-weighted 21-session return, top 10 with at most two names per sector. Momentum: 126–21 session return divided by 63-day volatility with 252-session history. Rebound: 84-session reversal plus drawdown from the high, restricted to names above their 20-day average.</p>
+        </div>
+        <div class="qa-item">
+          <h3>Why 21 sessions and top 10?</h3>
+          <p>The horizon matches the monthly research design and keeps turnover down. Top 10 is concentrated but diversified with a two-name sector cap. The current state only changes at a completed 5-session grid, not every day.</p>
+        </div>
+        <div class="qa-item">
+          <h3>Does peer beat momentum?</h3>
+          <p>Not conclusively. The peer-versus-momentum edge is not statistically established, and both single-sleeve versions underperform the switch. That is why the gap allocation is presented as a candidate expression, not proven alpha.</p>
+        </div>
+        <div class="qa-item">
+          <h3>How is risk handled?</h3>
+          <p>Equal weights, sector caps, no leverage, and a volatility target for the risk-controlled version. Drawdowns and worst rolling-window drawdowns are reported for both variants.</p>
+        </div>
+        <div class="qa-item">
+          <h3>Why can the same name stay #1 for several days?</h3>
+          <p>The focus list is a 5-session snapshot, not a daily ranking. It changes only when a new snapshot is recorded or the regime changes, so a top name can persist for several sessions.</p>
+        </div>
+        <div class="qa-item">
+          <h3>Why does DUK top the recommendation but not the universe rank?</h3>
+          <p>The recommendation comes from the peer lead-lag score. The universe rank on the stock page uses simple 21-day momentum. They are different rankings, so a defensive name can be #1 in one and mid-pack in the other.</p>
+        </div>
+        <div class="qa-item">
+          <h3>Why do method inputs lag live prices?</h3>
+          <p>The peer-versus-momentum switch uses completed 21-session forward outcomes. That makes the method grid lag the latest close by roughly one month even when prices are current.</p>
+        </div>
       </div>
-      <div class="lab-card">
-        <h3>Method legs</h3>
-        <div id="method-current-legs"></div>
-      </div>
-      <div class="lab-card wide">
-        <h3>Current picks</h3>
-        <div id="method-current-picks"></div>
-      </div>
-    </div>
-    <p class="note" id="method-current-note"></p>
+    </details>
   </section>
 
   <section class="panel" id="buy-screener-panel">
@@ -658,6 +411,23 @@
     </div>
     <div class="buy-validation" id="buy-validation"></div>
     <p class="note" id="buy-screener-note"></p>
+    <details class="qa">
+      <summary>Questions answered</summary>
+      <div class="qa-list">
+        <div class="qa-item">
+          <h3>How does the rebound sleeve choose names?</h3>
+          <p>It looks for beaten-down names that have reclaimed their 20-day average, using 84-session reversal and drawdown from the high. The tactical sleeve holds the top 10 for 21 sessions.</p>
+        </div>
+        <div class="qa-item">
+          <h3>Is this a validated buy list?</h3>
+          <p>No. The timing leg has the strongest evidence; the stock lists are deployment candidates. The rebound sleeve has event-conditional evidence across splits, but the holdout is smaller and it is still not a forecast.</p>
+        </div>
+        <div class="qa-item">
+          <h3>How are delistings and missing prices handled?</h3>
+          <p>The research uses point-in-time membership. Unpriceable exits are charged as total losses instead of being silently removed, which makes the backtest more conservative.</p>
+        </div>
+      </div>
+    </details>
   </section>
 
   <section class="panel" id="forward-tracker-panel">
@@ -688,6 +458,27 @@
         </div>
       </div>
     </div>
+    <details class="qa">
+      <summary>Questions answered</summary>
+      <div class="qa-list">
+        <div class="qa-item">
+          <h3>What is the forward tracker proving?</h3>
+          <p>It tracks the first open paper basket until settlement instead of letting later weekly snapshots rewrite the live line. That keeps the forward test honest and separate from the backtest.</p>
+        </div>
+        <div class="qa-item">
+          <h3>What returns does the method show?</h3>
+          <p>The backtest grid shows roughly 17.3% CAGR / 1.12 Sharpe for risk-controlled v2 and 20.3% / 1.04 for return-max. SPY is about 13.8% / 0.83. These are backtests, not settled forward results.</p>
+        </div>
+        <div class="qa-item">
+          <h3>What is actually validated?</h3>
+          <p>GSB-2 timing is the strongest retrospective claim. The stock sleeves are candidates, and the forward ledger is still open.</p>
+        </div>
+        <div class="qa-item">
+          <h3>What would you do next?</h3>
+          <p>Settle the forward ledger, keep the method state current, and test the peer-versus-momentum choice across more independent stress episodes.</p>
+        </div>
+      </div>
+    </details>
   </section>
 
   <section class="panel" id="method-menu-panel">
@@ -724,6 +515,31 @@
       <h3>Methods and benchmarks</h3>
       <div id="method-table"></div>
     </div>
+    <details class="qa">
+      <summary>Questions answered</summary>
+      <div class="qa-list">
+        <div class="qa-item">
+          <h3>Risk control or return max?</h3>
+          <p>Risk control uses a 0.5% switch margin plus an 18% volatility target. Return max has no margin or target, so it shows higher backtest return with deeper drawdowns.</p>
+        </div>
+        <div class="qa-item">
+          <h3>Does it beat SPY?</h3>
+          <p>On the current backtest grid it does, but the result is grid-dependent and not a forward test. Costs are included; taxes and real-world implementation frictions are not.</p>
+        </div>
+        <div class="qa-item">
+          <h3>Why not just buy SPY?</h3>
+          <p>SPY is the benchmark, not the product claim. The method is long/cash with a risk overlay; its backtest shows higher return and lower drawdown than SPY, but the forward ledger and more independent episodes are needed before treating that as durable.</p>
+        </div>
+        <div class="qa-item">
+          <h3>Why compare peer, momentum, and baselines?</h3>
+          <p>The menu keeps the full method transparent: production variants, peer-only, momentum-only, and a no-vol-target switch. That makes it easier to see where any improvement is coming from.</p>
+        </div>
+        <div class="qa-item">
+          <h3>Why 21-session periods?</h3>
+          <p>The monthly horizon matches the research design, reduces turnover, and gives the forward ledger a consistent settlement window.</p>
+        </div>
+      </div>
+    </details>
   </section>
 
   <section class="panel" id="validation-lab-panel">
@@ -767,6 +583,27 @@
         <div class="gallery" id="figure-gallery"></div>
       </div>
     </div>
+    <details class="qa">
+      <summary>Questions answered</summary>
+      <div class="qa-list">
+        <div class="qa-item">
+          <h3>How do you avoid overfitting?</h3>
+          <p>Trailing-only features, point-in-time membership, development/validation/holdout splits, transaction costs, multiple-testing checks, and an append-only forward ledger. Caveat: the holdout has been inspected before, so it is not a clean blind test.</p>
+        </div>
+        <div class="qa-item">
+          <h3>What is actually validated?</h3>
+          <p>GSB-2 timing is the strongest retrospective claim. The momentum/peer switch and stock lists remain candidates, not validated alpha.</p>
+        </div>
+        <div class="qa-item">
+          <h3>How are costs and delistings handled?</h3>
+          <p>Results charge 20 bps per round trip and use point-in-time membership. Unpriceable exits are charged as total losses instead of being dropped.</p>
+        </div>
+        <div class="qa-item">
+          <h3>What is the biggest weakness?</h3>
+          <p>Only 6–7 independent GSB-2 episodes, a peer-versus-momentum edge that is not statistically established, and operational data freshness.</p>
+        </div>
+      </div>
+    </details>
   </section>
 
   <section class="panel" id="robustness-lab-panel">
@@ -794,11 +631,28 @@
         <div id="robust-improvements"></div>
       </div>
     </div>
+    <details class="qa">
+      <summary>Questions answered</summary>
+      <div class="qa-list">
+        <div class="qa-item">
+          <h3>Why not use a more complex ML model?</h3>
+          <p>More complex models were tested and did not produce a durable, robust edge. A simpler transparent method is easier to defend and less likely to be a backtest artifact.</p>
+        </div>
+        <div class="qa-item">
+          <h3>What failed?</h3>
+          <p>Graph features did not reliably beat the classic ranker, future-link signals were weak and cohort-sensitive, several ML heads did not survive, and the timed-stock holdout went negative.</p>
+        </div>
+        <div class="qa-item">
+          <h3>What would you do next?</h3>
+          <p>Settle the forward ledger, rebuild the method state from current data, expand the point-in-time universe, and test whether peer adds value over momentum across more independent episodes.</p>
+        </div>
+      </div>
+    </details>
   </section>
 
   <section class="panel" id="method-notes-panel">
     <div class="panel-head">
-      <h2>Method &amp; limitations</h2>
+      <h2>Method, build &amp; limitations</h2>
       <div class="meta">GSB-2 + momentum/peer</div>
     </div>
     <div class="limitations">
@@ -819,6 +673,43 @@
         </ul>
       </div>
     </div>
+    <details class="qa">
+      <summary>Questions answered</summary>
+      <div class="qa-list">
+        <div class="qa-item">
+          <h3>Why a lead-lag graph instead of simple correlation or PageRank?</h3>
+          <p>Undirected correlation and basic PageRank mostly identify market-like, highly connected stocks. The directed, lag-aware graph tries to capture who leads whom. A PageRank tie/liquidity artifact was found and corrected.</p>
+        </div>
+        <div class="qa-item">
+          <h3>What is novel here?</h3>
+          <p>The main contribution is the directed, downside-conditioned peer-momentum gap filler, plus the honest evaluation framework: point-in-time membership, costs, delisting losses, multiple-testing checks, and forward ledgers.</p>
+        </div>
+        <div class="qa-item">
+          <h3>What is the research question?</h3>
+          <p>Whether a directed, downside-conditioned lead-lag graph and GSB-2 timing produce a robust stock-return signal after point-in-time membership, costs, delisting losses, and multiple-testing checks — not whether one backtest can be made to look good.</p>
+        </div>
+        <div class="qa-item">
+          <h3>What technologies are used?</h3>
+          <p>Python, pandas and NumPy for research; yfinance for data; FastAPI for the API; plain HTML/CSS/JavaScript for this dashboard and the portfolio workspace. The separate Next.js app is the chat surface. Reports are generated as JSON by Makefile pipelines.</p>
+        </div>
+        <div class="qa-item">
+          <h3>Where does the data come from?</h3>
+          <p>Yahoo Finance via yfinance, cached into raw CSVs and normalized into a point-in-time market panel. The dashboard reads generated JSON snapshots rather than querying a live database.</p>
+        </div>
+        <div class="qa-item">
+          <h3>How is portfolio state stored?</h3>
+          <p>The portfolio workspace stores holdings in browser localStorage. The demo never places trades or connects to a brokerage.</p>
+        </div>
+        <div class="qa-item">
+          <h3>How does the LLM fit in?</h3>
+          <p>The numbers are generated deterministically first. The hosted model is optional and only rewrites the explanation from the supplied JSON. It does not choose stocks or invent numbers, and the deterministic output remains if the model fails.</p>
+        </div>
+        <div class="qa-item">
+          <h3>How do you run and refresh it?</h3>
+          <p>Use make demo or make serve for the research dashboard. make refresh updates the standard pipeline; the peer-method cache needs the extra lead-lag peer, peer-compare, peer-tertiary, method-menu, and method-current steps when the method state itself must be current.</p>
+        </div>
+      </div>
+    </details>
   </section>
 </main>
 
@@ -1575,50 +1466,6 @@ function renderMethodRouting(payload) {
   );
 }
 
-function renderMethodCurrent(payload) {
-  const meta = document.getElementById("method-current-meta");
-  if (payload.error) {
-    meta.textContent = "unavailable";
-    document.getElementById("method-current-timing").replaceChildren(
-      el("div", { class: "error" }, payload.error)
-    );
-    return;
-  }
-  const gsb = payload.gsb2 || {};
-  const legs = payload.legs || {};
-  const method = payload.method || {};
-  meta.textContent =
-    `${payload.state || "—"} · inputs ${payload.method_inputs_as_of || "—"} · ` +
-    `v2 ${legs.v2 || "—"} / full ${legs.full || "—"}`;
-  document.getElementById("method-current-timing").replaceChildren(
-    el("div", { class: "meta" }, `State: ${payload.state || "—"}`),
-    el("div", { class: "meta" }, `Stress: ${gsb.stress} · VIX ${fmtNum(gsb.vix, 2)} · above 20d: ${gsb.above_ma}`),
-    el("div", { class: "meta" }, `Last signal: ${gsb.last_signal || "—"} · ${gsb.asof || "—"}`),
-    el("div", { class: "meta" }, `Calm: ${payload.calm} · dispersion ${fmtPct(payload.dispersion_pct)} · gap rule ${payload.tertiary_rule || "—"}`),
-  );
-  const legRows = ["v2", "full"].map((key) => {
-    const row = method[key] || {};
-    return el("div", { class: "meta" },
-      `${key}: ${legs[key] || "—"} · CAGR ${fmtPct(row.cagr)} · Sharpe ${fmtNum(row.sharpe)} · maxDD ${fmtPct(row.maxdd)}`);
-  });
-  document.getElementById("method-current-legs").replaceChildren(...legRows);
-  const groups = [
-    ["Peer (lead-lag)", payload.peer],
-    ["Momentum", payload.momentum],
-    ["Rebound", payload.rebound],
-  ];
-  const wraps = groups.map(([label, leg]) => {
-    const picks = leg?.picks || [];
-    return el("div", { class: "method-current-group" }, [
-      el("div", { class: "meta" }, `${label} · ${leg?.as_of || "—"} · ${picks.length} names`),
-      el("div", { class: "holdings" }, picks.map((ticker) => el("span", { class: "holding" }, ticker))),
-    ]);
-  });
-  document.getElementById("method-current-picks").replaceChildren(...wraps);
-  document.getElementById("method-current-note").textContent =
-    `${payload.read || ""} Peer/momentum as of ${payload.peer?.as_of || "—"}; method inputs ${payload.method_inputs_as_of || "—"}.`;
-}
-
 function renderMethodUsage(methods) {
   const container = document.getElementById("method-usage");
   const legend = document.getElementById("method-usage-legend");
@@ -1672,8 +1519,9 @@ function renderMethodMenu(payload) {
   const methods = payload.methods || [];
   const benchmarks = payload.benchmarks || [];
   const spy = benchmarks.find((row) => row.key === "spy_grid");
-  const visible = new Set(methods.map((row) => row.key));
-  if (!visible.size) visible.add("v2");
+  const defaultKeys = ["full", "v2"];
+  const visible = new Set(defaultKeys.filter((key) => methods.some((row) => row.key === key)));
+  if (!visible.size) visible.add(methods[0]?.key || "v2");
   const colorFor = (row) => METHOD_COLORS[row.key] || "#94a3b8";
   const legend = document.getElementById("method-legend");
   const curveRoot = document.getElementById("method-curves");
@@ -1750,10 +1598,13 @@ function renderMethodMenu(payload) {
   draw();
   document.getElementById("method-default-view").onclick = () => {
     visible.clear();
-    methods.forEach((row) => visible.add(row.key));
+    defaultKeys.forEach((key) => {
+      if (methods.some((row) => row.key === key)) visible.add(key);
+    });
+    if (!visible.size) visible.add(methods[0]?.key || "v2");
     draw();
   };
-  meta.textContent = `${methods.length} methods and baselines + SPY same-grid · method toggles apply to both charts`;
+  meta.textContent = `Default: return-max, risk-controlled, SPY same-grid · click a method to toggle both charts`;
   document.getElementById("method-note").textContent = "Two production methods share GSB-2 timing and the rebound event sleeve: risk-controlled (0.5% margin, 18% vol target) and return-max (no margin or target). The other rows are comparison baselines: the original method, peer-only, momentum-only, and the 0.5%-margin switch without the volatility target. No row uses leverage.";
   renderMethodUsage(methods);
   const head = ["Method", "Role", "Final $10k", "Total", "CAGR", "Sharpe", "Avg maxDD", "Worst DD", "Holdout", "50 bps"];
@@ -1808,7 +1659,6 @@ async function main() {
   state.methodMenu = methodMenu.error ? { error: methodMenu.error } : methodMenu;
   state.methodCurrent = methodCurrent.error ? { error: methodCurrent.error } : methodCurrent;
   renderMethodRouting(state.methodCurrent || { error: "method current unavailable" });
-  renderMethodCurrent(state.methodCurrent || { error: "method current unavailable" });
   renderBuyScreener();
   renderForwardTracker(state.forwardTracker || { error: "tracker unavailable" });
   renderValidationLab(state.forwardTracker || { error: "tracker unavailable" });

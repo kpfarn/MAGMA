@@ -1,6 +1,6 @@
 {
   "protocol": "cross-asset-graph-stress-buy-v2",
-  "generated_at": "2026-12-04T14:24:34+00:00",
+  "generated_at": "2026-12-04T15:32:24+00:00",
   "config": {
     "window": 126,
     "pct_window": 504,

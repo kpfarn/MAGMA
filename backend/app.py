@@ -1819,6 +1819,7 @@ def _research_market(risk: str | None = None) -> dict:
         "headline": headline,
         "summary": " ".join(summary_parts),
         "candidates": candidates,
+        "candidates_label": "Strongest 21-session performers in the universe",
         "sectors": sorted({sector for sector in sectors.values() if sector}),
         "notes": notes,
         "caveat": (
@@ -1905,6 +1906,7 @@ def _research_sector(name: str | None = None, risk: str | None = None) -> dict:
         ),
         "summary": " ".join(summary_parts),
         "candidates": candidates,
+        "candidates_label": f"Strongest 21-session performers in {target}",
         "notes": notes,
         "caveat": "This is a sector snapshot, not a forecast or investment advice.",
         "sources": ["closes100.csv", "sectors100.json"],
@@ -1934,7 +1936,7 @@ def _market_tape() -> dict:
     }
 
 
-def _research_fear(risk: str | None = None) -> dict:
+def _research_sentiment(risk: str | None = None) -> dict:
     profile = _profile_key(risk)
     tape = _market_tape()
     ret21 = tape["ret21"]
@@ -1946,13 +1948,13 @@ def _research_fear(risk: str | None = None) -> dict:
     vix = tape["vix"]
     vix_value = float(vix) if vix is not None else None
     if (vix_value is not None and vix_value >= 30) or breadth_21d < 0.25:
-        label = "Fear is high"
+        label = "Sentiment is fearful"
     elif (vix_value is not None and vix_value >= 22) or breadth_21d < 0.45:
-        label = "Fear is elevated"
+        label = "Sentiment is cautious"
     elif (vix_value is not None and vix_value >= 16) or breadth_21d < 0.55:
-        label = "Fear is moderate"
+        label = "Sentiment is mixed"
     else:
-        label = "Fear is calm"
+        label = "Sentiment is calm"
     headline = f"{label}: VIX {_fmt_num(vix_value, 1)}, {breadth_21d:.0%} breadth"
     summary_parts = [
         f"VIX is {_fmt_num(vix_value, 1)}; {breadth_21d:.0%} of the universe is positive over 21 sessions, "
@@ -1976,7 +1978,7 @@ def _research_fear(risk: str | None = None) -> dict:
         },
         {
             "label": "What it means",
-            "text": "Elevated fear often comes with wider day-to-day swings. It can create opportunities, but it is not a timing signal by itself.",
+            "text": "Cautious or fearful sentiment often comes with wider day-to-day swings. It can create opportunities, but it is not a timing signal by itself.",
         },
     ]
     candidates = []
@@ -1987,14 +1989,15 @@ def _research_fear(risk: str | None = None) -> dict:
             tags.append(f"5d {_fmt_pct(ret5.get(ticker))}")
         candidates.append({"ticker": ticker, "tags": tags})
     return {
-        "topic": "fear",
+        "topic": "sentiment",
         "profile": profile,
         "as_of": tape["as_of"],
         "headline": headline,
         "summary": " ".join(summary_parts),
         "candidates": candidates,
+        "candidates_label": "Weakest 21-session performers",
         "notes": notes,
-        "caveat": "This is a market-fear snapshot, not a forecast or investment advice.",
+        "caveat": "This is a market-sentiment snapshot, not a forecast or investment advice.",
         "sources": ["closes100.csv", "market timing snapshot"],
     }
 
@@ -2088,6 +2091,7 @@ def _research_outlook(risk: str | None = None) -> dict:
         "headline": headline,
         "summary": " ".join(summary_parts),
         "candidates": candidates,
+        "candidates_label": "Strongest 21-session performers",
         "notes": notes,
         "caveat": (
             "This is scenario framing built from recent breadth, sector, and volatility data. "
@@ -2600,8 +2604,8 @@ def api_research(
         result = _research_market(risk)
     elif topic == "sector":
         result = _research_sector(name, risk)
-    elif topic == "fear":
-        result = _research_fear(risk)
+    elif topic in {"sentiment", "fear"}:
+        result = _research_sentiment(risk)
     elif topic == "outlook":
         result = _research_outlook(risk)
     elif topic == "stock":
